@@ -13,6 +13,9 @@
 결과(터틀): 손절선 = 산 가격 − 2N(N = 20일 평균 실제 움직임, 전날 값), 추세 끝 = 20일 최저가 이탈(산 다음 날부터).
   돌파한 날 저가가 손절선 아래면 그날 손절로 본다(백테스트와 같은 불리한 가정).
 
+VCP 탭(2026-11-29 사용자 결정 A안): 같은 일봉(거래량 포함)으로 vcp_watch.compute()를 돌려 결과의 "vcp" 키에 담는다.
+  VCP 계산이 실패해도 쿨라매기 쪽은 그대로 쓴다(그 탭만 빠진다).
+
 출력: data/breakout_watch.json(gitignore — generate_html이 analysis에 넣어 스냅샷에 남는다, §45).
 직전 정규장 봉이 없거나 종목이 450개 밑이면 파일을 쓰지 않고 실패한다 — 섹션만 빠진다(§0).
 """
@@ -215,23 +218,24 @@ def add_names(result: dict, names: dict) -> None:
 
 
 def download(yf, tickers: list):
-    """분할·배당 반영 일봉 OHLC 15개월 — 통째로 빈 종목은 한 번 더 받는다(sp500_ma200.download와 같은 이유)."""
+    """분할·배당 반영 일봉 OHLCV 15개월 — 통째로 빈 종목은 한 번 더 받는다(sp500_ma200.download와 같은 이유).
+    거래량은 VCP 탭(거래량 마름)만 쓴다."""
     raw = yf.download(tickers, period="15mo", interval="1d", auto_adjust=True, progress=False, threads=True)
-    O, H, L, C = (raw[k] for k in ("Open", "High", "Low", "Close"))
+    O, H, L, C, V = (raw[k] for k in ("Open", "High", "Low", "Close", "Volume"))
     miss = [t for t in tickers if t not in C.columns or C[t].isna().all()]
     if miss:
         print(f"[breakout_watch] 빈 종목 {len(miss)}개 다시 받기: {', '.join(miss[:10])}", file=sys.stderr)
         try:
             again = yf.download(miss, period="15mo", interval="1d", auto_adjust=True, progress=False, threads=False)
             for t in miss:
-                for frame, key in ((O, "Open"), (H, "High"), (L, "Low"), (C, "Close")):
+                for frame, key in ((O, "Open"), (H, "High"), (L, "Low"), (C, "Close"), (V, "Volume")):
                     col = again[key]
                     s = col[t] if hasattr(col, "columns") and t in col.columns else (col if len(miss) == 1 else None)
                     if s is not None and not s.isna().all():
                         frame[t] = s
         except Exception as e:
             print(f"[breakout_watch] 다시 받기 실패({e})", file=sys.stderr)
-    return O, H, L, C
+    return O, H, L, C, V
 
 
 def main() -> int:
@@ -249,18 +253,32 @@ def main() -> int:
         print(f"[breakout_watch] 구성 종목 {len(items)}개 — 중단", file=sys.stderr)
         return 1
     names = {t: n for t, n, _ in items}
-    O, H, L, C = download(yf, list(names))
+    O, H, L, C, V = download(yf, list(names))
     result = compute(O, H, L, C, session)
     if result is None:
         last = C.index[-1].date() if len(C) else None
         print(f"[breakout_watch] 계산 불가(직전 정규장 {session}, 마지막 봉 {last}) — 파일을 쓰지 않는다", file=sys.stderr)
         return 1
-    order_by_cap(result, fetch_caps(sorted({r["t"] for k in ("today", "wait", "track") for r in result[k]})))
-    add_names(result, names)
+    try:
+        import vcp_watch
+        vcp = vcp_watch.compute(O, H, L, C, V, session)
+    except Exception as e:                        # VCP 탭만 빠진다 — 쿨라매기 쪽 발행은 막지 않는다
+        print(f"[breakout_watch] VCP 계산 실패({e}) — VCP 탭 없이 쓴다", file=sys.stderr)
+        vcp = None
+    lists = [result] + ([vcp] if vcp else [])
+    caps = fetch_caps(sorted({r["t"] for x in lists for k in ("today", "wait", "track") for r in x[k]}))
+    for x in lists:
+        order_by_cap(x, caps)
+        add_names(x, names)
+    if vcp:
+        result["vcp"] = vcp
     result["date"] = brief.isoformat()
     OUT_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"[breakout_watch] {result['asof']} 돌파 {[r['t'] for r in result['today']]} · 기다림 "
           f"{[r['t'] for r in result['wait']]}(+{result['wait_more']}) · 결과 {len(result['track'])}")
+    if vcp:
+        print(f"[breakout_watch] VCP 돌파 {[r['t'] for r in vcp['today']]} · 기다림 {[r['t'] for r in vcp['wait']]}"
+              f"(+{vcp['wait_more']}) · 결과 {len(vcp['track'])}")
     return 0
 
 

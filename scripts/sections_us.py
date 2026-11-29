@@ -243,12 +243,46 @@ def _bw_summary(today: list, track: list) -> str:
     return s1 + s2
 
 
+def _bw_ctr(dep: list) -> dict:
+    """VCP 흔들림 작은 막대 — 가장 큰 흔들림을 14px로 두고 비율로 줄인다(최소 3px). 마지막 막대만 진하게."""
+    top = max(dep) if dep else 0
+    bars = [{"h": max(3, round(x / top * 14)) if top else 3, "last": k == len(dep) - 1} for k, x in enumerate(dep)]
+    return {"bars": bars, "text": " → ".join(f"{round(x)}" for x in dep) + "%"}
+
+
+def _bw_rule(d: dict) -> dict:
+    """한 규칙(쿨라매기 또는 VCP)의 오늘 돌파·기다림·결과를 표 한 장에 그릴 모양으로. 숫자는 수집기가 만든 그대로다."""
+    today, wait, track = d.get("today") or [], d.get("wait") or [], d.get("track") or []
+    today, wait, track = ([dict(r, cap_label=_cap_label(r.get("cap"))) for r in x] for x in (today, wait, track))
+    # 장중에 기준선을 넘었다가 그 아래로 끝난 날(2026-11-26) — "넘었어요"라고 쓰면 종가와 어긋난다.
+    # 기준선 = 넘은 고점(pivot). 시가가 그 위에서 열린 날은 산 가격(entry)이 더 높다 — '장중에만 넘음'은 기준선으로 판정한다.
+    piv = lambda r: r.get("pivot") or r["entry"]
+    # 표의 %는 세 묶음 모두 '돌파한 가격(산 가격) 대비'로 — 예전엔 오늘 돌파만 하루 등락이었다(2026-11-28)
+    tcards = [dict(r, line=piv(r), gain=round((r["close"] / r["entry"] - 1) * 100, 1), to_stop=round(abs(r["stop"] / r["close"] - 1) * 100, 1),
+                   below=round((1 - r["close"] / piv(r)) * 100, 1) if r["close"] < piv(r) else None,
+                   meter=_bw_meter(r["stop"], piv(r), r["close"]), ctr=_bw_ctr(r["dep"]) if r.get("dep") else None)
+              for r in today]
+    # 종가까지 지킨 종목을 먼저 — 장중에만 넘은 종목이 눈에 먼저 띄지 않게(2026-11-26 사용자 지적)
+    tcards = [r for r in tcards if r["below"] is None] + [r for r in tcards if r["below"] is not None]
+    wcards = [dict(r, meter=_bw_meter(r["stop"], r["pivot"], r["close"]), ctr=_bw_ctr(r["dep"]) if r.get("dep") else None)
+              for r in wait]
+    lab = {"live": "{}거래일째 진행", "stop": "손절로 끝 · {}거래일", "exit": "추세 끝 · {}거래일"}
+    rows = [dict(r, label=lab.get(r["state"], "{}").format(r["days"]), from_md=_md(r["from"])) for r in track]
+    rows = [r for r in rows if r["state"] == "live"] + [r for r in rows if r["state"] != "live"]
+    done = [r for r in track if r["state"] != "live"]
+    return {"today": tcards, "wait": wcards, "wait_more": d.get("wait_more") or 0, "track": rows,
+            "n_wait": len(wcards) + (d.get("wait_more") or 0), "n_done": len(done),
+            "n_held": sum(1 for r in tcards if r["below"] is None), "n_live": len(track) - len(done),
+            "empty": not (today or wait or track), "summary": _bw_summary(today, track)}
+
+
 def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
     """미국 브리핑 '돌파 관찰 목록' 섹션(2026-11-16 사용자 결정, 시안 2026-11-16-breakout-watch-clear.html, §88).
 
-    맨 위 요약(숫자 세 칸 + 두 문장) → 오늘 돌파 → 기다리는 중 → 그 뒤 결과, 종목은 2열 타일(2026-11-26 사용자 결정,
-    시안 docs/prototypes/2026-11-26-breakout-watch-list-variants-2.html B8+B6). 숫자는 breakout_watch.py가 만든 그대로 — 새 숫자를 만들지 않는다.
-    과거 성적 파일이 없으면 섹션째 뺀다(성적 없이 종목만 보이면 '사라'로 읽힌다). 세 묶음이 모두 비어도 뺀다.
+    요약 두 문장 → 표 한 장(오늘 돌파 · 기다리는 중 · 그 뒤 결과). 숫자는 breakout_watch.py가 만든 그대로 — 새 숫자를 만들지 않는다.
+    탭 두 개(2026-11-29 사용자 결정 A안, 시안 docs/prototypes/2026-11-29-vcp-watch.html) — 쿨라매기(급등 뒤 쉬는 종목)와
+    VCP(흔들림 줄어든 종목). VCP 탭은 수집 결과에 "vcp"가 있고 과거 성적 파일에 "vcp"가 있을 때만 붙는다.
+    과거 성적 파일이 없으면 섹션째 뺀다(성적 없이 종목만 보이면 '사라'로 읽힌다). 두 규칙이 모두 비어도 뺀다.
     """
     d = read_breakout_watch(analysis, target_date)
     if not d or not d.get("asof"):
@@ -257,34 +291,14 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
         bt = json.loads(BREAKOUT_BACKTEST_PATH.read_text(encoding="utf-8"))
     except Exception:
         return {}
-    today, wait, track = d.get("today") or [], d.get("wait") or [], d.get("track") or []
-    if not (today or wait or track):
+    main = _bw_rule(d)
+    vcp = _bw_rule(d["vcp"]) if isinstance(d.get("vcp"), dict) and bt.get("vcp") else None
+    if vcp is not None:
+        vcp["bt"] = bt["vcp"]
+    if main["empty"] and (vcp is None or vcp["empty"]):
         return {}
-    today, wait, track = ([dict(r, cap_label=_cap_label(r.get("cap"))) for r in x] for x in (today, wait, track))
-    # 장중에 기준선을 넘었다가 그 아래로 끝난 날(2026-11-26) — "넘었어요"라고 쓰면 종가와 어긋난다.
-    # 기준선 = 넘은 10일 최고가(pivot). 시가가 그 위에서 열린 날은 산 가격(entry)이 더 높다 — '장중에만 넘음'은 기준선으로 판정한다.
-    piv = lambda r: r.get("pivot") or r["entry"]
-    # 표의 %는 세 묶음 모두 '돌파한 가격(산 가격) 대비'로 — 예전엔 오늘 돌파만 하루 등락이었다(2026-11-28)
-    tcards = [dict(r, line=piv(r), gain=round((r["close"] / r["entry"] - 1) * 100, 1), to_stop=round(abs(r["stop"] / r["close"] - 1) * 100, 1),
-                   below=round((1 - r["close"] / piv(r)) * 100, 1) if r["close"] < piv(r) else None,
-                   meter=_bw_meter(r["stop"], piv(r), r["close"]))
-              for r in today]
-    # 종가까지 지킨 종목을 먼저 — 장중에만 넘은 종목이 눈에 먼저 띄지 않게(2026-11-26 사용자 지적)
-    tcards = [r for r in tcards if r["below"] is None] + [r for r in tcards if r["below"] is not None]
-    wcards = [dict(r, meter=_bw_meter(r["stop"], r["pivot"], r["close"])) for r in wait]
-    lab = {"live": "{}거래일째 진행", "stop": "손절로 끝 · {}거래일", "exit": "추세 끝 · {}거래일"}
-    rows = [dict(r, label=lab.get(r["state"], "{}").format(r["days"]), from_md=_md(r["from"])) for r in track]
-    rows = [r for r in rows if r["state"] == "live"] + [r for r in rows if r["state"] != "live"]
-    done = [r for r in track if r["state"] != "live"]
     asof = d["asof"]
-    return {"bw": {
-        "asof_label": f"{_md(asof)}({_dow(asof)}) 종가 기준",
-        "today": tcards, "wait": wcards, "wait_more": d.get("wait_more") or 0, "track": rows,
-        "n_wait": len(wcards) + (d.get("wait_more") or 0), "n_done": len(done),
-        "n_held": sum(1 for r in tcards if r["below"] is None),
-        "n_live": len(track) - len(done), "bt": bt,
-        "summary": _bw_summary(today, track),
-    }}
+    return {"bw": dict(main, asof_label=f"{_md(asof)}({_dow(asof)}) 종가 기준", bt=bt, vcp=vcp)}
 
 
 def build_issues(analysis: dict) -> dict:

@@ -182,3 +182,36 @@
     </div>
   </div>
 </div>
+
+{% if bw %}
+{# 돌파 관찰 목록 읽는 법 — 제목 옆 ?(2026-11-29 사용자 요청). 예전 '이 목록 읽는 법' 접힘을 옮겼다(SERVICE_RULES §88). #}
+<div class="info-modal-backdrop" id="bw-guide">
+  <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="bw-guide-title">
+    <button class="info-modal__close" data-modal-close="bw-guide" aria-label="닫기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="info-modal__title" id="bw-guide-title">돌파 관찰 목록 읽는 법</div>
+    <div class="info-modal__body bw-guide">
+      <p><b>막대</b>는 손절선부터 기준선까지 중 지금 가격이 어디쯤인지예요.</p>
+      <div class="gd-bars">
+        <div class="gd-row"><span class="bw2-m" aria-hidden="true"><i style="width:100%" class="over"></i><s style="left:87%"></s></span><span><b class="ok">초록</b> 지금 가격이 기준선 <b>위</b>(넘었어요)</span></div>
+        <div class="gd-row"><span class="bw2-m" aria-hidden="true"><i style="width:62%"></i><s style="left:87%"></s></span><span><b class="am">주황</b> 아직 기준선 <b>아래</b></span></div>
+        <div class="gd-axis"><span>← 왼쪽 끝 = 손절선</span><span>점선 = 기준선(넘을 고점)</span></div>
+      </div>
+      <p class="gd-s">주황 막대가 길수록 기준선에 가깝고, 짧을수록 손절선에 가까워요. 오르내림 색(빨강·파랑)과 헷갈리지 않게 초록·주황을 써요.</p>
+      <p><b>세 묶음</b></p>
+      <ul class="gd-ul">
+        <li><b>기다리는 중</b> — 조건을 채우고 아직 기준선을 넘지 않은 종목이에요. %는 기준선까지 남은 거리, 오른쪽은 넘었을 때의 손절선이에요.</li>
+        <li><b>오늘 돌파</b> — 오늘 기준선을 넘은 종목이에요. %는 돌파한 가격 대비, 오른쪽은 지금 가격에서 손절선까지 거리예요. 장중에만 넘고 종가가 아래면 흐리게 보여요.</li>
+        <li><b>그 뒤 결과</b> — 앞서 돌파한 종목이 돌파한 가격에서 얼마나 움직였는지예요. 손절선이나 20일 최저가를 깨면 끝나고, 끝난 줄은 흐리게 보여요.</li>
+      </ul>
+      <p><b>{{ '두 가지 규칙' if bw.vcp else '고르는 규칙' }}</b></p>
+      <ul class="gd-ul">
+        <li><b>급등 뒤 쉬는 종목(쿨라매기)</b> — 한두 달 크게 오른 뒤 2주쯤 좁게 쉬는 종목이에요. 기준선은 최근 10일 최고가, 손절선은 하루 평균 움직임의 두 배 아래예요.</li>
+        {% if bw.vcp %}<li><b>흔들림 줄어든 종목(VCP)</b> — 쉴 때마다 흔들림이 줄어든 종목이에요(예: 18% → 8% → 4%). 작은 막대가 그 흔들림이고 진한 막대가 마지막이에요. 기준선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래예요.</li>{% endif %}
+      </ul>
+      <p class="gd-s">사라는 신호가 아니라, 규칙을 그대로 따랐다면 어떻게 됐는지 빠짐없이 남기는 기록이에요. 과거 성적은 맨 아래 '근거와 면책 고지'에 있어요.</p>
+    </div>
+  </div>
+</div>
+{% endif %}
