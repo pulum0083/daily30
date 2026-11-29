@@ -1,0 +1,413 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>돌파 막대 모양 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>:root {
+  --canvas:#FFFFFF;--surface-soft:#F9FAFB;--surface-inset:#EEF1F5;
+  --hairline:#E5E7EB;--ink:#13151A;--muted:#6B7280;
+  --primary:#006EFF;--primary-bg:#E8F4FF;
+  --up:#F33942;--up-bg:#FFF5F7;--dn:#006EFF;--dn-bg:#EFF6FF;
+  --gold:#B7791F;--gold-bg:#FEF3C7;--ok:#12A150;
+  --s1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --s2:0 4px 8px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+  --r-sm:6px;--r-md:10px;--r-lg:16px;
+  --gnb-bg:#16181A;--gnb-h:52px;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard Variable','Pretendard',-apple-system,sans-serif;background:var(--surface-soft);color:var(--ink);min-height:100vh;word-break:keep-all;}
+.open-section{margin-top:22px;}
+.open-section+.open-section{margin-top:24px;}
+.open-section__title{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.open-section__title::before{content:'';display:block;width:3px;height:12px;background:var(--primary);border-radius:2px;flex-shrink:0;}
+.ic-tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.ic-tag.fact{background:var(--surface-inset);color:var(--ink)}
+.pm-asof{font-size:11px;color:var(--muted)}
+.bw-section{margin-top:22px}
+.bw-asof{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}
+.bw-intro{font-size:13.5px;color:var(--muted);line-height:1.65;margin:6px 0 12px}
+.bw-note{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+.bw-honest{margin-top:8px;background:var(--gold-bg);border-radius:var(--r-md);padding:10px 12px;font-size:12.5px;color:var(--gold);line-height:1.6}
+.bw-honest b{color:var(--gold)}
+.bw-fine{margin-top:12px;border-top:1px solid var(--hairline);padding-top:10px;font-size:12.5px;color:var(--muted)}.bw-fine summary{cursor:pointer;font-weight:600}.bw-fine p{line-height:1.7;margin:6px 0 0}
+/* 돌파 관찰 목록 — 요약 문장 + 표 한 장(2026-11-26 사용자 결정 P2). 위 .bw-step·.bw-card·.bw-line은 이전 발행본이 쓰므로 남긴다(§33). */
+.bw2-how{margin:0 0 10px;background:var(--surface-soft);border-radius:var(--r-md);padding:10px 12px;font-size:13px;color:var(--ink)}
+.bw2-how summary{cursor:pointer;font-weight:600;color:var(--muted)}
+.bw2-how ol{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;line-height:1.6}
+.bw2-how p{margin:8px 0 0;line-height:1.6;color:var(--muted)}
+.bw2-say{font-size:13.5px;line-height:1.7;color:var(--ink);margin:4px 0 10px}
+.bw2-box{border:1px solid var(--hairline);border-radius:var(--r-lg);background:var(--canvas);padding:14px 16px 6px}
+.bw2-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.bw2-tbl td{padding:12px 10px 12px 0;vertical-align:middle;font-variant-numeric:tabular-nums;border-top:1px solid var(--hairline)}
+.bw2-tbl td b{display:block;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink)}
+.bw2-tbl td small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;line-height:1.4;color:var(--muted)}
+.bw2-tbl td:nth-child(2){font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink);width:64px}
+.bw2-tbl td:nth-child(2) small{font-size:11px;font-weight:500}
+.bw2-tbl td:nth-child(3){width:30%}
+.bw2-tbl td:nth-child(4){font-size:11.5px;line-height:1.45;text-align:right;white-space:nowrap;padding-right:0}
+.bw2-tbl .up{color:var(--up)}.bw2-tbl .dn{color:var(--dn)}.bw2-tbl .mu{color:var(--muted)}
+/* 묶음 줄 = 진한 태그 + 회색 설명, 묶음 사이는 굵은 실선(2026-11-28 사용자 요청 — 점선은 종목 사이 줄과 구분이 안 됐다) */
+.bw2-tbl tr.g td{padding:4px 0 10px;border-top:0}
+.bw2-tbl tr.g td .ic-tag{margin-right:8px;font-size:12px;padding:3px 10px;background:var(--ink);color:var(--canvas)}
+.bw2-tbl tr.g + tr td{border-top:0;padding-top:6px}
+.bw2-tbl tr:not(:first-child).g td{padding-top:22px;border-top:2px solid var(--ink)}
+.bw2-tbl tr.weak td b,.bw2-tbl tr.weak td:nth-child(2){opacity:.6}
+/* 막대는 '기준선 위·아래'라 오르내림 색(빨강·파랑)을 쓰지 않는다 — 같은 줄의 등락 숫자와 뜻이 겹친다(§49와 같은 원칙).
+   기준선 위 = 초록(--ok), 아직 아래 = 호박색(#F5A524). */
+.bw2-m{position:relative;display:block;height:7px;min-width:60px;background:var(--surface-inset);border-radius:4px}
+.bw2-m i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#F5A524}
+.bw2-m i.over{background:var(--ok);opacity:1}
+.bw2-m s{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+.info-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:var(--muted);color:var(--canvas);border-radius:50%;font-size:11px;font-weight:800;transition:background .15s;flex-shrink:0;}
+.info-icon-btn:hover{background:var(--ink);}
+.info-modal-backdrop{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);align-items:center;justify-content:center;}
+.info-modal-backdrop.is-open{display:flex;}
+.info-modal{background:var(--canvas);border-radius:var(--r-lg);border:1px solid var(--hairline);padding:24px;max-width:420px;width:calc(100% - 40px);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.info-modal__title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.info-modal__body{font-size:13px;color:var(--muted);line-height:1.75;}
+.info-modal__close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);}
+.info-modal__close:hover{background:var(--surface-inset);}
+
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+.proto-h{font-size:20px;font-weight:800;margin:0 0 4px}.proto-p{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.vt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.vt button{border:1px solid var(--hairline);background:var(--canvas);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}.vt button.on{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.desc{font-size:12.5px;color:var(--muted);background:var(--canvas);border:1px dashed var(--hairline);border-radius:10px;padding:10px 12px;margin:10px 0 0;line-height:1.6}
+/* 안1 점과 눈금 */
+.m1{position:relative;display:block;height:40px;min-width:90px}
+.m1 .rail{position:absolute;left:0;right:0;top:19px;height:2px;background:var(--hairline);border-radius:1px}
+.m1 .seg{position:absolute;top:19px;height:2px;background:var(--muted);opacity:.35}
+.m1 .tk{position:absolute;top:14px;height:12px;width:0}.m1 .tk.st{border-left:2px solid var(--muted)}.m1 .tk.pv{border-left:2px dashed var(--ink)}
+.m1 .dot{position:absolute;top:14px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--canvas);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.m1 .dot.ok{background:var(--ok)}.m1 .dot.am{background:#F5A524}
+.m1 .lb{position:absolute;font-style:normal;font-size:10px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.m1 .lb.l{top:28px}.m1 .lb.r{top:0;transform:translateX(-100%)}
+/* 안2 칸 채우기 */
+.m2{display:flex;align-items:center;gap:2px;min-width:90px}
+.m2 i{flex:1;height:10px;border-radius:2px;background:var(--surface-inset)}
+.m2 i.beyond{flex:.8;background:transparent;border:1px dashed var(--hairline);height:8px}
+.m2 i.on.am{background:#F5A524}.m2 i.on.ok{background:var(--ok);border-color:var(--ok)}
+.m2 s{width:0;height:16px;border-left:2px dashed var(--ink);margin:0 1px}
+.m2t{display:block;margin-top:4px;font-style:normal;font-size:10.5px;color:var(--muted);text-align:right}
+</style></head><body><div class="wrap">
+<h1 class="proto-h">돌파 막대 모양 시안</h1>
+<p class="proto-p">같은 데이터(11/27 발행본, 11/25 종가)로 막대 모양만 바꿔 봤어요. 위 버튼으로 바꿔 보세요.</p>
+<div class="vt"><button class="on" data-v="0">지금 · 막대</button><button data-v="1">안 1 · 점과 눈금</button><button data-v="2">안 2 · 칸 채우기</button></div>
+<div class="variant" data-v="0">
+
+
+
+
+<div class="open-section bw-section">
+  <div class="open-section__title">🔭 돌파 관찰 목록 <span class="bw-asof">S&amp;P 500 · 11/25(수) 종가 기준</span></div>
+  <p class="bw-intro">크게 오른 뒤 쉬던 종목이 최근 고점을 넘는지, 넘은 뒤 어떻게 됐는지 지켜봐요.</p>
+  <p class="bw2-say">오늘 2종목이 장중에 최근 고점을 넘었고, 그중 차터만 종가까지 그 위를 지켰어요. 앞서 돌파한 종목 중 5개는 아직 이어지고(평균 +2.5%), 2개는 끝났어요(평균 −0.8%).</p>
+  <div class="bw2-box"><table class="bw2-tbl">
+    <tbody>
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">오늘 돌파</span><span class="pm-asof">돌파한 가격 대비 · 종가도 넘음 1 · 장중만 1</span></td></tr>
+    
+    <tr class="">
+      <td><b>차터 커뮤니케이션</b><small>CHTR · 기준선 $142.60 위</small></td>
+      <td class="up">+3.3%</td>
+      <td><span class="bw2-m" aria-hidden="true"><i style="width:100.0%" class="over"></i><s style="left:87.0%"></s></span></td>
+      <td class="mu">손절까지<br>12.1%</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>아이덱스 래보라토리스</b><small>IDXX · 장중만 · 기준선보다 0.5% 아래</small></td>
+      <td class="dn">−0.5%</td>
+      <td><span class="bw2-m" aria-hidden="true"><i style="width:79.2%" class=""></i><s style="left:87.0%"></s></span></td>
+      <td class="mu">손절까지<br>5.7%</td>
+    </tr>
+    
+    
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">기다리는 중</span><span class="pm-asof">고점까지 남은 % · 넘으면 손절선</span></td></tr>
+    
+    <tr>
+      <td><b>CDW</b><small>CDW · 고점 $175.61</small></td>
+      <td class="mu">0.4%<small>남음</small></td>
+      <td><span class="bw2-m" aria-hidden="true"><i style="width:83.4%" class=""></i><s style="left:87.0%"></s></span></td>
+      <td class="mu">넘으면 손절<br>$159.75</td>
+    </tr>
+    
+    <tr>
+      <td><b>베스트 바이</b><small>BBY · 고점 $105.43</small></td>
+      <td class="mu">2.8%<small>남음</small></td>
+      <td><span class="bw2-m" aria-hidden="true"><i style="width:54.3%" class=""></i><s style="left:87.0%"></s></span></td>
+      <td class="mu">넘으면 손절<br>$97.83</td>
+    </tr>
+    
+    <tr>
+      <td><b>크로락스</b><small>CLX · 고점 $111.01</small></td>
+      <td class="mu">0.1%<small>남음</small></td>
+      <td><span class="bw2-m" aria-hidden="true"><i style="width:86.1%" class=""></i><s style="left:87.0%"></s></span></td>
+      <td class="mu">넘으면 손절<br>$104.29</td>
+    </tr>
+    
+    
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">그 뒤 결과</span><span class="pm-asof">돌파한 가격 대비 · 진행 5 · 끝 2</span></td></tr>
+    
+    <tr class="">
+      <td><b>리제네론 파마슈티컬스</b><small>REGN · 11/24 돌파</small></td>
+      <td class="up">+0.1%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>치폴레 멕시칸 그릴</b><small>CMG · 11/24 돌파</small></td>
+      <td class="up">+0.8%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>트랙터 서플라이</b><small>TSCO · 11/24 돌파</small></td>
+      <td class="up">+2.3%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>젠 디지털</b><small>GEN · 10/30 돌파</small></td>
+      <td class="up">+5.9%</td>
+      <td colspan="2" class="mu">18거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>펜테어</b><small>PNR · 11/24 돌파</small></td>
+      <td class="up">+3.2%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>메틀러 톨레도 인터내셔널</b><small>MTD · 10/14 돌파</small></td>
+      <td class="up">+3.5%</td>
+      <td colspan="2" class="mu">추세 끝 · 30거래일</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>해즈브로</b><small>HAS · 11/11 돌파</small></td>
+      <td class="dn">−5.0%</td>
+      <td colspan="2" class="mu">손절로 끝 · 6거래일</td>
+    </tr>
+    
+    
+    </tbody>
+  </table></div>
+  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+
+  <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 S&P 500 현재 구성 종목에서 돌파 때 샀다면, 2025년 한 해를 빼면 한 번 평균 +0.22R로 아무 날에나 산 경우(+0.16R)와 거의 같았어요. 이긴 비율은 31%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 10거래일 안에 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 지금 S&amp;P 500에 남은 종목으로 시험해 실제보다 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
+</div><p class="desc">지금 모양 — 손절선(왼쪽 끝)부터 지금 가격까지 칠하고 기준선은 점선. 초록 = 기준선 위, 주황 = 아래.</p></div>
+<div class="variant" data-v="1" hidden>
+
+
+
+
+<div class="open-section bw-section">
+  <div class="open-section__title">🔭 돌파 관찰 목록 <span class="bw-asof">S&amp;P 500 · 11/25(수) 종가 기준</span></div>
+  <p class="bw-intro">크게 오른 뒤 쉬던 종목이 최근 고점을 넘는지, 넘은 뒤 어떻게 됐는지 지켜봐요.</p>
+  <p class="bw2-say">오늘 2종목이 장중에 최근 고점을 넘었고, 그중 차터만 종가까지 그 위를 지켰어요. 앞서 돌파한 종목 중 5개는 아직 이어지고(평균 +2.5%), 2개는 끝났어요(평균 −0.8%).</p>
+  <div class="bw2-box"><table class="bw2-tbl">
+    <tbody>
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">오늘 돌파</span><span class="pm-asof">돌파한 가격 대비 · 종가도 넘음 1 · 장중만 1</span></td></tr>
+    
+    <tr class="">
+      <td><b>차터 커뮤니케이션</b><small>CHTR · 기준선 $142.60 위</small></td>
+      <td class="up">+3.3%</td>
+      <td><span class="m1"><span class="rail"></span><span class="seg" style="left:0;width:100.0%"></span><i class="tk st" style="left:0"></i><i class="tk pv" style="left:87.0%"></i><b class="dot ok" style="left:100.0%"></b><em class="lb l" style="left:0">손절 $129.44</em><em class="lb r" style="left:87.0%">기준 $142.60</em></span></td>
+      <td class="mu">손절까지<br>12.1%</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>아이덱스 래보라토리스</b><small>IDXX · 장중만 · 기준선보다 0.5% 아래</small></td>
+      <td class="dn">−0.5%</td>
+      <td><span class="m1"><span class="rail"></span><span class="seg" style="left:0;width:79.2%"></span><i class="tk st" style="left:0"></i><i class="tk pv" style="left:87.0%"></i><b class="dot am" style="left:79.2%"></b><em class="lb l" style="left:0">손절 $669.35</em><em class="lb r" style="left:87.0%">기준 $713.38</em></span></td>
+      <td class="mu">손절까지<br>5.7%</td>
+    </tr>
+    
+    
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">기다리는 중</span><span class="pm-asof">고점까지 남은 % · 넘으면 손절선</span></td></tr>
+    
+    <tr>
+      <td><b>CDW</b><small>CDW · 고점 $175.61</small></td>
+      <td class="mu">0.4%<small>남음</small></td>
+      <td><span class="m1"><span class="rail"></span><span class="seg" style="left:0;width:83.4%"></span><i class="tk st" style="left:0"></i><i class="tk pv" style="left:87.0%"></i><b class="dot am" style="left:83.4%"></b><em class="lb l" style="left:0">손절 $159.75</em><em class="lb r" style="left:87.0%">기준 $175.61</em></span></td>
+      <td class="mu">넘으면 손절<br>$159.75</td>
+    </tr>
+    
+    <tr>
+      <td><b>베스트 바이</b><small>BBY · 고점 $105.43</small></td>
+      <td class="mu">2.8%<small>남음</small></td>
+      <td><span class="m1"><span class="rail"></span><span class="seg" style="left:0;width:54.3%"></span><i class="tk st" style="left:0"></i><i class="tk pv" style="left:87.0%"></i><b class="dot am" style="left:54.3%"></b><em class="lb l" style="left:0">손절 $97.83</em><em class="lb r" style="left:87.0%">기준 $105.43</em></span></td>
+      <td class="mu">넘으면 손절<br>$97.83</td>
+    </tr>
+    
+    <tr>
+      <td><b>크로락스</b><small>CLX · 고점 $111.01</small></td>
+      <td class="mu">0.1%<small>남음</small></td>
+      <td><span class="m1"><span class="rail"></span><span class="seg" style="left:0;width:86.1%"></span><i class="tk st" style="left:0"></i><i class="tk pv" style="left:87.0%"></i><b class="dot am" style="left:86.1%"></b><em class="lb l" style="left:0">손절 $104.29</em><em class="lb r" style="left:87.0%">기준 $111.01</em></span></td>
+      <td class="mu">넘으면 손절<br>$104.29</td>
+    </tr>
+    
+    
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">그 뒤 결과</span><span class="pm-asof">돌파한 가격 대비 · 진행 5 · 끝 2</span></td></tr>
+    
+    <tr class="">
+      <td><b>리제네론 파마슈티컬스</b><small>REGN · 11/24 돌파</small></td>
+      <td class="up">+0.1%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>치폴레 멕시칸 그릴</b><small>CMG · 11/24 돌파</small></td>
+      <td class="up">+0.8%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>트랙터 서플라이</b><small>TSCO · 11/24 돌파</small></td>
+      <td class="up">+2.3%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>젠 디지털</b><small>GEN · 10/30 돌파</small></td>
+      <td class="up">+5.9%</td>
+      <td colspan="2" class="mu">18거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>펜테어</b><small>PNR · 11/24 돌파</small></td>
+      <td class="up">+3.2%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>메틀러 톨레도 인터내셔널</b><small>MTD · 10/14 돌파</small></td>
+      <td class="up">+3.5%</td>
+      <td colspan="2" class="mu">추세 끝 · 30거래일</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>해즈브로</b><small>HAS · 11/11 돌파</small></td>
+      <td class="dn">−5.0%</td>
+      <td colspan="2" class="mu">손절로 끝 · 6거래일</td>
+    </tr>
+    
+    
+    </tbody>
+  </table></div>
+  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+
+  <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 S&P 500 현재 구성 종목에서 돌파 때 샀다면, 2025년 한 해를 빼면 한 번 평균 +0.22R로 아무 날에나 산 경우(+0.16R)와 거의 같았어요. 이긴 비율은 31%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 10거래일 안에 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 지금 S&amp;P 500에 남은 종목으로 시험해 실제보다 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
+</div><p class="desc">안 1 — 가는 선 위에 손절선(실선 눈금)·기준선(점선 눈금)과 그 가격을 적고, 지금 가격을 점 하나로 찍어요. 점 색이 초록이면 기준선 위, 주황이면 아래. 가격이 바로 보여 '어디서 손절인지'를 표 오른쪽까지 안 봐도 돼요.</p></div>
+<div class="variant" data-v="2" hidden>
+
+
+
+
+<div class="open-section bw-section">
+  <div class="open-section__title">🔭 돌파 관찰 목록 <span class="bw-asof">S&amp;P 500 · 11/25(수) 종가 기준</span></div>
+  <p class="bw-intro">크게 오른 뒤 쉬던 종목이 최근 고점을 넘는지, 넘은 뒤 어떻게 됐는지 지켜봐요.</p>
+  <p class="bw2-say">오늘 2종목이 장중에 최근 고점을 넘었고, 그중 차터만 종가까지 그 위를 지켰어요. 앞서 돌파한 종목 중 5개는 아직 이어지고(평균 +2.5%), 2개는 끝났어요(평균 −0.8%).</p>
+  <div class="bw2-box"><table class="bw2-tbl">
+    <tbody>
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">오늘 돌파</span><span class="pm-asof">돌파한 가격 대비 · 종가도 넘음 1 · 장중만 1</span></td></tr>
+    
+    <tr class="">
+      <td><b>차터 커뮤니케이션</b><small>CHTR · 기준선 $142.60 위</small></td>
+      <td class="up">+3.3%</td>
+      <td><span class="m2"><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><s></s><i class="on ok beyond"></i><i class="on ok beyond"></i></span><em class="m2t">기준선 위</em></td>
+      <td class="mu">손절까지<br>12.1%</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>아이덱스 래보라토리스</b><small>IDXX · 장중만 · 기준선보다 0.5% 아래</small></td>
+      <td class="dn">−0.5%</td>
+      <td><span class="m2"><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><s></s><i class="beyond"></i><i class="beyond"></i></span><em class="m2t">바로 아래</em></td>
+      <td class="mu">손절까지<br>5.7%</td>
+    </tr>
+    
+    
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">기다리는 중</span><span class="pm-asof">고점까지 남은 % · 넘으면 손절선</span></td></tr>
+    
+    <tr>
+      <td><b>CDW</b><small>CDW · 고점 $175.61</small></td>
+      <td class="mu">0.4%<small>남음</small></td>
+      <td><span class="m2"><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><s></s><i class="beyond"></i><i class="beyond"></i></span><em class="m2t">바로 아래</em></td>
+      <td class="mu">넘으면 손절<br>$159.75</td>
+    </tr>
+    
+    <tr>
+      <td><b>베스트 바이</b><small>BBY · 고점 $105.43</small></td>
+      <td class="mu">2.8%<small>남음</small></td>
+      <td><span class="m2"><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class=""></i><i class=""></i><s></s><i class="beyond"></i><i class="beyond"></i></span><em class="m2t">2칸 남음</em></td>
+      <td class="mu">넘으면 손절<br>$97.83</td>
+    </tr>
+    
+    <tr>
+      <td><b>크로락스</b><small>CLX · 고점 $111.01</small></td>
+      <td class="mu">0.1%<small>남음</small></td>
+      <td><span class="m2"><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><i class="on am"></i><s></s><i class="beyond"></i><i class="beyond"></i></span><em class="m2t">바로 아래</em></td>
+      <td class="mu">넘으면 손절<br>$104.29</td>
+    </tr>
+    
+    
+    
+    <tr class="g"><td colspan="4"><span class="ic-tag fact">그 뒤 결과</span><span class="pm-asof">돌파한 가격 대비 · 진행 5 · 끝 2</span></td></tr>
+    
+    <tr class="">
+      <td><b>리제네론 파마슈티컬스</b><small>REGN · 11/24 돌파</small></td>
+      <td class="up">+0.1%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>치폴레 멕시칸 그릴</b><small>CMG · 11/24 돌파</small></td>
+      <td class="up">+0.8%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>트랙터 서플라이</b><small>TSCO · 11/24 돌파</small></td>
+      <td class="up">+2.3%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>젠 디지털</b><small>GEN · 10/30 돌파</small></td>
+      <td class="up">+5.9%</td>
+      <td colspan="2" class="mu">18거래일째 진행</td>
+    </tr>
+    
+    <tr class="">
+      <td><b>펜테어</b><small>PNR · 11/24 돌파</small></td>
+      <td class="up">+3.2%</td>
+      <td colspan="2" class="mu">1거래일째 진행</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>메틀러 톨레도 인터내셔널</b><small>MTD · 10/14 돌파</small></td>
+      <td class="up">+3.5%</td>
+      <td colspan="2" class="mu">추세 끝 · 30거래일</td>
+    </tr>
+    
+    <tr class="weak">
+      <td><b>해즈브로</b><small>HAS · 11/11 돌파</small></td>
+      <td class="dn">−5.0%</td>
+      <td colspan="2" class="mu">손절로 끝 · 6거래일</td>
+    </tr>
+    
+    
+    </tbody>
+  </table></div>
+  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+
+  <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 S&P 500 현재 구성 종목에서 돌파 때 샀다면, 2025년 한 해를 빼면 한 번 평균 +0.22R로 아무 날에나 산 경우(+0.16R)와 거의 같았어요. 이긴 비율은 31%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 10거래일 안에 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 지금 S&amp;P 500에 남은 종목으로 시험해 실제보다 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
+</div><p class="desc">안 2 — 손절선부터 기준선까지를 8칸으로 나눠, 지금 가격이 몇 번째 칸에 있는지 채워요. 기준선(점선)을 넘으면 뒤의 점선 칸까지 초록으로 차요. 아래에 '2칸 남음'처럼 한마디를 붙여요.</p></div>
+</div><script>
+document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.variant').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v)});
+</script></body></html>
