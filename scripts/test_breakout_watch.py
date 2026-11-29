@@ -141,7 +141,7 @@ def test_render_1105_replay():
     assert (b["n_wait"], len(b["today"]), len(b["track"]), b["n_done"], b["n_live"]) == (2, 1, 10, 5, 5)
     html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
     assert "에스티 로더" in html and "기준선보다 5.2% 아래" in html
-    assert "아무 날에나 산 경우(+0.16R)" in html and "추천" not in html
+    assert "아무 날에나 산 경우(+0.17R)보다 못했어요" in html and "714번" in html and "추천" not in html
 
 
 def test_us_template_includes_section_after_sp500():
