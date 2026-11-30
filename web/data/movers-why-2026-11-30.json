@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-11-30T15:01:23.826417+09:00",
+  "generated_at": "2026-11-30T15:31:30.916591+09:00",
   "date": "2026-11-30",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 4.91,
-      "surge": 0.75,
-      "events": []
+      "changePct": 4.86,
+      "surge": 0.79,
+      "events": [
+        {
+          "time": "11:33",
+          "headline": "삼성, 美 테일러 2공장 양산 4년 앞당긴다…AI 반도체 수주에 증설 속도",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vS2p1LUdHNFlkN0FkdHJSeDJ5bXVlWnByU3BlRnc1STZpbGh5Y0ZNSW94dGczRWlYMUdiMzNqWlhhWlc4MTRTZjVLSTd0ZDNkcEJJU29rSmJxRkxq?oc=5",
+          "source": "뉴스핌",
+          "why": "삼성전자가 미국 테일러 2공장 양산을 4년 앞당겨 AI 반도체 수주에 대응하며 증설 속도를 높인다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "11:09",
+          "headline": "KB증권 “메모리 공급과잉 우려 과도”…삼성전자·SK하이닉스 반등 기대",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zd1N1N1V0Y3AzM2NjRWtod3d3Q2wyamVyVFlNd0lTb0FOWnh0NlBST21KdWVkdW41cmxoTGNfM3lWeWN2bkVNbmJ1ZEphekZSTDVTdmtWZnpiN0FxdWJqMEV3SVY?oc=5",
+          "source": "디지털데일리",
+          "why": "KB증권 “메모리 공급과잉 우려 과도”…삼성전자·SK하이닉스 반등 기대",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 8.74,
-      "surge": 1.01,
+      "changePct": 8.2,
+      "surge": 1.06,
       "events": [
         {
           "time": "09:46",
           "headline": "SK하이닉스, 장 초반 7%대 급등…자사주 매입 확대에 반등 탄력",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LNDd1RU9GNkNIVWdLamNaaUVHeVN2NDFOSGRLazJOOG1zMXBHRFBseF8xMTUzYXpZUTc3ZXdIcG9hX0h4Z0hqSHNBSnZpS3FCV1dUSEd2eE9mQmttUDRJM044T09yZw?oc=5",
           "source": "제민일보",
-          "why": "SK하이닉스는 자사주 매입 확대 소식에 힘입어 장 초반 7%대 급등세를 보였다.",
+          "why": "SK하이닉스가 자사주 매입 확대 소식에 힘입어 장 초반 7%대 급등세를 보였다.",
           "tier": "why",
           "sentiment": "pos"
         },
@@ -38,15 +57,15 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 4.09,
-      "surge": 0.84,
+      "changePct": 4.83,
+      "surge": 1.5,
       "events": [
         {
           "time": "04:50",
           "headline": "반년 만에 64% 폭락한 현대차…김구라 \"70만원일 때 왜 못 팔았나\" 후회",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2ZWZVdlNOaHZzTmhqVkhsajVQeEpzZ3k0MFR0OGYzdDZXYnZtZXVVODV2TDFjaWY3WE9ldC1tZnUxRzRCcHkxdmV0Ty1IaWhCbzRPSmMxOG1wZS1RSzYxak1R?oc=5",
           "source": "뉴스1",
-          "why": "현대차 주가가 반년 만에 64% 폭락하며 투자자들의 후회가 이어지고 있다. (개별 인과 단정 안 함)",
+          "why": "현대차 주가가 반년 만에 64% 폭락하며 투자자들의 후회를 자아내고 있다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neg"
         },
