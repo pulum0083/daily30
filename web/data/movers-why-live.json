@@ -1,26 +1,19 @@
 {
-  "generated_at": "2026-11-30T13:31:29.226481+09:00",
+  "generated_at": "2026-11-30T14:01:30.063390+09:00",
   "date": "2026-11-30",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 4.86,
-      "surge": 0.62,
-      "events": []
-    },
-    {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "changePct": 8.29,
-      "surge": 0.81,
+      "changePct": 5.14,
+      "surge": 0.65,
       "events": [
         {
-          "time": "09:46",
-          "headline": "SK하이닉스, 장 초반 7%대 급등…자사주 매입 확대에 반등 탄력",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LNDd1RU9GNkNIVWdLamNaaUVHeVN2NDFOSGRLazJOOG1zMXBHRFBseF8xMTUzYXpZUTc3ZXdIcG9hX0h4Z0hqSHNBSnZpS3FCV1dUSEd2eE9mQmttUDRJM044T09yZw?oc=5",
-          "source": "제민일보",
-          "why": "SK하이닉스가 자사주 매입 확대 소식에 힘입어 장 초반 7%대 급등하며 반등 탄력을 받고 있다.",
+          "time": "11:33",
+          "headline": "삼성, 美 테일러 2공장 양산 4년 앞당긴다…AI 반도체 수주에 증설 속도",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vS2p1LUdHNFlkN0FkdHJSeDJ5bXVlWnByU3BlRnc1STZpbGh5Y0ZNSW94dGczRWlYMUdiMzNqWlhhWlc4MTRTZjVLSTd0ZDNkcEJJU29rSmJxRkxq?oc=5",
+          "source": "뉴스핌",
+          "why": "삼성전자가 미국 테일러 2공장 양산을 4년 앞당겨 AI 반도체 수주에 대비하며 증설 속도를 높이고 있다.",
           "tier": "why",
           "sentiment": "pos"
         },
@@ -36,11 +29,37 @@
       ]
     },
     {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "changePct": 9.28,
+      "surge": 0.87,
+      "events": []
+    },
+    {
       "code": "005380",
       "name": "현대차",
-      "changePct": 4.65,
-      "surge": 0.64,
-      "events": []
+      "changePct": 3.9,
+      "surge": 0.69,
+      "events": [
+        {
+          "time": "04:50",
+          "headline": "반년 만에 64% 폭락한 현대차…김구라 \"70만원일 때 왜 못 팔았나\" 후회",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2ZWZVdlNOaHZzTmhqVkhsajVQeEpzZ3k0MFR0OGYzdDZXYnZtZXVVODV2TDFjaWY3WE9ldC1tZnUxRzRCcHkxdmV0Ty1IaWhCbzRPSmMxOG1wZS1RSzYxak1R?oc=5",
+          "source": "뉴스1",
+          "why": "반년 만에 64% 폭락한 현대차 주가에 대해 방송인 김구라가 후회하는 심경을 드러냈다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "06:30",
+          "headline": "'주가조작 패가망신' 엄단 국면에…현대차證 애널 차명거래 적발",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9idWU0Nk42ZTZ3SzBYbW02a2wzOU52TlVnMVltZ3gtNThDa1VfY3lSV1luQ1N2UTRjVU04Qld1SGhUTjVfYTVIYnlIWGp2RndnamhlVmNyaHhPd0VTcFNlMmUtRTBNaDVJaXFGcnJROFc?oc=5",
+          "source": "연합인포맥스",
+          "why": "'주가조작 패가망신' 엄단 국면에…현대차證 애널 차명거래 적발 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
