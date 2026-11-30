@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:31:10.161849+09:00",
+  "generated_at": "2026-11-30T22:31:04.204921+09:00",
   "date": "2026-11-30",
   "stocks": [
     {
@@ -13,7 +13,7 @@
           "headline": "SK하이닉스 주가 장중 7%대 삼성전자 4%대 상승, 미국 반도체주 훈풍 영향",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5saVA5SmM2elhjU2tlRWtaU1hPeWVKVEpQMURmTEdodnl1S2ZIUHUtOVVBcUpYR3NSaWp6WEt1MFdpT1MtNXphV3VnNTFfNS1BMjJaWGRIS3ZmQ1lhTmVLeTc2dXJlTjdGeU5Va2xQMkpaY1k?oc=5",
           "source": "비즈니스포스트",
-          "why": "미국 반도체주 훈풍의 영향으로 SK하이닉스와 삼성전자 주가가 상승했다.",
+          "why": "미국 반도체주 훈풍에 힘입어 SK하이닉스와 삼성전자의 주가가 각각 7%대와 4%대 상승했다.",
           "tier": "why",
           "sentiment": "pos"
         },
@@ -33,7 +33,26 @@
       "name": "SK하이닉스",
       "changePct": 11.44,
       "surge": 1.62,
-      "events": []
+      "events": [
+        {
+          "time": "10:22",
+          "headline": "SK하이닉스 주가, 8%대 급등... 120만원 돌파",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9KZm1XQUh6Q2ZjLTMxLXJVMUZhcnRUZ1o2eVRSckZBU24td290TGtyOHdtS1RZSEpCbnBlVWxzQ3VMYnFCOC04bEFXSVh6N1MyNFFPN1V4M19Cay0yOEstVGJ4YXkwWnBaX0E?oc=5",
+          "source": "금강일보",
+          "why": "SK하이닉스가 자사주 매입 확대에 힘입어 8%대 급등하며 120만원을 돌파했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "10:26",
+          "headline": "SK하이닉스 주가 장중 7%대 삼성전자 4%대 상승, 미국 반도체주 훈풍 영향",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5saVA5SmM2elhjU2tlRWtaU1hPeWVKVEpQMURmTEdodnl1S2ZIUHUtOVVBcUpYR3NSaWp6WEt1MFdpT1MtNXphV3VnNTFfNS1BMjJaWGRIS3ZmQ1lhTmVLeTc2dXJlTjdGeU5Va2xQMkpaY1k?oc=5",
+          "source": "비즈니스포스트",
+          "why": "SK하이닉스 주가 장중 7%대 삼성전자 4%대 상승, 미국 반도체주 훈풍 영향",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "005380",
@@ -42,22 +61,22 @@
       "surge": 1.45,
       "events": [
         {
-          "time": "04:50",
-          "headline": "반년 만에 64% 폭락한 현대차…김구라 \"70만원일 때 왜 못 팔았나\" 후회",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2ZWZVdlNOaHZzTmhqVkhsajVQeEpzZ3k0MFR0OGYzdDZXYnZtZXVVODV2TDFjaWY3WE9ldC1tZnUxRzRCcHkxdmV0Ty1IaWhCbzRPSmMxOG1wZS1RSzYxak1R?oc=5",
-          "source": "뉴스1",
-          "why": "현대차 주가가 반년 만에 64% 폭락하며 투자자들의 후회가 이어지고 있다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neg"
+          "time": "15:03",
+          "headline": "전기차 세액공제, 현대차·기아 주가 호재…연 8700억 절세 가능성",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ZQ0gtZHFiSWJLQUZJdmNscE9jTTBXMlZuWVpSVUMyeV9pRWgtTC1va29ZOFNNV1NCNlRaTkt4cmtxVkY3SE1RRmNCbnhkaUFFSEx3cm9NeE5vaG1qQWt5dzFucDM1R3VKbFJrU2tPUVpHQQ?oc=5",
+          "source": "톱스타뉴스",
+          "why": "미국 전기차 세액공제 확대 가능성이 현대차와 기아 주가에 긍정적인 영향을 미칠 것으로 예상되며, 연간 최대 8700억 원의 절세 효과가 기대된다.",
+          "tier": "why",
+          "sentiment": "pos"
         },
         {
-          "time": "06:30",
-          "headline": "'주가조작 패가망신' 엄단 국면에…현대차證 애널 차명거래 적발",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9idWU0Nk42ZTZ3SzBYbW02a2wzOU52TlVnMVltZ3gtNThDa1VfY3lSV1luQ1N2UTRjVU04Qld1SGhUTjVfYTVIYnlIWGp2RndnamhlVmNyaHhPd0VTcFNlMmUtRTBNaDVJaXFGcnJROFc?oc=5",
-          "source": "연합인포맥스",
-          "why": "'주가조작 패가망신' 엄단 국면에…현대차證 애널 차명거래 적발 (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
+          "time": "15:10",
+          "headline": "현대차 주가, 11월 30일 장중 281,000원 4.46% 상승",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SODlVdWJPUmVyU2I0MEFGSW1NcWN4Ny1BUXVTdUQ1b2t4ZG1Md1dfenhNWGNsdy1qNjN5Y1RlQTNiNWpqaU5tdTlVVzNTWmQ0MFlNMmpaRHM0UUNBazJ5ZUQtSmkzSlprS2l0MDgyRXdodw?oc=5",
+          "source": "중앙이코노미뉴스",
+          "why": "현대차 주가, 11월 30일 장중 281,000원 4.46% 상승",
+          "tier": "why",
+          "sentiment": "pos"
         }
       ]
     }
