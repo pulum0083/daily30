@@ -1,0 +1,166 @@
+<!-- 시안: 미국 23시간 거래 뒤 종목 홈 '지금 한미 반도체' 장중 동시 비교 카드 (2026-11-30) -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한미 반도체 동시 비교 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--canvas:#FFF;--soft:#F9FAFB;--inset:#EEF1F5;--hair:#E5E7EB;--ink:#13151A;--muted:#5B6472;--primary:#006EFF;
+  --up:#E03131;--dn:#2775ED;--upbar:#E86464;--dnbar:#5D97F1;--us:#8B5CF6;--gap:#F3F4F6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:var(--soft);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.note b{color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--hair);background:var(--canvas);color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;padding:16px 16px 14px}
+.h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h .t{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+.h .t::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--primary)}
+.live{font-size:11px;font-weight:700;color:var(--muted);background:var(--inset);border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:5px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--up)}
+.h .r{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.say{font-size:17px;font-weight:800;letter-spacing:-.3px;margin:12px 0 4px}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.up{color:var(--up)}.dn{color:var(--dn)}
+/* 곡선 */
+.plot{position:relative;height:190px;margin:6px 0 4px 34px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ax{position:absolute;left:-34px;width:30px;text-align:right;font-size:10.5px;color:var(--muted);transform:translateY(-50%)}
+.xt{position:relative;height:16px;margin-left:34px;font-size:10.5px;color:var(--muted)}
+.xt span{position:absolute;transform:translateX(-50%)}
+.lab{position:absolute;font-size:11px;font-weight:700;white-space:nowrap;transform:translate(6px,-50%)}
+.gapl{position:absolute;top:4px;font-size:10.5px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:2px 0 10px}
+.leg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:5px}
+.leg i.us{border-color:var(--us)}.leg i.ah{border-color:var(--us);border-top-style:dashed}
+/* 묶음 표 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--hair);padding-top:12px}
+.grp .gh{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.grp .row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.grp .row b{font-variant-numeric:tabular-nums}
+.foot{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+/* B안 */
+.big{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:6px 0 14px}
+.big .c{background:var(--soft);border-radius:10px;padding:12px}
+.big .c .k{font-size:12px;font-weight:700;color:var(--muted)}
+.big .c .v{font-size:26px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px}
+.big .c .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.big .vs{font-size:12px;font-weight:800;color:var(--muted)}
+.strip-h{font-size:12.5px;font-weight:700;margin:0 0 6px}
+.strip{display:flex;gap:3px}
+.strip div{flex:1;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.strip .same{background:#DCFCE7;color:#15803D}.strip .diff{background:#FEF3C7;color:#B45309}.strip .na{background:var(--gap);color:var(--muted)}
+.strip-x{display:flex;gap:3px;margin-top:3px}.strip-x span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.pairs{margin-top:14px;border-top:1px solid var(--hair)}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.pair .w{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--inset);border-radius:999px;padding:3px 8px;white-space:nowrap}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.big .c .v{font-size:21px}.h .r{margin-left:0;width:100%}.pair{grid-template-columns:1fr 1fr}.pair .w{grid-column:1/-1;justify-self:start}}
+</style></head>
+<body><div class="wrap">
+<p class="note"><b>시안 · 값은 그림을 보려고 만든 예시예요(실측 아님).</b> 미국 23시간 거래 뒤 코스피 장중(09:00~15:30)에 미국 반도체가 같이 움직이는지 보여주는 종목 홈 카드예요. 미국은 뉴욕 20:00~21:00(한국 10:00~11:00) 한 시간 쉬는 것으로 가정했어요.</p>
+<div class="tabs"><button aria-pressed="true" data-v="A">A · 곡선 겹치기</button><button aria-pressed="false" data-v="B">B · 30분 방향 띠</button></div>
+
+<!-- A안 -->
+<section class="card" data-v="A">
+  <div class="h"><span class="t">🇰🇷🇺🇸 지금 한미 반도체</span><span class="live">LIVE · 60초</span><span class="r">미국 = 오버나이트 세션 · 직전 정규장 종가 대비</span></div>
+  <p class="say" id="a-say"></p>
+  <p class="sub" id="a-sub"></p>
+  <div class="leg"><span><i></i>한국 메모리(삼성전자·SK하이닉스 평균)</span><span><i class="ah"></i>미국 애프터장</span><span><i class="us"></i>미국 메모리(MU·SNDK 평균) 오버나이트</span></div>
+  <div class="plot" id="a-plot"></div>
+  <div class="xt" id="a-xt"></div>
+  <div class="grid" id="a-grid"></div>
+  <p class="foot">한국은 정규장 실시간, 미국은 한국 시간 09:00~10:00 애프터장·11:00부터 오버나이트 체결가예요. 미국이 쉬는 10:00~11:00은 비워 둬요. 미국 등락은 직전 정규장 종가 대비라 한국 장중 움직임만 따로 뜻하지 않아요.</p>
+</section>
+
+<!-- B안 -->
+<section class="card" data-v="B" hidden>
+  <div class="h"><span class="t">🇰🇷🇺🇸 지금 한미 반도체</span><span class="live">LIVE · 60초</span><span class="r">13:40 기준</span></div>
+  <p class="say" id="b-say"></p>
+  <div class="big">
+    <div class="c"><div class="k">한국 메모리</div><div class="v" id="b-kr"></div><div class="s">삼성전자·SK하이닉스 · 전일 종가 대비</div></div>
+    <div class="vs">vs</div>
+    <div class="c"><div class="k">미국 메모리</div><div class="v" id="b-us"></div><div class="s">MU·SNDK · 직전 정규장 종가 대비</div></div>
+  </div>
+  <p class="strip-h">30분마다 같은 방향으로 움직였나</p>
+  <div class="strip" id="b-strip"></div>
+  <div class="strip-x" id="b-sx"></div>
+  <div class="pairs" id="b-pairs"></div>
+  <p class="foot">30분 칸은 그 30분 동안 한국 메모리와 미국 메모리가 같은 방향(둘 다 오름 또는 둘 다 내림)이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 '보합'으로 봐요. 미국이 쉬는 10:00~11:00은 회색이에요.</p>
+</section>
+</div>
+<script>
+// 예시 시계열 — 5분 간격 09:00~13:40, 직전 종가 대비 %
+const T=[];for(let m=0;m<=280;m+=5)T.push(m); // 분(09:00 기준)
+const hm=m=>{const h=9+Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+const kr=T.map(m=>+(1.2+1.1*Math.sin(m/55)+m*0.004).toFixed(2));
+const us=T.map(m=>{ if(m>=60&&m<120) return null; const base=m<60?0.6+m*0.004:0.9+0.8*Math.sin((m-40)/60)+m*0.003; return +base.toFixed(2)});
+const SPAN=390; // 09:00~15:30
+// 끝 값을 아래 표의 평균(한국 (1.84+2.71)/2, 미국 (1.62+2.05)/2)에 맞춘다 — 한 카드 안 숫자가 갈리지 않게
+(function fit(a,t){const d=t-a[a.length-1];for(let i=0;i<a.length;i++)if(a[i]!=null)a[i]=+(a[i]+d).toFixed(2)})(kr,2.28);
+(function fit(a,t){const d=t-a[a.length-1];for(let i=0;i<a.length;i++)if(a[i]!=null)a[i]=+(a[i]+d).toFixed(2)})(us,1.84);
+const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
+const cls=v=>v>0?'up':v<0?'dn':'';
+function avg(a){const x=a.filter(v=>v!=null);return x.length?x.reduce((s,v)=>s+v,0)/x.length:null}
+const lastKR=kr[kr.length-1], lastUS=us[us.length-1];
+const same=Math.sign(lastKR)===Math.sign(lastUS);
+const say= same ? (lastKR>0?'미국 메모리도 같은 방향으로 오르고 있어요':'미국 메모리도 같은 방향으로 내리고 있어요')
+               : (lastKR>0?'한국은 오르는데 미국 메모리는 내리고 있어요':'한국은 내리는데 미국 메모리는 오르고 있어요');
+// ── A안 ──
+document.getElementById('a-say').textContent=say;
+document.getElementById('a-sub').innerHTML=`${hm(T[T.length-1])} 한국 메모리 <b class="${cls(lastKR)}">${pct(lastKR)}</b> · 미국 메모리 <b class="${cls(lastUS)}">${pct(lastUS)}</b>`;
+(function(){
+  const el=document.getElementById('a-plot');const W=1000,H=300;
+  const all=kr.concat(us.filter(v=>v!=null));let lo=Math.min(0,...all),hi=Math.max(0,...all);
+  lo=Math.floor(lo-0.3);hi=Math.ceil(hi+0.3);
+  const X=m=>m/SPAN*W, Y=v=>(hi-v)/(hi-lo)*H;
+  const path=(arr,from,to)=>{let d='',pen=false;T.forEach((m,i)=>{const v=arr[i];if(m<from||m>=to||v==null){pen=false;return}d+=(pen?'L':'M')+X(m).toFixed(1)+','+Y(v).toFixed(1);pen=true});return d};
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  s+=`<rect x="${X(60)}" y="0" width="${X(120)-X(60)}" height="${H}" fill="var(--gap)"/>`;
+  s+=`<rect x="${X(T[T.length-1])}" y="0" width="${W-X(T[T.length-1])}" height="${H}" fill="#FAFAFB"/>`;
+  for(let v=lo;v<=hi;v++)s+=`<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'#C9CED6':'#EEF1F5'}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  s+=`<path d="${path(us,0,60)}" fill="none" stroke="var(--us)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`;
+  s+=`<path d="${path(us,120,999)}" fill="none" stroke="var(--us)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
+  s+=`<path d="${path(kr,0,999)}" fill="none" stroke="var(--ink)" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`;
+  s+='</svg>';
+  for(let v=lo;v<=hi;v++)s+=`<span class="ax" style="top:${Y(v)/H*100}%">${v>0?'+':''}${v}%</span>`;
+  const lx=X(T[T.length-1])/W*100;
+  // 두 끝 이름표가 가까우면 위아래로 밀어낸다(최소 9% 간격)
+  let tk=Y(lastKR)/H*100, tu=Y(lastUS)/H*100;
+  if(Math.abs(tk-tu)<9){const m=(tk+tu)/2, up=tk<tu; tk=m+(up?-4.5:4.5); tu=m+(up?4.5:-4.5);}
+  s+=`<span class="lab" style="left:${lx}%;top:${tk}%">한국 ${pct(lastKR)}</span>`;
+  s+=`<span class="lab" style="left:${lx}%;top:${tu}%;color:var(--us)">미국 ${pct(lastUS)}</span>`;
+  s+=`<span class="gapl" style="left:${(X(90)/W*100)}%">미국 쉬는 시간</span>`;
+  el.innerHTML=s;
+  document.getElementById('a-xt').innerHTML=[0,60,120,180,240,300,390].map(m=>`<span style="left:${m/SPAN*100}%">${hm(m)}</span>`).join('');
+  const groups=[["한국 메모리",[["삼성전자",1.84],["SK하이닉스",2.71]]],["미국 메모리",[["MU",1.62],["SNDK",2.05]]],["미국 AI 칩",[["NVDA",0.74],["AMD",-0.31]]],["반도체 ETF",[["SOXX",0.92],["EWY",1.10]]]];
+  document.getElementById('a-grid').innerHTML=groups.map(([g,rs])=>`<div class="grp"><div class="gh">${g}</div>${rs.map(([n,v])=>`<div class="row"><span>${n}</span><b class="${cls(v)}">${pct(v)}</b></div>`).join('')}</div>`).join('');
+})();
+// ── B안 ──
+document.getElementById('b-say').textContent=say;
+document.getElementById('b-kr').innerHTML=`<span class="${cls(lastKR)}">${pct(lastKR)}</span>`;
+document.getElementById('b-us').innerHTML=`<span class="${cls(lastUS)}">${pct(lastUS)}</span>`;
+(function(){
+  const cells=[],xs=[];
+  for(let a=0;a<SPAN;a+=30){
+    const b=a+30;xs.push(hm(a));
+    const ia=T.indexOf(a),ib=T.indexOf(Math.min(b-5,T[T.length-1])); // 칸 끝 = 그 30분의 마지막 5분 점
+    if(a>=T[T.length-1]){cells.push('<div class="na">·</div>');continue}
+    const dk=kr[ib]-kr[ia];const ua=us[ia],ub=us[ib];
+    if(ua==null||ub==null){cells.push('<div class="na">쉼</div>');continue}
+    const du=ub-ua;
+    if(Math.abs(dk)<0.1||Math.abs(du)<0.1){cells.push('<div class="na">보합</div>');continue}
+    cells.push(Math.sign(dk)===Math.sign(du)?'<div class="same">같음</div>':'<div class="diff">반대</div>');
+  }
+  document.getElementById('b-strip').innerHTML=cells.join('');
+  document.getElementById('b-sx').innerHTML=xs.map((x,i)=>`<span>${i%2===0?x:''}</span>`).join('');
+  const pairs=[["삼성전자",1.84,"MU",1.62],["SK하이닉스",2.71,"SNDK",2.05],["SK하이닉스",2.71,"NVDA",0.74]];
+  document.getElementById('b-pairs').innerHTML=pairs.map(([a,av,b,bv])=>`<div class="pair"><span>${a} <b class="${cls(av)}">${pct(av)}</b></span><span>${b} <b class="${cls(bv)}">${pct(bv)}</b></span><span class="w">${Math.sign(av)===Math.sign(bv)?'같은 방향':'반대 방향'}</span></div>`).join('');
+})();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('section.card').forEach(s=>s.hidden=s.dataset.v!==b.dataset.v);
+});
+</script>
+</body></html>
