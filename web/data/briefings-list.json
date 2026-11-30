@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-01": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-01/kospi/",
+        "headline": "간밤 미국 증시가 AI·반도체 강세로 일제히 올랐어요.",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-11-30": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "코스피 +3.29% 급등, 반도체가 다 했다",
         "title": "5,735.66",
         "price": "5,735.66",
-        "time": "",
-        "chg": 3.29
+        "time": ""
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-10-20": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-20/kospi/",
-        "headline": "9거래일 만의 반도체 반등, 삼성 HBM 우회로 소식까지 겹쳤어요",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-20/close/",
-        "headline": "코스피 3.73% 급락, 무슨 일이 있었던 걸까요?",
-        "title": "5,552.74",
-        "price": "5,552.74",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-20/us/",
-        "headline": "어젯밤 반도체는 웃었는데, 오늘 새벽 선물은 그 웃음을 되묻고 있다",
-        "hit": false,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
         "time": "21:17"
       }
     }
