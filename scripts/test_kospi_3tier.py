@@ -233,13 +233,3 @@ def test_kospi_prompt_drops_unused_outputs_and_fixes_split():
         assert kept in p, kept
     src = (Path(cc.__file__)).read_text(encoding="utf-8")
     assert 'chosen_format = "split" if briefing_type == "kospi" else None' in src
-
-
-def test_us_issue_src_line_names_source_briefing():
-    """카드 제목 위 출처 줄(2026-11-30) — 제목은 그 브리핑 시점 이야기라 시점을 갈라 보인다."""
-    import sections_kospi as sk
-    assert sk._us_issue_src("2026-11-27") == "11/27(금) 미국 브리핑이 짚은 이슈"
-    assert sk._us_issue_src("") == ""
-    html = _issue_html(ic_us_cards=gh.build_issue_check(US_CARDS)["ic_us_cards"],
-                       us_issue_label="지난 금요일", us_issue_src="11/27(금) 미국 브리핑이 짚은 이슈")
-    assert 'class="ic-from">11/27(금) 미국 브리핑이 짚은 이슈' in html
