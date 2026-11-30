@@ -1,19 +1,38 @@
 {
-  "generated_at": "2026-11-30T12:31:34.028009+09:00",
+  "generated_at": "2026-11-30T13:01:19.540483+09:00",
   "date": "2026-11-30",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 4.52,
-      "surge": 0.54,
-      "events": []
+      "changePct": 5.08,
+      "surge": 0.57,
+      "events": [
+        {
+          "time": "10:26",
+          "headline": "SK하이닉스 주가 장중 7%대 삼성전자 4%대 상승, 미국 반도체주 훈풍 영향",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5saVA5SmM2elhjU2tlRWtaU1hPeWVKVEpQMURmTEdodnl1S2ZIUHUtOVVBcUpYR3NSaWp6WEt1MFdpT1MtNXphV3VnNTFfNS1BMjJaWGRIS3ZmQ1lhTmVLeTc2dXJlTjdGeU5Va2xQMkpaY1k?oc=5",
+          "source": "비즈니스포스트",
+          "why": "SK하이닉스 주가 장중 7%대 삼성전자 4%대 상승, 미국 반도체주 훈풍 영향",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "11:09",
+          "headline": "KB증권 “메모리 공급과잉 우려 과도”…삼성전자·SK하이닉스 반등 기대",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zd1N1N1V0Y3AzM2NjRWtod3d3Q2wyamVyVFlNd0lTb0FOWnh0NlBST21KdWVkdW41cmxoTGNfM3lWeWN2bkVNbmJ1ZEphekZSTDVTdmtWZnpiN0FxdWJqMEV3SVY?oc=5",
+          "source": "디지털데일리",
+          "why": "KB증권 “메모리 공급과잉 우려 과도”…삼성전자·SK하이닉스 반등 기대",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 7.66,
-      "surge": 0.69,
+      "changePct": 8.47,
+      "surge": 0.75,
       "events": [
         {
           "time": "09:46",
@@ -38,15 +57,15 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 3.9,
-      "surge": 0.52,
+      "changePct": 4.09,
+      "surge": 0.54,
       "events": [
         {
           "time": "04:50",
           "headline": "반년 만에 64% 폭락한 현대차…김구라 \"70만원일 때 왜 못 팔았나\" 후회",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2ZWZVdlNOaHZzTmhqVkhsajVQeEpzZ3k0MFR0OGYzdDZXYnZtZXVVODV2TDFjaWY3WE9ldC1tZnUxRzRCcHkxdmV0Ty1IaWhCbzRPSmMxOG1wZS1RSzYxak1R?oc=5",
           "source": "뉴스1",
-          "why": "김구라가 과거 현대차 주가가 70만원일 때 팔지 못한 것을 후회하며 반년 만에 64% 폭락한 주가 상황을 언급했습니다. (개별 인과 단정 안 함)",
+          "why": "김구라가 과거 현대차 주가가 70만원일 때 팔지 못한 것을 후회하며 반년 만에 64% 폭락한 상황을 언급했다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neg"
         },
