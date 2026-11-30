@@ -68,7 +68,19 @@ def build_us_issue_results(analysis: dict, target_date: str = "") -> dict:
         "us_issue_cards": [c for c in cards if isinstance(c, dict)],
         "us_issue_label": (results or {}).get("session_label") or label,
         "us_issue_session": (results or {}).get("us_session_date", ""),
+        "us_issue_src": _us_issue_src((results or {}).get("us_session_date", "")),
     }
+
+
+def _us_issue_src(session: str) -> str:
+    """카드 제목 위 출처 줄 — '11/27(금) 미국 브리핑이 짚은 이슈'(2026-11-30 사용자 결정).
+    제목은 그 브리핑 시점의 이야기이고 아래 칩은 그 세션 종가라, 출처를 밝혀 시점을 가른다.
+    미국 브리핑 디렉터리 날짜 = 그 브리핑이 가리키는 ET 세션 날짜다(§45)."""
+    try:
+        d = datetime.strptime(session, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return ""
+    return f"{d.month}/{d.day}({'월화수목금토일'[d.weekday()]}) 미국 브리핑이 짚은 이슈"
 
 
 def _read_us_issue_results(target_date: str):

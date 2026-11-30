@@ -28,6 +28,7 @@
     {% endif %}
     {% for c in ic_us_cards %}
     <div class="ic-card ic-card--us">
+      {% if us_issue_src %}<div class="ic-from">{{ us_issue_src }}</div>{% endif %}
       <div class="ic-title">{{ c.title }}</div>
       <div class="ic-body">
         {% if c.duplicate_of %}
