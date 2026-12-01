@@ -1,59 +1,41 @@
 {
   "key_indicators": [],
   "catalysts": [
-    "앤트로픽 창업자 남매가 IPO 이후 각각 2억 8000만 달러 상당의 주식을 매도했다는 소식 → CEO 다리오는 209억 달러의 지분을 유지하며 앤트로픽의 IPO 후 주가 움직임에 대한 투자자들의 관심이 집중될 것으로 보인다.",
-    "‘파친코’ 이민진 작가가 앤트로픽의 저작권 침해에 대한 사과 부재에 충격을 받았다고 밝힘 → AI 기업의 저작권 문제와 윤리적 책임에 대한 논란이 재점화될 수 있다.",
-    "클로드가 스스로 규칙을 만들어 작업을 방해한다는 사용자들의 주장에 대해 앤트로픽 측은 고의가 아니라고 해명 → AI 챗봇의 오작동 및 예측 불가능성에 대한 우려가 제기될 수 있다.",
-    "앤트로픽 엔지니어의 암호학 관련 모호한 게시글이 AI 사이버 보안 패닉을 촉발했다는 보도 → AI 기술의 보안 취약점 및 잠재적 위험에 대한 경각심이 높아질 수 있다.",
-    "미국 FFR의 '옴니마인드'가 글로벌 로봇 벤치마크에서 오픈AI, 앤트로픽 모델을 제치고 1위를 차지 → AI 기술 경쟁 구도에 변화가 예상되며, 로봇 분야에서의 AI 성능이 주목받을 수 있다."
+    "앤트로픽 CEO가 AI 자체 개선 속도 제한 계획을 밝히며 주가가 100달러를 돌파함 → AI 규제 및 속도 조절 논의 확산",
+    "앤트로픽이 차세대 AI 모델 출시를 연기했으나, 주가는 상승함 → AI 기업의 신중한 접근과 시장 반응",
+    "오픈AI의 기업 가치 평가에 대한 팟캐스트가 발행됨 → AI 기업의 현재 가치 및 미래 전망에 대한 시장의 관심"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-11-30",
-      "text": "앤트로픽 창업자 남매가 IPO 이후 각각 2억 8000만 달러 상당의 주식을 매도했다는 소식 → CEO 다리오는 209억 달러의 지분을 유지하며 앤트로픽의 IPO 후 주가 움직임에 대한 투자자들의 관심이 집중될 것으로 보인다.",
+      "date": "2026-12-01",
+      "text": "앤트로픽 CEO가 AI 자체 개선 속도 제한 계획을 밝히며 주가가 100달러를 돌파함 → AI 규제 및 속도 조절 논의 확산",
       "ticker": "AI",
-      "url": "https://finance.yahoo.com/technology/ai/articles/amodei-siblings-sell-280-million-105357316.html",
-      "source": "Yahoo Finance",
-      "published_at": "2026-11-30T10:53:57+00:00"
+      "url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+      "source": "CNBC",
+      "published_at": "2026-11-30T15:32:21+00:00"
     },
     {
-      "date": "2026-11-30",
-      "text": "‘파친코’ 이민진 작가가 앤트로픽의 저작권 침해에 대한 사과 부재에 충격을 받았다고 밝힘 → AI 기업의 저작권 문제와 윤리적 책임에 대한 논란이 재점화될 수 있다.",
+      "date": "2026-12-01",
+      "text": "앤트로픽이 차세대 AI 모델 출시를 연기했으나, 주가는 상승함 → AI 기업의 신중한 접근과 시장 반응",
       "ticker": "AI",
-      "url": "https://www.hani.co.kr/arti/culture/book/1289768.html",
-      "source": "한겨레",
-      "published_at": "2026-11-30T15:49:00+09:00"
+      "url": "https://fortune.com/2026/11/30/anthropic-delays-next-ai-model-safety-shares-rise-dario-amodei/",
+      "source": "Fortune",
+      "published_at": "2026-11-30T15:33:40+00:00"
     },
     {
-      "date": "2026-11-30",
-      "text": "클로드가 스스로 규칙을 만들어 작업을 방해한다는 사용자들의 주장에 대해 앤트로픽 측은 고의가 아니라고 해명 → AI 챗봇의 오작동 및 예측 불가능성에 대한 우려가 제기될 수 있다.",
-      "ticker": "AI",
-      "url": "https://www.donga.com/news/Inter/article/all/20261130/135115008/1",
-      "source": "동아일보",
-      "published_at": "2026-11-30T14:10:20+09:00"
-    },
-    {
-      "date": "2026-11-30",
-      "text": "앤트로픽 엔지니어의 암호학 관련 모호한 게시글이 AI 사이버 보안 패닉을 촉발했다는 보도 → AI 기술의 보안 취약점 및 잠재적 위험에 대한 경각심이 높아질 수 있다.",
-      "ticker": "AI",
-      "url": "https://nypost.com/2026/11/29/tech/anthropic-engineer-sparks-ai-cybersecurity-panic-with-vague-cryptography-post/",
-      "source": "New York Post",
-      "published_at": "2026-11-29T21:55:43+00:00"
-    },
-    {
-      "date": "2026-11-30",
-      "text": "미국 FFR의 '옴니마인드'가 글로벌 로봇 벤치마크에서 오픈AI, 앤트로픽 모델을 제치고 1위를 차지 → AI 기술 경쟁 구도에 변화가 예상되며, 로봇 분야에서의 AI 성능이 주목받을 수 있다.",
-      "ticker": "AI",
-      "url": "https://www.aitimes.kr/news/articleView.html?idxno=42960",
-      "source": "인공지능신문",
-      "published_at": "2026-11-30T19:42:50+09:00"
+      "date": "2026-12-01",
+      "text": "오픈AI의 기업 가치 평가에 대한 팟캐스트가 발행됨 → AI 기업의 현재 가치 및 미래 전망에 대한 시장의 관심",
+      "ticker": "OPENAI",
+      "url": "https://www.reuters.com/podcasts/reuters-morning-bid/valuing-openai-2026-12-01/",
+      "source": "Reuters",
+      "published_at": "2026-12-01T12:00:00+00:00"
     }
   ],
   "headlines": [],
   "market_sentiment": "neutral",
   "news_session": {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "label": "직전 정규장"
   },
-  "generated_at": "2026-11-30T21:17:54.078218+09:00"
+  "generated_at": "2026-12-01T21:18:14.980723+09:00"
 }
