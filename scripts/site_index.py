@@ -592,6 +592,7 @@ def write_sitemap_xml():
         {"loc": f"{BASE}/stocks/midterm-2018/",          "changefreq": "daily",   "priority": "0.6"},
         {"loc": f"{BASE}/stocks/trump-terms/",           "changefreq": "daily",   "priority": "0.6"},
         {"loc": f"{BASE}/stocks/ndx-bear/",              "changefreq": "daily",   "priority": "0.6"},
+        {"loc": f"{BASE}/stocks/monthly-ma5/",           "changefreq": "daily",   "priority": "0.6"},
         {"loc": f"{BASE}/weekly/",                       "changefreq": "weekly",  "priority": "0.7"},
         {"loc": f"{BASE}/accuracy/",                     "changefreq": "daily",   "priority": "0.7"},
         {"loc": f"{BASE}/methodology/",                  "changefreq": "monthly", "priority": "0.6"},

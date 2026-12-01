@@ -1,0 +1,111 @@
+{# 월봉 5개월선 안착 종목 상세 페이지(/stocks/monthly-ma5/, 2026-12-01 시안 docs/prototypes/2026-12-01-ma5-page.html).
+   종목·숫자는 발행된 코스피 아침 브리핑 스냅샷 그대로다(§0·§61). 그래프는 브리핑 섹션과 같은 마크업(style.css .m5a-*). #}
+{% extends "base.html" %}
+{% block title %}{{ m5.title }}{% if m5.cur %} — {{ m5.cur.label }} {{ m5.cur.names }}{% endif %} | 더블샷(Double-Shot){% endblock %}
+{% block og_title %}{{ m5.title }}{% endblock %}
+{% block og_desc %}월말 종가가 5개월 이동평균 위에서 3개월 넘게 마감하고 이번 달에도 그 위에 있는 코스피 종목을 달마다 모았어요.{% if m5.cur %} {{ m5.cur.label }} 명단은 {{ m5.cur.names }}예요.{% endif %}{% endblock %}
+{% block head_extra %}
+{% include "pages/_lt_css.html" %}
+<style>
+  .m5p-now{background:var(--surface-soft);border-radius:12px;padding:14px 16px}
+  .m5p-now span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  .m5p-now b{display:block;font-size:22px;font-weight:900;letter-spacing:-.4px;margin-top:2px;color:var(--ink)}
+  .m5p-now em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+  .m5p-seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-soft);border:1px solid var(--hairline);border-radius:9px;padding:2px;gap:2px;margin-bottom:10px}
+  .m5p-seg button{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:7px;padding:5px 11px;cursor:pointer}
+  .m5p-seg button b{font-size:11px;color:var(--primary);margin-left:3px}
+  .m5p-seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  html.dark .m5p-seg button[aria-pressed="true"]{background:rgba(255,255,255,.12)}
+  .m5p-h{font-size:13px;color:var(--muted);margin:2px 0 10px}.m5p-h b{color:var(--ink)}
+  .ltp .m5a-item{margin-bottom:10px}
+  .m5p-warn{background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:11px 13px;font-size:13px;color:#9A3412;line-height:1.65}
+  html.dark .m5p-warn{background:rgba(234,88,12,.12);border-color:rgba(234,88,12,.35);color:#FDBA74}
+  .m5p-rule{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink)}
+</style>
+{% endblock %}
+{% block body %}
+<main class="ltp">
+  <div class="ltp-crumb">
+    <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span><a href="/stocks/">종목 홈</a> › 월봉 5개월선 안착</span>
+  </div>
+  <h1 class="ltp-title">{{ m5.title }}</h1>
+  <p class="ltp-lead">월말 종가가 5개월 이동평균 위에서 3개월 넘게 마감하고, 이번 달에도 그 위에 있는 코스피 종목을 달마다 모았어요. 같은 종목은 한 달에 한 번만 실려요.</p>
+
+  {% if m5.cur %}
+  <section class="ltp-card">
+    <div class="m5p-now"><span>{{ m5.cur.year }}년 {{ m5.cur.label }} 명단</span><b>{{ m5.cur.names }}</b><em>{{ m5.cur.stocks|length }}종목 · 대상 46종목(종목 홈 섹터 대표) · 평일 07:25 코스피 아침 브리핑에서 확인</em></div>
+  </section>
+  {% endif %}
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>달마다 조건을 채운 종목</h2></div>
+    <div class="m5p-seg" role="group" aria-label="달">{% for t in m5.tabs %}<button type="button" data-m="{{ t.ym }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ t.label }} <b>{{ t.stocks|length }}</b></button>{% endfor %}</div>
+    <div class="m5-legend"><span><i class="up"></i>월말 종가가 5개월선 위</span><span><i class="dn"></i>아래</span><span><i class="run"></i>안착 구간</span></div>
+    {% for t in m5.tabs %}
+    <div class="m5p-pane" data-m="{{ t.ym }}"{% if not loop.first %} hidden{% endif %}>
+      <p class="m5p-h"><b>{{ t.year }}년 {{ t.label }}</b> · {{ t.stocks|length }}종목 — {{ t.names }}</p>
+      {% for x in t.stocks %}
+      <div class="m5a-item">
+        <div class="m5a-head">
+          <div>
+            <div class="m5a-nm">{{ x.name }}</div>
+            <div class="m5a-px">{{ x.now_price }} <em>{{ x.now_label }} 종가</em></div>
+          </div>
+          <div class="m5a-streak"><b>{{ x.streak }}</b><span>개월째<br>5개월선 위</span></div>
+        </div>
+        <div class="m5a-strip" style="--n:{{ x.n }}">
+          <div class="m5a-axis"></div>
+          {% for c in x.cells %}
+          <div class="m5a-cell{% if c.run %} is-run{% endif %}{% if c.cur %} is-cur{% endif %}" title="{{ c.tip }}">
+            <div class="m5a-bar"><i class="{{ c.cls }}" style="height:{{ c.h }}%"></i></div>
+            <span>{{ c.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="m5a-facts">
+          {% if x.run_label %}<span><em>구간</em>{{ x.run_label }}</span>{% endif %}
+          <span><em>{{ x.last_label }} 말 이격</em>{{ '%+.1f' % x.month_end_gap_pct }}%</span>
+          {% if x.has_cur %}<span><em>지금 이격</em>{{ '%+.1f' % x.now_gap_pct }}%</span>{% endif %}
+          {% if x.fr_chg_3m is not none %}<span><em>외국인 보유율 3개월</em>{{ '%+.2f' % x.fr_chg_3m }}%p</span>{% endif %}
+          <span><em>처음 실린 날</em>{{ x.shown_md }} 코스피 브리핑</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <p class="ltp-fine">그래프와 숫자는 그 종목이 처음 실린 날 브리핑 그대로예요.</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>지난 {{ m5.stats.years }}년, 이 조건 뒤에 올랐을까</h2></div>
+    <div class="m5p-warn">{{ m5.stats.years_label }}년 {{ m5.stats.scope }} 종목에서 이 조건이 나온 뒤 <b>1년 뒤 오른 비율은 {{ m5.stats.win_pct }}%</b>였어요.
+      아무 종목·아무 달은 <b>{{ m5.stats.base_win_pct }}%</b>였어요{% if (m5.stats.win_pct - m5.stats.base_win_pct)|abs < 2 %} — 차이가 거의 없어요{% endif %}.
+      추천 목록이 아니라 '추세 위에 올라탄 종목'을 확인하는 명단이에요.</div>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>어떻게 고르나요</h2></div>
+    <ol class="m5p-rule">
+      <li>다 끝난 달의 월말 종가가 5개월 이동평균보다 높게 3개월 넘게 이어졌어요.</li>
+      <li>진행 중인 이번 달 종가도 5개월선 위예요 — 이미 깨진 종목은 빠져요.</li>
+      <li>대상은 종목 홈 46종목이고, 종가는 정규장 공식 종가예요.</li>
+      <li>같은 종목은 한 달에 한 번만 — 다음 달에도 조건을 채우면 다시 실려요.</li>
+    </ol>
+  </section>
+
+  <p class="ltp-fine">숫자는 {{ m5.stats.source }}로 계산했어요. 과거 시험은 지금 {{ m5.stats.scope }} 구성 종목의 신호 {{ '{:,}'.format(m5.stats.n) }}번으로 했어요 — 그 사이 빠진 종목이 없어 실제보다 조금 좋게 나온 쪽이에요. 매매 권유가 아니에요. <a href="/legal/disclaimer/">면책 고지</a></p>
+  <div class="ltp-links"><a href="/guides/monthly-ma5-test/">월봉 5개월선 속설, 15년 검증 ›</a><a href="/stocks/ndx-bear/">나스닥 100 베어 마켓 ›</a><a href="/weekly/">주간 장기 리포트 ›</a></div>
+</main>
+<script>
+(function () {
+  var seg = document.querySelectorAll('.m5p-seg button');
+  [].forEach.call(seg, function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(seg, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('.m5p-pane'), function (p) { p.hidden = p.dataset.m !== b.dataset.m; });
+    });
+  });
+})();
+</script>
+{% endblock %}

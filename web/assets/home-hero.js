@@ -374,7 +374,8 @@
   // 월봉 5개월선 안착 — 첫 종목의 최근 6개월 이격 막대(안착 구간은 파랑, 이번 달은 옅게). 종목이 없으면 줄을 뺀다.
   function ma5Row(m5, ymd, today) {
     if (!m5 || !Array.isArray(m5.items)) return '';
-    var head = '<div class="ss-h"><span class="ss-k">월봉 5개월선 안착</span><span class="ss-d">' + esc(dayLabel(ymd, today)) + ' 코스피 브리핑</span></div>';
+    // 줄 이름은 상세 페이지 제목과 같다(2026-12-01 사용자 결정). 누르면 달마다 명단을 모은 /stocks/monthly-ma5/로 간다.
+    var head = '<div class="ss-h"><span class="ss-k">석 달 넘게 5개월 평균 위에서 마감한 종목</span><span class="ss-d">' + (+ymd.slice(5, 7)) + '월 명단</span></div>';
     var it = m5.items[0];
     if (!it) return '';   // 실을 종목이 없으면 줄째 뺀다 — '없어요' 같은 빈 문구를 쓰지 않는다(사용자 결정 2026-10-27)
     var strip = (it.strip || []).filter(function (s) { return typeof s.gap_pct === 'number'; }).slice(-6);
@@ -388,7 +389,7 @@
     }).join('');
     var more = m5.items.length > 1 ? ' 외 ' + (m5.items.length - 1) + '종목' : '';
     var now = typeof it.now_gap_pct === 'number' ? '지금 이격 ' + (it.now_gap_pct >= 0 ? '+' : '') + it.now_gap_pct.toFixed(1) + '%' : '';
-    return '<a class="ss" href="/briefings/' + ymd + '/kospi/">' + head +
+    return '<a class="ss" href="/stocks/monthly-ma5/">' + head +
       '<div class="ss-m"><b>' + esc(it.name) + more + '</b>' + (it.streak ? '<span class="pill nb">' + it.streak + '개월째</span>' : '') + '</div>' +
       (strip.length ? '<div class="m5bars">' + bars + '</div>' : '') +
       '<em>월말 종가 ÷ 5개월 평균' + (now ? ' · ' + now : '') + '</em></a>';

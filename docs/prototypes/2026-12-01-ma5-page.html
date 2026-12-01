@@ -1,0 +1,125 @@
+<!-- 시안: 월봉 5개월선 안착 종목 — 종목 홈 장기 신호 줄 + 상세 페이지(달마다 명단) (2026-12-01) -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월봉 5개월선 안착 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--canvas:#FFF;--soft:#F9FAFB;--inset:#EEF1F5;--hair:#E5E7EB;--ink:#13151A;--muted:#5B6472;--primary:#006EFF;--pbg:#EAF2FF;--up:#E03131;--dn:#2775ED}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:var(--soft);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 16px}.note b{color:var(--ink)}
+.lbl{font-size:12px;font-weight:800;color:var(--primary);margin:26px 0 8px}
+/* 홈 줄 */
+.lt{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+.lt-h{display:flex;align-items:center;gap:8px;padding:14px 16px 10px}
+.lt-h b{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}.lt-h b::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--primary)}
+.lt-h span{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.lt-r{display:grid;grid-template-columns:1fr 240px 14px;gap:14px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair);color:inherit;text-decoration:none}
+.lt-r.dim{opacity:.45}
+.lt-k{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}.lt-k em{font-style:normal;font-weight:500;font-size:11px}
+.lt-v{display:flex;align-items:center;gap:7px;margin-top:1px;font-size:17px;font-weight:900;letter-spacing:-.3px}
+.lt-v small{font-size:12px;font-weight:700;color:var(--muted)}
+.pill{font-size:11px;font-weight:700;color:var(--primary);background:var(--pbg);border-radius:6px;padding:2px 7px}
+.lt-d{display:block;font-size:12px;color:#334155;margin-top:2px}
+.lt-go{color:#94A3B8;font-size:16px;font-weight:700}
+.mb{display:flex;gap:4px;align-items:center;height:40px}
+.mb span{flex:1;position:relative;height:100%}
+.mb span i{position:absolute;left:18%;right:18%;border-radius:2px}
+.mb span i.up{bottom:50%;background:#E86464}.mb span i.dn{top:50%;background:#5D97F1}
+.mb span.run{background:var(--pbg);border-radius:5px}
+.new{font-size:10px;font-weight:800;color:#fff;background:var(--primary);border-radius:4px;padding:1px 5px;margin-left:6px}
+/* 상세 */
+.page{background:var(--canvas);border:1px solid var(--hair);border-radius:14px;padding:22px 20px}
+.crumb{font-size:12px;color:var(--muted)}
+h1{font-size:22px;letter-spacing:-.5px;margin:6px 0 6px}
+.lead{font-size:13.5px;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.now{background:var(--soft);border-radius:12px;padding:14px 16px}
+.now .k{font-size:12px;font-weight:700;color:var(--muted)}
+.now .v{font-size:22px;font-weight:900;letter-spacing:-.4px;margin-top:2px}
+.now .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.card{border:1px solid var(--hair);border-radius:12px;padding:16px;margin-top:14px}
+.card h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}.card h2::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--primary)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--inset);border-radius:9px;padding:3px;gap:2px;margin-bottom:10px}
+.seg button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg button b{font-size:11px;color:var(--primary);margin-left:2px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.mp-h{font-size:13px;color:var(--muted);margin:2px 0 10px}.mp-h b{color:var(--ink)}
+.m5-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:10px}
+.m5-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.m5-legend i.up{background:var(--up)}.m5-legend i.dn{background:var(--dn)}.m5-legend i.run{background:var(--pbg);outline:1px solid var(--primary)}
+.m5a-item{border:1px solid var(--hair);border-radius:12px;padding:14px 16px 12px;background:var(--canvas);margin-bottom:10px}
+.m5a-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.m5a-nm{font-size:16px;font-weight:700}.m5a-nm small{font-size:11px;color:var(--muted);font-weight:500}
+.m5a-px{font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}.m5a-px em{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
+.m5a-streak{display:flex;align-items:center;gap:6px;color:var(--primary)}
+.m5a-streak b{font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px}.m5a-streak span{font-size:11px;line-height:1.3;font-weight:600}
+.m5a-strip{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin:12px 0 10px}
+.m5a-axis{position:absolute;left:0;right:0;top:30px;border-top:1px solid var(--hair)}
+.m5a-cell{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:8px;padding:2px 0 3px}
+.m5a-cell.is-run{background:var(--pbg)}
+.m5a-bar{position:relative;width:100%;height:56px}
+.m5a-bar i{position:absolute;left:28%;right:28%;border-radius:3px}
+.m5a-bar i.up{bottom:50%;background:var(--up)}.m5a-bar i.dn{top:50%;background:var(--dn);opacity:.75}
+.m5a-cell span{font-size:10px;color:var(--muted);white-space:nowrap}.m5a-cell.is-run span{color:var(--primary);font-weight:700}
+.m5a-facts{display:flex;gap:6px;flex-wrap:wrap}
+.m5a-facts span{font-size:12px;font-weight:600;background:var(--soft);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.m5a-facts em{font-style:normal;font-weight:500;color:var(--muted);margin-right:5px}
+.warn{background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:11px 13px;font-size:13px;color:#9A3412;line-height:1.6}
+.rule{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#334155}
+.fine{font-size:12px;color:var(--muted);line-height:1.65;margin-top:14px}
+@media(max-width:620px){.lt-r{grid-template-columns:1fr 14px}.mb{grid-column:1/2;height:34px}.m5a-cell span{font-size:9px}}
+</style></head><body><div class="wrap">
+<p class="note"><b>시안 · 숫자는 실제 코스피 아침 브리핑 스냅샷(10/26~12/1)에서 가져왔어요.</b> 지금은 브리핑 안 섹션과 홈 줄뿐이고 들어갈 페이지가 없어요. 홈 줄을 누르면 이 페이지로 오고, 페이지는 <b>달마다 그달 처음 조건을 채운 종목</b>을 모아 보여줘요.</p>
+
+<div class="lbl">① 종목 홈 · 장기 신호 — 맨 아래 줄 (누르면 상세 페이지)</div>
+<div class="lt">
+  <div class="lt-h"><b>📐 장기 신호</b><span>07:30 갱신</span></div>
+  <a class="lt-r dim"><span><span class="lt-k">나스닥 100 · 고점에서 20% 빠지면 그다음은?<em>11/30(월) 종가</em></span><span class="lt-v">−13.3%</span></span><span></span><span class="lt-go">›</span></a>
+  <a class="lt-r" href="#page"><span><span class="lt-k"><span>12월의 5개월선 안착 종목<span class="new">새</span></span><em>12/1 코스피 브리핑</em></span><span class="lt-v">메리츠금융지주<span class="pill">5개월째</span></span><span class="lt-d">이번 달 1종목 · 7월~11월 월말 종가가 5개월 평균 위</span></span>
+    <span class="mb" id="mini"></span><span class="lt-go">›</span></a>
+</div>
+<p class="note" style="margin-top:8px">줄 이름을 '월봉 5개월선 안착'에서 <b>'12월의 5개월선 안착 종목'</b>으로 — 달마다 바뀌는 명단이라는 게 보이게. 이달 명단이 비면 줄이 빠지는 건 지금과 같아요.</p>
+
+<div class="lbl" id="page">② 상세 페이지 · /stocks/monthly-ma5/</div>
+<div class="page">
+  <div class="crumb">종목 홈 › 월봉 5개월선 안착</div>
+  <h1>석 달 넘게 5개월 평균 위에서 마감한 종목</h1>
+  <p class="lead">월말 종가가 5개월 이동평균 위에서 3개월 넘게 마감하고, 이번 달에도 그 위에 있는 코스피 종목을 달마다 모았어요. 같은 종목은 한 달에 한 번만 실려요.</p>
+
+  <div class="now"><div class="k">12월 명단</div><div class="v">메리츠금융지주</div><div class="s">1종목 · 대상 46종목(종목 홈 섹터 대표) · 매일 07:25 다시 확인</div></div>
+
+  <div class="card">
+    <h2>달마다 조건을 채운 종목</h2>
+    <div class="seg" role="group"><button type="button" aria-pressed="true" data-m="2026-12">12월 <b>1</b></button><button type="button" aria-pressed="false" data-m="2026-11">11월 <b>3</b></button><button type="button" aria-pressed="false" data-m="2026-10">10월 <b>2</b></button></div>
+    <div class="m5-legend"><span><i class="up"></i>월말 종가가 5개월선 위</span><span><i class="dn"></i>아래</span><span><i class="run"></i>안착 구간</span></div>
+    <div class="mp" data-m="2026-12"><p class="mp-h"><b>2026년 12월</b> · 1종목 — 메리츠금융지주</p><div class="m5a-item"><div class="m5a-head"><div><div class="m5a-nm">메리츠금융지주 <small>138040</small></div><div class="m5a-px">130,100원 <em>11/30 종가</em></div></div><div class="m5a-streak"><b>5</b><span>개월째<br>5개월선 위</span></div></div><div class="m5a-strip" style="--n:12"><div class="m5a-axis"></div><div class="m5a-cell" title="12월 월말 종가 113,100원 · 5개월선 114,440원 · −1.2%"><div class="m5a-bar"><i class="dn" style="height:5%"></i></div><span>12월</span></div><div class="m5a-cell" title="1월 월말 종가 116,600원 · 5개월선 112,460원 · +3.7%"><div class="m5a-bar"><i class="up" style="height:16%"></i></div><span>1월</span></div><div class="m5a-cell" title="2월 월말 종가 127,100원 · 5개월선 115,180원 · +10.3%"><div class="m5a-bar"><i class="up" style="height:45%"></i></div><span>2월</span></div><div class="m5a-cell" title="3월 월말 종가 111,400원 · 5개월선 115,360원 · −3.4%"><div class="m5a-bar"><i class="dn" style="height:15%"></i></div><span>3월</span></div><div class="m5a-cell" title="4월 월말 종가 111,700원 · 5개월선 115,980원 · −3.7%"><div class="m5a-bar"><i class="dn" style="height:16%"></i></div><span>4월</span></div><div class="m5a-cell" title="5월 월말 종가 102,900원 · 5개월선 113,940원 · −9.7%"><div class="m5a-bar"><i class="dn" style="height:42%"></i></div><span>5월</span></div><div class="m5a-cell" title="6월 월말 종가 105,600원 · 5개월선 111,740원 · −5.5%"><div class="m5a-bar"><i class="dn" style="height:24%"></i></div><span>6월</span></div><div class="m5a-cell is-run" title="7월 월말 종가 124,000원 · 5개월선 111,120원 · +11.6%"><div class="m5a-bar"><i class="up" style="height:50%"></i></div><span>7월</span></div><div class="m5a-cell is-run" title="8월 월말 종가 122,200원 · 5개월선 113,280원 · +7.9%"><div class="m5a-bar"><i class="up" style="height:34%"></i></div><span>8월</span></div><div class="m5a-cell is-run" title="9월 월말 종가 126,300원 · 5개월선 116,200원 · +8.7%"><div class="m5a-bar"><i class="up" style="height:37%"></i></div><span>9월</span></div><div class="m5a-cell is-run" title="10월 월말 종가 133,200원 · 5개월선 122,260원 · +8.9%"><div class="m5a-bar"><i class="up" style="height:39%"></i></div><span>10월</span></div><div class="m5a-cell is-run" title="11월 월말 종가 130,100원 · 5개월선 127,160원 · +2.3%"><div class="m5a-bar"><i class="up" style="height:10%"></i></div><span>11월</span></div></div><div class="m5a-facts"><span><em>구간</em>7월~11월</span><span><em>11월 말 이격</em>+2.3%</span><span><em>외국인 보유율 3개월</em>+0.03%p</span><span class="shown"><em>처음 실린 날</em>12/1 코스피 브리핑</span></div></div></div><div class="mp" data-m="2026-11" hidden><p class="mp-h"><b>2026년 11월</b> · 3종목 — 삼성화재 · 메리츠금융지주 · SK이노베이션</p><div class="m5a-item"><div class="m5a-head"><div><div class="m5a-nm">삼성화재 <small>000810</small></div><div class="m5a-px">659,000원 <em>10/30 종가</em></div></div><div class="m5a-streak"><b>6</b><span>개월째<br>5개월선 위</span></div></div><div class="m5a-strip" style="--n:12"><div class="m5a-axis"></div><div class="m5a-cell" title="11월 월말 종가 481,500원 · 5개월선 451,800원 · +6.6%"><div class="m5a-bar"><i class="up" style="height:18%"></i></div><span>11월</span></div><div class="m5a-cell" title="12월 월말 종가 497,000원 · 5개월선 463,100원 · +7.3%"><div class="m5a-bar"><i class="up" style="height:20%"></i></div><span>12월</span></div><div class="m5a-cell" title="1월 월말 종가 501,000원 · 5개월선 474,500원 · +5.6%"><div class="m5a-bar"><i class="up" style="height:15%"></i></div><span>1월</span></div><div class="m5a-cell" title="2월 월말 종가 530,000원 · 5개월선 490,200원 · +8.1%"><div class="m5a-bar"><i class="up" style="height:23%"></i></div><span>2월</span></div><div class="m5a-cell" title="3월 월말 종가 440,500원 · 5개월선 490,000원 · −10.1%"><div class="m5a-bar"><i class="dn" style="height:28%"></i></div><span>3월</span></div><div class="m5a-cell" title="4월 월말 종가 461,000원 · 5개월선 485,900원 · −5.1%"><div class="m5a-bar"><i class="dn" style="height:14%"></i></div><span>4월</span></div><div class="m5a-cell is-run" title="5월 월말 종가 569,000원 · 5개월선 500,300원 · +13.7%"><div class="m5a-bar"><i class="up" style="height:38%"></i></div><span>5월</span></div><div class="m5a-cell is-run" title="6월 월말 종가 618,000원 · 5개월선 523,700원 · +18.0%"><div class="m5a-bar"><i class="up" style="height:50%"></i></div><span>6월</span></div><div class="m5a-cell is-run" title="7월 월말 종가 632,000원 · 5개월선 544,100원 · +16.2%"><div class="m5a-bar"><i class="up" style="height:45%"></i></div><span>7월</span></div><div class="m5a-cell is-run" title="8월 월말 종가 665,000원 · 5개월선 589,000원 · +12.9%"><div class="m5a-bar"><i class="up" style="height:36%"></i></div><span>8월</span></div><div class="m5a-cell is-run" title="9월 월말 종가 633,000원 · 5개월선 623,400원 · +1.5%"><div class="m5a-bar"><i class="up" style="height:4%"></i></div><span>9월</span></div><div class="m5a-cell is-run" title="10월 월말 종가 659,000원 · 5개월선 641,400원 · +2.7%"><div class="m5a-bar"><i class="up" style="height:8%"></i></div><span>10월</span></div></div><div class="m5a-facts"><span><em>구간</em>5월~10월</span><span><em>10월 말 이격</em>+2.7%</span><span><em>외국인 보유율 3개월</em>−0.75%p</span><span class="shown"><em>처음 실린 날</em>11/2 코스피 브리핑</span></div></div><div class="m5a-item"><div class="m5a-head"><div><div class="m5a-nm">메리츠금융지주 <small>138040</small></div><div class="m5a-px">133,200원 <em>10/30 종가</em></div></div><div class="m5a-streak"><b>4</b><span>개월째<br>5개월선 위</span></div></div><div class="m5a-strip" style="--n:12"><div class="m5a-axis"></div><div class="m5a-cell" title="11월 월말 종가 108,600원 · 5개월선 114,980원 · −5.5%"><div class="m5a-bar"><i class="dn" style="height:24%"></i></div><span>11월</span></div><div class="m5a-cell" title="12월 월말 종가 113,100원 · 5개월선 114,440원 · −1.2%"><div class="m5a-bar"><i class="dn" style="height:5%"></i></div><span>12월</span></div><div class="m5a-cell" title="1월 월말 종가 116,600원 · 5개월선 112,460원 · +3.7%"><div class="m5a-bar"><i class="up" style="height:16%"></i></div><span>1월</span></div><div class="m5a-cell" title="2월 월말 종가 127,100원 · 5개월선 115,180원 · +10.3%"><div class="m5a-bar"><i class="up" style="height:45%"></i></div><span>2월</span></div><div class="m5a-cell" title="3월 월말 종가 111,400원 · 5개월선 115,360원 · −3.4%"><div class="m5a-bar"><i class="dn" style="height:15%"></i></div><span>3월</span></div><div class="m5a-cell" title="4월 월말 종가 111,700원 · 5개월선 115,980원 · −3.7%"><div class="m5a-bar"><i class="dn" style="height:16%"></i></div><span>4월</span></div><div class="m5a-cell" title="5월 월말 종가 102,900원 · 5개월선 113,940원 · −9.7%"><div class="m5a-bar"><i class="dn" style="height:42%"></i></div><span>5월</span></div><div class="m5a-cell" title="6월 월말 종가 105,600원 · 5개월선 111,740원 · −5.5%"><div class="m5a-bar"><i class="dn" style="height:24%"></i></div><span>6월</span></div><div class="m5a-cell is-run" title="7월 월말 종가 124,000원 · 5개월선 111,120원 · +11.6%"><div class="m5a-bar"><i class="up" style="height:50%"></i></div><span>7월</span></div><div class="m5a-cell is-run" title="8월 월말 종가 122,200원 · 5개월선 113,280원 · +7.9%"><div class="m5a-bar"><i class="up" style="height:34%"></i></div><span>8월</span></div><div class="m5a-cell is-run" title="9월 월말 종가 126,300원 · 5개월선 116,200원 · +8.7%"><div class="m5a-bar"><i class="up" style="height:37%"></i></div><span>9월</span></div><div class="m5a-cell is-run" title="10월 월말 종가 133,200원 · 5개월선 122,260원 · +8.9%"><div class="m5a-bar"><i class="up" style="height:39%"></i></div><span>10월</span></div></div><div class="m5a-facts"><span><em>구간</em>7월~10월</span><span><em>10월 말 이격</em>+8.9%</span><span><em>외국인 보유율 3개월</em>−0.09%p</span><span class="shown"><em>처음 실린 날</em>11/2 코스피 브리핑</span></div></div><div class="m5a-item"><div class="m5a-head"><div><div class="m5a-nm">SK이노베이션 <small>096770</small></div><div class="m5a-px">129,900원 <em>10/30 종가</em></div></div><div class="m5a-streak"><b>3</b><span>개월째<br>5개월선 위</span></div></div><div class="m5a-strip" style="--n:12"><div class="m5a-axis"></div><div class="m5a-cell" title="11월 월말 종가 115,000원 · 5개월선 110,640원 · +3.9%"><div class="m5a-bar"><i class="up" style="height:8%"></i></div><span>11월</span></div><div class="m5a-cell" title="12월 월말 종가 101,200원 · 5개월선 109,300원 · −7.4%"><div class="m5a-bar"><i class="dn" style="height:15%"></i></div><span>12월</span></div><div class="m5a-cell" title="1월 월말 종가 112,000원 · 5개월선 111,520원 · +0.4%"><div class="m5a-bar"><i class="up" style="height:1%"></i></div><span>1월</span></div><div class="m5a-cell" title="2월 월말 종가 127,700원 · 5개월선 116,960원 · +9.2%"><div class="m5a-bar"><i class="up" style="height:19%"></i></div><span>2월</span></div><div class="m5a-cell" title="3월 월말 종가 108,700원 · 5개월선 112,920원 · −3.7%"><div class="m5a-bar"><i class="dn" style="height:8%"></i></div><span>3월</span></div><div class="m5a-cell" title="4월 월말 종가 146,200원 · 5개월선 119,160원 · +22.7%"><div class="m5a-bar"><i class="up" style="height:47%"></i></div><span>4월</span></div><div class="m5a-cell" title="5월 월말 종가 119,200원 · 5개월선 122,760원 · −2.9%"><div class="m5a-bar"><i class="dn" style="height:6%"></i></div><span>5월</span></div><div class="m5a-cell" title="6월 월말 종가 94,900원 · 5개월선 119,340원 · −20.5%"><div class="m5a-bar"><i class="dn" style="height:42%"></i></div><span>6월</span></div><div class="m5a-cell" title="7월 월말 종가 110,500원 · 5개월선 115,900원 · −4.7%"><div class="m5a-bar"><i class="dn" style="height:10%"></i></div><span>7월</span></div><div class="m5a-cell is-run" title="8월 월말 종가 125,500원 · 5개월선 119,260원 · +5.2%"><div class="m5a-bar"><i class="up" style="height:11%"></i></div><span>8월</span></div><div class="m5a-cell is-run" title="9월 월말 종가 148,800원 · 5개월선 119,780원 · +24.2%"><div class="m5a-bar"><i class="up" style="height:50%"></i></div><span>9월</span></div><div class="m5a-cell is-run" title="10월 월말 종가 129,900원 · 5개월선 121,920원 · +6.5%"><div class="m5a-bar"><i class="up" style="height:14%"></i></div><span>10월</span></div></div><div class="m5a-facts"><span><em>구간</em>8월~10월</span><span><em>10월 말 이격</em>+6.5%</span><span><em>외국인 보유율 3개월</em>+2.03%p</span><span class="shown"><em>처음 실린 날</em>11/2 코스피 브리핑</span></div></div></div><div class="mp" data-m="2026-10" hidden><p class="mp-h"><b>2026년 10월</b> · 2종목 — 메리츠금융지주 · 삼성화재</p><div class="m5a-item"><div class="m5a-head"><div><div class="m5a-nm">메리츠금융지주 <small>138040</small></div><div class="m5a-px">127,800원 <em>10/23 종가</em></div></div><div class="m5a-streak"><b>3</b><span>개월째<br>5개월선 위</span></div></div><div class="m5a-strip" style="--n:12"><div class="m5a-axis"></div><div class="m5a-cell" title="11월 월말 종가 108,600원 · 5개월선 114,980원 · −5.5%"><div class="m5a-bar"><i class="dn" style="height:24%"></i></div><span>11월</span></div><div class="m5a-cell" title="12월 월말 종가 113,100원 · 5개월선 114,440원 · −1.2%"><div class="m5a-bar"><i class="dn" style="height:5%"></i></div><span>12월</span></div><div class="m5a-cell" title="1월 월말 종가 116,600원 · 5개월선 112,460원 · +3.7%"><div class="m5a-bar"><i class="up" style="height:16%"></i></div><span>1월</span></div><div class="m5a-cell" title="2월 월말 종가 127,100원 · 5개월선 115,180원 · +10.3%"><div class="m5a-bar"><i class="up" style="height:45%"></i></div><span>2월</span></div><div class="m5a-cell" title="3월 월말 종가 111,400원 · 5개월선 115,360원 · −3.4%"><div class="m5a-bar"><i class="dn" style="height:15%"></i></div><span>3월</span></div><div class="m5a-cell" title="4월 월말 종가 111,700원 · 5개월선 115,980원 · −3.7%"><div class="m5a-bar"><i class="dn" style="height:16%"></i></div><span>4월</span></div><div class="m5a-cell" title="5월 월말 종가 102,900원 · 5개월선 113,940원 · −9.7%"><div class="m5a-bar"><i class="dn" style="height:42%"></i></div><span>5월</span></div><div class="m5a-cell" title="6월 월말 종가 105,600원 · 5개월선 111,740원 · −5.5%"><div class="m5a-bar"><i class="dn" style="height:24%"></i></div><span>6월</span></div><div class="m5a-cell is-run" title="7월 월말 종가 124,000원 · 5개월선 111,120원 · +11.6%"><div class="m5a-bar"><i class="up" style="height:50%"></i></div><span>7월</span></div><div class="m5a-cell is-run" title="8월 월말 종가 122,200원 · 5개월선 113,280원 · +7.9%"><div class="m5a-bar"><i class="up" style="height:34%"></i></div><span>8월</span></div><div class="m5a-cell is-run" title="9월 월말 종가 126,300원 · 5개월선 116,200원 · +8.7%"><div class="m5a-bar"><i class="up" style="height:37%"></i></div><span>9월</span></div><div class="m5a-cell" title="이번 달 월말 종가 127,800원 · 5개월선 121,180원 · +5.5%"><div class="m5a-bar"><i class="up" style="height:24%"></i></div><span>이번 달</span></div></div><div class="m5a-facts"><span><em>구간</em>7월~9월</span><span><em>이번 달 말 이격</em>+8.7%</span><span><em>외국인 보유율 3개월</em>+0.17%p</span><span class="shown"><em>처음 실린 날</em>10/26 코스피 브리핑</span></div></div><div class="m5a-item"><div class="m5a-head"><div><div class="m5a-nm">삼성화재 <small>000810</small></div><div class="m5a-px">651,000원 <em>10/29 종가</em></div></div><div class="m5a-streak"><b>5</b><span>개월째<br>5개월선 위</span></div></div><div class="m5a-strip" style="--n:12"><div class="m5a-axis"></div><div class="m5a-cell" title="11월 월말 종가 481,500원 · 5개월선 451,800원 · +6.6%"><div class="m5a-bar"><i class="up" style="height:18%"></i></div><span>11월</span></div><div class="m5a-cell" title="12월 월말 종가 497,000원 · 5개월선 463,100원 · +7.3%"><div class="m5a-bar"><i class="up" style="height:20%"></i></div><span>12월</span></div><div class="m5a-cell" title="1월 월말 종가 501,000원 · 5개월선 474,500원 · +5.6%"><div class="m5a-bar"><i class="up" style="height:15%"></i></div><span>1월</span></div><div class="m5a-cell" title="2월 월말 종가 530,000원 · 5개월선 490,200원 · +8.1%"><div class="m5a-bar"><i class="up" style="height:23%"></i></div><span>2월</span></div><div class="m5a-cell" title="3월 월말 종가 440,500원 · 5개월선 490,000원 · −10.1%"><div class="m5a-bar"><i class="dn" style="height:28%"></i></div><span>3월</span></div><div class="m5a-cell" title="4월 월말 종가 461,000원 · 5개월선 485,900원 · −5.1%"><div class="m5a-bar"><i class="dn" style="height:14%"></i></div><span>4월</span></div><div class="m5a-cell is-run" title="5월 월말 종가 569,000원 · 5개월선 500,300원 · +13.7%"><div class="m5a-bar"><i class="up" style="height:38%"></i></div><span>5월</span></div><div class="m5a-cell is-run" title="6월 월말 종가 618,000원 · 5개월선 523,700원 · +18.0%"><div class="m5a-bar"><i class="up" style="height:50%"></i></div><span>6월</span></div><div class="m5a-cell is-run" title="7월 월말 종가 632,000원 · 5개월선 544,100원 · +16.2%"><div class="m5a-bar"><i class="up" style="height:45%"></i></div><span>7월</span></div><div class="m5a-cell is-run" title="8월 월말 종가 665,000원 · 5개월선 589,000원 · +12.9%"><div class="m5a-bar"><i class="up" style="height:36%"></i></div><span>8월</span></div><div class="m5a-cell is-run" title="9월 월말 종가 633,000원 · 5개월선 623,400원 · +1.5%"><div class="m5a-bar"><i class="up" style="height:4%"></i></div><span>9월</span></div><div class="m5a-cell" title="이번 달 월말 종가 651,000원 · 5개월선 639,800원 · +1.8%"><div class="m5a-bar"><i class="up" style="height:5%"></i></div><span>이번 달</span></div></div><div class="m5a-facts"><span><em>구간</em>5월~9월</span><span><em>이번 달 말 이격</em>+1.5%</span><span><em>외국인 보유율 3개월</em>−0.86%p</span><span class="shown"><em>처음 실린 날</em>10/30 코스피 브리핑</span></div></div></div>
+  </div>
+
+  <div class="card">
+    <h2>지난 15년, 이 조건 뒤에 올랐을까</h2>
+    <div class="warn">2011~2025년 코스피200 종목에서 이 조건이 나온 뒤 <b>1년 뒤 오른 비율은 49.6%</b>였어요. 아무 종목·아무 달은 <b>50.4%</b>였어요 — 차이가 거의 없어요. 1년 뒤 등락 중앙값도 −0.3%(아무 달 +0.4%)였어요. 추천 목록이 아니라 '추세 위에 올라탄 종목'을 확인하는 명단이에요.</div>
+  </div>
+
+  <div class="card">
+    <h2>어떻게 고르나요</h2>
+    <ol class="rule">
+      <li>다 끝난 달의 월말 종가가 5개월 이동평균보다 높게 3개월 넘게 이어졌어요.</li>
+      <li>진행 중인 이번 달 종가도 5개월선 위예요(이미 깨진 종목은 빠져요).</li>
+      <li>대상은 종목 홈 46종목이고, 종가는 정규장 공식 종가예요.</li>
+      <li>같은 종목은 한 달에 한 번만 — 다음 달에도 조건을 채우면 다시 실려요.</li>
+    </ol>
+  </div>
+  <p class="fine">숫자는 네이버 일봉 정규장 종가(9/14 이후는 15:30 공식 종가)로 계산했어요. 과거 시험은 지금 코스피200 구성 종목 2,128번의 신호로 했어요 — 그 사이 빠진 종목이 없어 실제보다 조금 좋게 나온 쪽이에요. 매매 권유가 아니에요.</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.mp').forEach(p=>p.hidden=p.dataset.m!==b.dataset.m);
+});
+// 홈 줄 작은 막대 — 첫 종목의 최근 6개월(브리핑 카드와 같은 값)
+const cells=[...document.querySelector('.mp:not([hidden]) .m5a-item').querySelectorAll('.m5a-cell')].slice(-6);
+document.getElementById('mini').innerHTML=cells.map(c=>{const i=c.querySelector('i');return '<span class="'+(c.classList.contains('is-run')?'run':'')+'"><i class="'+i.className+'" style="height:'+i.style.height+'"></i></span>'}).join('');
+</script>
+</body></html>

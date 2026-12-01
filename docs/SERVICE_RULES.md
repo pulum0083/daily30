@@ -3095,3 +3095,14 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - **갱신** 평일 07:25 `us-longterm-morning` 잡(다른 장기 지표와 같은 스텝), 토요일 주간 리포트 `refresh_live_pages`. sitemap·발행 게이트 대상.
 - 테스트 `scripts/test_ndx_bear.py`, `web/assets/home-hero.test.mjs`(ndxRow).
 
+### 95. 월봉 5개월선 안착 상세 페이지 `/stocks/monthly-ma5/` (2026-12-01 결정)
+
+종목 홈 장기 신호의 월봉 5개월선 줄(§61·§68 ⑤)을 누르면 들어가는 상세 페이지. 제목은 **"석 달 넘게 5개월 평균 위에서 마감한 종목"**이고, 홈 줄 이름도 같다(사용자 결정). 시안 `docs/prototypes/2026-12-01-ma5-page.html`.
+
+- **원본은 발행된 코스피 아침 브리핑 스냅샷이다**(`standalone_pages.ma5_months`) — 새 수집이 없다. 달마다 그달 처음 실린 종목을 모은다(같은 종목은 한 달에 한 번만, §61).
+- 화면: 이번 달 명단(이번 달에 실린 종목이 있을 때만) → 달 탭(최신 달 먼저, 종목마다 브리핑과 같은 12개월 막대·구간·이격·처음 실린 날) → 지난 15년 결과(백테스트 파일, 1년 뒤 오른 비율 vs 아무 달) → 고르는 규칙. 지난 달 그래프·숫자는 그 종목이 처음 실린 날 그대로다.
+- **백테스트 파일이 없거나 실린 종목이 하나도 없으면 페이지를 쓰지 않는다**(§61 — 결과 문장 없이 종목만 보이면 '오른다'로 읽힌다).
+- **갱신**: 코스피 아침 브리핑 렌더 때 함께 쓴다(`generate_html` kospi 분기, 실패해도 발행 계속). 수동은 `generate_html.py --ma5-page --date {KST}`. sitemap·발행 게이트 대상.
+- 템플릿 `pages/monthly_ma5.html`(그래프는 style.css `.m5a-*` 공용). 탭 데이터 키는 `stocks` — **`items`로 쓰지 말 것**(Jinja가 dict.items를 먼저 잡는다, §4).
+- 테스트 `scripts/test_monthly_ma5_page.py`, `web/assets/home-hero.test.mjs`(ma5Row 링크·제목).
+

@@ -163,6 +163,9 @@ test('월봉 5개월선 — 최근 6개월 막대(안착 구간·이번 달 표�
   assert.match(h, /3개월째/);
   assert.match(h, /지금 이격 \+5\.5%/);
   assert.ok(!/매매 신호/.test(h));
+  assert.match(h, /href="\/stocks\/monthly-ma5\/"/);                        // 상세 페이지로(2026-12-01)
+  assert.match(h, /석 달 넘게 5개월 평균 위에서 마감한 종목/);
+  assert.match(h, /10월 명단/);
   assert.equal(api.ma5Row({ items: [] }, '2026-10-26', '2026-10-26'), '');                       // 빈 문구 없이 줄째 뺀다
   assert.equal(api.ma5Row(null, '2026-10-26', '2026-10-26'), '');
 });
@@ -205,7 +208,7 @@ test('장기 신호 블록 — 나스닥 100 베어 마켓 → 나스닥 체크 
   const m5 = { items: [{ name: '삼성화재', streak: 6, strip: [] }] };
   const h = api.structHtml({ gap_pct: 48.9 }, { ...NBH, asof: '2026-11-06' }, m5, '2026-11-06', '2026-11-08', { ...MT, asof: '2026-11-06' }, { ...TR, asof: '2026-11-06' });
   const at = (s) => h.indexOf(s);
-  assert.ok(at('나스닥 100 ·') < at('나스닥 체크') && at('나스닥 체크') < at('트럼프 1기 중간선거') && at('트럼프 1기 중간선거') < at('트럼프 1기 vs 2기') && at('트럼프 1기 vs 2기') < at('월봉 5개월선'));
+  assert.ok(at('나스닥 100 ·') < at('나스닥 체크') && at('나스닥 체크') < at('트럼프 1기 중간선거') && at('트럼프 1기 중간선거') < at('트럼프 1기 vs 2기') && at('트럼프 1기 vs 2기') < at('석 달 넘게 5개월 평균'));
   assert.match(h, /장기 신호/);
   assert.match(h, /07:30 갱신/);
   assert.match(h, /href="\/weekly\/">주간 장기 리포트 ›/);

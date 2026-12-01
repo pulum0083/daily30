@@ -94,6 +94,8 @@ SP500_PAGE_URL = f"{SITE_BASE}/stocks/sp500-200/"
 MIDTERM_PAGE_URL = f"{SITE_BASE}/stocks/midterm-2018/"
 TRUMP_PAGE_URL = f"{SITE_BASE}/stocks/trump-terms/"
 NDX_BEAR_PAGE_URL = f"{SITE_BASE}/stocks/ndx-bear/"
+MA5_PAGE_URL = f"{SITE_BASE}/stocks/monthly-ma5/"
+MA5_PAGE_TITLE = "석 달 넘게 5개월 평균 위에서 마감한 종목"
 
 
 def _write_lt_page(tpl: str, ctx: dict, rel: str, url: str, name: str) -> bool:
@@ -204,6 +206,54 @@ def write_ndx_page(target_date: str) -> bool:
     (WEB_DIR / "data").mkdir(parents=True, exist_ok=True)
     (WEB_DIR / "data" / "ndx-bear-home.json").write_text(json.dumps(nbm.home(data), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return _write_lt_page("pages/ndx_bear.html", ctx, "/stocks/ndx-bear/", NDX_BEAR_PAGE_URL, "나스닥 100 베어 마켓 비교")
+
+
+def ma5_months(briefings_dir=None) -> list:
+    """발행된 코스피 아침 브리핑 스냅샷에서 달마다 처음 실린 월봉 5개월선 종목을 모은다(최신 달 먼저).
+
+    원본은 실제로 나간 발행본이다(§4·§45) — 같은 종목은 한 달에 한 번만 실리므로(§61) 달 안에서 겹치지 않는다.
+    """
+    months = {}
+    for snap in sorted((briefings_dir or BRIEFINGS_DIR).glob("*/kospi/analysis_snapshot.json")):
+        d = snap.parent.parent.name
+        try:
+            items = (json.loads(snap.read_text(encoding="utf-8")).get("monthly_ma5") or {}).get("items") or []
+        except Exception:
+            continue
+        for it in items:
+            if not (isinstance(it, dict) and it.get("code") and it.get("strip")):
+                continue
+            lst = months.setdefault(d[:7], [])
+            if all(x["code"] != it["code"] for x in lst):
+                lst.append({**it, "shown": d})
+    return [(ym, months[ym]) for ym in sorted(months, reverse=True)]
+
+
+def ma5_page_context(target_date: str, briefings_dir=None) -> dict:
+    """/stocks/monthly-ma5/ 컨텍스트. 실린 달이 없거나 백테스트 파일이 없으면 {} — 그 문장 없이 종목만 보이면 '오른다'로 읽힌다(§61)."""
+    from sections_shared import build_monthly_ma5
+    tabs = []
+    for ym, items in ma5_months(briefings_dir):
+        view = build_monthly_ma5({"monthly_ma5": {"items": items}}, target_date, "kr")
+        if not view.get("ma5m_items"):
+            continue
+        for v, it in zip(view["ma5m_items"], items):
+            v["shown_md"] = f"{int(it['shown'][5:7])}/{int(it['shown'][8:10])}"
+        tabs.append({"ym": ym, "label": f"{int(ym[5:7])}월", "year": int(ym[:4]), "stocks": view["ma5m_items"],
+                     "names": " · ".join(v["name"] for v in view["ma5m_items"]), "stats": view["ma5m_stats"]})
+    if not tabs:
+        return {}
+    cur = tabs[0] if tabs[0]["ym"] == target_date[:7] else None
+    return {"m5": {"title": MA5_PAGE_TITLE, "tabs": tabs, "cur": cur, "stats": tabs[0]["stats"]}}
+
+
+def write_ma5_page(target_date: str) -> bool:
+    """월봉 5개월선 안착 종목 상세 페이지(/stocks/monthly-ma5/, 2026-12-01) — 코스피 아침 브리핑 렌더 때 함께 쓴다."""
+    ctx = ma5_page_context(target_date)
+    if not ctx:
+        print("[generate_html] 월봉 5개월선 페이지 생략 — 실린 종목이 없거나 백테스트 파일 없음")
+        return False
+    return _write_lt_page("pages/monthly_ma5.html", ctx, "/stocks/monthly-ma5/", MA5_PAGE_URL, "월봉 5개월선 안착")
 
 
 RECORD_PAGES = (("accuracy", "pages/accuracy.html", "예측 성적표"),

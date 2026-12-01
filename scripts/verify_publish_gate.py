@@ -137,6 +137,7 @@ def expected_pages() -> list:
              (WEB_DIR / "stocks" / "midterm-2018" / "index.html", f"{SITE_BASE}/stocks/midterm-2018/"),   # 중간선거 해 비교(2026-11-15)
              (WEB_DIR / "stocks" / "trump-terms" / "index.html", f"{SITE_BASE}/stocks/trump-terms/"),     # 트럼프 1기 vs 2기(2026-11-21)
              (WEB_DIR / "stocks" / "ndx-bear" / "index.html", f"{SITE_BASE}/stocks/ndx-bear/"),           # 나스닥 100 베어 마켓 비교(2026-12-01)
+             (WEB_DIR / "stocks" / "monthly-ma5" / "index.html", f"{SITE_BASE}/stocks/monthly-ma5/"),     # 월봉 5개월선 안착(2026-12-01)
              (WEB_DIR / "accuracy" / "index.html", f"{SITE_BASE}/accuracy/"),        # 예측 성적표(2026-11-05, §80)
              (WEB_DIR / "methodology" / "index.html", f"{SITE_BASE}/methodology/")]
     universe = CONFIG_DIR / "stock_universe.json"

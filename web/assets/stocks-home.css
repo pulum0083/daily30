@@ -835,7 +835,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #struct-sig .m5b small{font-size:10px;color:var(--muted);text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #struct-sig .m5b.cur small{color:#2775ED;font-weight:700}
 @media(min-width:720px){
-  #struct-sig .ss{display:grid;grid-template-columns:minmax(220px,1fr) 1.6fr;column-gap:32px;align-items:center}
+  #struct-sig .ss{display:grid;grid-template-columns:minmax(300px,1fr) 1.4fr;column-gap:32px;align-items:center}
   #struct-sig .ss>.ss-h,#struct-sig .ss>.ss-m,#struct-sig .ss>em{grid-column:1}
   #struct-sig .ss>.m5bars{grid-column:2;grid-row:1/4;margin-top:0}
 }

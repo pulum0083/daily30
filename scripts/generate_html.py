@@ -65,7 +65,7 @@ from sections_us import (  # noqa: F401
 )
 from standalone_pages import (  # noqa: F401
     NASDAQ_PAGE_URL, build_nasdaq_page, write_nasdaq_page, write_nasdaq_home, SP500_PAGE_URL, MIDTERM_PAGE_URL,
-    _write_lt_page, write_sp500_page, write_midterm_page, write_trump_page, write_ndx_page, RECORD_PAGES, write_record_pages,
+    _write_lt_page, write_sp500_page, write_midterm_page, write_trump_page, write_ndx_page, write_ma5_page, RECORD_PAGES, write_record_pages,
 )
 from sector_pages import (  # noqa: F401
     _fmt_krw, _fmt_pct, _pct_cls, _SECTOR_EMOJI, _SECTOR_COPY_PATH, _sector_copy,
@@ -337,6 +337,8 @@ def main():
                         help="--date 날짜의 data/nasdaq_overheat.json으로 /stocks/nasdaq-check/ 상세 페이지만 다시 쓴다")
     parser.add_argument("--midterm-page", dest="midterm_page", action="store_true",
                         help="--date(KST) 직전 미국장 기준 data/midterm_2018.json으로 /stocks/midterm-2018/ 상세 페이지만 다시 쓴다")
+    parser.add_argument("--ma5-page", dest="ma5_page", action="store_true",
+                        help="--date(KST) 기준 발행된 코스피 브리핑 스냅샷으로 /stocks/monthly-ma5/ 상세 페이지만 다시 쓴다")
     parser.add_argument("--ndx-page", dest="ndx_page", action="store_true",
                         help="--date(KST) 직전 미국장 기준 data/ndx_bear.json으로 /stocks/ndx-bear/ 상세 페이지만 다시 쓴다")
     parser.add_argument("--trump-page", dest="trump_page", action="store_true",
@@ -361,10 +363,10 @@ def main():
         _finish_page_build(written)
         return
 
-    if args.sp500_page or args.midterm_page or args.trump_page or args.ndx_page:
+    if args.sp500_page or args.midterm_page or args.trump_page or args.ndx_page or args.ma5_page:
         if not args.date:
-            parser.error("--sp500-page·--midterm-page·--trump-page·--ndx-page 는 --date 가 필요합니다")
-        (write_ndx_page if args.ndx_page else write_trump_page if args.trump_page else write_midterm_page if args.midterm_page else write_sp500_page)(args.date)
+            parser.error("--sp500-page·--midterm-page·--trump-page·--ndx-page·--ma5-page 는 --date 가 필요합니다")
+        (write_ma5_page if args.ma5_page else write_ndx_page if args.ndx_page else write_trump_page if args.trump_page else write_midterm_page if args.midterm_page else write_sp500_page)(args.date)
         write_sitemap_xml()
         _finish_page_build([])
         return
@@ -403,6 +405,11 @@ def main():
     write_output(html, internal_type, args.date, analysis)
     if internal_type == "kospi":
         patch_landing_hero(analysis, args.date)
+        # 월봉 5개월선 안착 상세 페이지 — 방금 쓴 스냅샷까지 읽는다. 부가 페이지라 실패해도 발행은 계속한다.
+        try:
+            write_ma5_page(args.date)
+        except Exception as e:
+            print(f"[generate_html] 월봉 5개월선 상세 페이지 생성 실패({type(e).__name__}: {e}) — 건너뜀.", file=sys.stderr)
     if internal_type == "us":
         # 나스닥 체크 상세 페이지 — 부가 페이지라 실패해도 브리핑 발행은 계속한다(§0 부칙과 같은 판단).
         try:
