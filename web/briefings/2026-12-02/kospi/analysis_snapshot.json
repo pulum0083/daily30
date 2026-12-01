@@ -1,0 +1,343 @@
+{
+  "prediction": {
+    "direction": "상승 우위",
+    "up_pct": 85,
+    "down_pct": 15,
+    "confidence": 80,
+    "basis": "open"
+  },
+  "reason_title": "반도체 수출 역대 최대, 나스닥·SOX 동반 급등까지",
+  "todays_view": {
+    "view_title": "수출도 뉴욕도 반도체, 코스피 4연속 상승 열차 탄다",
+    "dek": "11월 반도체 수출이 역대 최대를 찍은 날 뉴욕 반도체 지수(SOX)까지 <b>+4.71%</b> 튀었어요. 갭은 열려 있는데, 관건은 그 갭을 끝까지 지키느냐예요.",
+    "recap": [
+      {
+        "text": "코스피가 4거래일째 상승하며 <b>5,280선</b>을 회복했어요. 외국인 매수세와 미국 기술주 반등이 힘을 보탰어요.",
+        "codes": []
+      },
+      {
+        "text": "SK하이닉스는 용인에 8,746억 원 규모 '트리니티 팹'을 짓겠다고 밝혔어요. 2027년 가동 목표로 반도체 생태계 경쟁력 강화 기대가 커졌어요.",
+        "codes": [
+          "000660"
+        ]
+      },
+      {
+        "text": "코스피는 오르는데 코스닥은 뒷걸음질 쳤어요. 대형 반도체·수출주로 쏠림이 뚜렷했던 하루였어요.",
+        "codes": []
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "event",
+        "text": "오늘 한국 소비자물가(CPI) 발표가 예정돼 있어요 — 물가 서프라이즈가 나오면 장중 분위기가 바뀔 수 있어요.",
+        "source": "news"
+      },
+      {
+        "tag": "watch",
+        "text": "정부가 증시 변동성 대응을 위해 증권시장안정펀드 가동을 준비하고 있어요 — 실제 가동 여부를 지켜보세요.",
+        "source": "news"
+      },
+      {
+        "tag": "watch",
+        "text": "간밤 미국 반도체 대형주들이 시간외에서 일제히 숨 고르기 들어갔어요 — 갭을 끝까지 지킬지 장 초반 흐름을 확인하세요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>11월 반도체 수출이 역대 최대치를 찍었어요.</b> 629억 8,000만 달러로 전체 수출의 <b>51.8%</b>를 차지했는데, 이건 뉴스가 아니라 숫자로 증명된 HBM·메모리 슈퍼사이클이에요. SK하이닉스·삼성전자 모멘텀을 뒷받침해줘요.",
+      "codes": [
+        "000660",
+        "005930"
+      ]
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-02T07:29:08.932273+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-02T07:27:07.267445+09:00",
+    "briefing_date": "2026-12-02",
+    "us_session_date": "2026-12-01",
+    "session_label": "간밤",
+    "cards": [
+      {
+        "title": "메모리·반도체, 패닉셀 뒤 되돌림 랠리",
+        "sides": [
+          {
+            "side": "up",
+            "label": "반도체·메모리",
+            "marks": [
+              {
+                "ticker": "MU",
+                "name": "MU",
+                "pct": 5.96
+              },
+              {
+                "ticker": "NVDA",
+                "name": "NVDA",
+                "pct": 2.7
+              },
+              {
+                "ticker": "AVGO",
+                "name": "AVGO",
+                "pct": 5.41
+              },
+              {
+                "ticker": "AMAT",
+                "name": "AMAT",
+                "pct": 4.2
+              },
+              {
+                "ticker": "LRCX",
+                "name": "LRCX",
+                "pct": 4.57
+              },
+              {
+                "ticker": "KLAC",
+                "name": "KLAC",
+                "pct": 4.58
+              }
+            ],
+            "proxy": null
+          },
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": 0.81
+              }
+            ],
+            "proxy": "S&P500"
+          }
+        ],
+        "check_line": "반도체·메모리는 <b>나란히 올랐어요</b>"
+      },
+      {
+        "title": "앤트로픽, 차세대 모델 출시 연기에도 주가는 급등",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 플랫폼·인프라",
+            "marks": [
+              {
+                "ticker": "NVDA",
+                "name": "NVDA",
+                "pct": 2.7
+              },
+              {
+                "ticker": "MSFT",
+                "name": "MSFT",
+                "pct": -2.41
+              },
+              {
+                "ticker": "AMZN",
+                "name": "AMZN",
+                "pct": 1.45
+              },
+              {
+                "ticker": "GOOGL",
+                "name": "GOOGL",
+                "pct": 1.63
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 플랫폼·인프라는 <b>엇갈렸어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-02",
+    "generated_at": "2026-12-02T07:27:08.310656+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": [],
+    "repeat_hidden": [
+      "메리츠금융지주"
+    ]
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-01",
+    "direction": "상승 우위",
+    "ok": true,
+    "open_pct": 1.04
+  },
+  "prior_signals": {
+    "sox": 4.71,
+    "nasdaq": 1.31,
+    "nq": 1.64,
+    "ewy_resid": 0.807,
+    "vix": -12.2951,
+    "ai_ah": -0.966
+  },
+  "prev_supply": {
+    "date": "20261201",
+    "individual": -13358,
+    "institution": -4562,
+    "foreign": 9255
+  },
+  "us_session_map": {
+    "session": "2026-12-01",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": 0.81
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": 1.31
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": 0.22
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": 4.71
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": 2.7
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": 8.4
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": 5.41
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": 5.96
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": 3.54
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": -1.1
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": -0.79
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": -2.41
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": 1.45
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": 2.29
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": 1.63
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": 2.59
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "XLK",
+        "name": "기술",
+        "pct": 2.28
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": 1.49
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": 0.93
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": -0.76
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 1.4
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": -0.05
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": -1.37
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 1.84
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": -0.27
+      },
+      {
+        "ticker": "XLRE",
+        "name": "부동산",
+        "pct": -0.3
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": 0.76
+      },
+      {
+        "ticker": "CIBR",
+        "name": "보안",
+        "pct": 0.11
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": 1.07
+      }
+    ]
+  }
+}

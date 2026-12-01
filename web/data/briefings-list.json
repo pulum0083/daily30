@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-02": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-02/kospi/",
+        "headline": "수출도 뉴욕도 반도체, 코스피 4연속 상승 열차 탄다",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-01": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "코스피 3.52% 급락 — 무엇이 버텼고 무엇이 무너졌나",
         "title": "5,533.77",
         "price": "5,533.77",
-        "time": "",
-        "chg": -3.52
+        "time": ""
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-10-21": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-21/kospi/",
-        "headline": "어제의 패닉, 오늘은 반도체 반등에 기대는 하루",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-21/close/",
-        "headline": "코스피 +3.29% 급등, 반도체가 다 했다",
-        "title": "5,735.66",
-        "price": "5,735.66",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-21/us/",
-        "headline": "다우는 웃고 반도체는 울었다 — 돈은 중동 리스크 완화를 타고 안전한 대형주로",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
         "time": "21:17"
       }
     }
