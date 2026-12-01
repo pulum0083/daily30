@@ -201,7 +201,7 @@ def chart_peak(A: dict, cur: dict, evs: list, na: int, lo: int, hi: int, step: i
         s += f'<polyline points="{_poly(A[k][:na + 1], na, lo, hi)}" style="stroke:{COL[k]}" class="ln"/>'
     s += f'<polyline points="{_poly(cur["ppath"][:na + 1], na, lo, hi)}" class="ln cur"/></svg>'
     for e in evs:
-        if e["k"] is not None and 0 < e["k"] <= na:
+        if e["k"] is not None and 0 <= e["k"] <= na:
             x = e["k"] / na * 100
             s += f'<span class="nb-evl" style="left:{x:.2f}%"></span><b class="nb-evn" style="left:{x:.2f}%" data-n="{e["n"]}">{e["n"]}</b>'
     s += f'<span class="nb-b20l" style="top:{y20 * 100:.2f}%">−20% 베어 마켓 선</span>'
