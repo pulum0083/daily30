@@ -252,7 +252,7 @@
   }
 
   // ── 장기 신호(2026-11-09 §68 ⑤ 개정, 시안 docs/prototypes/2026-11-09-home-longterm-entry.html) ──
-  //   줄마다 이름·큰 숫자·한 줄 설명·작은 그래프 — 깊은 그래프는 상세 페이지에 있다. 순서: 나스닥 체크 → 나스닥 100 베어 마켓 → 중간선거 해 비교 → 트럼프 1기 vs 2기(사용자 결정). 코스피 체크는 2026-11-15, S&P 500 200일선은 2026-12-01에 뺐다.
+  //   줄마다 이름·큰 숫자·한 줄 설명·작은 그래프 — 깊은 그래프는 상세 페이지에 있다. 순서: 나스닥 100 베어 마켓 → 나스닥 체크 → 중간선거 해 비교 → 트럼프 1기 vs 2기(사용자 결정). 코스피 체크는 2026-11-15, S&P 500 200일선은 2026-12-01에 뺐다.
   //   하루 종일 보인다(장중·마감엔 맨 아래). 값이 없거나 오래된 줄만 빠진다.
   function sg1(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1); }
   function ltRow(href, k, d, v, desc, graph) {
@@ -395,7 +395,7 @@
   }
 
   function structHtml(nq, nb, m5, m5Date, today, mt, tr) {
-    var rows = nasdaqRow(nq, today) + ndxRow(nb, today) + midtermRow(mt, today) + trumpRow(tr, today) + (m5Date ? ma5Row(m5, m5Date, today) : '');
+    var rows = ndxRow(nb, today) + nasdaqRow(nq, today) + midtermRow(mt, today) + trumpRow(tr, today) + (m5Date ? ma5Row(m5, m5Date, today) : '');
     return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📐</span>장기 신호</span><span class="block__s">07:30 갱신</span></div>' +
       rows + '<div class="lt-f"><span>매주 토요일 한 주 정리</span><a href="/weekly/">주간 장기 리포트 ›</a></div>' : '';
   }
