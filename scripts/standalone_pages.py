@@ -93,6 +93,7 @@ def write_nasdaq_home(data: dict) -> None:
 SP500_PAGE_URL = f"{SITE_BASE}/stocks/sp500-200/"
 MIDTERM_PAGE_URL = f"{SITE_BASE}/stocks/midterm-2018/"
 TRUMP_PAGE_URL = f"{SITE_BASE}/stocks/trump-terms/"
+NDX_BEAR_PAGE_URL = f"{SITE_BASE}/stocks/ndx-bear/"
 
 
 def _write_lt_page(tpl: str, ctx: dict, rel: str, url: str, name: str) -> bool:
@@ -183,6 +184,26 @@ def write_trump_page(target_date: str) -> bool:
     (WEB_DIR / "data").mkdir(parents=True, exist_ok=True)
     (WEB_DIR / "data" / "trump-home.json").write_text(json.dumps(home, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return _write_lt_page("pages/trump_terms.html", ctx, "/stocks/trump-terms/", TRUMP_PAGE_URL, "트럼프 1기 vs 2기")
+
+
+def write_ndx_page(target_date: str) -> bool:
+    """data/ndx_bear.json(ndx_bear.py)으로 /stocks/ndx-bear/와 홈 줄 파일을 쓴다(2026-12-01).
+    기준일이 target_date(KST)의 직전 미국장이 아니면 쓰지 않는다 — 직전 페이지가 남는다(§14·§20)."""
+    import ndx_bear as nbm
+    from session_label import prev_us_session
+    try:
+        data = json.loads((DATA_DIR / "ndx_bear.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"[generate_html] 나스닥 100 베어 마켓 페이지 생략 — 데이터 없음({e})")
+        return False
+    want = prev_us_session(date.fromisoformat(target_date))
+    if not want or data.get("asof") != want.isoformat():
+        print(f"[generate_html] 나스닥 100 베어 마켓 페이지 생략 — 기준일 불일치({data.get('asof')} ≠ {want})")
+        return False
+    ctx = nbm.context(data)
+    (WEB_DIR / "data").mkdir(parents=True, exist_ok=True)
+    (WEB_DIR / "data" / "ndx-bear-home.json").write_text(json.dumps(nbm.home(data), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return _write_lt_page("pages/ndx_bear.html", ctx, "/stocks/ndx-bear/", NDX_BEAR_PAGE_URL, "나스닥 100 베어 마켓 비교")
 
 
 RECORD_PAGES = (("accuracy", "pages/accuracy.html", "예측 성적표"),

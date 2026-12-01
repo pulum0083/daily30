@@ -252,22 +252,9 @@
   }
 
   // ── 장기 신호(2026-11-09 §68 ⑤ 개정, 시안 docs/prototypes/2026-11-09-home-longterm-entry.html) ──
-  //   줄마다 이름·큰 숫자·한 줄 설명·작은 그래프 — 깊은 그래프는 상세 페이지에 있다. 순서: 나스닥 체크 → S&P 500 200일선 → 중간선거 해 비교(사용자 결정). 코스피 체크는 2026-11-15에 뺐다.
+  //   줄마다 이름·큰 숫자·한 줄 설명·작은 그래프 — 깊은 그래프는 상세 페이지에 있다. 순서: 나스닥 체크 → 나스닥 100 베어 마켓 → 중간선거 해 비교 → 트럼프 1기 vs 2기(사용자 결정). 코스피 체크는 2026-11-15, S&P 500 200일선은 2026-12-01에 뺐다.
   //   하루 종일 보인다(장중·마감엔 맨 아래). 값이 없거나 오래된 줄만 빠진다.
   function sg1(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1); }
-  // 작은 선 그래프 — zero가 있으면 그 높이에 점선(S&P 50%). 마지막 점을 찍는다.
-  function ltSpark(vals, zero) {
-    vals = (vals || []).filter(function (v) { return typeof v === 'number' && isFinite(v); });
-    if (vals.length < 2) return '<span class="lt-g"></span>';
-    var all = zero == null ? vals : vals.concat([zero]);
-    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), n = vals.length;
-    if (hi === lo) hi = lo + 1;
-    var Y = function (v) { return ((hi - v) / (hi - lo) * 100).toFixed(2); };
-    var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + (i / (n - 1) * 100).toFixed(2) + ' ' + Y(v); }).join(' ');
-    return '<span class="lt-g"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
-      (zero == null ? '' : '<line x1="0" x2="100" y1="' + Y(zero) + '" y2="' + Y(zero) + '"/>') +
-      '<path class="a" d="' + d + ' L100 100 L0 100 Z"/><path class="l" d="' + d + '"/></svg><i style="top:' + Y(vals[n - 1]) + '%"></i></span>';
-  }
   function ltRow(href, k, d, v, desc, graph) {
     return '<a class="lt-r" href="' + href + '"><span class="lt-t"><span class="lt-k">' + k + (d ? '<em>' + d + '</em>' : '') + '</span>' +
       '<span class="lt-v">' + v + '</span><span class="lt-d">' + desc + '</span></span>' + graph + '<span class="lt-go" aria-hidden="true">›</span></a>';
@@ -298,16 +285,31 @@
       sg1(g) + '%<span class="pill ' + lv[0] + '">' + lv[1] + '</span>', lv[2], gauge);
   }
 
-  // S&P 500 200일선 위 종목 비율 — 미국 잡이 쓰는 /data/sp500-home.json(최근 120거래일 흐름). 10일 넘게 멈췄으면 뺀다(§20).
-  function sp500Row(sp, today) {
-    if (!sp || typeof sp.pct !== 'number' || !/^\d{4}-\d{2}-\d{2}$/.test(sp.asof || '')) return '';
-    if (daysBetween(sp.asof, today) > STRUCT_MAX_AGE) return '';
-    var med = typeof sp.median_all === 'number' ? sp.median_all : null;
-    var cmp = med == null ? '' : '보통(' + med.toFixed(1) + '%)보다 ' + (Math.abs(sp.pct - med) < 1 ? '비슷해요' : sp.pct > med ? '높아요' : '낮아요');
-    var cnt = typeof sp.hot === 'number' && typeof sp.deep === 'number' ? '과열 ' + sp.hot + '개, 20%↓ ' + sp.deep + '개' : '';
-    return ltRow('/stocks/sp500-200/', 'S&amp;P 500 · 200일선 위 종목 비율', md(sp.asof) + '(' + dowOf(sp.asof) + ') 종가',
-      sp.pct.toFixed(1) + '%' + (sp.week && typeof sp.week.pct === 'number' ? '<small>한 주 전 ' + sp.week.pct.toFixed(1) + '%</small>' : ''),
-      [cmp, cnt].filter(Boolean).join(' · '), ltSpark(sp.spark, 50));
+  // 나스닥 100 베어 마켓 비교(2026-12-01, /stocks/ndx-bear/) — S&P 500 200일선 줄을 대체했다(사용자 결정).
+  //   큰 숫자 = 지금 고점 대비. 작은 그래프는 고점 뒤 120거래일 — 검정 이번, 분홍 침체 없던 하락장 평균, 남색 침체 하락장 평균, 점선 −20%.
+  //   원천은 미국 장기 지표 아침 갱신이 쓰는 /data/ndx-bear-home.json. 10일 넘게 멈췄으면 뺀다(§20).
+  function ndxSpark(nb) {
+    // 고점에서 아래로 내려온 깊이(물에 잠긴 모양) — 위 0선에서 이번 하락만 면으로 칠하고, −20% 아래는 빨간 띠로 둔다.
+    //   선 두 개를 겹치는 중간선거 줄과 헷갈리지 않게 과거 평균선은 넣지 않는다(상세 페이지에 있다).
+    var cur = (nb.cur || []).filter(function (v) { return typeof v === 'number'; });
+    if (!cur.length) return '<span class="lt-g"></span>';
+    var N = Math.max(60, cur.length - 1), lo = Math.min(-25, Math.min.apply(null, cur) - 1);
+    var X = function (k) { return (k / N * 100).toFixed(2); }, Y = function (v) { return (Math.min(0, v) / lo * 100).toFixed(2); };
+    var line = cur.map(function (v, k) { return X(k) + ',' + Y(v); }).join(' ');
+    var last = cur.length - 1;
+    return '<span class="lt-g nb"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect class="bz" x="0" y="' + Y(-20) + '" width="100" height="' + (100 - Y(-20)) + '"/><line x1="0" x2="100" y1="' + Y(-20) + '" y2="' + Y(-20) + '"/>' +
+      '<path class="a" d="M0,0 L' + line.split(' ').join(' L') + ' L' + X(last) + ',0 Z"/><polyline class="l" points="' + line + '"/></svg>' +
+      '<i style="left:' + X(last) + '%;top:' + Y(cur[last]) + '%"></i><b class="bzl" style="top:' + Y(-20) + '%">−20%</b></span>';
+  }
+  function ndxRow(nb, today) {
+    if (!nb || typeof nb.now !== 'number' || !/^\d{4}-\d{2}-\d{2}$/.test(nb.asof || '') || !/^\d{4}-\d{2}-\d{2}$/.test(nb.peak || '')) return '';
+    if (daysBetween(nb.asof, today) > STRUCT_MAX_AGE) return '';
+    var deep = typeof nb.deep === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(nb.deep_date || '') && nb.deep < nb.now - 0.05
+      ? ' · 이번 하락 최저 ' + sg1(nb.deep) + '%(' + md(nb.deep_date) + ')' : '';
+    var desc = nb.days > 0 ? md(nb.peak) + ' 고점 뒤 ' + nb.days + '거래일' + deep : '지금이 고점이에요';
+    return ltRow('/stocks/ndx-bear/', '나스닥 100 · 고점에서 20% 빠지면 그다음은?', md(nb.asof) + '(' + dowOf(nb.asof) + ') 종가',
+      sg1(nb.now) + '%', desc, ndxSpark(nb));
   }
 
   // 중간선거 해 비교(2026-11-15, /stocks/midterm-2018/) — S&P 500 연초 대비, 2018년 같은 날과 나란히.
@@ -392,8 +394,8 @@
       '<em>월말 종가 ÷ 5개월 평균' + (now ? ' · ' + now : '') + '</em></a>';
   }
 
-  function structHtml(nq, sp, m5, m5Date, today, mt, tr) {
-    var rows = nasdaqRow(nq, today) + sp500Row(sp, today) + midtermRow(mt, today) + trumpRow(tr, today) + (m5Date ? ma5Row(m5, m5Date, today) : '');
+  function structHtml(nq, nb, m5, m5Date, today, mt, tr) {
+    var rows = nasdaqRow(nq, today) + ndxRow(nb, today) + midtermRow(mt, today) + trumpRow(tr, today) + (m5Date ? ma5Row(m5, m5Date, today) : '');
     return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📐</span>장기 신호</span><span class="block__s">07:30 갱신</span></div>' +
       rows + '<div class="lt-f"><span>매주 토요일 한 주 정리</span><a href="/weekly/">주간 장기 리포트 ›</a></div>' : '';
   }
@@ -404,7 +406,7 @@
     if (!structEl) return;
     var usD = latestReady(slots, 'us', today), krD = latestReady(slots, 'kospi', today);
     var snap = function (d, t) { return d ? json('/briefings/' + d + '/' + t + '/analysis_snapshot.json') : Promise.resolve(null); };
-    return Promise.all([snap(usD, 'us'), snap(krD, 'kospi'), json('/data/sp500-home.json'),
+    return Promise.all([snap(usD, 'us'), snap(krD, 'kospi'), json('/data/ndx-bear-home.json'),
                         json('/data/nasdaq-home.json'), json('/data/midterm-home.json'), json('/data/trump-home.json')]).then(function (r) {
       var html = structHtml(pickNasdaq(r[3], r[0] && r[0].nasdaq_overheat), r[2], r[1] && r[1].monthly_ma5, krD, today, r[4], r[5]);
       structEl.innerHTML = html;
@@ -497,7 +499,7 @@
 
   window.__homeHero = { homeSlot: homeSlot, cardMorning: cardMorning, cardClose: cardClose, cardEvening: cardEvening,
                         morningChip: morningChip, nasdaqChip: nasdaqChip, dekHtml: dekHtml, dayLabel: dayLabel,
-                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, sp500Row: sp500Row, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, trumpRow: trumpRow, structHtml: structHtml };
+                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, trumpRow: trumpRow, structHtml: structHtml };
   if (!root) return;
   load();
   setInterval(load, 5 * 60 * 1000);

@@ -1,0 +1,169 @@
+{# 나스닥 100 베어 마켓 전후 비교 상세 페이지(/stocks/ndx-bear/, 2026-12-01 시안 docs/prototypes/2026-12-01-ndx-bear.html).
+   숫자는 전부 data/ndx_bear.json(야후 ^NDX 일봉) 그대로다(§0). 문장·그래프는 ndx_bear.context가 만든다. #}
+{% extends "base.html" %}
+{% block title %}나스닥 100, 고점에서 20% 빠지면 그다음은? — 지금 고점 대비 {{ nb.now }}% | 더블샷(Double-Shot){% endblock %}
+{% block og_title %}나스닥 100, 고점에서 20% 빠지면 그다음은?{% endblock %}
+{% block og_desc %}나스닥 100은 {{ nb.peak }} 고점 뒤 {{ nb.days }}거래일, 고점 대비 {{ nb.now }}%예요. 1985년 이후 하락장 {{ nb.n }}번을 경기 침체가 함께 온 때와 아닌 때로 나눠 겹쳐 봤어요.{% endblock %}
+{% block head_extra %}
+{% include "pages/_lt_css.html" %}
+<style>
+  .nbp{--non:#D9508A;--all:#21A39F;--rec:#4A5BD8}
+  .nb-now{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .nb-now div{background:var(--surface-soft);border-radius:10px;padding:10px 12px}
+  .nb-now span{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .nb-now b{display:block;font-size:24px;font-weight:900;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .nb-now b.dn{color:#2775ED}
+  .nb-now em{font-style:normal;font-size:11.5px;color:var(--muted)}
+  .nb-gt{position:relative;height:16px;margin-top:18px;font-size:11.5px;font-weight:700;color:var(--ink)}
+  .nb-gt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.nb-gt span.r{transform:translateX(-85%)}
+  .nb-gauge{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--surface-soft) 0,var(--surface-soft) 80%,#FBE3E3 80%);margin:4px 0 6px;border:1px solid var(--hairline)}
+  html.dark .nb-gauge{background:linear-gradient(90deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 80%,rgba(224,49,49,.22) 80%)}
+  .nb-gauge i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--canvas)}
+  .nb-gauge .c{background:var(--ink)}.nb-gauge .d{background:var(--canvas);border-color:var(--ink)}
+  .nb-gl{position:relative;height:16px;font-size:11px;color:var(--muted)}.nb-gl span{position:absolute;transform:translateX(-50%)}
+  .nb-gl span:first-child{transform:none}.nb-gl span:last-child{transform:translateX(-100%)}
+  .nb-say{font-size:14px;line-height:1.65;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--surface-soft);color:var(--ink);word-break:keep-all}
+  .nb-seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-soft);border:1px solid var(--hairline);border-radius:9px;padding:2px;gap:2px;margin-bottom:10px}
+  .nb-seg button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:7px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+  .nb-seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  html.dark .nb-seg button[aria-pressed="true"]{background:rgba(255,255,255,.12)}
+  .nb-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:22px}
+  .nb-leg i{display:inline-block;width:14px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+  .nb-plot{position:relative;height:240px;margin:6px 92px 4px 40px}
+  .nb-in{position:absolute;inset:0;cursor:crosshair;touch-action:pan-y}
+  .nb-in svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .nb-in .g{stroke:var(--hairline);vector-effect:non-scaling-stroke}.nb-in .z{stroke:#C9CED6;vector-effect:non-scaling-stroke}
+  .nb-in .b20{stroke:#E86464;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.nb-in .vd{stroke:#8B95A1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+  .nb-in .ln{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}.nb-in .ln.cur{stroke:var(--ink);stroke-width:2.8}
+  .nb-ax{position:absolute;left:-40px;width:34px;text-align:right;font-size:10.5px;color:var(--muted);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+  .nb-xt{position:relative;height:16px;margin:0 92px 0 40px;font-size:10.5px;color:var(--muted)}.nb-xt span{position:absolute;transform:translateX(-50%)}
+  .nb-xcap{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+  .nb-b20l{position:absolute;left:6px;transform:translateY(-50%);font-size:11px;font-weight:700;color:#C92A2A;background:var(--canvas);padding:1px 6px;border:1px solid #F3B5B5;border-radius:10px;line-height:1.4;pointer-events:none}
+  .nb-vl{position:absolute;top:-2px;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:var(--muted);background:var(--canvas);padding:0 4px;white-space:nowrap;pointer-events:none}
+  .nb-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid var(--canvas);transform:translate(-50%,-50%);pointer-events:none}
+  .nb-dl{position:absolute;transform:translate(8px,-130%);font-size:11.5px;font-weight:800;white-space:nowrap;color:var(--ink);pointer-events:none}
+  .nb-dl.l{transform:translate(calc(-100% - 8px),-130%)}
+  .nb-el{position:absolute;left:100%;margin-left:6px;transform:translateY(-50%);font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none}
+  .nb-evl{position:absolute;top:0;bottom:0;border-left:1px dashed #9AA3AF;pointer-events:none}
+  .nb-evn{position:absolute;top:-2px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--canvas);font-size:10px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .nb-evn.on{transform:translateX(-50%) scale(1.3);box-shadow:0 0 0 2px var(--canvas),0 0 0 3.5px var(--ink)}
+  .nb-hv{position:absolute;top:0;bottom:0;border-left:1px solid #9AA3AF;pointer-events:none}
+  .nb-tip{position:absolute;top:6px;z-index:5;background:#1B2232;color:#fff;font-size:11.5px;line-height:1.55;padding:7px 9px;border-radius:8px;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(15,23,42,.22);font-variant-numeric:tabular-nums}
+  html.dark .nb-tip{background:#2a3142;border:1px solid rgba(255,255,255,.12)}
+  .nb-tip b{display:block;font-size:11px;color:#C9CED6;font-weight:600;margin-bottom:2px}
+  .nb-tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .nb-ev{list-style:none;margin:0;padding:0}
+  .nb-ev li{display:grid;grid-template-columns:22px 44px 1fr auto;gap:8px;align-items:start;padding:9px 4px;border-bottom:1px solid var(--hairline);font-size:13.5px;color:var(--ink);border-radius:6px}
+  .nb-ev li.on{background:var(--surface-soft)}
+  .nb-ev .ck{width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--canvas);font-size:10px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .nb-ev li.todo .ck{background:var(--canvas);border:1.5px dashed #9AA3AF;color:var(--muted)}
+  .nb-ev .dt{font-weight:700;color:var(--muted)}.nb-ev .tt small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .nb-ev .pv{font-weight:700;font-variant-numeric:tabular-nums}.nb-ev li.todo .tt{color:var(--muted)}
+  .ltp .nb-tb td small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+  .nb-tb .r{font-size:11px;font-weight:700;color:var(--rec);background:rgba(74,91,216,.1);border-radius:5px;padding:2px 6px}.nb-tb .n{font-size:11px;color:var(--muted)}
+  .ltp .nb-tb td.up{color:#E03131}.ltp .nb-tb td.dn{color:#2775ED}
+  @media(max-width:620px){.nb-now{grid-template-columns:1fr 1fr}.nb-now div:last-child{grid-column:1/-1}
+    .nb-plot{margin-right:76px}.nb-xt{margin-right:76px}.nb-el{font-size:10px}.nb-tb th:nth-child(3),.nb-tb td:nth-child(3){display:none}}
+</style>
+{% endblock %}
+{% block body %}
+<main class="ltp nbp">
+  <div class="ltp-crumb">
+    <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span><a href="/stocks/">종목 홈</a> › 나스닥 100 베어 마켓 비교</span>
+  </div>
+  <h1 class="ltp-title">나스닥 100, 고점에서 20% 빠지면 그다음은?</h1>
+  <p class="ltp-lead">경기 침체가 함께 온 때, 아닌 때 나눠서 흐름을 봤어요.</p>
+
+  <section class="ltp-card">
+    <div class="nb-now">
+      <div><span>지금 고점 대비</span><b class="{{ 'dn' if nb.now[0] == '−' else '' }}">{{ nb.now }}%</b><em>{{ nb.peak }} 고점 · {{ nb.last_md }} 종가</em></div>
+      <div><span>이번에 가장 낮을 때</span><b class="{{ 'dn' if nb.deep[0] == '−' else '' }}">{{ nb.deep }}%</b><em>{{ nb.deep_md }}{% if nb.gap20 %} · −20%까지 {{ nb.gap20 }}%p{% endif %}</em></div>
+      <div><span>고점 뒤</span><b>{{ nb.days }}거래일</b><em>과거 −20%까지 평균 {{ nb.avg20 }}거래일</em></div>
+    </div>
+    <div class="nb-gt"><span{% if nb.now_x|float > 70 %} class="r"{% endif %} style="left:{{ nb.now_x }}%">지금 {{ nb.now }}%</span>{% if nb.deep != nb.now %}<span{% if nb.deep_x|float > 70 %} class="r"{% endif %} style="left:{{ nb.deep_x }}%">이번 하락 최저 {{ nb.deep }}%</span>{% endif %}</div>
+    <div class="nb-gauge"><i class="d" style="left:{{ nb.deep_x }}%"></i><i class="c" style="left:{{ nb.now_x }}%"></i></div>
+    <div class="nb-gl"><span style="left:0">고점 0</span><span style="left:80%">−20%</span><span style="left:100%">−25%</span></div>
+    <p class="nb-say">{{ nb.state | safe }}{% if nb.a_rec and nb.a_non %}<br>과거 하락장은 1년쯤 뒤 경기 침체 때 평균 <b>{{ nb.a_rec }}%</b>, 침체가 없던 때 평균 <b>{{ nb.a_non }}%</b>(고점 대비)로 갈렸어요.{% endif %}</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>고점 뒤 흐름</h2><small>{{ nb.last_md }} 종가 기준</small></div>
+    <p class="ltp-lead" style="margin:0 0 10px;font-size:12.5px">0일 = 고점. 모든 하락장을 고점에 맞춰 겹쳤어요. 검정 선이 이번이고, 번호는 아래 「지나온 일」이에요.</p>
+    <div class="nb-seg" role="group" aria-label="그래프"><button type="button" aria-pressed="true" data-t="r">최근 60일</button><button type="button" aria-pressed="false" data-t="a">고점 기준 1년</button><button type="button" aria-pressed="false" data-t="b">−20% 날 기준(블룸버그 방식)</button></div>
+    <div class="nb-leg"><span><i style="border-color:var(--non)"></i>경기 침체 없던 때 평균</span><span><i style="border-color:var(--all)"></i>전체 평균</span><span><i style="border-color:var(--rec)"></i>경기 침체 때 평균</span><span class="ta"><i style="border-color:var(--ink)"></i>이번</span></div>
+    <div data-p="r" data-na="60">{{ nb.chart_r | safe }}<div class="nb-xcap">고점 뒤 거래일</div></div>
+    <div data-p="a" data-na="250" hidden>{{ nb.chart_a | safe }}<div class="nb-xcap">고점 뒤 거래일</div></div>
+    <div data-p="b" hidden>{{ nb.chart_b | safe }}<div class="nb-xcap">−20% 날 앞뒤 거래일 · 그날 종가 = 0</div>{% if not nb.has_cur_b %}<p class="ltp-fine">이번 하락은 아직 −20%에 닿지 않아 이 그림에 지금 선이 없어요. 닿는 날부터 그려져요.</p>{% endif %}</div>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>이번 하락에서 지나온 일</h2></div>
+    <p class="ltp-lead" style="margin:0 0 6px;font-size:12.5px">고점 뒤 큰 일과 그날 고점 대비. 확인한 일만 적고, 아직 오지 않은 일은 점선 동그라미예요.</p>
+    <ul class="nb-ev">{% for e in nb.events %}<li class="{{ 'done' if e.done else 'todo' }}" data-n="{{ e.n }}"><span class="ck">{{ e.n }}</span><span class="dt">{{ e.md }}</span><span class="tt">{{ e.t }}{% if e.sub %}<small>{{ e.sub }}</small>{% endif %}</span><span class="pv">{{ e.v }}</span></li>{% endfor %}</ul>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>지난 하락장 {{ nb.n }}번</h2></div>
+    <p class="ltp-lead" style="margin:0;font-size:12.5px">최대 하락은 고점 뒤 1년 반 안에서 가장 낮은 종가. '−20% 뒤 1년'은 −20%에 닿은 날 종가 대비예요.</p>
+    <table class="nb-tb"><thead><tr><th>하락장</th><th>경기 침체</th><th>−20%까지</th><th>최대 하락</th><th>−20% 뒤 1년</th><th>고점 회복</th></tr></thead><tbody>
+    {% for r in nb.table %}<tr><td><b>{{ r.y }}</b><small>{{ r.peak }} 고점</small></td><td>{% if r.rec %}<span class="r">경기 침체</span>{% else %}<span class="n">없음</span>{% endif %}</td><td>{{ r.days20 }}일</td><td class="dn">{{ r.mdd }}</td><td class="{{ 'up' if r.r1up else 'dn' }}">{{ r.r1 or '—' }}</td><td>{{ r.recover }}</td></tr>
+    {% endfor %}</tbody></table>
+  </section>
+
+  <p class="ltp-fine">하락장 = 고점에서 종가가 20% 넘게 빠진 때. 앞 하락장의 바닥 뒤 1년 안에 다시 빠지면 같은 하락장으로 봤어요(2000~2002년, 2008년, 2022년). 경기 침체는 미국 NBER 공식 판정으로, 고점부터 −20% 날 뒤 1년 사이에 침체가 있었으면 '경기 침체 때'로 셌어요. 평균은 하락장 {{ nb.n }}번(침체 {{ nb.n_rec }}번·없음 {{ nb.n_non }}번)이라 한두 번에 크게 끌려요. 과거 흐름이 앞으로를 말해 주지 않아요. 숫자는 야후 나스닥 100 일봉 종가(1985년 10월부터)예요.</p>
+  <div class="ltp-links"><a href="/stocks/nasdaq-check/">나스닥 체크 ›</a><a href="/stocks/trump-terms/">트럼프 1기 vs 2기 ›</a><a href="/weekly/">주간 장기 리포트 ›</a></div>
+</main>
+<script>
+(function () {
+  var TIP = {{ nb.tip | safe }};
+  var NM = { non: ['침체 없던 때', '#D9508A'], all: ['전체 평균', '#21A39F'], rec: ['경기 침체 때', '#4A5BD8'] };
+  var fm = function (v) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; };
+  var md = function (s) { var d = s.split('-'); return (+d[1]) + '/' + (+d[2]); };
+  var seg = document.querySelectorAll('.nb-seg button');
+  [].forEach.call(seg, function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(seg, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('.nbp [data-p]'), function (p) { p.hidden = p.dataset.p !== b.dataset.t; });
+      document.querySelector('.nb-leg .ta').style.display = b.dataset.t !== 'b' || TIP.curB ? '' : 'none';
+    });
+  });
+  var items = document.querySelectorAll('.nb-ev li');
+  [].forEach.call(document.querySelectorAll('.nbp [data-p] .nb-in'), function (el) {
+    var pane = el.closest('[data-p]'), isB = pane.dataset.p === 'b', NA = +pane.dataset.na || 250;
+    var hv = document.createElement('div'), tp = document.createElement('div');
+    hv.className = 'nb-hv'; tp.className = 'nb-tip'; hv.hidden = tp.hidden = true; el.appendChild(hv); el.appendChild(tp);
+    var evs = el.querySelectorAll('.nb-evn');
+    function row(c, t) { return '<div><i style="background:' + c + '"></i>' + t + '</div>'; }
+    function show(x) {
+      var r = el.getBoundingClientRect(), fx = Math.min(1, Math.max(0, (x - r.left) / r.width)), rows = '', head, k;
+      if (!isB) {
+        k = Math.round(fx * NA); head = '고점 뒤 ' + k + '거래일';
+        if (k < TIP.cur.length) rows += row('#13151A', '이번 (' + md(TIP.dates[k]) + ') ' + fm(TIP.cur[k]));
+        ['non', 'all', 'rec'].forEach(function (key) { rows += row(NM[key][1], NM[key][0] + ' ' + fm(TIP.A[key][k])); });
+      } else {
+        k = Math.round(fx * 260); var d = k - 60;
+        head = d === 0 ? '−20% 날' : '−20% 날 ' + (d > 0 ? '+' : '−') + Math.abs(d) + '거래일';
+        if (TIP.curB && TIP.curB[k] != null) rows += row('#13151A', '이번 ' + fm(TIP.curB[k]));
+        ['non', 'all', 'rec'].forEach(function (key) { rows += row(NM[key][1], NM[key][0] + ' ' + fm(TIP.B[key][k])); });
+      }
+      tp.innerHTML = '<b>' + head + '</b>' + rows; hv.hidden = tp.hidden = false; hv.style.left = (fx * 100) + '%';
+      if (fx > 0.6) { tp.style.left = 'auto'; tp.style.right = (100 - fx * 100 + 1.5) + '%'; } else { tp.style.right = 'auto'; tp.style.left = (fx * 100 + 1.5) + '%'; }
+      var hit = null, bd = 14;
+      [].forEach.call(evs, function (n) { var b = n.getBoundingClientRect(), dd = Math.abs(b.left + b.width / 2 - x); if (dd < bd) { bd = dd; hit = n.dataset.n; } });
+      [].forEach.call(evs, function (n) { n.classList.toggle('on', n.dataset.n === hit); });
+      [].forEach.call(items, function (li) { li.classList.toggle('on', li.dataset.n === hit); });
+    }
+    function hide() {
+      hv.hidden = tp.hidden = true;
+      [].forEach.call(evs, function (n) { n.classList.remove('on'); });
+      [].forEach.call(items, function (li) { li.classList.remove('on'); });
+    }
+    el.addEventListener('mousemove', function (e) { show(e.clientX); });
+    el.addEventListener('touchstart', function (e) { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+    el.addEventListener('touchmove', function (e) { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+    el.addEventListener('mouseleave', hide);
+  });
+})();
+</script>
+{% endblock %}

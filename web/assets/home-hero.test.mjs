@@ -133,17 +133,22 @@ test('장기 신호 · 나스닥 체크 — 기준일을 적고, 홈 파일과 �
   assert.equal(api.pickNasdaq(home, null), home);
 });
 
-const SPH = { asof: '2026-11-06', pct: 58.8, week: { d: '10/30', pct: 61.6 }, median_all: 66.3, hot: 3, deep: 40, spark: [60, 62, 61, 58.8] };
-test('장기 신호 · S&P 500 — 비율·한 주 전·보통 대비·과열/20%↓, 기준일, 상세 페이지', () => {
-  const h = api.sp500Row(SPH, '2026-11-08');
-  assert.match(h, /href="\/stocks\/sp500-200\/"/);
-  assert.match(h, /11\/6\(금\) 종가/);
-  assert.match(h, /58\.8%<small>한 주 전 61\.6%<\/small>/);
-  assert.match(h, /보통\(66\.3%\)보다 낮아요 · 과열 3개, 20%↓ 40개/);
-  assert.match(h, /<svg/);
-  assert.match(api.sp500Row({ ...SPH, pct: 66.8 }, '2026-11-08'), /비슷해요/);
-  assert.equal(api.sp500Row(SPH, '2026-11-20'), '');                 // 10일 넘게 멈춘 값
-  assert.equal(api.sp500Row(null, '2026-11-08'), '');
+const NBH = { asof: '2026-11-30', peak: '2026-10-06', days: 38, now: -13.32, deep: -19.84, deep_date: '2026-11-20',
+  cur: [0, -1.5, -6, -13.32] };
+test('장기 신호 · 나스닥 100 베어 마켓 — 지금 고점 대비·고점 뒤 거래일·이번 하락 최저, 기준일, 상세 페이지(2026-12-01)', () => {
+  const h = api.ndxRow(NBH, '2026-12-01');
+  assert.match(h, /href="\/stocks\/ndx-bear\/"/);
+  assert.match(h, /고점에서 20% 빠지면 그다음은\?/);
+  assert.match(h, /11\/30\(월\) 종가/);
+  assert.match(h, /<span class="lt-v">−13\.3%<\/span>/);
+  assert.match(h, /10\/6 고점 뒤 38거래일 · 이번 하락 최저 −19\.8%\(11\/20\)/);
+  assert.match(h, /class="lt-g nb"/);
+  assert.match(h, /class="bz"/);                                    // −20% 아래 빨간 띠
+  assert.doesNotMatch(h, /class="rec"|class="non"/);                // 과거 평균선은 상세 페이지에만
+  assert.doesNotMatch(api.ndxRow({ ...NBH, deep: -13.32, deep_date: '2026-11-30' }, '2026-12-01'), /이번 하락 최저/);   // 지금이 최저면 되풀이하지 않는다
+  assert.match(api.ndxRow({ ...NBH, days: 0, now: 0, deep: 0, cur: [0] }, '2026-12-01'), /지금이 고점이에요/);
+  assert.equal(api.ndxRow(NBH, '2026-12-14'), '');                    // 10일 넘게 멈춘 값
+  assert.equal(api.ndxRow(null, '2026-12-01'), '');
 });
 
 test('월봉 5개월선 — 최근 6개월 막대(안착 구간·이번 달 표시), 종목이 없으면 줄째 뺀다', () => {
@@ -196,17 +201,17 @@ test('장기 신호 · 트럼프 1기 vs 2기 — 이름·값, 해마다 막대(
   assert.equal(api.trumpRow(null, '2026-11-21'), '');
 });
 
-test('장기 신호 블록 — 나스닥 → S&P 500 → 중간선거 → 월봉 순, 코스피 체크 없음, 주간 리포트 링크, 줄이 없으면 블록째 뺀다', () => {
+test('장기 신호 블록 — 나스닥 체크 → 나스닥 100 베어 마켓 → 중간선거 → 월봉 순, S&P 500 200일선 없음, 코스피 체크 없음, 주간 리포트 링크, 줄이 없으면 블록째 뺀다', () => {
   const m5 = { items: [{ name: '삼성화재', streak: 6, strip: [] }] };
-  const h = api.structHtml({ gap_pct: 48.9 }, SPH, m5, '2026-11-06', '2026-11-08', { ...MT, asof: '2026-11-06' }, { ...TR, asof: '2026-11-06' });
+  const h = api.structHtml({ gap_pct: 48.9 }, { ...NBH, asof: '2026-11-06' }, m5, '2026-11-06', '2026-11-08', { ...MT, asof: '2026-11-06' }, { ...TR, asof: '2026-11-06' });
   const at = (s) => h.indexOf(s);
-  assert.ok(at('나스닥 체크') < at('S&amp;P 500') && at('S&amp;P 500') < at('트럼프 1기 중간선거') && at('트럼프 1기 중간선거') < at('트럼프 1기 vs 2기') && at('트럼프 1기 vs 2기') < at('월봉 5개월선'));
+  assert.ok(at('나스닥 체크') < at('나스닥 100 ·') && at('나스닥 100 ·') < at('트럼프 1기 중간선거') && at('트럼프 1기 중간선거') < at('트럼프 1기 vs 2기') && at('트럼프 1기 vs 2기') < at('월봉 5개월선'));
   assert.match(h, /장기 신호/);
   assert.match(h, /07:30 갱신/);
   assert.match(h, /href="\/weekly\/">주간 장기 리포트 ›/);
-  assert.doesNotMatch(h, /구조 신호|200일선 대비|코스피 체크|kospi-check/);
+  assert.doesNotMatch(h, /구조 신호|200일선|sp500-200|코스피 체크|kospi-check/);
   assert.equal(api.structHtml(null, null, { items: [] }, '2026-11-06', '2026-11-08'), '');
-  assert.doesNotMatch(api.structHtml({ gap_pct: 48.9 }, null, null, null, '2026-11-08'), /S&amp;P/);
+  assert.doesNotMatch(api.structHtml({ gap_pct: 48.9 }, null, null, null, '2026-11-08'), /ndx-bear/);
 });
 
 // ── 주말 카드(§68 ⑥) ───────────────────────────────────────────────────
