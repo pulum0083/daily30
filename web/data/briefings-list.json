@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-01/close/",
+        "headline": "전력기기 +6%, 조선 +4%, 금융 +3.5%가 코스피 5284를 밀었어요",
+        "title": "5,284.58",
+        "price": "5,284.58",
+        "time": "",
+        "chg": 1.21
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-11-30/kospi/",
         "headline": "골드만삭스의 내년 D램 공급 부족 전망이 반도체 랠리에 불을 붙였어요.",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-11-30/us/",
         "headline": "블랙프라이데이 숏세션, 반도체가 패닉셀을 되감았다",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
