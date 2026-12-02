@@ -95,3 +95,29 @@ export function reconcileWithReal(hl, real) {
   }
   return { krw: hlKrw, changePct: hlChangePct, adjusted: false };
 }
+
+// ── 어제 같은 시각 추정 등락 (2026-12-02, 코스피 주도주 D안의 밤 보조 줄) ────────
+// 저장하지 않고 HL 캔들 기록으로 다시 만든다 — 어제 밤 그 시각의 추정가는
+// 전 거래일 종가 × (HL 그 시각 가격 ÷ HL 전 거래일 종가시점 가격)이고, 그 등락은 그 전 거래일 종가 대비다.
+// 오늘 밤 추정가와 같은 공식이라 두 숫자를 나란히 놓아도 기준이 같다.
+
+// 종가 뒤 이 시간 안(15:30 → 다음 날 09:00)만 '어제 같은 시각'으로 맞댄다.
+// 주말·연휴처럼 밤이 길면 같은 경과 시간이 전 거래일 밤 밖으로 넘어가므로 만들지 않는다.
+export const PREV_NIGHT_MAX_MS = 17.5 * 3600 * 1000;
+
+/** 지금이 오늘 종가 뒤 h만큼 지났으면, 전 거래일 종가 뒤 h 시각. 맞댈 수 없으면 null. */
+export function prevNightTarget(nowMs, closeTs, prevCloseTs) {
+  if (!closeTs || !prevCloseTs || prevCloseTs >= closeTs) return null;
+  const h = nowMs - closeTs;
+  if (h < 0 || h > PREV_NIGHT_MAX_MS) return null;
+  return prevCloseTs + h;
+}
+
+/** 어제 같은 시각 추정가의 등락(그 전 거래일 종가 대비, %). 근거가 하나라도 없으면 null. */
+export function prevNightPct({ hlAtTarget, hlAtPrevClose, prevClose, prev2Close }) {
+  const ok = v => typeof v === 'number' && isFinite(v) && v > 0;
+  if (!ok(hlAtTarget) || !ok(hlAtPrevClose) || !ok(prevClose) || !ok(prev2Close)) return null;
+  const ratio = hlAtTarget / hlAtPrevClose;
+  if (ratio < ANCHOR_RATIO_MIN || ratio > ANCHOR_RATIO_MAX) return null;
+  return Math.round((prevClose * ratio / prev2Close - 1) * 10000) / 100;
+}

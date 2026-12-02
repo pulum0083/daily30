@@ -148,3 +148,33 @@ test('앵커 종가: 정규장 조회 실패면 null (애프터장 가격으로 
 test('앵커 종가: 장중엔 기존대로 실시간가', () => {
   assert.equal(pickKrxClose({ marketOpen: true, real: { price: 1700000 }, closed: null, closeTs: CLOSE_0914 }), 1700000);
 });
+
+// ── 어제 같은 시각 추정 등락 (2026-12-02) ──
+import { prevNightTarget, prevNightPct, PREV_NIGHT_MAX_MS } from './_hl-night-core.mjs';
+
+test('어제 같은 시각 — 12/2 22:10이면 12/1 22:10', () => {
+  const close = Date.parse('2026-12-02T15:30:00+09:00'), prev = Date.parse('2026-12-01T15:30:00+09:00');
+  const t = prevNightTarget(Date.parse('2026-12-02T22:10:00+09:00'), close, prev);
+  assert.equal(new Date(t).toISOString(), new Date('2026-12-01T22:10:00+09:00').toISOString());
+});
+
+test('어제 같은 시각 — 월요일 밤은 금요일 밤과 맞댄다', () => {
+  const close = Date.parse('2026-11-30T15:30:00+09:00'), prev = Date.parse('2026-11-27T15:30:00+09:00');
+  const t = prevNightTarget(Date.parse('2026-11-30T23:00:00+09:00'), close, prev);
+  assert.equal(new Date(t).toISOString(), new Date('2026-11-27T23:00:00+09:00').toISOString());
+});
+
+test('어제 같은 시각 — 다음 날 09:00까지만, 주말 밤처럼 길면 만들지 않는다', () => {
+  const close = Date.parse('2026-11-27T15:30:00+09:00'), prev = Date.parse('2026-11-26T15:30:00+09:00');
+  assert.ok(prevNightTarget(close + PREV_NIGHT_MAX_MS, close, prev));
+  assert.equal(prevNightTarget(Date.parse('2026-11-28T22:00:00+09:00'), close, prev), null);   // 토요일
+  assert.equal(prevNightTarget(close - 60000, close, prev), null);
+  assert.equal(prevNightTarget(close + 60000, close, null), null);
+});
+
+test('어제 같은 시각 추정 등락 = 전 거래일 종가 × HL 비율 ÷ 그 전 거래일 종가 − 1', () => {
+  // 12/1 종가 193,200 · 11/30 종가 191,700 · HL 12/1 15:30 = 100, 12/1 22:10 = 100.5
+  assert.equal(prevNightPct({ hlAtTarget: 100.5, hlAtPrevClose: 100, prevClose: 193200, prev2Close: 191700 }), 1.29);
+  assert.equal(prevNightPct({ hlAtTarget: 100.5, hlAtPrevClose: null, prevClose: 193200, prev2Close: 191700 }), null);
+  assert.equal(prevNightPct({ hlAtTarget: 300, hlAtPrevClose: 100, prevClose: 193200, prev2Close: 191700 }), null);   // 비율 이상치
+});

@@ -94,7 +94,8 @@
   //   지금 가격: 장중 실시간 → 15:31~15:59 그날 종가 → 16:00~20:00 애프터장 체결가 → 그 뒤·휴장일 하이퍼리퀴드 추정가.
   //   메인 등락은 언제나 전 거래일 종가 대비 하나라 시간대가 바뀌어도 숫자가 이어진다.
   //   이름 아래 보조 줄 = 어제 같은 시각의 등락(그 전 거래일 종가 대비). 장중은 같은 확정 1분봉,
-  //   애프터장은 지난 거래일 같은 시각 애프터 체결가, 밤은 같은 시각 추정 기록이 없어 그날 종가 등락.
+  //   애프터장은 지난 거래일 같은 시각 애프터 체결가, 밤은 전 거래일 같은 시각 추정가(hl-night가 HL 캔들로 다시 계산)이고
+  //   그걸 못 만들면(주말·연휴 밤, 조회 실패) 전 거래일 종가 등락.
   //   어느 가격인지는 머리 줄에 한 번만 적는다. 비교 한마디('더 올랐어요' 등)는 뺐다.
   function model(){
     var ph=ST.ph, open=ph==='open', pre=ph==='after'&&afterPre(Date.now());
@@ -114,7 +115,9 @@
       foot='지금 가격은 정규장 종가예요. 애프터장 체결가는 16:00부터 보여요. 이름 아래는 전 거래일 종가 등락이에요.';
     } else {
       src='<span class="ldl-pill est">추정</span>';
-      foot='지금 가격은 종가에 하이퍼리퀴드 24시간 선물의 야간 변동을 실은 추정가라 실제 체결가가 아니에요. 이름 아래는 전 거래일 종가 등락이에요(같은 시각 추정 기록은 없어요).';
+      var est=CODES.some(function(c){ return ST.cmp[c]&&ST.cmp[c].est; });
+      foot='지금 가격은 종가에 하이퍼리퀴드 24시간 선물의 야간 변동을 실은 추정가라 실제 체결가가 아니에요. '+
+        (est?'이름 아래는 전 거래일 같은 시각의 추정 등락(같은 방식으로 계산)이에요.':'이름 아래는 전 거래일 종가 등락이에요.');
     }
     return {src:src, sub:tail, foot:foot};
   }
@@ -143,10 +146,11 @@
     if(!d||!Array.isArray(d.prices)) return;
     var pre=ST.ph==='after'&&afterPre(Date.now());
     d.prices.forEach(function(p){
-      var x=closeCmp(p); ST.closed[p.code]=x?{date:x.date, prevDate:x.prevDate, price:p.price, prevClose:p.prevSessionClose, raw:p}:null;
-      if(!x){ ST.cmp[p.code]=null; return; }
-      var pd=mdw(x.prevDate);
-      ST.cmp[p.code]={v:x.y, label:pd+' 종가엔'};
+      var x=closeCmp(p);
+      if(!x){ ST.closed[p.code]=null; ST.cmp[p.code]=null; return; }
+      var pd=mdw(x.prevDate), fb={v:x.y, label:pd+' 종가엔'};
+      ST.closed[p.code]={date:x.date, prevDate:x.prevDate, price:p.price, prevClose:p.prevSessionClose, fb:fb};
+      if(!(ST.cmp[p.code]&&ST.cmp[p.code].est)) ST.cmp[p.code]=fb;
       if(ST.ph!=='after') return;
       var a=!pre&&p.after&&p.after.price>0?p.after.price:null;
       var ax=afterCmp(p, a);
@@ -166,6 +170,10 @@
         if(Math.abs(implied/b.price-1)<0.003){ pc=r2((it.krw/b.prevClose-1)*100); abs=it.krw-b.prevClose; }
       }
       ST.now[it.code]={px:it.krw, pc:pc, abs:abs};
+      // 어제 같은 시각 추정 등락(hl-night가 HL 캔들로 다시 계산) — 없으면 전 거래일 종가 등락을 그대로 둔다.
+      var pn=it.prevNight;
+      if(b&&pn&&pn.pct!=null&&String(pn.date)===b.prevDate&&pn.at) ST.cmp[it.code]={v:pn.pct, label:mdw(b.prevDate)+' '+hhmm(pn.at)+'엔', est:true};
+      else if(b&&b.fb) ST.cmp[it.code]=b.fb;
     });
   }
   function poll(){

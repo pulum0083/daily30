@@ -2,7 +2,7 @@
 // 데이터: api.hyperliquid.xyz/info (인증·IP화이트리스트 없음 → Vercel 서버리스 호환). 실제 KRX 체결가 아님, 참고용.
 // SKHX·SMSN 등 일부 종목은 HL 합성가가 실제 종가 대비 상시 큰 폭(5~11%)으로 웃도는 현상이 있어(2026-07-15
 // 발견 — 오라클/유동성 특성으로 추정, 저희 환산식 문제 아님), 네이버 실시간가와 비교해 괴리가 크면 보정한다.
-import { reconcileWithReal, anchorEstimate, pickAnchorCandle, lastKrxCloseTs, pickKrxClose } from './_hl-night-core.mjs';
+import { reconcileWithReal, anchorEstimate, pickAnchorCandle, lastKrxCloseTs, pickKrxClose, prevNightTarget, prevNightPct } from './_hl-night-core.mjs';
 import { fetchClosedSession } from './_kr-regular-session.mjs';
 
 const HL = 'https://api.hyperliquid.xyz/info';
@@ -73,6 +73,42 @@ async function getAnchors(syms, closeTs) {
   return map;
 }
 
+// 어제 같은 시각 HL 가격 두 개(전 거래일 종가시점·어제 같은 시각) — 5분봉 한 번으로 둘 다 고른다.
+// 5분마다 바뀌므로 (전 거래일 종가, 5분 칸)을 키로 인스턴스 안에서 재사용한다.
+let prevNightCache = { key: null, map: null };
+
+async function fetchPrevNightUsd(sym, prevCloseTs, targetTs) {
+  try {
+    const r = await fetch(HL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'candleSnapshot', req: {
+        coin: `xyz:${sym}`, interval: '5m', startTime: prevCloseTs - 3600 * 1000, endTime: targetTs,
+      } }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) return null;
+    const candles = await r.json();
+    const at = (ts) => { const c = pickAnchorCandle(candles, ts); const px = c ? parseFloat(c.c) : NaN; return isFinite(px) ? px : null; };
+    return { atPrevClose: at(prevCloseTs), atTarget: at(targetTs) };
+  } catch (e) {
+    return null;
+  }
+}
+
+async function getPrevNight(syms, prevCloseTs, targetTs) {
+  const key = prevCloseTs + ':' + Math.floor(targetTs / 300000);
+  if (prevNightCache.key === key && prevNightCache.map) return prevNightCache.map;
+  const vals = await Promise.all(syms.map(s => fetchPrevNightUsd(s, prevCloseTs, targetTs)));
+  const map = {};
+  syms.forEach((s, i) => { map[s] = vals[i]; });
+  prevNightCache = { key, map };
+  return map;
+}
+
+const ymdKst = (ts) => new Date(ts + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '');
+const hmKst = (ts) => new Date(ts + 9 * 3600 * 1000).toISOString().slice(11, 16).replace(':', '');
+
 export default async function handler(req, res) {
   // 최단 소비자는 홈 야간 타일(30초). 상세 페이지 야간 추정가는 60초다.
   res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=20');   // 60초 폴링 — s-maxage+swr을 주기보다 작게(§68 ④, 2026-11-13)
@@ -140,6 +176,21 @@ export default async function handler(req, res) {
       it.adjusted = merged.adjusted;
       it.anchored = false;
     });
+
+    // 어제 같은 시각 추정 등락 — 장이 닫혀 있고, 오늘 종가 뒤 17.5시간 안일 때만.
+    // 세션 날짜가 우리가 맞댄 종가 날짜와 다르면(1분봉 미반영 등) 만들지 않는다(§0).
+    const nowMs = Date.now();
+    const prevCloseTs = closeTs ? lastKrxCloseTs(closeTs - 1) : null;
+    const targetTs = marketOpen ? null : prevNightTarget(nowMs, closeTs, prevCloseTs);
+    if (targetTs) {
+      const pn = await getPrevNight(items.map(it => it.sym), prevCloseTs, targetTs);
+      items.forEach((it, i) => {
+        const cs = closedSessions[i], h = pn[it.sym];
+        if (!cs || !h || cs.sessionDate !== ymdKst(closeTs) || cs.prevSessionDate !== ymdKst(prevCloseTs)) return;
+        const pct = prevNightPct({ hlAtTarget: h.atTarget, hlAtPrevClose: h.atPrevClose, prevClose: cs.prevSessionClose, prev2Close: cs.prev2SessionClose });
+        if (pct != null) it.prevNight = { date: cs.prevSessionDate, at: hmKst(targetTs), pct };
+      });
+    }
 
     const extra = [];
     Object.keys(EXTRA).forEach(sym => { const b = build(sym); if (b) { b.name = EXTRA[sym]; extra.push(b); } });
