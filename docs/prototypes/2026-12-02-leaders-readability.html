@@ -79,6 +79,20 @@ h1{font-size:18px;margin:4px 0 2px}
 .c-val{position:absolute;left:0;right:0;font-size:12.5px;font-weight:800;text-align:center}
 .c-cell.today .c-val{font-size:14px}
 
+/* D 지금 가격 하나 */
+.seg{display:inline-flex;background:#E9ECF1;border-radius:10px;padding:3px;gap:2px;margin:2px 0 10px}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--sub);padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.d-src{display:inline-flex;align-items:center;gap:6px}
+.d-src .dot{width:7px;height:7px;border-radius:50%;background:#E03131}
+.d-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-top:1px solid #F1F5F9}
+.d-row:first-child{border-top:0}
+.d-nm{font-size:15.5px;font-weight:800}
+.d-r{text-align:right}
+.d-px{font-size:21px;font-weight:800;line-height:1.2}
+.d-px small{font-size:13px;font-weight:700;color:var(--sub);margin-left:2px}
+.d-ch{font-size:14px;font-weight:800;margin-top:1px}
+.d-ch .mu{font-weight:600;font-size:12px;margin-left:6px}
 .verdict{margin-top:30px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;font-size:13.5px}
 .verdict b{font-weight:800}
 .verdict ul{margin:6px 0 0;padding-left:18px}
@@ -93,6 +107,19 @@ h1{font-size:18px;margin:4px 0 2px}
 <div class="wrap">
 <h1>코스피 주도주 — 가격 영역 시안</h1>
 <p class="intro">12/2(수) 20:40 화면 숫자 그대로예요. 뉴스 부분은 그대로 두고 위 세 줄만 바꿔 봤어요.</p>
+
+<!-- D -->
+<div class="lab">D안 · 지금 이 시각 가격 하나만 (2차 시안)</div>
+<p class="why">언제 보든 줄마다 <b>지금 가격</b> 하나예요. 장중엔 실시간, 장 끝나면 애프터장 체결가, 애프터장도 끝나면 하이퍼리퀴드 추정가로 자동으로 바뀌어요. 어느 가격인지는 머리 줄에 한 번만 적어요. 아래 단추로 시간대를 바꿔 보세요.</p>
+<div class="seg" id="d-seg">
+  <button data-p="live">장중 13:10</button><button data-p="aft">애프터 18:30</button><button data-p="est" class="on">밤 20:40</button>
+</div>
+<div class="block">
+  <div class="bh"><span class="bt">📈 코스피 주도주</span><span class="bs" id="d-src"></span></div>
+  <div class="list" id="d-list"></div>
+  <div class="foot" id="d-foot"></div>
+</div>
+<p class="why" style="margin-top:6px">※ 장중·애프터 숫자는 모양을 보여주려는 예시예요. 밤 20:40 숫자만 실제 화면 값이에요.</p>
 
 <!-- 지금 -->
 <div class="lab">지금 화면</div>
@@ -162,6 +189,32 @@ h1{font-size:18px;margin:4px 0 2px}
 </div>
 </div>
 <script>
+// D안 — 시간대별 지금 가격. 등락은 전 거래일 종가 대비 하나로 이어진다.
+// 전 거래일(12/1) 종가 193,200 · 1,260,000 · 280,000 / 오늘(12/2) 종가 195,500 · 1,291,000 · 273,500
+const D={
+  live:{src:'<span class="pill cls" style="color:#E03131;background:#FEF2F2">● 실시간</span> 13:10',
+        foot:'등락은 전 거래일 12/1(화) 종가 대비예요.',
+        rows:[["삼성전자",196000,193200],["SK하이닉스",1284000,1260000],["현대차",275000,280000]]},
+  aft:{src:'<span class="pill" style="color:#15803D;background:#ECFDF3">애프터장</span> 18:30 체결가',
+        foot:'KRX 애프터장(16:00~20:00) 실제 체결가예요. 등락은 전 거래일 12/1(화) 종가 대비라 장중 숫자와 이어져요.',
+        rows:[["삼성전자",195000,193200,195500],["SK하이닉스",1288000,1260000,1291000],["현대차",272500,280000,273500]]},
+  est:{src:'<span class="pill est">추정</span> 20:40 하이퍼리퀴드',
+        foot:'애프터장이 끝난 뒤엔 오늘 종가에 하이퍼리퀴드 24시간 선물 변동을 실은 추정가예요(실제 체결가 아님). 등락은 전 거래일 12/1(화) 종가 대비라 장중 숫자와 이어져요.',
+        rows:[["삼성전자",194704,193200,195500],["SK하이닉스",1287680,1260000,1291000],["현대차",271335,280000,273500]]}};
+const pct=(a,b)=>(a/b-1)*100, sg=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(2)+"%";
+function drawD(p){
+  const s=D[p];
+  document.getElementById("d-src").innerHTML=s.src;
+  document.getElementById("d-foot").textContent=s.foot;
+  document.getElementById("d-list").innerHTML=s.rows.map(([nm,now,prev,cls])=>{
+    const v=pct(now,prev), c=v>=0?"up":"dn";
+    const diff=now-prev;
+    return `<div class="d-row"><div class="d-nm">${nm}</div><div class="d-r"><div class="d-px num">${now.toLocaleString()}<small>원</small></div><div class="d-ch num ${c}">${diff>=0?"▲":"▼"} ${Math.abs(diff).toLocaleString()} (${sg(v)})</div></div></div>`;
+  }).join("");
+  document.querySelectorAll("#d-seg button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+}
+document.querySelectorAll("#d-seg button").forEach(b=>b.onclick=()=>drawD(b.dataset.p));
+drawD("est");
 // C안 막대 — 세 종목 같은 눈금
 const rows=[["삼성전자","195,500",0.78,1.19,-0.41],["SK하이닉스","1,291,000",1.86,2.46,-0.26],["현대차","273,500",-0.71,-2.32,-0.79]];
 const mx=Math.max(...rows.flatMap(r=>r.slice(2).map(Math.abs)));
