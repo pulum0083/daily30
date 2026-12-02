@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- 종목 홈 '코스피 주도주' 가격 영역을 바로 읽히게 — 지금 화면 + 세 가지 시안(2026-12-02 20:40 화면 숫자) -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주도주 가독성 시안</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--ink:#13151A;--sub:#475569;--muted:#6B7280;--hair:#E5E7EB;--soft:#F1F5F9;--up:#E03131;--dn:#2775ED;--blue:#2563EB;--est:#6D28D9;--estbg:#EDE9FE}
+*{box-sizing:border-box}
+body{margin:0;background:#F5F6F8;color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:4px 0 2px}
+.intro{font-size:13px;color:var(--muted);margin:0 0 6px}
+.lab{font-size:13px;font-weight:800;color:#7C3AED;margin:28px 0 4px}
+.why{font-size:12.5px;color:var(--sub);margin:0 0 8px}
+.block{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:15px 16px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.bt{font-size:15px;font-weight:800;border-left:3px solid var(--blue);padding-left:9px}
+.bs{font-size:11.5px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--muted)}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;vertical-align:1px}
+.pill.est{color:var(--est);background:var(--estbg)}
+.pill.cls{color:#475569;background:var(--soft)}
+.list{border:1px solid #EEF1F5;border-radius:10px;overflow:hidden}
+.foot{font-size:11px;color:var(--muted);padding:8px 14px;background:#F7F9FC;border-top:1px solid #F1F5F9}
+
+/* 지금 화면 */
+.o-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid #F1F5F9}
+.o-row:first-child{border-top:0}
+.o-nm b{display:block;font-size:15px;font-weight:800}
+.o-nm small{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);font-weight:600}
+.o-r{text-align:right}
+.o-now{font-size:20px;font-weight:800;line-height:1.25}
+.o-say{margin-top:3px;font-size:12.5px;color:var(--sub)}
+.chip{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:800;color:#334155;background:var(--soft);border-radius:999px;padding:1px 8px}
+
+/* A 종가 하나 + 밤 추정은 아래 띠 */
+.a-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:13px 14px;border-top:1px solid #F1F5F9}
+.a-row:first-child{border-top:0}
+.a-nm{font-size:15px;font-weight:800}
+.a-px{font-size:12.5px;color:var(--sub);font-weight:600}
+.a-big{font-size:21px;font-weight:800;text-align:right;line-height:1.2}
+.a-prev{font-size:12px;color:var(--muted);text-align:right}
+.a-night{margin-top:10px;border:1px dashed #DDD6FE;background:#FAF8FF;border-radius:10px;padding:10px 14px}
+.a-night h4{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--est)}
+.a-night h4 span{font-weight:600;color:var(--muted);margin-left:4px}
+.a-nr{display:flex;justify-content:space-between;font-size:13.5px;padding:2px 0}
+.a-nr b{font-weight:700}
+
+/* B 열 제목이 있는 표 */
+.b-t{width:100%;border-collapse:collapse}
+.b-t th{font-size:11.5px;font-weight:700;color:var(--muted);text-align:right;padding:9px 12px;background:#F8FAFC;border-bottom:1px solid #EEF1F5;white-space:nowrap}
+.b-t th:first-child{text-align:left}
+.b-t th small{display:block;font-weight:500}
+.b-t th.est{color:var(--est)}
+.b-t td{padding:12px;text-align:right;border-top:1px solid #F1F5F9;vertical-align:top}
+.b-t tr:first-child td{border-top:0}
+.b-t td:first-child{text-align:left;font-weight:800;white-space:nowrap}
+.b-t .main{font-size:18px;font-weight:800;line-height:1.2}
+.b-t .px{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.b-t .side{font-size:14px;font-weight:700}
+.b-t td.estc{background:#FBFAFF}
+
+/* C 시간 순서 막대 */
+.c-head{display:grid;grid-template-columns:92px repeat(3,1fr);gap:8px;font-size:11px;color:var(--muted);padding:0 2px 4px;text-align:center}
+.c-head .e{color:var(--est);font-weight:700}
+.c-row{display:grid;grid-template-columns:92px repeat(3,1fr);gap:8px;align-items:center;padding:10px 2px;border-top:1px solid #F1F5F9}
+.c-row:first-of-type{border-top:0}
+.c-nm b{display:block;font-size:14.5px;font-weight:800}
+.c-nm small{font-size:11.5px;color:var(--muted)}
+.c-cell{position:relative;height:80px}
+.c-zero{position:absolute;left:0;right:0;top:40px;border-top:1px solid #E2E8F0}
+.c-bar{position:absolute;left:50%;width:26px;margin-left:-13px;border-radius:3px}
+.c-bar.up{background:#E86464}.c-bar.dn{background:#5D97F1}
+.c-bar.est{background:repeating-linear-gradient(45deg,#C4B5FD 0 4px,#EDE9FE 4px 8px);border:1px solid #A78BFA}
+.c-val{position:absolute;left:0;right:0;font-size:12.5px;font-weight:800;text-align:center}
+.c-cell.today .c-val{font-size:14px}
+
+.verdict{margin-top:30px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.verdict b{font-weight:800}
+.verdict ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:420px){
+  .c-head,.c-row{grid-template-columns:78px repeat(3,1fr);gap:4px}
+  .b-t th,.b-t td{padding:10px 8px}
+  .b-t .main{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>코스피 주도주 — 가격 영역 시안</h1>
+<p class="intro">12/2(수) 20:40 화면 숫자 그대로예요. 뉴스 부분은 그대로 두고 위 세 줄만 바꿔 봤어요.</p>
+
+<!-- 지금 -->
+<div class="lab">지금 화면</div>
+<p class="why">한 줄에 %가 세 개(밤 추정 −0.41% · 오늘 종가 +1.19% · 어제 +0.78%)이고 기준이 다 달라요. 이름 아래 가격은 종가가 아니라 추정가라, 빨강 큰 숫자 옆에 파랑 숫자가 붙어 서로 반대처럼 보여요.</p>
+<div class="block">
+  <div class="bh"><span class="bt">📈 코스피 주도주</span><span class="bs">12/2(수) 종가 · 12/1(화) 종가와 비교</span></div>
+  <div class="list">
+    <div class="o-row"><div class="o-nm"><b>삼성전자</b><small class="num"><span class="pill est">추정</span> 194,704 <span class="dn">−0.41%</span></small></div><div class="o-r"><div class="o-now num up">+1.19%</div><div class="o-say">12/1(화) 종가엔 <b class="num up">+0.78%</b> <span class="chip">비슷해요</span></div></div></div>
+    <div class="o-row"><div class="o-nm"><b>SK하이닉스</b><small class="num"><span class="pill est">추정</span> 1,287,680 <span class="dn">−0.26%</span></small></div><div class="o-r"><div class="o-now num up">+2.46%</div><div class="o-say">12/1(화) 종가엔 <b class="num up">+1.86%</b> <span class="chip">더 올랐어요</span></div></div></div>
+    <div class="o-row"><div class="o-nm"><b>현대차</b><small class="num"><span class="pill est">추정</span> 271,335 <span class="dn">−0.79%</span></small></div><div class="o-r"><div class="o-now num dn">−2.32%</div><div class="o-say">12/1(화) 종가엔 <b class="num dn">−0.71%</b> <span class="chip">더 빠졌어요</span></div></div></div>
+    <div class="foot">큰 숫자는 12/2(수) 정규장 종가 등락이에요. 이름 아래 추정은 종가에 하이퍼리퀴드 야간 변동을 실은 값이라 실제 체결가가 아니에요.</div>
+  </div>
+</div>
+
+<!-- A -->
+<div class="lab">A안 · 줄에는 종가만, 밤 추정은 아래 따로</div>
+<p class="why">한 줄에 큰 숫자 하나(오늘 종가 등락)와 실제 종가만 둬요. 어제 등락은 회색 작은 글씨로 내리고 비교 한마디는 뺐어요. 실제 체결가가 아닌 밤 추정은 보라 점선 상자로 따로 모아서 섞이지 않게 했어요.</p>
+<div class="block">
+  <div class="bh"><span class="bt">📈 코스피 주도주</span><span class="bs">12/2(수) 종가 기준</span></div>
+  <div class="list">
+    <div class="a-row"><div><div class="a-nm">삼성전자</div><div class="a-px num">195,500원</div></div><div><div class="a-big num up">+1.19%</div><div class="a-prev num">어제 +0.78%</div></div></div>
+    <div class="a-row"><div><div class="a-nm">SK하이닉스</div><div class="a-px num">1,291,000원</div></div><div><div class="a-big num up">+2.46%</div><div class="a-prev num">어제 +1.86%</div></div></div>
+    <div class="a-row"><div><div class="a-nm">현대차</div><div class="a-px num">273,500원</div></div><div><div class="a-big num dn">−2.32%</div><div class="a-prev num">어제 −0.71%</div></div></div>
+  </div>
+  <div class="a-night">
+    <h4>🌙 밤사이 추정 <span>오늘 종가 대비 · 하이퍼리퀴드 · 실제 체결가 아님</span></h4>
+    <div class="a-nr"><span>삼성전자</span><span class="num"><span class="mu">194,704</span> <b class="dn">−0.41%</b></span></div>
+    <div class="a-nr"><span>SK하이닉스</span><span class="num"><span class="mu">1,287,680</span> <b class="dn">−0.26%</b></span></div>
+    <div class="a-nr"><span>현대차</span><span class="num"><span class="mu">271,335</span> <b class="dn">−0.79%</b></span></div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="lab">B안 · 열 제목이 있는 표</div>
+<p class="why">숫자마다 위에 무엇인지 적어 둬요. 칸 하나에 숫자 하나라 어느 기준인지 헤맬 일이 없어요. 추정 칸만 연보라 바탕이에요.</p>
+<div class="block">
+  <div class="bh"><span class="bt">📈 코스피 주도주</span><span class="bs">20:40 기준</span></div>
+  <div class="list">
+    <table class="b-t">
+      <tr><th>종목</th><th>오늘 종가<small>12/2(수)</small></th><th>어제<small>12/1(화)</small></th><th class="est">밤사이 추정<small>종가 대비</small></th></tr>
+      <tr><td>삼성전자</td><td><span class="main num up">+1.19%</span><span class="px num">195,500</span></td><td class="side num up">+0.78%</td><td class="estc side num dn">−0.41%</td></tr>
+      <tr><td>SK하이닉스</td><td><span class="main num up">+2.46%</span><span class="px num">1,291,000</span></td><td class="side num up">+1.86%</td><td class="estc side num dn">−0.26%</td></tr>
+      <tr><td>현대차</td><td><span class="main num dn">−2.32%</span><span class="px num">273,500</span></td><td class="side num dn">−0.71%</td><td class="estc side num dn">−0.79%</td></tr>
+    </table>
+    <div class="foot">밤사이 추정은 하이퍼리퀴드 24시간 선물 변동을 종가에 실은 값이라 실제 체결가가 아니에요.</div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="lab">C안 · 시간 순서대로 세 칸 막대</div>
+<p class="why">왼쪽에서 오른쪽으로 어제 → 오늘 → 밤사이. 막대 길이로 크기를 먼저 보고, 숫자는 막대 끝에 하나씩만 붙어요. 밤 추정은 빗금 막대라 실제 값과 구분돼요.</p>
+<div class="block">
+  <div class="bh"><span class="bt">📈 코스피 주도주</span><span class="bs">종가 대비 등락</span></div>
+  <div class="c-head"><span></span><span>어제 12/1</span><span><b>오늘 12/2</b></span><span class="e">밤사이 추정</span></div>
+  <div id="c-rows"></div>
+  <div class="foot" style="border-radius:8px;margin-top:6px">빗금 막대는 하이퍼리퀴드 선물로 낸 추정이라 실제 체결가가 아니에요. 세 종목 같은 눈금이에요.</div>
+</div>
+
+<div class="verdict">
+  <b>제 추천은 A안이에요.</b>
+  <ul>
+    <li>줄마다 큰 숫자가 하나뿐이고 이름 아래 가격도 실제 종가라, 처음 보자마자 "오늘 얼마 올랐나"가 읽혀요.</li>
+    <li>실제 값이 아닌 밤 추정을 같은 줄에서 빼, 빨강·파랑이 한 줄에서 부딪히지 않아요.</li>
+    <li>장중엔 같은 모양으로 큰 숫자 = 지금 실시간, 아래 = 어제 같은 시각이 되고, 밤 상자는 숨겨요. 애프터장(16:00~20:00)엔 상자 제목만 '애프터장 · 실제 체결가'로 바뀌어요.</li>
+  </ul>
+  B안은 숫자를 한눈에 비교하기 좋지만 폰에서 네 칸이 빡빡하고, C안은 그림이 직관적이지만 높이가 가장 커요.
+</div>
+</div>
+<script>
+// C안 막대 — 세 종목 같은 눈금
+const rows=[["삼성전자","195,500",0.78,1.19,-0.41],["SK하이닉스","1,291,000",1.86,2.46,-0.26],["현대차","273,500",-0.71,-2.32,-0.79]];
+const mx=Math.max(...rows.flatMap(r=>r.slice(2).map(Math.abs)));
+const H=22; // 반쪽 높이(px) — 가운데 선은 40px
+const fmt=v=>(v>0?"+":"−")+Math.abs(v).toFixed(2)+"%";
+document.getElementById("c-rows").innerHTML=rows.map(([nm,px,...vals])=>{
+  const cells=vals.map((v,i)=>{
+    const h=Math.max(2,Math.abs(v)/mx*H);
+    const cls=i===2?"est":(v>=0?"up":"dn");
+    const top=v>=0?40-h:40;
+    const lt=v>=0?top-18:top+h+1;
+    const col=v>=0?"up":"dn";
+    return `<div class="c-cell${i===1?" today":""}"><div class="c-zero"></div><div class="c-bar ${cls}" style="top:${top}px;height:${h}px"></div><div class="c-val num ${col}" style="top:${lt}px">${fmt(v)}</div></div>`;
+  }).join("");
+  return `<div class="c-row"><div class="c-nm"><b>${nm}</b><small class="num">${px}원</small></div>${cells}</div>`;
+}).join("");
+</script>
+</body>
+</html>
