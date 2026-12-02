@@ -93,6 +93,9 @@ h1{font-size:18px;margin:4px 0 2px}
 .d-px small{font-size:13px;font-weight:700;color:var(--sub);margin-left:2px}
 .d-ch{font-size:14px;font-weight:800;margin-top:1px}
 .d-ch .mu{font-weight:600;font-size:12px;margin-left:6px}
+.d-yd{margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.d-yd b{font-weight:700}
+.d-yd .up{color:#E86464}.d-yd .dn{color:#5D97F1}
 .verdict{margin-top:30px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;font-size:13.5px}
 .verdict b{font-weight:800}
 .verdict ul{margin:6px 0 0;padding-left:18px}
@@ -193,23 +196,26 @@ h1{font-size:18px;margin:4px 0 2px}
 // 전 거래일(12/1) 종가 193,200 · 1,260,000 · 280,000 / 오늘(12/2) 종가 195,500 · 1,291,000 · 273,500
 const D={
   live:{src:'<span class="pill cls" style="color:#E03131;background:#FEF2F2">● 실시간</span> 13:10',
-        foot:'등락은 전 거래일 12/1(화) 종가 대비예요.',
-        rows:[["삼성전자",196000,193200],["SK하이닉스",1284000,1260000],["현대차",275000,280000]]},
+        yd:'어제 13:10엔',
+        foot:'큰 숫자의 등락은 전 거래일 12/1(화) 종가 대비, 이름 아래는 12/1(화) 같은 시각의 등락이에요.',
+        rows:[["삼성전자",196000,193200,0.42],["SK하이닉스",1284000,1260000,2.31],["현대차",275000,280000,-0.38]]},
   aft:{src:'<span class="pill" style="color:#15803D;background:#ECFDF3">애프터장</span> 18:30 체결가',
-        foot:'KRX 애프터장(16:00~20:00) 실제 체결가예요. 등락은 전 거래일 12/1(화) 종가 대비라 장중 숫자와 이어져요.',
-        rows:[["삼성전자",195000,193200,195500],["SK하이닉스",1288000,1260000,1291000],["현대차",272500,280000,273500]]},
+        yd:'어제 18:30엔',
+        foot:'KRX 애프터장(16:00~20:00) 실제 체결가예요. 큰 숫자의 등락은 전 거래일 12/1(화) 종가 대비, 이름 아래는 12/1(화) 같은 시각 애프터장의 등락이에요.',
+        rows:[["삼성전자",195000,193200,0.95],["SK하이닉스",1288000,1260000,1.70],["현대차",272500,280000,-0.86]]},
   est:{src:'<span class="pill est">추정</span> 20:40 하이퍼리퀴드',
-        foot:'애프터장이 끝난 뒤엔 오늘 종가에 하이퍼리퀴드 24시간 선물 변동을 실은 추정가예요(실제 체결가 아님). 등락은 전 거래일 12/1(화) 종가 대비라 장중 숫자와 이어져요.',
-        rows:[["삼성전자",194704,193200,195500],["SK하이닉스",1287680,1260000,1291000],["현대차",271335,280000,273500]]}};
+        yd:'어제 종가엔',
+        foot:'애프터장이 끝난 뒤엔 오늘 종가에 하이퍼리퀴드 24시간 선물 변동을 실은 추정가예요(실제 체결가 아님). 큰 숫자의 등락은 전 거래일 12/1(화) 종가 대비예요. 어제 같은 시각의 추정가는 기록이 없어, 이름 아래는 12/1(화) 종가 등락이에요.',
+        rows:[["삼성전자",194704,193200,0.78],["SK하이닉스",1287680,1260000,1.86],["현대차",271335,280000,-0.71]]}};
 const pct=(a,b)=>(a/b-1)*100, sg=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(2)+"%";
 function drawD(p){
   const s=D[p];
   document.getElementById("d-src").innerHTML=s.src;
   document.getElementById("d-foot").textContent=s.foot;
-  document.getElementById("d-list").innerHTML=s.rows.map(([nm,now,prev,cls])=>{
+  document.getElementById("d-list").innerHTML=s.rows.map(([nm,now,prev,yd])=>{
     const v=pct(now,prev), c=v>=0?"up":"dn";
     const diff=now-prev;
-    return `<div class="d-row"><div class="d-nm">${nm}</div><div class="d-r"><div class="d-px num">${now.toLocaleString()}<small>원</small></div><div class="d-ch num ${c}">${diff>=0?"▲":"▼"} ${Math.abs(diff).toLocaleString()} (${sg(v)})</div></div></div>`;
+    return `<div class="d-row"><div><div class="d-nm">${nm}</div><div class="d-yd num">${s.yd} <b class="${yd>=0?"up":"dn"}">${sg(yd)}</b></div></div><div class="d-r"><div class="d-px num">${now.toLocaleString()}<small>원</small></div><div class="d-ch num ${c}">${diff>=0?"▲":"▼"} ${Math.abs(diff).toLocaleString()} (${sg(v)})</div></div></div>`;
   }).join("");
   document.querySelectorAll("#d-seg button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
 }
