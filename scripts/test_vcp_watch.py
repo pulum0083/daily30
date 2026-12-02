@@ -70,7 +70,8 @@ def test_render_tabs_and_guide():
     assert b["vcp"] and b["vcp"]["bt"]["trades"] == 1209
     env = gh.make_env()
     html = env.get_template("sections/breakout_watch.html").render(**ctx)
-    assert html.count("data-bw-tab=") == 2 and 'data-bw-pane="v" hidden' in html
+    assert html.count("data-bw-tab=") == 2 and 'data-bw-pane="q" hidden' in html          # VCP가 앞 탭(2026-12-02)
+    assert html.index('data-bw-tab="v"') < html.index('data-bw-tab="q"') and html.index('data-bw-pane="v"') < html.index('data-bw-pane="q"')
     assert 'data-modal-open="bw-guide"' in html and "bw2-how" not in html
     assert "흔들림 18 → 8 → 4%" in html and "(−6.4%)" in html                 # TRGP 흔들림·CVX 손절폭
     assert "(+0.09R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.04R로 아무 날(+0.10R)보다 못했어요" in html
@@ -111,4 +112,4 @@ def test_comparison_words_follow_numbers():
     for a, b, word in ((0.20, 0.09, "나았어요"), (0.10, 0.12, "거의 같았어요"), (-0.02, 0.17, "못했어요")):
         ctx["bw"]["bt"] = dict(ctx["bw"]["bt"], avg_r_ex2025=a, random_r_ex2025=b)
         html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
-        assert word in html.split("근거와 면책 고지")[1].split("</div>")[0]
+        assert word in html.split("근거와 면책 고지")[2].split("</div>")[0]              # 쿨라매기 고지는 둘째(VCP가 앞 탭)
