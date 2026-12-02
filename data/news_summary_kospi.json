@@ -1,106 +1,81 @@
 {
   "key_indicators": [
-    "11월 국내 반도체 수출액이 629억 8,000만 달러로 역대 최대치를 기록했으며, 이는 전체 수출의 51.8%를 차지했습니다.",
-    "간밤 미국 증시에서 나스닥 종합지수는 1.31% 상승한 24,800.05포인트, S&P 500 지수는 0.81% 상승한 7,404.20포인트, 다우존스 산업평균지수는 0.22% 상승한 50,935.33포인트로 마감했습니다.",
-    "12월 2일, 한국에서는 소비자물가동향 발표가 예정되어 있습니다.",
-    "SK하이닉스는 용인 반도체 클러스터에 8,746억 원 규모의 소부장 공동 실증 시설 '트리니티 팹'을 구축하며, 2027년 가동을 목표로 하고 있습니다."
+    "간밤 미국 증시는 혼조세를 보였습니다. 다우존스 산업평균지수는 0.63% 상승한 51,257.32를 기록했으나, 나스닥 종합지수는 0.45% 하락한 24,689.01, S&P 500 지수는 0.04% 내린 7,401.26으로 마감했습니다. 엔비디아는 3% 하락했습니다.",
+    "미국 제조업 구매관리자지수(PMI)는 11월에 55.4로 시장 예상치를 소폭 웃돌았으며, 신규 주문 지수는 56.9로 상승했습니다. 이는 반도체 업황의 추가 성장 가능성을 시사합니다.",
+    "11월 소비자물가동향에 따르면 지난달 소비자물가지수는 120.40으로 전년 동월 대비 2.7% 상승했습니다. 이는 3개월 연속 2%대 중후반 수준을 유지한 것입니다.",
+    "11월 수출액은 전년 동월 대비 100.2% 증가한 1216억4000만달러로 역대 최대치를 경신했으며, 반도체 수출액은 629억8000만달러로 264.9% 늘어나 역시 역대 최대 기록을 세웠습니다."
   ],
   "catalysts": [
-    "앤트로픽, 상장 후 하락세에서 벗어나 데뷔 시초가를 상회 → AI 투자 심리 및 HBM 수요 기대감에 긍정적 영향",
-    "AWS와 앤트로픽, 클라우드가 아닌 온프레미스 환경에서도 클로드 사용 가능하도록 동맹 체결 → AI 서비스 확장 및 클라우드 경쟁 심화",
-    "오픈AI와 AWS, GPT 보안 특화 모델 출시 당일 AWS에 제공하며 협력 강화 → AI 보안 및 기업용 AI 솔루션 시장 경쟁 심화",
-    "샘 올트먼, AI 혁신 내년 더 가속화 전망 및 AWS에 'GPT-6 사이버' 적용 → AI 기술 발전 및 관련 기업 투자 심리 자극",
-    "엔비디아 등 AI 관련주, 뉴욕증시 3일 연속 상승세 속에서 손실분 일부 회복 → AI 반도체 기업 실적 및 투자 심리 개선",
-    "뉴욕증시, 반도체주 강세에 힘입어 3대 지수 모두 상승 마감 → 국내 증시 반도체 섹터 강세 기대",
-    "코스피 5,280선 회복에도 코스닥은 하락, 외국인 매수 및 미국 기술주 반등 주목 → 국내 증시 전반의 투자 심리 및 수급 동향",
-    "11월 국내 반도체 수출액이 역대 최대치인 629억 8,000만 달러를 기록하며 전체 수출의 51.8%를 차지함 → 코스피 상승 압력으로 작용.",
-    "정부가 증시 변동성 확대에 대응하기 위해 증권시장안정펀드 가동 준비에 착수함 → 시장 안정 기대감 고조.",
-    "SK하이닉스가 용인에 '트리니티 팹'을 구축하여 협력사의 반도체 양산 검증을 지원함 → 국내 반도체 생태계 경쟁력 강화 기대."
+    "엔비디아 3% 하락 → AI 관련주 약세 및 뉴욕증시 혼조세 마감",
+    "미국 반도체 ETF 급락 (SOXL 7.8% 하락) → 삼성전자·SK하이닉스에 영향 우려",
+    "뉴욕증시 혼조 마감 (반도체 주춤, 다우 7연속 상승) → 국내 증시 영향",
+    "오크타 실적 예상치 상회 → 기술주 실적 발표 영향",
+    "애플, 오픈AI에 영업비밀 탈취로 맞소송 제기 → AI 기업 간 법적 분쟁 심화",
+    "현대자동차그룹, 대규모 미국 투자와 현지 생산·공급망 확대를 통해 한·미 경제협력에 기여한 공로로 '한·미 비즈니스 얼라이언스 어워드' 수상 → 현대차·기아 등 관련 기업에 긍정적 영향.",
+    "현대차그룹, 태광산업에 바이오 나일론 기반 에어백용 나일론 원사 개발 요청 → 친환경 소재 전환 노력 및 관련 기업에 대한 관심 증대.",
+    "KB증권, 미국 제조업 지표를 지난해 반도체 업황 회복기 흐름과 비교하며 두 번째 재고 확충 사이클 가능성 제기 → 삼성전자, SK하이닉스 등 반도체 업종 투자 심리 개선 기대."
   ],
   "headlines": [
-    "11월 반도체 수출 역대 최대 기록, 코스피 4거래일 연속 상승 마감",
-    "미국 증시, AI 관련주 강세에 나스닥 1.3% 상승 마감…국내 증시 영향 주목",
-    "정부, 증시 변동성 확대 대응 위해 증권시장안정펀드 가동 준비 착수"
+    "간밤 미국 증시 혼조세 마감: 다우 상승, 나스닥·S&P500 하락. 엔비디아 3% 하락.",
+    "11월 국내 소비자물가 2.7% 상승, 3개월 연속 2%대 중후반 유지.",
+    "11월 수출 역대 최대치 경신, 반도체 수출 265% 급증.",
+    "현대차그룹, 대규모 대미 투자로 한·미 경제협력상 수상.",
+    "삼성전자·SK하이닉스, 미국 제조업 지표 호조에 반도체 업황 기대감 상승."
   ],
-  "market_sentiment": "bullish",
+  "market_sentiment": "neutral",
   "grounding_sources": [
-    "greened.kr",
-    "infostockdaily.co.kr",
-    "inews24.com",
-    "kizmom.com",
-    "ajunews.com",
     "tradingkey.com",
-    "theconnectmoney.com",
-    "vegannews.co.kr",
-    "newspim.com",
-    "laodong.vn",
+    "cbci.co.kr",
+    "idnfinancials.com",
+    "daily25news.com",
     "tistory.com",
-    "techflowpost.com",
-    "g-enews.com",
-    "korea.kr",
-    "mk.co.kr",
-    "sankyungtoday.com",
-    "mt.co.kr",
-    "alphasquare.co.kr",
-    "upkoreanews.kr"
+    "einfomax.co.kr",
+    "upkoreanews.kr",
+    "pinpointnews.co.kr",
+    "newspim.com",
+    "wooribank.com"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-02",
-      "text": "앤트로픽, 상장 후 하락세에서 벗어나 데뷔 시초가를 상회 → AI 투자 심리 및 HBM 수요 기대감에 긍정적 영향",
-      "ticker": "ANTH",
-      "url": "https://www.reuters.com/legal/transactional/anthropic-shakes-off-post-ipo-slump-briefly-reclaim-debut-opening-price-2026-12-01/",
-      "source": "Reuters",
-      "published_at": "2026-12-01T12:00:00+00:00"
-    },
-    {
-      "date": "2026-12-02",
-      "text": "AWS와 앤트로픽, 클라우드가 아닌 온프레미스 환경에서도 클로드 사용 가능하도록 동맹 체결 → AI 서비스 확장 및 클라우드 경쟁 심화",
-      "ticker": "",
-      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719802",
-      "source": "디지털투데이",
-      "published_at": "2026-12-02T06:43:28+09:00"
-    },
-    {
-      "date": "2026-12-02",
-      "text": "오픈AI와 AWS, GPT 보안 특화 모델 출시 당일 AWS에 제공하며 협력 강화 → AI 보안 및 기업용 AI 솔루션 시장 경쟁 심화",
-      "ticker": "",
-      "url": "https://biz.chosun.com/it-science/ict/2026/12/02/CBVG3BAE45HR5LJRJU2PTRD2S4/",
-      "source": "Chosunbiz",
-      "published_at": "2026-12-01T20:43:26.094000+00:00"
-    },
-    {
-      "date": "2026-12-02",
-      "text": "샘 올트먼, AI 혁신 내년 더 가속화 전망 및 AWS에 'GPT-6 사이버' 적용 → AI 기술 발전 및 관련 기업 투자 심리 자극",
-      "ticker": "",
-      "url": "https://www.yna.co.kr/view/AKR20261202006900017",
-      "source": "연합뉴스",
-      "published_at": "2026-12-02T05:05:43+09:00"
-    },
-    {
-      "date": "2026-12-02",
-      "text": "엔비디아 등 AI 관련주, 뉴욕증시 3일 연속 상승세 속에서 손실분 일부 회복 → AI 반도체 기업 실적 및 투자 심리 개선",
+      "date": "2026-12-03",
+      "text": "엔비디아 3% 하락 → AI 관련주 약세 및 뉴욕증시 혼조세 마감",
       "ticker": "NVDA",
-      "url": "https://www.wptf.com/2026/12/01/19628/",
-      "source": "WPTF",
-      "published_at": "2026-12-01T21:14:33+00:00"
+      "url": "https://www.munhwa.com/article/11635852",
+      "source": "문화일보",
+      "published_at": "2026-12-03T06:36:39+09:00"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "미국 반도체 ETF 급락 (SOXL 7.8% 하락) → 삼성전자·SK하이닉스에 영향 우려",
+      "ticker": "",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=510609",
+      "source": "핀포인트뉴스",
+      "published_at": "2026-12-03T06:09:13+09:00"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "뉴욕증시 혼조 마감 (반도체 주춤, 다우 7연속 상승) → 국내 증시 영향",
+      "ticker": "",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=304668",
+      "source": "파이낸셜포스트",
+      "published_at": "2026-12-03T06:53:13+09:00"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "오크타 실적 예상치 상회 → 기술주 실적 발표 영향",
+      "ticker": "OKTA",
+      "url": "https://www.tradingview.com/news/invezz:690d25c17094b:0-okta-stock-gains-as-q3-earnings-beat-expectations/",
+      "source": "TradingView",
+      "published_at": "2026-12-02T15:27:08+00:00"
     },
     {
       "date": "2026-12-02",
-      "text": "뉴욕증시, 반도체주 강세에 힘입어 3대 지수 모두 상승 마감 → 국내 증시 반도체 섹터 강세 기대",
-      "ticker": "",
-      "url": "https://biz.chosun.com/international/international_general/2026/12/02/2TC3R532V5A7ZHFHSRHSYVE664/",
-      "source": "Chosunbiz",
-      "published_at": "2026-12-01T22:16:17.428000+00:00"
-    },
-    {
-      "date": "2026-12-02",
-      "text": "코스피 5,280선 회복에도 코스닥은 하락, 외국인 매수 및 미국 기술주 반등 주목 → 국내 증시 전반의 투자 심리 및 수급 동향",
-      "ticker": "",
-      "url": "https://www.upkoreanews.kr/news/articleView.html?idxno=101498",
-      "source": "업코리아",
-      "published_at": "2026-12-02T07:08:18+09:00"
+      "text": "애플, 오픈AI에 영업비밀 탈취로 맞소송 제기 → AI 기업 간 법적 분쟁 심화",
+      "ticker": "AAPL",
+      "url": "https://www.lawtv.kr/news/articleView.html?idxno=61588",
+      "source": "법률방송뉴스",
+      "published_at": "2026-12-02T16:44:14+09:00"
     }
   ],
-  "generated_at": "2026-12-02T07:28:34.207783+09:00"
+  "generated_at": "2026-12-03T07:28:07.518548+09:00"
 }

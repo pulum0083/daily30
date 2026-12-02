@@ -1,0 +1,402 @@
+{
+  "prediction": {
+    "direction": "하락 우위",
+    "up_pct": 34,
+    "down_pct": 66,
+    "confidence": 64,
+    "basis": "open"
+  },
+  "reason_title": "왜 내릴까? — 엔비디아 쇼크에 반도체 ETF 7.8% 급락",
+  "todays_view": {
+    "view_title": "미 지수선물은 하락 쪽으로 더 기울어 있어요.",
+    "dek": "간밤 <b>엔비디아</b>가 <b>-3.16%</b> 빠지자 반도체 레버리지 ETF(SOXL)는 <b>-7.8%</b>까지 미끄러졌어요. 다우는 7연속 상승했지만, 코스피를 움직이는 건 다우가 아니라 반도체예요.",
+    "recap": [
+      {
+        "text": "전일 코스피는 반도체 강세에 힘입어 올랐어요. <b>삼성전자</b> <b>+1.19%</b>, <b>SK하이닉스</b> <b>+2.46%</b>로 지수를 끌어올렸어요.",
+        "codes": [
+          "005930",
+          "000660"
+        ]
+      },
+      {
+        "text": "외국인이 순매수(<b>9,540억원</b>)로 돌아섰지만 기관은 <b>-9,951억원</b> 순매도로 맞섰어요.",
+        "codes": []
+      },
+      {
+        "text": "2차전지·자동차는 소외됐어요. <b>현대차</b>가 <b>-2.32%</b>, <b>삼성SDI</b>가 <b>-2.11%</b> 밀렸어요.",
+        "codes": [
+          "005380",
+          "006400"
+        ]
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "event",
+        "text": "내일 밤 10시 30분 미국 11월 고용지표(비농업고용·실업률) 발표가 예정돼 있어요 — 이번 주 금리·달러 방향의 1순위 변수예요.",
+        "source": "calendar"
+      },
+      {
+        "tag": "watch",
+        "text": "삼성전자·SK하이닉스가 간밤 반도체 ETF 급락분을 얼마나 되돌리는지가 개장 흐름의 관건이에요.",
+        "source": null
+      },
+      {
+        "tag": "watch",
+        "text": "외국인 순매수가 오늘도 이어질지, 아니면 하루 만에 다시 돌아설지 지켜보세요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>미 지수선물은 하락 쪽으로 더 기울어 있어요.</b> 나스닥선물이 <b>-0.68%</b>로 종가보다 더 밀렸고 S&P선물도 <b>-0.14%</b>예요. 다우선물만 <b>+0.42%</b>로 버티는데, 코스피엔 나스닥·반도체 쪽이 훨씬 중요해요.",
+      "codes": []
+    },
+    {
+      "text": "<b>VIX 하락은 위안거리지만 반도체 수급 훼손을 못 덮어요.</b> VIX가 <b>18.38</b>까지 내려와 리스크온 환경이긴 하지만, DRAM ETF도 <b>-2.15%</b>로 미끄러져 HBM·메모리 수급 기대가 꺾였다는 신호가 더 커요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-03T07:28:38.251488+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-03T07:27:02.752844+09:00",
+    "briefing_date": "2026-12-03",
+    "us_session_date": "2026-12-02",
+    "session_label": "간밤",
+    "cards": [
+      {
+        "title": "직전 정규장 반도체 폭등, 프리마켓에선 되돌림",
+        "sides": [
+          {
+            "side": "down",
+            "label": "반도체",
+            "marks": [
+              {
+                "ticker": "NVDA",
+                "name": "NVDA",
+                "pct": -3.16
+              },
+              {
+                "ticker": "AMD",
+                "name": "AMD",
+                "pct": -1.28
+              },
+              {
+                "ticker": "MU",
+                "name": "MU",
+                "pct": -1.65
+              },
+              {
+                "ticker": "AMAT",
+                "name": "AMAT",
+                "pct": -4.15
+              },
+              {
+                "ticker": "LRCX",
+                "name": "LRCX",
+                "pct": -3.88
+              },
+              {
+                "ticker": "KLAC",
+                "name": "KLAC",
+                "pct": -3.73
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "반도체는 <b>나란히 내렸어요</b>"
+      },
+      {
+        "title": "Okta, 가이던스 쇼크 속 AI 보안 수요는 견조",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 보안",
+            "marks": [
+              {
+                "ticker": "CRWD",
+                "name": "CRWD",
+                "pct": 2.7
+              },
+              {
+                "ticker": "PANW",
+                "name": "PANW",
+                "pct": 1.76
+              },
+              {
+                "ticker": "ZS",
+                "name": "ZS",
+                "pct": 2.73
+              }
+            ],
+            "proxy": null
+          },
+          {
+            "side": "down",
+            "label": "Okta",
+            "marks": [
+              {
+                "ticker": "OKTA",
+                "name": "OKTA",
+                "pct": 1.97
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 보안은 <b>나란히 올랐어요</b>"
+      },
+      {
+        "title": "오픈AI 재단, 1670억 달러 규모로 미국 최대 자선단체 등극",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 생태계",
+            "marks": [
+              {
+                "ticker": "MSFT",
+                "name": "MSFT",
+                "pct": 0.23
+              },
+              {
+                "ticker": "NVDA",
+                "name": "NVDA",
+                "pct": -3.16
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 생태계는 <b>엇갈렸어요</b>"
+      },
+      {
+        "title": "미 10년물 금리 다시 5% 위로, VIX도 소폭 반등",
+        "sides": [
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^VIX",
+                "name": "VIX",
+                "pct": -4.57
+              }
+            ],
+            "proxy": "VIX"
+          }
+        ],
+        "check_line": "지수 전반은 <b>내렸어요</b>"
+      },
+      {
+        "title": "고용지표 발표 앞두고 긴장감 고조",
+        "sides": [
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": -0.04
+              }
+            ],
+            "proxy": "S&P500"
+          }
+        ],
+        "check_line": "지수 전반은 <b>내렸어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-03",
+    "generated_at": "2026-12-03T07:27:03.630291+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": [],
+    "repeat_hidden": [
+      "메리츠금융지주"
+    ]
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-02",
+    "direction": "상승 우위",
+    "ok": true,
+    "open_pct": 1.87
+  },
+  "prior_signals": {
+    "sox": -2.59,
+    "nasdaq": -0.44,
+    "nq": -0.68,
+    "ewy_resid": -2.106,
+    "vix": -4.5691,
+    "ai_ah": -0.276
+  },
+  "prev_supply": {
+    "date": "20261202",
+    "individual": -8448,
+    "institution": -9951,
+    "foreign": 9540
+  },
+  "us_session_map": {
+    "session": "2026-12-02",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": -0.04
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": -0.45
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": 0.63
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": -2.59
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": -3.16
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": -1.28
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": -0.44
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": -1.65
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": -2.04
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": -1.87
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": -0.07
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": 0.23
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": -0.0
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": -0.26
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": -2.78
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": 0.03
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "XLK",
+        "name": "기술",
+        "pct": -0.89
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": -0.29
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": -0.04
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": 1.27
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 0.87
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": 0.65
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": 1.69
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 0.51
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": -0.27
+      },
+      {
+        "ticker": "XLRE",
+        "name": "부동산",
+        "pct": 0.53
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": 1.39
+      },
+      {
+        "ticker": "CIBR",
+        "name": "보안",
+        "pct": 0.9
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": 0.59
+      }
+    ]
+  }
+}

@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-03": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-03/kospi/",
+        "headline": "미 지수선물은 하락 쪽으로 더 기울어 있어요.",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:28"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-02": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "장 초반 4% 급락한 코스피, 어떻게 버텼나",
         "title": "5,550.30",
         "price": "5,550.30",
-        "time": "",
-        "chg": 0.3
+        "time": ""
       },
       "us": {
         "state": "ready",
@@ -889,36 +907,6 @@
         "pill_text": "▼",
         "title": "하락 우위",
         "time": "21:16"
-      }
-    },
-    "2026-10-22": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-22/kospi/",
-        "headline": "반도체 수출 222% 폭증, 숫자로 증명된 HBM 슈퍼사이클",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-22/close/",
-        "headline": "코스피 3.52% 급락 — 무엇이 버텼고 무엇이 무너졌나",
-        "title": "5,533.77",
-        "price": "5,533.77",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-22/us/",
-        "headline": "빅테크 실적은 엇갈렸는데, 반도체가 먼저 무너지고 있다",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "21:17"
       }
     }
   }
