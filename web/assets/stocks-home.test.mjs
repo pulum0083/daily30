@@ -419,52 +419,88 @@ test('주도주 — 장 마감 뒤 비교는 날짜 붙은 세 공식 종가로,
   assert.equal(closeCmp(null), null);
 });
 
-test('주도주 A안 — 마감 뒤 큰 숫자는 그날 종가 등락, 애프터 체결가는 이름 아래 태그 (11/3 실측)', async () => {
-  const prices = [
-    { code: '005930', price: 219500, sessionDate: '20261103', prevSessionClose: 229000, prevSessionDate: '20261102', prev2SessionClose: 225000, after: { price: 221000 } },
-  ];
-  const win = loadWindow({
-    now: kst('2026-11-03T18:30:00'),
-    hooks: { fetch: (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(String(u).includes('stocks-live') ? { prices } : null) }) },
-  });
-  await new Promise((r) => setImmediate(r));
-  await new Promise((r) => setImmediate(r));
-  const html = win.__els.get('ld-list').innerHTML;
-  assert.match(html, /<span class="ldl-pill aft"[^>]*>애프터<\/span> 221,000 <span class="up">\+0\.68%<\/span>/);
-  assert.match(html, /<div class="ldl-now num dn">−4\.15%<\/div>/);   // 애프터 시간엔 큰 숫자에 태그를 달지 않는다
-  assert.match(html, /11\/2\(월\) 종가엔 <b class="num up">\+1\.78%<\/b> <span class="ldl-chip" title="차이 −5\.93%p">하락 전환<\/span>/);
-  assert.ok(!/ldl-trk|ldl-hd/.test(html), '옛 표 머리·막대가 남았다');
-});
+// ── 주도주 D안(2026-12-02) — 지금 가격이 메인, 등락은 늘 전 거래일 종가 대비, 이름 아래 어제 같은 시각 ──
+function leadersFetch(map) {
+  return (u) => {
+    const k = Object.keys(map).find((x) => String(u).includes(x));
+    return Promise.resolve({ ok: true, json: () => Promise.resolve(k ? map[k] : null) });
+  };
+}
+async function settle() { for (let i = 0; i < 4; i++) await new Promise((r) => setImmediate(r)); }
 
-test('주도주 애프터장 — 지난 거래일 같은 시각 애프터 체결가와 맞댄다 (11/20 18:30 실측 형태)', async () => {
+test('주도주 D안 애프터장 — 지금 가격 = 애프터 체결가, 등락은 전 거래일 종가 대비, 이름 아래 지난 거래일 같은 시각 (11/23 18:30)', async () => {
   const prices = [
     { code: '005930', price: 175600, sessionDate: '20261123', prevSessionClose: 182000, prevSessionDate: '20261120', prev2SessionClose: 193300,
       after: { price: 176100 }, prevAfter: { time: '1830', price: 181000 } },
   ];
-  const win = loadWindow({
-    now: kst('2026-11-23T18:30:00'),
-    hooks: { fetch: (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(String(u).includes('stocks-live') ? { prices } : null) }) },
-  });
-  await new Promise((r) => setImmediate(r));
-  await new Promise((r) => setImmediate(r));
+  const win = loadWindow({ now: kst('2026-11-23T18:30:00'), hooks: { fetch: leadersFetch({ 'stocks-live': { prices } }) } });
+  await settle();
   const html = win.__els.get('ld-list').innerHTML;
-  // 큰 숫자 = 176,100 ÷ 182,000(11/20 종가) − 1, 비교 = 181,000 ÷ 193,300(11/19 종가) − 1
-  assert.match(html, /<div class="ldl-now num dn">−3\.24%<\/div>/);
-  assert.match(html, /11\/20\(금\) 18:30엔 <b class="num dn">−6\.36%<\/b> <span class="ldl-chip"[^>]*>덜 빠졌어요<\/span>/);
-  assert.match(html, /<span class="ldl-pill aft"[^>]*>애프터<\/span> 176,100<\/small>/);   // 이름 아래엔 가격만 — % 두 개를 한 줄에 두지 않는다
-  assert.equal(win.__els.get('ld-sub').textContent, '애프터장 · 11/20(금) 같은 시각과 비교');
+  assert.match(html, /<div class="ldl-px num">176,100<small>원<\/small><\/div>/);
+  assert.match(html, /<div class="ldl-chg num dn">▼ 5,900 \(−3\.24%\)<\/div>/);        // 176,100 ÷ 182,000(11/20 종가) − 1
+  assert.match(html, /<small class="ldl-yd num">11\/20\(금\) 18:30엔 <b class="dn">−6\.36%<\/b><\/small>/);   // 181,000 ÷ 193,300 − 1
+  assert.ok(!/ldl-chip|ldl-now/.test(html), '옛 비교 한마디·큰 % 칸이 남았다');
+  assert.match(win.__els.get('ld-src').innerHTML, /ldl-pill aft">애프터장/);
+  assert.equal(win.__els.get('ld-sub').textContent, '11/20(금) 종가 대비');
 });
 
-test('주도주 비교 한마디 — 덜·더 빠졌어요 / 덜·더 올랐어요 / 상승·하락 전환 / ±0.5%p 비슷해요', () => {
-  const { cmpWord } = loadWindow({}).__leaders;
-  assert.equal(cmpWord(-3.5, -5.87), '덜 빠졌어요');
-  assert.equal(cmpWord(-5.0, -3.0), '더 빠졌어요');
-  assert.equal(cmpWord(3.0, 1.0), '더 올랐어요');
-  assert.equal(cmpWord(1.0, 3.0), '덜 올랐어요');
-  assert.equal(cmpWord(1.0, -1.0), '상승 전환');
-  assert.equal(cmpWord(-1.0, 1.0), '하락 전환');
-  assert.equal(cmpWord(-4.31, -3.93), '비슷해요');
-  assert.equal(cmpWord(null, 1), '');
+test('주도주 D안 애프터장 — 같은 시각 기록이 없으면 이름 아래는 전 거래일 종가 등락 (11/3 실측)', async () => {
+  const prices = [
+    { code: '005930', price: 219500, sessionDate: '20261103', prevSessionClose: 229000, prevSessionDate: '20261102', prev2SessionClose: 225000, after: { price: 221000 } },
+  ];
+  const win = loadWindow({ now: kst('2026-11-03T18:30:00'), hooks: { fetch: leadersFetch({ 'stocks-live': { prices } }) } });
+  await settle();
+  const html = win.__els.get('ld-list').innerHTML;
+  assert.match(html, /221,000<small>원/);
+  assert.match(html, /▼ 8,000 \(−3\.49%\)/);
+  assert.match(html, /11\/2\(월\) 종가엔 <b class="up">\+1\.78%<\/b>/);
+});
+
+test('주도주 D안 15:31~15:59 — 지금 가격은 그날 종가, 애프터 체결가는 아직 쓰지 않는다', async () => {
+  const prices = [
+    { code: '005930', price: 219500, sessionDate: '20261103', prevSessionClose: 229000, prevSessionDate: '20261102', prev2SessionClose: 225000, after: { price: 221000 } },
+  ];
+  const win = loadWindow({ now: kst('2026-11-03T15:45:00'), hooks: { fetch: leadersFetch({ 'stocks-live': { prices } }) } });
+  await settle();
+  assert.match(win.__els.get('ld-list').innerHTML, /219,500<small>원/);
+  assert.match(win.__els.get('ld-src').innerHTML, /ldl-pill cls">11\/3\(화\) 종가/);
+});
+
+test('주도주 D안 밤 — 추정가가 그 세션 종가에 앵커됐을 때만 전 거래일 종가 대비 등락을 낸다 (12/2 20:40)', async () => {
+  const prices = [
+    { code: '005930', price: 195500, sessionDate: '20261202', prevSessionClose: 193200, prevSessionDate: '20261201', prev2SessionClose: 191700 },
+    { code: '000660', price: 1291000, sessionDate: '20261202', prevSessionClose: 1260000, prevSessionDate: '20261201', prev2SessionClose: 1237000 },
+  ];
+  const items = [
+    { code: '005930', krw: 194704, changePct: -0.41, anchored: true },
+    { code: '000660', krw: 1287680, changePct: -0.26, anchored: false },   // 앵커 실패 — 등락을 만들지 않는다
+  ];
+  const win = loadWindow({ now: kst('2026-12-02T20:40:00'), hooks: { fetch: leadersFetch({ 'hl-night': { items }, 'stocks-live': { prices } }) } });
+  await settle();
+  const html = win.__els.get('ld-list').innerHTML;
+  assert.match(html, /194,704<small>원<\/small><\/div><div class="ldl-chg num up">▲ 1,504 \(\+0\.78%\)<\/div>/);
+  assert.match(html, /12\/1\(화\) 종가엔 <b class="up">\+0\.78%<\/b>/);
+  assert.match(html, /1,287,680<small>원<\/small><\/div><\/div>/);          // 앵커 안 된 추정가엔 등락 줄이 없다
+  assert.match(win.__els.get('ld-src').innerHTML, /ldl-pill est">추정/);
+});
+
+test('주도주 D안 장중 — 지금 실시간 가격·등락, 이름 아래 대결판의 어제 같은 확정 분', async () => {
+  let vsListener = null;
+  const prices = [{ code: '005930', price: 196000, changePct: 1.45, changeAbs: 2800 }];
+  const win = loadWindow({
+    now: kst('2026-12-02T13:12:00'),
+    hooks: {
+      fetch: leadersFetch({ 'stocks-live': { prices } }),
+      onDocListener: (type, fn) => { if (type === 'vs:data') vsListener = fn; },
+    },
+  });
+  await settle();
+  vsListener({ detail: { status: 'ok', time: '13:10', prev: { rel: '어제', label: '12/1(화)' }, leaders: [{ code: '005930', t: 1.4, y: 0.42, diff: 0.98 }] } });
+  const html = win.__els.get('ld-list').innerHTML;
+  assert.match(html, /196,000<small>원<\/small><\/div><div class="ldl-chg num up">▲ 2,800 \(\+1\.45%\)/);
+  assert.match(html, /어제 13:10엔 <b class="up">\+0\.42%<\/b>/);
+  assert.match(win.__els.get('ld-src').innerHTML, /upd-badge is-live/);
+  assert.equal(win.__els.get('ld-sub').textContent, '12/1(화) 종가 대비');
 });
 
 test('주도주 뉴스 — 세 종목을 섞어 7개, 종목마다 최신 1건은 반드시 들어가고 같은 기사는 한 번만', () => {
