@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-12-02T10:01:30.244854+09:00",
+  "generated_at": "2026-12-02T10:31:17.336462+09:00",
   "date": "2026-12-02",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 3.65,
-      "surge": 0.25,
-      "events": []
+      "changePct": 2.87,
+      "surge": 0.32,
+      "events": [
+        {
+          "time": "09:22",
+          "headline": "삼성전자, 장 초반 3.1% 급등…SK하이닉스는 5.1% 껑충",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1xQUJId1piMWptcEt2QndkNzFWVkVCVzE4dHdMbDlqakxYUW9PT1FKcGRONzRHLUhPX1ZVM0NkNXdWc2Y5YmFTMWwzRl8xQ0pRZVE?oc=5",
+          "source": "매일경제 마켓",
+          "why": "삼성전자가 장 초반 3.1% 급등하며 SK하이닉스와 함께 강세를 보였다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:32",
+          "headline": "삼성전자·SK하이닉스, 美 반도체주 급등에 '강세'",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdzB3R3p3aXh4RnlMSmxldGhkRENuM2gtZUdnS1Z5dXVKRGVpenItTzdhUFF5WVc3UGViS2tEdzB2TU5INkNEb2hrQW9XRHJibGhadDNaYm1kQmN1ajhZMzlDSFdXTFhCX1pZalR0WWNXZFQ4cGdnQ0I1Ymp0N0ItaXIwUGZhcTYw?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "삼성전자·SK하이닉스, 美 반도체주 급등에 '강세'",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 5.0,
-      "surge": 0.29,
+      "changePct": 4.13,
+      "surge": 0.37,
       "events": [
         {
-          "time": "06:00",
-          "headline": "공매도 확 줄어든 SK하이닉스… 주가 바닥 찍었나",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1GRDNIM2xacTYzMFliQTZuZURmbjJSTTlqZEgzZkNOQzN3TWp1M1VvUXh4c2cwenBtYV90bDF3OVo0ejNmbVFHWjZGakc2ZThUbDZiSnFHalJtQQ?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "SK하이닉스의 공매도가 크게 줄어들면서 주가 바닥 가능성이 제기되고 있습니다.",
+          "time": "09:22",
+          "headline": "삼성전자, 장 초반 3.1% 급등…SK하이닉스는 5.1% 껑충",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1xQUJId1piMWptcEt2QndkNzFWVkVCVzE4dHdMbDlqakxYUW9PT1FKcGRONzRHLUhPX1ZVM0NkNXdWc2Y5YmFTMWwzRl8xQ0pRZVE?oc=5",
+          "source": "매일경제 마켓",
+          "why": "삼성전자와 SK하이닉스 주가가 장 초반 각각 3.1%, 5.1% 급등하며 상승세를 보였다.",
           "tier": "why",
           "sentiment": "pos"
         },
@@ -38,8 +57,8 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 0.0,
-      "surge": 0.25,
+      "changePct": -1.07,
+      "surge": 0.36,
       "events": [
         {
           "time": "08:50",
@@ -51,11 +70,11 @@
           "sentiment": "neg"
         },
         {
-          "time": "08:50",
-          "headline": "“현기차 판매 둔화 주가에 선반영…배당매력 유효” 하나증권",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5NMU93THFpZ1V0SmxjMEFvVm1VSmVHQ29PNG1jcndWcmducFRlLTk3RHpiMFBPT3NwZjJFRmNRU3R0UkFIZnB5Nzc2aUx5X0pFTEE?oc=5",
-          "source": "매일경제 마켓",
-          "why": "“현기차 판매 둔화 주가에 선반영…배당매력 유효” 하나증권 (개별 인과 단정 안 함)",
+          "time": "10:01",
+          "headline": "현대차, 구교환·도경수와 연말 캠페인 '현대 위시 테일' 전개",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1WQnlwdmh0X2Z1RDBEOGo0ZnRlYjQ5N2VDSzNBMGtUWmRpLWRUTkZkUkoxQXFOUVBNRHhGRjlENmRucGZGYzI0VFpERG8wX3NucTJsdjJoMzZWM3A3?oc=5",
+          "source": "뉴스핌",
+          "why": "현대차, 구교환·도경수와 연말 캠페인 '현대 위시 테일' 전개 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         }
