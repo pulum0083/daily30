@@ -316,7 +316,7 @@ def context(data: dict, events: list | None = None) -> dict:
         "asof": data["asof"], "last_md": md(cur["last"]), "peak": ymd(cur["peak"]), "peak_md": md(cur["peak"]),
         "days": cur["days"], "now": pct1(now), "deep": pct1(deep), "deep_md": md(cur["dates"][deep_i]),
         "gap20": f"{round(deep + 20, 1):.1f}" if deep > -20 else None,
-        "now_x": f"{min(abs(now), 25) / 25 * 100:.1f}", "deep_x": f"{min(abs(deep), 25) / 25 * 100:.1f}",
+        "now_x": f"{(25 - min(abs(now), 25)) / 25 * 100:.1f}", "deep_x": f"{(25 - min(abs(deep), 25)) / 25 * 100:.1f}",   # 왼쪽 −25% → 오른쪽 고점 0(2026-12-02 사용자 결정)
         "avg20": round(sum(p["days20"] for p in past) / len(past)),
         "a_rec": _sg0(A["rec"][250]), "a_non": _sg0(A["non"][250]), "state": state,
         "n": len(past), "n_rec": n_rec, "n_non": len(past) - n_rec, "has_cur_b": cur_b is not None,

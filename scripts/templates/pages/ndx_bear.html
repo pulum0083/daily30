@@ -15,12 +15,13 @@
   .nb-now b.dn{color:#2775ED}
   .nb-now em{font-style:normal;font-size:11.5px;color:var(--muted)}
   .nb-gt{position:relative;height:16px;margin-top:18px;font-size:11.5px;font-weight:700;color:var(--ink)}
-  .nb-gt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.nb-gt span.r{transform:translateX(-85%)}
-  .nb-gauge{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--surface-soft) 0,var(--surface-soft) 80%,#FBE3E3 80%);margin:4px 0 6px;border:1px solid var(--hairline)}
-  html.dark .nb-gauge{background:linear-gradient(90deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 80%,rgba(224,49,49,.22) 80%)}
+  .nb-gt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.nb-gt span.r{transform:translateX(-85%)}.nb-gt span.l{transform:translateX(-15%)}
+  @media(max-width:600px){.nb-gt{height:32px}.nb-gt span{top:16px}.nb-gt span+span{top:0}}  /* 좁은 화면 — 이번 하락 최저 이름표를 한 줄 위로(겹침 방지) */
+  .nb-gauge{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#FBE3E3 0,#FBE3E3 20%,var(--surface-soft) 20%);margin:4px 0 6px;border:1px solid var(--hairline)}
+  html.dark .nb-gauge{background:linear-gradient(90deg,rgba(224,49,49,.22) 0,rgba(224,49,49,.22) 20%,rgba(255,255,255,.06) 20%)}
   .nb-gauge i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--canvas)}
   .nb-gauge .c{background:var(--ink)}.nb-gauge .d{background:var(--canvas);border-color:var(--ink)}
-  .nb-gl{position:relative;height:16px;font-size:11px;color:var(--muted)}.nb-gl span{position:absolute;transform:translateX(-50%)}
+  .nb-gl{position:relative;height:16px;font-size:11px;color:var(--muted)}.nb-gl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
   .nb-gl span:first-child{transform:none}.nb-gl span:last-child{transform:translateX(-100%)}
   .nb-say{font-size:14px;line-height:1.65;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--surface-soft);color:var(--ink);word-break:keep-all}
   .nb-seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-soft);border:1px solid var(--hairline);border-radius:9px;padding:2px;gap:2px;margin-bottom:10px}
@@ -80,9 +81,9 @@
       <div><span>이번에 가장 낮을 때</span><b class="{{ 'dn' if nb.deep[0] == '−' else '' }}">{{ nb.deep }}%</b><em>{{ nb.deep_md }}{% if nb.gap20 %} · −20%까지 {{ nb.gap20 }}%p{% endif %}</em></div>
       <div><span>고점 뒤</span><b>{{ nb.days }}거래일</b><em>과거 −20%까지 평균 {{ nb.avg20 }}거래일</em></div>
     </div>
-    <div class="nb-gt"><span{% if nb.now_x|float > 70 %} class="r"{% endif %} style="left:{{ nb.now_x }}%">지금 {{ nb.now }}%</span>{% if nb.deep != nb.now %}<span{% if nb.deep_x|float > 70 %} class="r"{% endif %} style="left:{{ nb.deep_x }}%">이번 하락 최저 {{ nb.deep }}%</span>{% endif %}</div>
+    <div class="nb-gt"><span{% if nb.now_x|float > 70 %} class="r"{% elif nb.now_x|float < 30 %} class="l"{% endif %} style="left:{{ nb.now_x }}%">지금 {{ nb.now }}%</span>{% if nb.deep != nb.now %}<span{% if nb.deep_x|float > 70 %} class="r"{% elif nb.deep_x|float < 30 %} class="l"{% endif %} style="left:{{ nb.deep_x }}%">이번 하락 최저 {{ nb.deep }}%</span>{% endif %}</div>
     <div class="nb-gauge"><i class="d" style="left:{{ nb.deep_x }}%"></i><i class="c" style="left:{{ nb.now_x }}%"></i></div>
-    <div class="nb-gl"><span style="left:0">고점 0</span><span style="left:80%">−20%</span><span style="left:100%">−25%</span></div>
+    <div class="nb-gl"><span style="left:0">−25%</span><span style="left:20%">−20%</span><span style="left:100%">고점 0</span></div>
     <p class="nb-say">{{ nb.state | safe }}{% if nb.a_rec and nb.a_non %}<br>과거 하락장은 1년쯤 뒤 경기 침체 때 평균 <b>{{ nb.a_rec }}%</b>, 침체가 없던 때 평균 <b>{{ nb.a_non }}%</b>(고점 대비)로 갈렸어요.{% endif %}</p>
   </section>
 
