@@ -49,3 +49,12 @@ def test_no_page_without_entries_or_backtest(tmp_path, monkeypatch):
     import sections_shared as ss
     monkeypatch.setattr(ss, "MA5_BACKTEST_PATH", tmp_path / "없음.json")
     assert sp.ma5_page_context("2026-12-01", tmp_path) == {}
+
+
+def test_home_file(tmp_path):
+    _snap(tmp_path, "2026-10-26", [_item("C", "다")])
+    _snap(tmp_path, "2026-11-02", [_item("A", "가"), _item("B", "나")])
+    _snap(tmp_path, "2026-12-01", [_item("A", "가")])
+    h = sp.ma5_home(sp.ma5_page_context("2026-12-02", tmp_path), "2026-12-02")
+    assert h["label"] == "12월" and h["names"] == ["가"] and h["streak"] == 4 and h["asof"] == "2026-12-02"
+    assert [(m["label"], len(m["names"])) for m in h["months"]] == [("12월", 1), ("11월", 2), ("10월", 1)]

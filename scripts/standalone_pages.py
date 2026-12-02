@@ -247,12 +247,23 @@ def ma5_page_context(target_date: str, briefings_dir=None) -> dict:
     return {"m5": {"title": MA5_PAGE_TITLE, "tabs": tabs, "cur": cur, "stats": tabs[0]["stats"]}}
 
 
+def ma5_home(ctx: dict, target_date: str) -> dict:
+    """종목 홈 장기 신호 다섯째 줄(2026-12-02 A안) — 가장 최근 달 명단과 최근 석 달 종목 수. /data/ma5-home.json."""
+    tabs = ctx["m5"]["tabs"]
+    first = tabs[0]["stocks"][0]
+    return {"asof": target_date, "label": tabs[0]["label"], "names": [v["name"] for v in tabs[0]["stocks"]],
+            "streak": first.get("streak"),
+            "months": [{"label": t["label"], "names": [v["name"] for v in t["stocks"]]} for t in tabs[:3]]}
+
+
 def write_ma5_page(target_date: str) -> bool:
     """월봉 5개월선 안착 종목 상세 페이지(/stocks/monthly-ma5/, 2026-12-01) — 코스피 아침 브리핑 렌더 때 함께 쓴다."""
     ctx = ma5_page_context(target_date)
     if not ctx:
         print("[generate_html] 월봉 5개월선 페이지 생략 — 실린 종목이 없거나 백테스트 파일 없음")
         return False
+    (WEB_DIR / "data").mkdir(parents=True, exist_ok=True)
+    (WEB_DIR / "data" / "ma5-home.json").write_text(json.dumps(ma5_home(ctx, target_date), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return _write_lt_page("pages/monthly_ma5.html", ctx, "/stocks/monthly-ma5/", MA5_PAGE_URL, "월봉 5개월선 안착")
 
 

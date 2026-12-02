@@ -151,23 +151,22 @@ test('장기 신호 · 나스닥 100 베어 마켓 — 지금 고점 대비·고
   assert.equal(api.ndxRow(null, '2026-12-01'), '');
 });
 
-test('월봉 5개월선 — 최근 6개월 막대(안착 구간·이번 달 표시), 종목이 없으면 줄째 뺀다', () => {
-  const strip = ['5월', '6월', '7월', '8월', '9월', '10월', '이번 달'].map((label, i) =>
-    ({ label, gap_pct: [-9.69, -5.49, 11.59, 7.87, 8.69, 3.1, 5.46][i], run: i >= 2 && i <= 4, cur: i === 6 }));
-  const m5 = { items: [{ name: '메리츠금융지주', streak: 3, now_gap_pct: 5.46, strip }, { name: 'B', streak: 3, strip: [] }] };
-  const h = api.ma5Row(m5, '2026-10-26', '2026-10-26');
-  assert.equal((h.match(/class="m5b[ "]/g) || []).length, 6);                  // 7개 중 최근 6개월
-  assert.equal((h.match(/class="m5b run/g) || []).length, 3);              // 7·8·9월(5월이 잘린다)
-  assert.match(h, /class="m5b cur"/);
-  assert.match(h, /메리츠금융지주 외 1종목/);
-  assert.match(h, /3개월째/);
-  assert.match(h, /지금 이격 \+5\.5%/);
-  assert.ok(!/매매 신호/.test(h));
-  assert.match(h, /href="\/stocks\/monthly-ma5\/"/);                        // 상세 페이지로(2026-12-01)
-  assert.match(h, /석 달 넘게 5개월 평균 위에서 마감한 종목/);
-  assert.match(h, /10월 명단/);
-  assert.equal(api.ma5Row({ items: [] }, '2026-10-26', '2026-10-26'), '');                       // 빈 문구 없이 줄째 뺀다
-  assert.equal(api.ma5Row(null, '2026-10-26', '2026-10-26'), '');
+test('월봉 5개월선(A안) — 최근 달 명단·석 달 칸(칸 하나가 종목 하나), 휴대폰용 짧은 이름, 오래되면 뺀다', () => {
+  const m5 = { asof: '2026-12-02', label: '12월', names: ['메리츠금융지주'], streak: 5,
+    months: [{ label: '12월', names: ['메리츠금융지주'] }, { label: '11월', names: ['삼성화재', '메리츠금융지주', 'SK이노베이션'] }, { label: '10월', names: ['메리츠금융지주', '삼성화재'] }] };
+  const h = api.ma5Row(m5, '2026-12-02');
+  assert.match(h, /href="\/stocks\/monthly-ma5\/"/);
+  assert.match(h, /<span class="k-l">석 달 넘게 5개월 평균 위에서 마감한 종목<\/span><span class="k-s">석 달 넘게 5개월 평균 위<\/span>/);
+  assert.match(h, /<em>12월 명단<\/em>/);
+  assert.match(h, /메리츠금융지주<span class="pill nb">5개월째/);
+  assert.match(h, /12월 1종목 · 11월 3종목 · 10월 2종목/);
+  assert.equal((h.match(/<i><\/i>/g) || []).length, 6);                   // 칸 하나가 종목 하나
+  assert.ok(h.indexOf('10월 2</small>') < h.indexOf('12월 1</small>'));    // 그래프는 오래된 달부터
+  assert.match(h, /class="c now"[^>]*title="12월/);
+  assert.match(api.ma5Row({ ...m5, names: ['가', '나'] }, '2026-12-02'), /가 외 1종목/);
+  assert.equal(api.ma5Row(m5, '2026-12-14'), '');                         // 10일 넘게 멈춘 값
+  assert.equal(api.ma5Row({ ...m5, names: [] }, '2026-12-02'), '');
+  assert.equal(api.ma5Row(null, '2026-12-02'), '');
 });
 
 // ── 중간선거 해 비교(2026-11-15) ──────────────────────────────────────
@@ -205,16 +204,16 @@ test('장기 신호 · 트럼프 1기 vs 2기 — 이름·값, 해마다 막대(
 });
 
 test('장기 신호 블록 — 나스닥 100 베어 마켓 → 나스닥 체크 → 중간선거 → 월봉 순, S&P 500 200일선 없음, 코스피 체크 없음, 주간 리포트 링크, 줄이 없으면 블록째 뺀다', () => {
-  const m5 = { items: [{ name: '삼성화재', streak: 6, strip: [] }] };
-  const h = api.structHtml({ gap_pct: 48.9 }, { ...NBH, asof: '2026-11-06' }, m5, '2026-11-06', '2026-11-08', { ...MT, asof: '2026-11-06' }, { ...TR, asof: '2026-11-06' });
+  const m5 = { asof: '2026-11-06', label: '11월', names: ['삼성화재'], streak: 6, months: [{ label: '11월', names: ['삼성화재'] }] };
+  const h = api.structHtml({ gap_pct: 48.9 }, { ...NBH, asof: '2026-11-06' }, m5, '2026-11-08', { ...MT, asof: '2026-11-06' }, { ...TR, asof: '2026-11-06' });
   const at = (s) => h.indexOf(s);
   assert.ok(at('나스닥 100 ·') < at('나스닥 체크') && at('나스닥 체크') < at('트럼프 1기 중간선거') && at('트럼프 1기 중간선거') < at('트럼프 1기 vs 2기') && at('트럼프 1기 vs 2기') < at('석 달 넘게 5개월 평균'));
   assert.match(h, /장기 신호/);
   assert.match(h, /07:30 갱신/);
   assert.match(h, /href="\/weekly\/">주간 장기 리포트 ›/);
   assert.doesNotMatch(h, /구조 신호|200일선|sp500-200|코스피 체크|kospi-check/);
-  assert.equal(api.structHtml(null, null, { items: [] }, '2026-11-06', '2026-11-08'), '');
-  assert.doesNotMatch(api.structHtml({ gap_pct: 48.9 }, null, null, null, '2026-11-08'), /ndx-bear/);
+  assert.equal(api.structHtml(null, null, null, '2026-11-08'), '');
+  assert.doesNotMatch(api.structHtml({ gap_pct: 48.9 }, null, null, '2026-11-08'), /ndx-bear/);
 });
 
 // ── 주말 카드(§68 ⑥) ───────────────────────────────────────────────────

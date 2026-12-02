@@ -371,32 +371,26 @@
       sg1(tr.now) + '%' + (same == null ? '' : '<small>1기 같은 날 ' + sg1(same) + '%</small>'), desc, trumpBars(tr.y1, tr.y2, tr.now));
   }
 
-  // 월봉 5개월선 안착 — 첫 종목의 최근 6개월 이격 막대(안착 구간은 파랑, 이번 달은 옅게). 종목이 없으면 줄을 뺀다.
-  function ma5Row(m5, ymd, today) {
-    if (!m5 || !Array.isArray(m5.items)) return '';
-    // 줄 이름은 상세 페이지 제목과 같다(2026-12-01 사용자 결정). 누르면 달마다 명단을 모은 /stocks/monthly-ma5/로 간다.
-    var head = '<div class="ss-h"><span class="ss-k">석 달 넘게 5개월 평균 위에서 마감한 종목</span><span class="ss-d">' + (+ymd.slice(5, 7)) + '월 명단</span></div>';
-    var it = m5.items[0];
-    if (!it) return '';   // 실을 종목이 없으면 줄째 뺀다 — '없어요' 같은 빈 문구를 쓰지 않는다(사용자 결정 2026-10-27)
-    var strip = (it.strip || []).filter(function (s) { return typeof s.gap_pct === 'number'; }).slice(-6);
-    var mx = Math.max.apply(null, strip.map(function (s) { return Math.abs(s.gap_pct); }).concat([1]));
-    var bars = strip.map(function (s) {
-      var h = (Math.abs(s.gap_pct) / mx * 100).toFixed(0);
-      return '<span class="m5b' + (s.run ? ' run' : '') + (s.cur ? ' cur' : '') + '" title="' + esc(s.label) + ' ' + pct(s.gap_pct) + '">' +
-        '<span class="m5b-u">' + (s.gap_pct > 0 ? '<i style="height:' + h + '%"></i>' : '') + '</span>' +
-        '<span class="m5b-d">' + (s.gap_pct < 0 ? '<i style="height:' + h + '%"></i>' : '') + '</span>' +
-        '<small>' + esc(s.label) + '</small></span>';
+  // 월봉 5개월선 안착(2026-12-02 A안, /stocks/monthly-ma5/) — 가장 최근 달 명단 + 최근 석 달 칸(칸 하나가 종목 하나).
+  //   하루 종일 보인다. 원천은 코스피 아침 브리핑 렌더 때 상세 페이지와 함께 쓰는 /data/ma5-home.json. 10일 넘게 멈췄으면 뺀다(§20).
+  //   이름은 상세 페이지 제목과 같고, 휴대폰에선 '석 달 넘게 5개월 평균 위'로 줄인다(사용자 결정).
+  function ma5Row(m5, today) {
+    if (!m5 || !/^\d{4}-\d{2}-\d{2}$/.test(m5.asof || '') || !Array.isArray(m5.names) || !m5.names.length || !Array.isArray(m5.months)) return '';
+    if (daysBetween(m5.asof, today) > STRUCT_MAX_AGE) return '';
+    var months = m5.months.filter(function (m) { return m && Array.isArray(m.names) && m.names.length; }).slice(0, 3);
+    var cols = months.slice().reverse().map(function (m, i, a) {
+      return '<span class="c' + (i === a.length - 1 ? ' now' : '') + '" title="' + esc(m.label) + ' ' + m.names.length + '종목: ' + esc(m.names.join('·')) + '">' +
+        new Array(m.names.length + 1).join('<i></i>') + '<small>' + esc(m.label) + ' ' + m.names.length + '</small></span>';
     }).join('');
-    var more = m5.items.length > 1 ? ' 외 ' + (m5.items.length - 1) + '종목' : '';
-    var now = typeof it.now_gap_pct === 'number' ? '지금 이격 ' + (it.now_gap_pct >= 0 ? '+' : '') + it.now_gap_pct.toFixed(1) + '%' : '';
-    return '<a class="ss" href="/stocks/monthly-ma5/">' + head +
-      '<div class="ss-m"><b>' + esc(it.name) + more + '</b>' + (it.streak ? '<span class="pill nb">' + it.streak + '개월째</span>' : '') + '</div>' +
-      (strip.length ? '<div class="m5bars">' + bars + '</div>' : '') +
-      '<em>월말 종가 ÷ 5개월 평균' + (now ? ' · ' + now : '') + '</em></a>';
+    var v = esc(m5.names[0]) + (m5.names.length > 1 ? ' 외 ' + (m5.names.length - 1) + '종목' : '') +
+      (m5.streak ? '<span class="pill nb">' + m5.streak + '개월째</span>' : '');
+    var desc = months.map(function (m) { return esc(m.label) + ' ' + m.names.length + '종목'; }).join(' · ');
+    return ltRow('/stocks/monthly-ma5/', '<span class="k-l">석 달 넘게 5개월 평균 위에서 마감한 종목</span><span class="k-s">석 달 넘게 5개월 평균 위</span>',
+      esc(m5.label) + ' 명단', v, desc, '<span class="lt-g mc">' + cols + '</span>');
   }
 
-  function structHtml(nq, nb, m5, m5Date, today, mt, tr) {
-    var rows = ndxRow(nb, today) + nasdaqRow(nq, today) + midtermRow(mt, today) + trumpRow(tr, today) + (m5Date ? ma5Row(m5, m5Date, today) : '');
+  function structHtml(nq, nb, m5, today, mt, tr) {
+    var rows = ndxRow(nb, today) + nasdaqRow(nq, today) + midtermRow(mt, today) + trumpRow(tr, today) + ma5Row(m5, today);
     return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📐</span>장기 신호</span><span class="block__s">07:30 갱신</span></div>' +
       rows + '<div class="lt-f"><span>매주 토요일 한 주 정리</span><a href="/weekly/">주간 장기 리포트 ›</a></div>' : '';
   }
@@ -405,11 +399,11 @@
   // 시간대와 상관없이 같은 줄을 그린다 — 위치만 시간대별로 다르다(stocks-home.css #home.slot-*).
   function loadStruct(slots, today) {
     if (!structEl) return;
-    var usD = latestReady(slots, 'us', today), krD = latestReady(slots, 'kospi', today);
+    var usD = latestReady(slots, 'us', today);
     var snap = function (d, t) { return d ? json('/briefings/' + d + '/' + t + '/analysis_snapshot.json') : Promise.resolve(null); };
-    return Promise.all([snap(usD, 'us'), snap(krD, 'kospi'), json('/data/ndx-bear-home.json'),
+    return Promise.all([snap(usD, 'us'), json('/data/ma5-home.json'), json('/data/ndx-bear-home.json'),
                         json('/data/nasdaq-home.json'), json('/data/midterm-home.json'), json('/data/trump-home.json')]).then(function (r) {
-      var html = structHtml(pickNasdaq(r[3], r[0] && r[0].nasdaq_overheat), r[2], r[1] && r[1].monthly_ma5, krD, today, r[4], r[5]);
+      var html = structHtml(pickNasdaq(r[3], r[0] && r[0].nasdaq_overheat), r[2], r[1], today, r[4], r[5]);
       structEl.innerHTML = html;
       structEl.hidden = !html;
     });

@@ -810,35 +810,20 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #struct-sig .lt-f{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--hair);background:#F8FAFC;font-size:12.5px;color:var(--muted)}
 #struct-sig .lt-f a{color:#2563EB;font-weight:800;text-decoration:none}
 @media(min-width:720px){#struct-sig .lt-r{grid-template-columns:1fr 220px 14px;column-gap:28px}#struct-sig .lt-g{height:40px}}
-/* 월봉 5개월선 줄(종목이 있는 날만) */
-#struct-sig .ss{display:block;padding:12px 16px;border-top:1px solid var(--hair);text-decoration:none;color:inherit;background:#fff}
-#struct-sig .ss:hover{background:#F8FAFF}
-#struct-sig .ss-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-#struct-sig .ss-k{font-size:12px;font-weight:700;color:var(--muted)}
-#struct-sig .ss-d{font-size:11px;color:var(--muted)}
-#struct-sig .ss-m{display:flex;align-items:center;gap:8px;margin-top:2px}
-#struct-sig .ss-m b{font-size:17px;font-weight:800;color:#0F172A;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+/* 월봉 5개월선 줄(2026-12-02 A안) — 최근 석 달 칸, 칸 하나가 종목 하나(이번 달 파랑). 이름은 휴대폰에서 짧게 */
+#struct-sig .lt-k .k-s{display:none}
+@media(max-width:719px){#struct-sig .lt-k .k-l{display:none}#struct-sig .lt-k .k-s{display:inline}}
+#struct-sig .lt-g.mc{display:flex;gap:6px}
+#struct-sig .mc .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
+#struct-sig .mc .c i{display:block;width:70%;max-width:26px;height:7px;border-radius:2px;background:#CBD5E1}
+#struct-sig .mc .c.now i{background:#2775ED}
+#struct-sig .mc .c small{font-size:9.5px;color:var(--muted);line-height:1;white-space:nowrap}
+#struct-sig .mc .c.now small{color:#2775ED;font-weight:700}
 #struct-sig .pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 #struct-sig .pill.ok{background:#ECFDF3;color:#15803D}
 #struct-sig .pill.caution{background:#FFF7E6;color:#B45309}
 #struct-sig .pill.warn{background:#FEF2F2;color:#E03131}
 #struct-sig .pill.nb{background:#EFF4FE;color:#2775ED}
-#struct-sig .ss em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:6px}
-#struct-sig .m5bars{display:flex;gap:6px;margin-top:9px;height:58px}
-#struct-sig .m5b{flex:1;display:flex;flex-direction:column;align-items:stretch;min-width:0}
-#struct-sig .m5b-u,#struct-sig .m5b-d{flex:1;display:flex;justify-content:center}
-#struct-sig .m5b-u{align-items:flex-end;border-bottom:1px solid #CBD5E1}
-#struct-sig .m5b-d{align-items:flex-start}
-#struct-sig .m5b i{display:block;width:60%;max-width:22px;background:#CBD5E1;border-radius:2px}
-#struct-sig .m5b.run i{background:#2775ED}
-#struct-sig .m5b.cur i{background:#93B8F5}
-#struct-sig .m5b small{font-size:10px;color:var(--muted);text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#struct-sig .m5b.cur small{color:#2775ED;font-weight:700}
-@media(min-width:720px){
-  #struct-sig .ss{display:grid;grid-template-columns:minmax(300px,1fr) 1.4fr;column-gap:32px;align-items:center}
-  #struct-sig .ss>.ss-h,#struct-sig .ss>.ss-m,#struct-sig .ss>em{grid-column:1}
-  #struct-sig .ss>.m5bars{grid-column:2;grid-row:1/4;margin-top:0}
-}
 /* §68 ⑥ 주말 카드 — 이번 주 정리 세 칸 */
 .hh-new.wk{color:var(--muted)}
 .hh-wk3{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--muted)}
