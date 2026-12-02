@@ -1783,19 +1783,8 @@ a.ssig-r:hover .ssig-go{text-decoration:underline;}
 .bw2-m i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#F5A524}
 .bw2-m i.over{background:var(--ok);opacity:1}
 .bw2-m s{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
-/* 돌파 관찰 목록 탭 — 쿨라매기 / VCP(2026-11-29 사용자 결정 A안) */
-.bw-seg{display:flex;gap:4px;background:var(--surface-inset);border-radius:12px;padding:4px;margin:0 0 12px}
-.bw-seg button{flex:1;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.3}
-.bw-seg button small{display:block;font-size:11px;font-weight:500}
-.bw-seg button.on{background:var(--canvas);color:var(--ink);box-shadow:var(--s1)}
-/* VCP 흔들림 작은 막대 — 종목 줄 아래 전체 폭 한 줄 */
-.bw2-tbl tr.hasx td{padding-bottom:4px}
-.bw2-tbl tr.cx td{border-top:0;padding:0 0 12px}
-.bw2-tbl tr.cx.weak .bw-ctr{opacity:.6}
-.bw-ctr{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--ink)}
-.bw-ctr .bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
-.bw-ctr .bars i{display:block;width:5px;border-radius:1px;background:var(--muted);opacity:.45}
-.bw-ctr .bars i.last{background:var(--ink);opacity:1}
+/* VCP 탭은 2026-12-02 뺐다 — 이미 발행된 11/30·12/1 미국 브리핑에 남은 탭 줄만 숨긴다(흔들림 칸은 원래 hidden) */
+.bw-seg{display:none}
 /* 읽는 법 설명 창(bw-guide) */
 .bw-guide b{color:var(--ink)}.bw-guide p{margin:0 0 8px}
 .bw-guide .gd-bars{background:var(--surface-soft);border-radius:10px;padding:12px;margin:4px 0 8px;display:grid;gap:10px}

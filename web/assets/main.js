@@ -113,19 +113,6 @@
           .forEach(bd => bd.classList.remove('is-open'));
       }
     });
-    // 돌파 관찰 목록 탭(쿨라매기 / VCP) — 같은 섹션 안의 [data-bw-pane]만 바꾼다(SERVICE_RULES §88)
-    document.querySelectorAll('[data-bw-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sec = btn.closest('.bw-section');
-        if (!sec) return;
-        sec.querySelectorAll('[data-bw-tab]').forEach(b => {
-          const on = b === btn;
-          b.classList.toggle('on', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        sec.querySelectorAll('[data-bw-pane]').forEach(p => { p.hidden = p.dataset.bwPane !== btn.dataset.bwTab; });
-      });
-    });
   }
 
   /* ── 차트 프리미티브 ──
