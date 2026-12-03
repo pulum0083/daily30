@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T12:31:25.691465+09:00",
+  "generated_at": "2026-12-03T13:01:34.201610+09:00",
   "date": "2026-12-03",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 2.69,
-      "surge": 0.42,
+      "changePct": 2.81,
+      "surge": 0.47,
       "events": [
         {
           "time": "09:36",
@@ -31,8 +31,8 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 2.94,
-      "surge": 0.39,
+      "changePct": 4.26,
+      "surge": 0.48,
       "events": [
         {
           "time": "03:00",
@@ -57,9 +57,28 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.74,
-      "surge": 0.5,
-      "events": []
+      "changePct": 2.56,
+      "surge": 0.53,
+      "events": [
+        {
+          "time": "09:52",
+          "headline": "벤츠 자율주행에 시선은 현대차로…\"주가 재평가될 여력 있다\" 이유는",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBlS3Atc0N5OUwyYWl4RGhvUmpNSmxZaWtHOGFSbktabEppTnFJUXVLUVpHRE90Mko1UDVvWTlqUlNQU00zTm1kYUZwLXcxSldmZ0xMeE9yS3A5Q3RL?oc=5",
+          "source": "부산파이낸셜뉴스",
+          "why": "벤츠의 자율주행 기술에 대한 관심이 현대차로 향하고 있으며, 이는 현대차의 주가 재평가 여력을 시사한다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "10:22",
+          "headline": "현대차, 외국인/기관 동시 순매수… 주가 +0.91%",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5pU3BMYmlqb3AwbVhQVUtjS21KTzNYVGl1U3RZRjg0TFFORjBxTUZtbWhLc25sX1BHMDVseldfYkVKSkRONDAwMlZtZFRfUThYc2cwZE02VU9Nd1Jm?oc=5",
+          "source": "뉴스핌",
+          "why": "현대차, 외국인/기관 동시 순매수… 주가 +0.91% (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
