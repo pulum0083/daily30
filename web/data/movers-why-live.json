@@ -1,13 +1,22 @@
 {
-  "generated_at": "2026-12-03T15:01:25.024340+09:00",
+  "generated_at": "2026-12-03T15:31:27.839055+09:00",
   "date": "2026-12-03",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.84,
-      "surge": 0.64,
+      "changePct": 2.81,
+      "surge": 0.76,
       "events": [
+        {
+          "time": "09:36",
+          "headline": "삼성전자 주가 상승 중",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMZkxhZ01IdGFZemZRMWFOUkdKRGQ0SHJMeFpQelE1WHkxLVFFcTFjLV83Vm5sOC14R1RlVHdtU3FNNXBiRjI1TDlXeGhiS0IxcU1pQU15NWNsbXJS?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "삼성전자 주가 상승 중",
+          "tier": "why",
+          "sentiment": "pos"
+        },
         {
           "time": "10:25",
           "headline": "삼성전자·SK하이닉스 '상승'…美 반도체주 약세 속 선방",
@@ -16,23 +25,14 @@
           "why": "미국 반도체주가 약세를 보이는 가운데 삼성전자와 SK하이닉스가 상승세를 보이며 선방했다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "pos"
-        },
-        {
-          "time": "09:36",
-          "headline": "삼성전자 주가 상승 중",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMZkxhZ01IdGFZemZRMWFOUkdKRGQ0SHJMeFpQelE1WHkxLVFFcTFjLV83Vm5sOC14R1RlVHdtU3FNNXBiRjI1TDlXeGhiS0IxcU1pQU15NWNsbXJS?oc=5",
-          "source": "아시아뉴스통신",
-          "why": "삼성전자 주가 상승 중 (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "pos"
         }
       ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 2.79,
-      "surge": 0.75,
+      "changePct": 3.56,
+      "surge": 0.84,
       "events": [
         {
           "time": "03:00",
@@ -58,7 +58,7 @@
       "code": "005380",
       "name": "현대차",
       "changePct": 2.38,
-      "surge": 0.79,
+      "surge": 0.94,
       "events": [
         {
           "time": "09:52",
