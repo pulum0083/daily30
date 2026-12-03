@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-04": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-04/kospi/",
+        "headline": "수출 1,216억 달러 찍은 날, 환율도 26개월 최고를 찍었다",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-03": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "7개월 최저치인데 기관은 6,047억 사들였다",
         "title": "5,469.47",
         "price": "5,469.47",
-        "time": "",
-        "chg": -1.46
+        "time": ""
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
-        "time": "21:16"
-      }
-    },
-    "2026-10-23": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-23/kospi/",
-        "headline": "메타發 AI 투자 공포, 간밤 미국 반도체를 또 한번 덮쳤어요",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-23/close/",
-        "headline": "장 초반 4% 급락한 코스피, 어떻게 버텼나",
-        "title": "5,550.30",
-        "price": "5,550.30",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-23/us/",
-        "headline": "AI 랠리가 실적과 연준이라는 이중 시험대 앞에 섰어요",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
         "time": "21:16"
       }
     }
