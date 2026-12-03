@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:31:07.983363+09:00",
+  "generated_at": "2026-12-03T23:31:03.199840+09:00",
   "date": "2026-12-03",
   "stocks": [
     {
@@ -9,21 +9,21 @@
       "surge": 0.78,
       "events": [
         {
+          "time": "20:57",
+          "headline": "삼성전자, 20만 1000원에 마감… 전일 대비 2.81% 상승",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9aam9xeTE1LUJpWWVmRUdOTFlBaGp0aUotQUlNLXhZamprYmI4OTVkUHpRWjBfQ1YzMThmbXFucVZZX2ZiY0xlSnZvdlNHWkRIdnFR?oc=5",
+          "source": "شبكة تواصل الإخبارية",
+          "why": "삼성전자가 전일 대비 2.81% 상승한 20만 1000원에 마감했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
           "time": "15:57",
           "headline": "삼전닉스, 2~3%대 상승…'20만전자·130만닉스' 회복",
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBZS3BvdzloRVhQZ0Y5ZW1yUi11X2V0QXhPaGZ0cktBczBOZ2JqOThCdVpSNUI4RFh0NFVva01vOEYtb1pzM2FsZTA5VlhpSjFpWnc?oc=5",
           "source": "매일경제 마켓",
           "why": "삼전닉스, 2~3%대 상승…'20만전자·130만닉스' 회복",
           "tier": "why",
-          "sentiment": "pos"
-        },
-        {
-          "time": "10:25",
-          "headline": "삼성전자·SK하이닉스 '상승'…美 반도체주 약세 속 선방",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZTZ0eVl4R2llX19HV256TUtzRTBOTnZXRkxBbjdfdTNGZUQ4MUpFZ3MycTQteGI5U2djbFhaQzFEbUVnRDZSdTMtN3Y0ejluc3RSSDBVeFRESzRQaXVRZ2ZiRWQyNEtpSWZySnBnSjdTNGxuODM4c1d5Nk1kWWthN1ZqQzJtWmJt?oc=5",
-          "source": "글로벌이코노믹",
-          "why": "미국 반도체주의 약세 속에서도 삼성전자와 SK하이닉스가 상승세를 보이며 선방했다. (개별 인과 단정 안 함)",
-          "tier": "related",
           "sentiment": "pos"
         }
       ]
@@ -33,7 +33,26 @@
       "name": "SK하이닉스",
       "changePct": 3.56,
       "surge": 0.85,
-      "events": []
+      "events": [
+        {
+          "time": "09:50",
+          "headline": "저번 주가 폭등 전에도 이랬다…삼성전자·SK하이닉스에 다시 찾아온 기회?",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1sS1I2OUZRQlpmTy1RRUVYa096NTVpQ3NlbGxnOFl1dk5KRkowNjRaRVU4Z0FZU25BdkJPRnplaE5wVlVON196NFdSRmsxNTNtXy1pTFBn?oc=5",
+          "source": "위키트리",
+          "why": "삼성전자와 SK하이닉스가 과거 주가 폭등 전과 유사한 흐름을 보이며 투자자들에게 다시 기회가 올 수 있다는 전망이 나왔다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "15:37",
+          "headline": "SK하이닉스 주가 46,000원 상승 후 장마감",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5xdkY5YVE5TkUxNTcwSlY2dlgyZXgwQ0hnVmpvdENudkdMcXVPTk9zMXNLaFNEUmtqcDgtemtWNmJpajViMkp3NUlMRFRaRVdzbmd1d25vNGhXZldlb1VMSGJmaWdLbE1tdXM0YVRndks4cUF1?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "SK하이닉스 주가 46,000원 상승 후 장마감",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "005380",
