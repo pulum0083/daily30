@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-03T14:31:16.040652+09:00",
+  "generated_at": "2026-12-03T15:01:25.024340+09:00",
   "date": "2026-12-03",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 2.43,
-      "surge": 0.58,
+      "changePct": 1.84,
+      "surge": 0.64,
       "events": [
-        {
-          "time": "09:36",
-          "headline": "삼성전자 주가 상승 중",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMZkxhZ01IdGFZemZRMWFOUkdKRGQ0SHJMeFpQelE1WHkxLVFFcTFjLV83Vm5sOC14R1RlVHdtU3FNNXBiRjI1TDlXeGhiS0IxcU1pQU15NWNsbXJS?oc=5",
-          "source": "아시아뉴스통신",
-          "why": "삼성전자 주가 상승 중",
-          "tier": "why",
-          "sentiment": "pos"
-        },
         {
           "time": "10:25",
           "headline": "삼성전자·SK하이닉스 '상승'…美 반도체주 약세 속 선방",
           "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZTZ0eVl4R2llX19HV256TUtzRTBOTnZXRkxBbjdfdTNGZUQ4MUpFZ3MycTQteGI5U2djbFhaQzFEbUVnRDZSdTMtN3Y0ejluc3RSSDBVeFRESzRQaXVRZ2ZiRWQyNEtpSWZySnBnSjdTNGxuODM4c1d5Nk1kWWthN1ZqQzJtWmJt?oc=5",
           "source": "글로벌이코노믹",
-          "why": "미국 반도체주의 약세 속에서도 삼성전자와 SK하이닉스가 상승세를 보이며 선방했다. (개별 인과 단정 안 함)",
+          "why": "미국 반도체주가 약세를 보이는 가운데 삼성전자와 SK하이닉스가 상승세를 보이며 선방했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:36",
+          "headline": "삼성전자 주가 상승 중",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMZkxhZ01IdGFZemZRMWFOUkdKRGQ0SHJMeFpQelE1WHkxLVFFcTFjLV83Vm5sOC14R1RlVHdtU3FNNXBiRjI1TDlXeGhiS0IxcU1pQU15NWNsbXJS?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "삼성전자 주가 상승 중 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "pos"
         }
@@ -31,16 +31,54 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 3.8,
-      "surge": 0.7,
-      "events": []
+      "changePct": 2.79,
+      "surge": 0.75,
+      "events": [
+        {
+          "time": "03:00",
+          "headline": "美 나스닥 SK하이닉스 5% 상승…마이크론도 메모리 공급난 경고",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeS1TX1Jmanc5cGIxcmVkMnhab2QxUmJLQ2lockZIUW5Ob1Z6RDJCbUZYb1o5Z1lRc21IU2haTUM3LUhlSG5ob3dUYlFqc3lyWHk2RWI5TUxMQTc2WVV4NFhuaC1LUThKMENBWGtCQkpMOS1zaXpUUHVLZG14Y01PaWl4T2NWbnN2?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "미국 나스닥에서 SK하이닉스 주가가 5% 상승했으며, 마이크론 역시 메모리 공급난을 경고했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "14:07",
+          "headline": "SK스퀘어, 하이닉스와 투자 인력 교류…AI 투자 역량 결집",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9fNktPeXZZQTJhaVlCQ1A5bE1LVHVhOFMtcUF6QXk2ZnVCSmpldFJUOThyUTBVcGpjSHQyR3NfX0ZWWTJfRFF4OWQ0S1AtRG5jcmV4NEVFNEZsQWh3?oc=5",
+          "source": "뉴스핌",
+          "why": "SK스퀘어, 하이닉스와 투자 인력 교류…AI 투자 역량 결집 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.56,
-      "surge": 0.74,
-      "events": []
+      "changePct": 2.38,
+      "surge": 0.79,
+      "events": [
+        {
+          "time": "09:52",
+          "headline": "벤츠 자율주행에 시선은 현대차로…\"주가 재평가될 여력 있다\" 이유는",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBlS3Atc0N5OUwyYWl4RGhvUmpNSmxZaWtHOGFSbktabEppTnFJUXVLUVpHRE90Mko1UDVvWTlqUlNQU00zTm1kYUZwLXcxSldmZ0xMeE9yS3A5Q3RL?oc=5",
+          "source": "부산파이낸셜뉴스",
+          "why": "벤츠의 자율주행 기술 상용화 소식에 현대차의 주가 재평가 여력이 있다는 분석이 나왔다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "13:06",
+          "headline": "현대차, 울산 전기차 신공장 가동에 주가 상승",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAyZ2NjWGFRdXJpWU5vdkVmSEJCUkxWbHZncnVrQWZlbVVjejFndEpVc3ZNTEI5Wm9HUnh2Rkt3cFVKbXBBOEx5TTB1MzUyb3kzZno0LUlLS2FBY0ZTYWJwRmFQQ1lWdXpzZG5vUVdYR18?oc=5",
+          "source": "Investing.com 한국어",
+          "why": "현대차, 울산 전기차 신공장 가동에 주가 상승",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     }
   ]
 }
