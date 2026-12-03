@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-12-03T10:01:16.947836+09:00",
+  "generated_at": "2026-12-03T10:31:22.322258+09:00",
   "date": "2026-12-03",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 0.87,
-      "surge": 0.17,
-      "events": []
+      "changePct": 1.28,
+      "surge": 0.23,
+      "events": [
+        {
+          "time": "09:50",
+          "headline": "저번 주가 폭등 전에도 이랬다…삼성전자·SK하이닉스에 다시 찾아온 기회?",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1sS1I2OUZRQlpmTy1RRUVYa096NTVpQ3NlbGxnOFl1dk5KRkowNjRaRVU4Z0FZU25BdkJPRnplaE5wVlVON196NFdSRmsxNTNtXy1pTFBn?oc=5",
+          "source": "위키트리",
+          "why": "삼성전자와 SK하이닉스가 과거 주가 폭등 전과 유사한 흐름을 보이며 투자자들에게 다시 한번 기회가 올 수 있다는 전망이 나왔습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "09:36",
+          "headline": "삼성전자 주가 상승 중",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMZkxhZ01IdGFZemZRMWFOUkdKRGQ0SHJMeFpQelE1WHkxLVFFcTFjLV83Vm5sOC14R1RlVHdtU3FNNXBiRjI1TDlXeGhiS0IxcU1pQU15NWNsbXJS?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "삼성전자 주가 상승 중 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 1.01,
-      "surge": 0.15,
+      "changePct": 1.16,
+      "surge": 0.2,
       "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
       "changePct": 1.46,
-      "surge": 0.21,
+      "surge": 0.25,
       "events": [
         {
           "time": "09:52",
