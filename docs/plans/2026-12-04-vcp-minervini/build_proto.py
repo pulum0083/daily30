@@ -17,7 +17,7 @@ m=re.search(r'<div[^>]*id="bw-guide".*?</div>\s*</div>\s*</div>',modal,re.S)
 guide=m.group(0) if m else ''
 css=open('web/assets/style.css',encoding='utf-8').read()
 cards=[("① 오늘(12/3 종가) — 상승 국면","실제 수집 결과. 오늘 돌파한 종목은 없고 기다리는 중·결과만 있는 날.",h1),
-       ("② 같은 날, 상승 국면이 아니라면","S&P 500이 200일선 아래이고 50일선도 200일선 아래인 경우(가상). 주황 점과 그 국면의 과거 성적.",h2),
+       ("② 같은 날, 상승 국면이 아니라면","S&P 500이 200일선 아래이고 50일선도 200일선 아래인 경우(가상). 주황 점.",h2),
        ("③ 오늘 돌파가 있는 날 — 11/25 예시","돌파한 날 거래량이 흔들림 줄 끝에 붙어요.",h3)]
 body="".join(f'<section class="frame"><h2>{t}</h2><p class="cap">{c}</p><div class="phone">{h}</div></section>' for t,c,h in cards)
 html=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,7 +33,7 @@ body{{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px
 .guide .info-modal__box,.guide .modal-box{{position:static!important;transform:none!important;max-height:none!important;box-shadow:none!important}}
 </style></head><body>
 <div class="top"><h1>🔭 돌파 관찰 목록 — VCP 탭 '지금 시장' 한 줄</h1>
-<p>가안: 목록은 그대로 두고, 맨 위에 S&amp;P 500 국면과 그 국면에서의 과거 돌파 성적을 한 줄로 보여줘요.</p>
+<p>가안: 목록은 그대로 두고, 맨 위에 S&amp;P 500 국면을 굵은 제목 한 줄로만 보여줘요.</p>
 <p>바뀐 점: 손절 상한 10% → 8% · 돌파한 날 거래량 표시 · 과거 성적 비교값(아무 날 시드 30번 평균) · ? 설명 창 한 줄.</p></div>
 <div class="grid">{body}</div>
 <div class="guide"><h2 style="font-size:15px;margin:0 0 8px">? 설명 창</h2>{guide}</div>

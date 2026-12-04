@@ -276,25 +276,13 @@ def _bw_rule(d: dict) -> dict:
             "empty": not (today or wait or track), "summary": _bw_summary(today, track)}
 
 
-def _bw_market(mk, rg):
-    """VCP 탭 맨 위 '지금 시장' 한 줄(2026-12-04 사용자 결정 가안) — 직전 정규장 SPY 국면과 그 국면의 과거 돌파 성적.
-    거르지 않고 보여주기만 한다. 국면이나 성적 파일이 없으면 줄을 뺀다."""
-    if not isinstance(mk, dict) or not isinstance(rg, dict) or "up" not in mk:
+def _bw_market(mk):
+    """VCP 탭 맨 위 '지금 시장' 한 줄(2026-12-04 사용자 결정 가안, 같은 날 굵은 제목만 남김) — 직전 정규장 SPY가
+    상승 국면(종가 > 200일선 · 50일선 > 200일선)인지. 거르지 않고 보여주기만 한다. 국면이 없으면 줄을 뺀다.
+    국면별 과거 성적은 breakout_watch_backtest.json vcp.regime에 기록만 해 둔다."""
+    if not isinstance(mk, dict) or "up" not in mk:
         return None
-    r = lambda x: (f"+{x:.2f}" if x >= 0 else f"{x:.2f}".replace("-", "−")) + "R"
-    if mk["up"]:
-        text = (f"S&amp;P 500(SPY)이 200일선 위이고 50일선도 200일선 위예요. 이런 때 돌파는 지난 시험에서 "
-                f"{rg['up_trades']:,}번, 한 번 평균 {r(rg['up_avg_r'])}이었어요.")
-    else:
-        why = []
-        if not mk.get("above200", True):
-            why.append("S&amp;P 500(SPY)이 200일선 아래")
-        if not mk.get("cross", True):
-            why.append("50일선이 200일선 아래")
-        lead = ("이고 ".join(why) if why else "S&amp;P 500(SPY)이 상승 국면이 아니") + "예요."
-        text = (f"{lead} 이런 때 돌파 {rg['down_trades']:,}번은 한 번 평균 {r(rg['down_avg_r'])}, "
-                f"이긴 비율 {rg['down_win_pct']}%로 성적이 나빴어요.")
-    return {"up": bool(mk["up"]), "text": text}
+    return {"up": bool(mk["up"])}
 
 
 def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
@@ -316,7 +304,7 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
     vcp = _bw_rule(d["vcp"]) if isinstance(d.get("vcp"), dict) and bt.get("vcp") else None
     if vcp is not None:
         vcp["bt"] = bt["vcp"]
-        vcp["market"] = _bw_market(d["vcp"].get("market"), bt["vcp"].get("regime"))
+        vcp["market"] = _bw_market(d["vcp"].get("market"))
     if main["empty"] and (vcp is None or vcp["empty"]):
         return {}
     asof = d["asof"]

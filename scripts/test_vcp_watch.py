@@ -142,14 +142,13 @@ def test_market_state_up_down_and_missing():
 
 
 def test_market_line_render():
-    """VCP 탭 맨 위 '지금 시장' 한 줄 — 국면이 없으면 빠지고, 아닐 때는 이유와 그 국면의 과거 성적을 적는다(2026-12-04 가안)."""
+    """VCP 탭 맨 위 '지금 시장' 한 줄 — 굵은 제목만(2026-12-04). 국면이 없으면 빠진다."""
     p = _payload()
     html = lambda ctx: gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
     assert "bw-mkt" not in html(gh.build_breakout_watch({"breakout_watch": p}))
     p["vcp"]["market"] = {"up": True, "above200": True, "cross": True}
     h = html(gh.build_breakout_watch({"breakout_watch": p}))
-    assert 'class="bw-mkt up"' in h and "지금 시장 · 상승 국면</b>" in h and "1,103번, 한 번 평균 +0.20R이었어요" in h
+    assert 'class="bw-mkt up"' in h and "<b>지금 시장 · 상승 국면</b></p>" in h and "1,103번" not in h
     p["vcp"]["market"] = {"up": False, "above200": False, "cross": True}
     h = html(gh.build_breakout_watch({"breakout_watch": p}))
-    assert 'class="bw-mkt down"' in h and "상승 국면 아님" in h
-    assert "S&amp;P 500(SPY)이 200일선 아래예요. 이런 때 돌파 87번은 한 번 평균 −0.22R, 이긴 비율 30%로 성적이 나빴어요." in h
+    assert 'class="bw-mkt down"' in h and "<b>지금 시장 · 상승 국면 아님</b></p>" in h
