@@ -1,50 +1,50 @@
 {
   "key_indicators": [],
   "catalysts": [
-    "오픈AI와 협력해 '챗GPT포스'를 공개한 세일즈포스가 가이던스 쇼크로 10% 하락했다 → 세일즈포스 주가 급락",
-    "오픈AI, 구글 등 빅테크 8곳이 AI 위협에 암호체계를 전면 개편해야 한다고 발표했다 → AI 보안 및 암호체계 개편 논의 가속화",
-    "앤트로픽, 오픈AI 등 빅테크 8개사가 양자컴퓨터 보안 위협에 공동 대응하기로 했다 → AI 보안 및 암호체계 개편 논의 가속화",
-    "앤트로픽 CFO가 IPO 이후 7500만 달러 상당의 주식을 매각했다 → 앤트로픽 내부 주식 매각"
+    "OpenAI가 4분기 매출 목표를 달성하지 못했다는 보도가 나왔다 → 2027년 IPO 계획에 불확실성이 커졌다.",
+    "OpenAI의 매출 둔화 보도가 전 세계 AI 주식 매도세를 촉발했다 → AI 산업 전반에 대한 투자 심리가 위축되었다.",
+    "미국 NSA가 양자내성암호(PQC) 전환을 서두르라는 이례적인 경고를 발표했다 → OpenAI와 앤트로픽이 공유한 연구 결과가 배경으로 작용했다.",
+    "세일즈포스와 OpenAI가 '챗GPT포스'를 공개했다 → 챗GPT를 활용하여 영업 및 마케팅 업무를 처리할 수 있게 되었다."
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-03",
-      "text": "오픈AI와 협력해 '챗GPT포스'를 공개한 세일즈포스가 가이던스 쇼크로 10% 하락했다 → 세일즈포스 주가 급락",
+      "date": "2026-12-04",
+      "text": "OpenAI가 4분기 매출 목표를 달성하지 못했다는 보도가 나왔다 → 2027년 IPO 계획에 불확실성이 커졌다.",
+      "ticker": "OPENAI",
+      "url": "https://www.techbuzz.ai/articles/openai-misses-q4-revenue-target-clouding-2027-ipo-plans",
+      "source": "The Tech Buzz",
+      "published_at": "2026-12-04T10:29:07.672000+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "text": "OpenAI의 매출 둔화 보도가 전 세계 AI 주식 매도세를 촉발했다 → AI 산업 전반에 대한 투자 심리가 위축되었다.",
+      "ticker": "OPENAI",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says",
+      "source": "Bloomberg.com",
+      "published_at": "2026-12-04T12:00:00+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "text": "미국 NSA가 양자내성암호(PQC) 전환을 서두르라는 이례적인 경고를 발표했다 → OpenAI와 앤트로픽이 공유한 연구 결과가 배경으로 작용했다.",
+      "ticker": "",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147793",
+      "source": "보안뉴스",
+      "published_at": "2026-12-04T17:28:45+09:00"
+    },
+    {
+      "date": "2026-12-04",
+      "text": "세일즈포스와 OpenAI가 '챗GPT포스'를 공개했다 → 챗GPT를 활용하여 영업 및 마케팅 업무를 처리할 수 있게 되었다.",
       "ticker": "CRM",
-      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447760",
-      "source": "연합인포맥스",
-      "published_at": "2026-12-03T07:57:39+09:00"
-    },
-    {
-      "date": "2026-12-03",
-      "text": "오픈AI, 구글 등 빅테크 8곳이 AI 위협에 암호체계를 전면 개편해야 한다고 발표했다 → AI 보안 및 암호체계 개편 논의 가속화",
-      "ticker": "",
-      "url": "https://www.yna.co.kr/view/AKR20261203192900009",
-      "source": "연합뉴스",
-      "published_at": "2026-12-03T20:06:42+09:00"
-    },
-    {
-      "date": "2026-12-03",
-      "text": "앤트로픽, 오픈AI 등 빅테크 8개사가 양자컴퓨터 보안 위협에 공동 대응하기로 했다 → AI 보안 및 암호체계 개편 논의 가속화",
-      "ticker": "",
-      "url": "https://www.jemin.com/news/articleView.html?idxno=849664",
-      "source": "제민일보",
-      "published_at": "2026-12-03T19:58:25+09:00"
-    },
-    {
-      "date": "2026-12-03",
-      "text": "앤트로픽 CFO가 IPO 이후 7500만 달러 상당의 주식을 매각했다 → 앤트로픽 내부 주식 매각",
-      "ticker": "ANTH",
-      "url": "https://www.cfodive.com/news/anthropic-cfo-sells-75m-stock-ipo-compensation-ai-ipo/876201/",
-      "source": "CFO Dive",
-      "published_at": "2026-12-02T15:18:08"
+      "url": "https://biz.chosun.com/it-science/ict/2026/12/04/5LK7AY4UCBA2BLP4ZLALUKMRQM/",
+      "source": "Chosunbiz",
+      "published_at": "2026-12-04T01:07:07.891000+00:00"
     }
   ],
   "headlines": [],
   "market_sentiment": "neutral",
   "news_session": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "label": "직전 정규장"
   },
-  "generated_at": "2026-12-03T21:17:39.151869+09:00"
+  "generated_at": "2026-12-04T21:17:38.566176+09:00"
 }
