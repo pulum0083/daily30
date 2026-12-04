@@ -10,7 +10,11 @@
   지금 가격이 마지막 흔들림 안(바닥 < 종가 < 고점)에 있다.
 거래량: 최근 10일 평균 < 50일 평균(쉬는 동안 거래량이 마름).
 돌파: 조건을 채운 날로부터 5거래일 안에 마지막 흔들림의 고점(기준선)을 넘은 날. 산 가격 = max(기준선, 그날 시가).
-  넘기 전에 저가가 마지막 바닥 아래로 내려가면 무효. 손절선 = 마지막 바닥 × 0.995, 산 가격에서 10%보다 멀면 사지 않는다.
+  넘기 전에 저가가 마지막 바닥 아래로 내려가면 무효. 손절선 = 마지막 바닥 × 0.995, 산 가격에서 8%보다 멀면 사지 않는다
+  (미너비니의 손절 상한 7~8%, 2026-12-04 — 10%에서 줄임. 같은 시험에서 성적은 거의 같았다).
+돌파한 날 거래량(50일 평균 대비 배수)은 기록·표시만 하고 거르지 않는다 — 1.4배 이상만 남기면 2016~ 시험에서
+  235건으로 줄고 성적도 나빠졌다(+0.09R vs +0.16R). 150일선 정렬·상대강도 70 이상을 더한 시험도 나빠져 넣지 않았다
+  (docs/plans/2026-12-04-vcp-minervini/).
 결과: 손절선 이탈 또는 20일 최저가 이탈(산 다음 날부터)로 끝난다. 돌파한 날 저가가 손절선 아래면 그날 손절로 본다.
 """
 from __future__ import annotations
@@ -22,7 +26,7 @@ BASE_DAYS = 130
 MAX_FIRST = 0.40
 MAX_LAST = 0.10
 SHRINK = 0.85
-MAX_STOP = 0.10
+MAX_STOP = 0.08
 STOP_PAD = 0.995
 WINDOW = 5
 LOOKBACK = 60
@@ -65,7 +69,7 @@ def signal_at(piv: list, up: bool, ext: float, exi: int, i: int, c_i: float):
     return {"pivot": pivot, "floor": floor, "dep": [round(x * 100, 1) for x in dep]}
 
 
-def scan(o, h, l, c, v, trend, dry, lo20, v50, I: int):
+def scan(o, h, l, c, v, trend, dry, lo20, v50, I: int, min_volx=None):
     """한 종목 배열(0..I) — 돌파 기록과 아직 넘지 않은 마지막 조건(기다리는 중)."""
     sigs, piv, up, ext, exi = [], [], True, 0.0, 0
     for i in range(1, I + 1):
@@ -105,6 +109,9 @@ def scan(o, h, l, c, v, trend, dry, lo20, v50, I: int):
         ent, stop = max(s["pivot"], o[j]), s["floor"] * STOP_PAD
         if (ent - stop) / ent > MAX_STOP:
             continue
+        volx = (v[j] / v50[j - 1]) if v50[j - 1] else None
+        if min_volx is not None and not (volx is not None and volx >= min_volx):
+            continue
         state, ex_i, ex = "live", None, None
         if l[j] <= stop:
             state, ex_i, ex = "stop", j, stop
@@ -114,8 +121,7 @@ def scan(o, h, l, c, v, trend, dry, lo20, v50, I: int):
                     state, ex_i, ex = "stop", k, min(o[k], stop); break
                 if l[k] < lo20[k]:
                     state, ex_i, ex = "exit", k, min(o[k], lo20[k]); break
-        trades.append(dict(s, j=j, entry=ent, stop=stop, state=state, ex_i=ex_i, ex=ex,
-                           volx=(v[j] / v50[j - 1]) if v50[j - 1] else None))
+        trades.append(dict(s, j=j, entry=ent, stop=stop, state=state, ex_i=ex_i, ex=ex, volx=volx))
         busy = ex_i if ex_i is not None else I + 1
     if pending and any(t["state"] == "live" or t["j"] >= pending["i"] for t in trades):
         pending = None
@@ -151,6 +157,8 @@ def compute(O, H, L, C, V, session) -> dict | None:
                 track.append(dict(row, **{"from": days[r["j"]], "state": r["state"],
                                           "days": (r["ex_i"] if r["ex_i"] is not None else I) - r["j"],
                                           "pct": round((cur / r["entry"] - 1) * 100, 1)}))
+        if pending and (1 - pending["floor"] * STOP_PAD / pending["pivot"]) > MAX_STOP:
+            pending = None                            # 넘어도 손절선이 너무 멀어 사지 않을 종목은 기다림에 두지 않는다
         if pending:
             stop = pending["floor"] * STOP_PAD
             wait.append({"t": t, "close": round(c[I], 2), "pivot": round(pending["pivot"], 2), "stop": round(stop, 2),

@@ -11,17 +11,17 @@
  "recent_avg_r": 0.06,
  "recent_random_r": 0.09,
  "vcp": {
-  "_note": "VCP 탭 과거 성적. 같은 방식(산 날 구성 종목만). 아무 날 기준선 = 같은 추세 조건 종목을 아무 날에 사고 손절 4.6%(VCP 손절폭 중앙값)·20일 최저가 청산, 5번 평균.",
+  "_note": "VCP 탭 과거 성적. 같은 방식(산 날 구성 종목만). 아무 날 기준선 = 같은 추세 조건 종목을 아무 날에 사고 손절 4.6%(VCP 손절폭 중앙값)·20일 최저가 청산, 5번 평균. 2026-12-04 손절 상한 10%→8%로 다시 잼(docs/plans/2026-12-04-vcp-minervini/).",
   "start_year": 2016,
   "universe": "그날 S&P 500에 있던 종목",
-  "trades": 1209,
-  "avg_r": 0.16,
-  "avg_r_ex2025": 0.2,
+  "trades": 1190,
+  "avg_r": 0.17,
+  "avg_r_ex2025": 0.21,
   "random_r_ex2025": 0.09,
   "win_pct": 36,
   "random_win_pct": 29,
   "recent_from": 2021,
-  "recent_avg_r": 0.04,
+  "recent_avg_r": 0.05,
   "recent_random_r": 0.1,
   "stop_median_pct": 4.6
  }

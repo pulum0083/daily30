@@ -67,14 +67,15 @@ def _payload():
 def test_render_tabs_and_guide():
     ctx = gh.build_breakout_watch({"breakout_watch": _payload()})
     b = ctx["bw"]
-    assert b["vcp"] and b["vcp"]["bt"]["trades"] == 1209
+    assert b["vcp"] and b["vcp"]["bt"]["trades"] == 1190
     env = gh.make_env()
     html = env.get_template("sections/breakout_watch.html").render(**ctx)
     assert html.count("data-bw-tab=") == 2 and 'data-bw-pane="q" hidden' in html          # VCP가 앞 탭(2026-12-02)
     assert html.index('data-bw-tab="v"') < html.index('data-bw-tab="q"') and html.index('data-bw-pane="v"') < html.index('data-bw-pane="q"')
     assert 'data-modal-open="bw-guide"' in html and "bw2-how" not in html
     assert "흔들림 18 → 8 → 4%" in html and "(−6.4%)" in html                 # TRGP 흔들림·CVX 손절폭
-    assert "(+0.09R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.04R로 아무 날(+0.10R)보다 못했어요" in html
+    assert "거래량 평소의 1.0배" in html                                       # 돌파한 날 거래량은 보여주기만(2026-12-04)
+    assert "(+0.09R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.05R로 아무 날(+0.10R)보다 못했어요" in html
     modal = env.get_template("sections/_modals.html").render(**ctx)
     assert 'id="bw-guide"' in modal and "흔들림 줄어든 종목(VCP)" in modal
 
@@ -113,3 +114,13 @@ def test_comparison_words_follow_numbers():
         ctx["bw"]["bt"] = dict(ctx["bw"]["bt"], avg_r_ex2025=a, random_r_ex2025=b)
         html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
         assert word in html.split("근거와 면책 고지")[2].split("</div>")[0]              # 쿨라매기 고지는 둘째(VCP가 앞 탭)
+
+
+def test_wait_drops_stop_beyond_cap(monkeypatch):
+    """넘어도 손절선이 상한보다 멀어 사지 않을 종목은 '기다리는 중'에 두지 않는다(2026-12-04, 상한 8%)."""
+    assert vw.MAX_STOP == 0.08
+    v = vw.compute(*_frames(), date(2026, 11, 25))
+    assert [r["t"] for r in v["wait"]] == ["CVX"]                            # 손절폭 6.4%
+    monkeypatch.setattr(vw, "MAX_STOP", 0.05)
+    v = vw.compute(*_frames(), date(2026, 11, 25))
+    assert v["wait"] == []
