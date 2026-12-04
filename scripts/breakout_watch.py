@@ -265,6 +265,12 @@ def main() -> int:
     except Exception as e:                        # VCP 탭만 빠진다 — 쿨라매기 쪽 발행은 막지 않는다
         print(f"[breakout_watch] VCP 계산 실패({e}) — VCP 탭 없이 쓴다", file=sys.stderr)
         vcp = None
+    if vcp:
+        try:                                      # 지금 시장 국면(SPY) — 실패하면 그 줄만 빠진다
+            spy = yf.download("SPY", period="15mo", interval="1d", auto_adjust=True, progress=False)["Close"].squeeze()
+            vcp["market"] = vcp_watch.market_state(spy, session)
+        except Exception as e:
+            print(f"[breakout_watch] SPY 국면 계산 실패({e}) — 그 줄 없이 쓴다", file=sys.stderr)
     lists = [result] + ([vcp] if vcp else [])
     caps = fetch_caps(sorted({r["t"] for x in lists for k in ("today", "wait", "track") for r in x[k]}))
     for x in lists:

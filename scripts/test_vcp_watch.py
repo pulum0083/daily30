@@ -74,8 +74,8 @@ def test_render_tabs_and_guide():
     assert html.index('data-bw-tab="v"') < html.index('data-bw-tab="q"') and html.index('data-bw-pane="v"') < html.index('data-bw-pane="q"')
     assert 'data-modal-open="bw-guide"' in html and "bw2-how" not in html
     assert "흔들림 18 → 8 → 4%" in html and "(−6.4%)" in html                 # TRGP 흔들림·CVX 손절폭
-    assert "거래량 평소의 1.0배" in html                                       # 돌파한 날 거래량은 보여주기만(2026-12-04)
-    assert "(+0.09R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.05R로 아무 날(+0.10R)보다 못했어요" in html
+    assert "흔들림 18 → 8 → 4% · 돌파한 날 거래량 평소의 1.0배" in html                                       # 돌파한 날 거래량은 보여주기만(2026-12-04)
+    assert "(+0.10R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.05R로 아무 날(+0.07R)과 거의 같았어요" in html
     modal = env.get_template("sections/_modals.html").render(**ctx)
     assert 'id="bw-guide"' in modal and "흔들림 줄어든 종목(VCP)" in modal
 
@@ -124,3 +124,32 @@ def test_wait_drops_stop_beyond_cap(monkeypatch):
     monkeypatch.setattr(vw, "MAX_STOP", 0.05)
     v = vw.compute(*_frames(), date(2026, 11, 25))
     assert v["wait"] == []
+
+
+def _spy(days, closes):
+    return pd.Series(closes, index=pd.to_datetime(days), dtype=float)
+
+
+def test_market_state_up_down_and_missing():
+    """지금 시장 국면 — SPY 종가 > 200일선 · 50일선 > 200일선이면 상승 국면. 그날 봉이 없거나 200일이 안 되면 None."""
+    days = pd.bdate_range("2025-01-01", periods=260)
+    up = vw.market_state(_spy(days, [100 + i * 0.1 for i in range(260)]), days[-1].date())
+    assert up["up"] and up["above200"] and up["cross"]
+    down = vw.market_state(_spy(days, [100 + i * 0.1 for i in range(240)] + [100 - i for i in range(20)]), days[-1].date())
+    assert down["up"] is False and down["above200"] is False
+    assert vw.market_state(_spy(days[:-1], [100.0] * 259), days[-1].date()) is None      # 그날 봉 없음
+    assert vw.market_state(_spy(days[:150], [100.0] * 150), days[149].date()) is None     # 200일 안 됨
+
+
+def test_market_line_render():
+    """VCP 탭 맨 위 '지금 시장' 한 줄 — 국면이 없으면 빠지고, 아닐 때는 이유와 그 국면의 과거 성적을 적는다(2026-12-04 가안)."""
+    p = _payload()
+    html = lambda ctx: gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
+    assert "bw-mkt" not in html(gh.build_breakout_watch({"breakout_watch": p}))
+    p["vcp"]["market"] = {"up": True, "above200": True, "cross": True}
+    h = html(gh.build_breakout_watch({"breakout_watch": p}))
+    assert 'class="bw-mkt up"' in h and "지금 시장 · 상승 국면</b>" in h and "1,103번, 한 번 평균 +0.20R이었어요" in h
+    p["vcp"]["market"] = {"up": False, "above200": False, "cross": True}
+    h = html(gh.build_breakout_watch({"breakout_watch": p}))
+    assert 'class="bw-mkt down"' in h and "상승 국면 아님" in h
+    assert "S&amp;P 500(SPY)이 200일선 아래예요. 이런 때 돌파 87번은 한 번 평균 −0.22R, 이긴 비율 30%로 성적이 나빴어요." in h

@@ -33,6 +33,25 @@ LOOKBACK = 60
 SHOW_ENDED = 5
 
 
+def market_up_series(spy_close):
+    """SPY 종가 시계열 → 그날 '상승 국면'(종가 > 200일선 · 50일선 > 200일선) 여부. 200일선이 없는 날은 False."""
+    s50, s200 = spy_close.rolling(50).mean(), spy_close.rolling(200).mean()
+    return ((spy_close > s200) & (s50 > s200)).fillna(False)
+
+
+def market_state(spy_close, session) -> dict | None:
+    """직전 정규장(session) 종가 기준 시장 국면. 그날 SPY 봉이 없거나 200일선이 아직 없으면 None(표시하지 않는다)."""
+    import pandas as pd
+    s = spy_close.dropna()
+    s = s[s.index <= pd.Timestamp(session)]
+    if len(s) < 200 or s.index[-1] != pd.Timestamp(session):
+        return None
+    s50, s200 = s.rolling(50).mean().iloc[-1], s.rolling(200).mean().iloc[-1]
+    c = float(s.iloc[-1])
+    return {"up": bool(c > s200 and s50 > s200), "close": round(c, 2), "ma50": round(float(s50), 2),
+            "ma200": round(float(s200), 2), "above200": bool(c > s200), "cross": bool(s50 > s200)}
+
+
 def frames(H, L, C, V):
     """날짜 × 종목 DataFrame에서 추세 조건·거래량 마름·20일 최저가(전날까지)."""
     s50, s200 = C.rolling(50).mean(), C.rolling(200).mean()

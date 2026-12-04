@@ -11,9 +11,9 @@
 {% macro sg(v) %}{{ ('%+.1f'|format(v))|replace('-', '−') if v|round(1) != 0 else '0.0' }}%{% endmacro %}
 {% macro cls(v) %}{{ 'up' if v|round(1) > 0 else 'dn' if v|round(1) < 0 else '' }}{% endmacro %}
 {% macro rr(x) %}{{ ('%+.2f'|format(x))|replace('-', '−') }}{% endmacro %}
-{% macro vs(a, b) %}{% if a - b >= 0.05 %}보다 나았어요{% elif b - a >= 0.05 %}보다 못했어요{% else %}와 거의 같았어요{% endif %}{% endmacro %}
-{% macro ctr(c, weak=False) -%}
-<tr class="cx{{ ' weak' if weak else '' }}"><td colspan="4"><span class="bw-ctr"><span class="bars" aria-hidden="true">{% for x in c.bars %}<i style="height:{{ x.h }}px"{% if x.last %} class="last"{% endif %}></i>{% endfor %}</span>흔들림 {{ c.text }}</span></td></tr>
+{% macro vs(a, b, wa='와') %}{% if a - b >= 0.05 %}보다 나았어요{% elif b - a >= 0.05 %}보다 못했어요{% else %}{{ wa }} 거의 같았어요{% endif %}{% endmacro %}
+{% macro ctr(c, weak=False, volx=None) -%}
+<tr class="cx{{ ' weak' if weak else '' }}"><td colspan="4"><span class="bw-ctr"><span class="bars" aria-hidden="true">{% for x in c.bars %}<i style="height:{{ x.h }}px"{% if x.last %} class="last"{% endif %}></i>{% endfor %}</span>흔들림 {{ c.text }}{% if volx %} · 돌파한 날 거래량 평소의 {{ '%.1f'|format(volx) }}배{% endif %}</span></td></tr>
 {%- endmacro %}
 {% macro table(r, vcp=False) %}
   <p class="bw2-say">{{ r.summary }}</p>
@@ -26,12 +26,12 @@
     <tr class="g"><td colspan="4"><span class="ic-tag fact">오늘 돌파</span><span class="pm-asof">돌파한 가격 대비 · 종가도 넘음 {{ r.n_held }} · 장중만 {{ r.today|length - r.n_held }}</span></td></tr>
     {% for x in r.today %}
     <tr class="{{ 'weak' if x.below is not none else '' }}{{ ' hasx' if x.ctr else '' }}">
-      <td><b>{{ x.name }}</b><small>{{ x.t }} · {% if x.below is none %}기준선 ${{ '%.2f'|format(x.line) }} 위{% elif x.below >= 0.1 %}장중만 · 기준선보다 {{ '%.1f'|format(x.below) }}% 아래{% else %}장중만 · 기준선 바로 아래{% endif %}{% if x.volx %} · 거래량 평소의 {{ '%.1f'|format(x.volx) }}배{% endif %}</small></td>
+      <td><b>{{ x.name }}</b><small>{{ x.t }} · {% if x.below is none %}기준선 ${{ '%.2f'|format(x.line) }} 위{% elif x.below >= 0.1 %}장중만 · 기준선보다 {{ '%.1f'|format(x.below) }}% 아래{% else %}장중만 · 기준선 바로 아래{% endif %}</small></td>
       <td class="{{ cls(x.gain) }}">{{ sg(x.gain) }}</td>
       <td>{{ meter(x.meter) }}</td>
       <td class="mu">손절까지<br>{{ '%.1f'|format(x.to_stop) }}%</td>
     </tr>
-    {% if x.ctr %}{{ ctr(x.ctr, x.below is not none) }}{% endif %}
+    {% if x.ctr %}{{ ctr(x.ctr, x.below is not none, x.volx) }}{% endif %}
     {% endfor %}
     {% endif %}
     {% if r.wait %}
@@ -72,8 +72,9 @@
   {% endif %}
   {% if v %}
   <div class="bw-pane" data-bw-pane="v">
+  {% if v.market %}<p class="bw-mkt {{ 'up' if v.market.up else 'down' }}"><i aria-hidden="true"></i><span><b>지금 시장 · {{ '상승 국면' if v.market.up else '상승 국면 아님' }}</b> {{ v.market.text }}</span></p>{% endif %}
   {{ table(v, True) }}
-  <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — {{ v.bt.start_year }}년부터 {{ v.bt.universe }}에서 돌파 때 샀다면 {{ '{:,}'.format(v.bt.trades) }}번, 2025년 한 해를 빼면 한 번 평균 {{ rr(v.bt.avg_r_ex2025) }}R, 이긴 비율 {{ v.bt.win_pct }}%로 같은 추세 종목을 아무 날에나 산 경우({{ rr(v.bt.random_r_ex2025) }}R, {{ v.bt.random_win_pct }}%){{ vs(v.bt.avg_r_ex2025, v.bt.random_r_ex2025) }}. 하지만 <b>{{ v.bt.recent_from }}년 이후만 보면 {{ rr(v.bt.recent_avg_r) }}R로 아무 날({{ rr(v.bt.recent_random_r) }}R){{ vs(v.bt.recent_avg_r, v.bt.recent_random_r) }}.</b> 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>종가가 200일선 위, 200일선이 오르는 중, 50일선이 200일선 위, 52주 고점에서 25% 안, 52주 저점에서 30% 넘게 오름. 최근 6개월 안 흔들림이 2번 이상이고 매번 앞보다 15% 넘게 얕아짐(처음 40% 이하·마지막 10% 이하), 최근 10일 평균 거래량이 50일 평균보다 적음(마크 미너비니의 VCP를 일봉 규칙으로 옮긴 것). 돌파한 날 거래량은 보여주기만 하고 거르지 않아요 — 평소의 1.4배 이상만 남기면 과거 시험에서 성적이 나빠졌어요. 넘을 선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래(산 가격에서 8%보다 멀면 사지 않음), 추세 끝은 20일 최저가를 깰 때예요. 아무 날 기준선은 손절폭을 VCP 중앙값({{ v.bt.stop_median_pct }}%)으로 맞췄어요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만, 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
+  <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — {{ v.bt.start_year }}년부터 {{ v.bt.universe }}에서 돌파 때 샀다면 {{ '{:,}'.format(v.bt.trades) }}번, 2025년 한 해를 빼면 한 번 평균 {{ rr(v.bt.avg_r_ex2025) }}R, 이긴 비율 {{ v.bt.win_pct }}%로 같은 추세 종목을 아무 날에나 산 경우({{ rr(v.bt.random_r_ex2025) }}R, {{ v.bt.random_win_pct }}%){{ vs(v.bt.avg_r_ex2025, v.bt.random_r_ex2025) }}. 하지만 <b>{{ v.bt.recent_from }}년 이후만 보면 {{ rr(v.bt.recent_avg_r) }}R로 아무 날({{ rr(v.bt.recent_random_r) }}R){{ vs(v.bt.recent_avg_r, v.bt.recent_random_r, '과') }}.</b> 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>종가가 200일선 위, 200일선이 오르는 중, 50일선이 200일선 위, 52주 고점에서 25% 안, 52주 저점에서 30% 넘게 오름. 최근 6개월 안 흔들림이 2번 이상이고 매번 앞보다 15% 넘게 얕아짐(처음 40% 이하·마지막 10% 이하), 최근 10일 평균 거래량이 50일 평균보다 적음(마크 미너비니의 VCP를 일봉 규칙으로 옮긴 것). 돌파한 날 거래량은 보여주기만 하고 거르지 않아요 — 평소의 1.4배 이상만 남기면 과거 시험에서 성적이 나빠졌어요. 넘을 선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래(산 가격에서 8%보다 멀면 사지 않음), 추세 끝은 20일 최저가를 깰 때예요. 아무 날 기준선은 손절폭을 VCP 중앙값({{ v.bt.stop_median_pct }}%)으로 맞췄어요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만, 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
   </div>
   {% endif %}
   <div class="bw-pane" data-bw-pane="q"{% if v %} hidden{% endif %}>

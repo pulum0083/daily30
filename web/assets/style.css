@@ -1761,6 +1761,10 @@ a.ssig-r:hover .ssig-go{text-decoration:underline;}
 .bw2-how ol{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;line-height:1.6}
 .bw2-how p{margin:8px 0 0;line-height:1.6;color:var(--muted)}
 .bw2-say{font-size:13.5px;line-height:1.7;color:var(--ink);margin:4px 0 10px}
+.bw-mkt{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;color:var(--muted);background:var(--surface-inset);border-radius:8px;padding:9px 12px;margin:4px 0 10px}
+.bw-mkt>i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--ok)}
+.bw-mkt.down>i{background:#F5A524}
+.bw-mkt b{color:var(--ink);margin-right:4px}
 .bw2-box{border:1px solid var(--hairline);border-radius:var(--r-lg);background:var(--canvas);padding:14px 16px 6px}
 .bw2-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .bw2-tbl td{padding:12px 10px 12px 0;vertical-align:middle;font-variant-numeric:tabular-nums;border-top:1px solid var(--hairline)}
