@@ -1777,6 +1777,8 @@ a.ssig-r:hover .ssig-go{text-decoration:underline;}
 .bw2-tbl td:nth-child(2) small{font-size:11px;font-weight:500}
 .bw2-tbl td:nth-child(3){width:30%}
 .bw2-tbl td:nth-child(4){font-size:11.5px;line-height:1.45;text-align:right;white-space:nowrap;padding-right:0}
+.bw2-tbl td.end{text-align:right;padding-right:0}
+.bw-how{margin-top:10px}
 .bw2-tbl .up{color:var(--up)}.bw2-tbl .dn{color:var(--dn)}.bw2-tbl .mu{color:var(--muted)}
 /* 묶음 줄 = 진한 태그 + 회색 설명, 묶음 사이는 굵은 실선(2026-11-28 사용자 요청 — 점선은 종목 사이 줄과 구분이 안 됐다) */
 .bw2-tbl tr.g td{padding:4px 0 10px;border-top:0}
@@ -1881,37 +1883,37 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
     <tr class="">
       <td><b>일라이 릴리</b><small>LLY · 9/23 돌파</small></td>
       <td class="up">+17.2%</td>
-      <td colspan="2" class="mu">50거래일째 진행</td>
+      <td colspan="2" class="mu end">50거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>트래블러스 컴퍼니스</b><small>TRV · 11/30 돌파</small></td>
       <td class="dn">−1.5%</td>
-      <td colspan="2" class="mu">3거래일째 진행</td>
+      <td colspan="2" class="mu end">3거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>타르가 리소스</b><small>TRGP · 11/25 돌파</small></td>
       <td class="up">+6.1%</td>
-      <td colspan="2" class="mu">5거래일째 진행</td>
+      <td colspan="2" class="mu end">5거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>로퍼 테크놀로지스</b><small>ROP · 12/2 돌파</small></td>
       <td class="dn">−0.4%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>콜페이</b><small>CPAY · 12/2 돌파</small></td>
       <td class="up">+0.7%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   
 
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 그날 S&P 500에 있던 종목에서 돌파 때 샀다면 1,190번, 2025년 한 해를 빼면 한 번 평균 +0.21R, 이긴 비율 36%로 같은 추세 종목을 아무 날에나 산 경우(+0.10R, 29%)보다 나았어요. 하지만 <b>2021년 이후만 보면 +0.05R로 아무 날(+0.07R)과 거의 같았어요.</b> 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>종가가 200일선 위, 200일선이 오르는 중, 50일선이 200일선 위, 52주 고점에서 25% 안, 52주 저점에서 30% 넘게 오름. 최근 6개월 안 흔들림이 2번 이상이고 매번 앞보다 15% 넘게 얕아짐(처음 40% 이하·마지막 10% 이하), 최근 10일 평균 거래량이 50일 평균보다 적음(마크 미너비니의 VCP를 일봉 규칙으로 옮긴 것). 돌파한 날 거래량은 보여주기만 하고 거르지 않아요 — 평소의 1.4배 이상만 남기면 과거 시험에서 성적이 나빠졌어요. 넘을 선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래(산 가격에서 8%보다 멀면 사지 않음), 추세 끝은 20일 최저가를 깰 때예요. 아무 날 기준선은 손절폭을 VCP 중앙값(4.6%)으로 맞췄어요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만, 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
@@ -1942,67 +1944,67 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
     <tr class="">
       <td><b>앱러빈</b><small>APP · 11/30 돌파</small></td>
       <td class="dn">−4.3%</td>
-      <td colspan="2" class="mu">3거래일째 진행</td>
+      <td colspan="2" class="mu end">3거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>리제네론 파마슈티컬스</b><small>REGN · 11/24 돌파</small></td>
       <td class="up">+2.1%</td>
-      <td colspan="2" class="mu">6거래일째 진행</td>
+      <td colspan="2" class="mu end">6거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>아이덱스 래보라토리스</b><small>IDXX · 11/25 돌파</small></td>
       <td class="dn">−0.2%</td>
-      <td colspan="2" class="mu">5거래일째 진행</td>
+      <td colspan="2" class="mu end">5거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>치폴레 멕시칸 그릴</b><small>CMG · 11/24 돌파</small></td>
       <td class="up">+4.1%</td>
-      <td colspan="2" class="mu">6거래일째 진행</td>
+      <td colspan="2" class="mu end">6거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>CDW</b><small>CDW · 11/27 돌파</small></td>
       <td class="up">+2.6%</td>
-      <td colspan="2" class="mu">4거래일째 진행</td>
+      <td colspan="2" class="mu end">4거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>베스트 바이</b><small>BBY · 11/27 돌파</small></td>
       <td class="dn">−0.9%</td>
-      <td colspan="2" class="mu">4거래일째 진행</td>
+      <td colspan="2" class="mu end">4거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>트랙터 서플라이</b><small>TSCO · 11/24 돌파</small></td>
       <td class="dn">−4.3%</td>
-      <td colspan="2" class="mu">6거래일째 진행</td>
+      <td colspan="2" class="mu end">6거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>젠 디지털</b><small>GEN · 10/30 돌파</small></td>
       <td class="up">+9.9%</td>
-      <td colspan="2" class="mu">23거래일째 진행</td>
+      <td colspan="2" class="mu end">23거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>차터 커뮤니케이션</b><small>CHTR · 11/25 돌파</small></td>
       <td class="up">+5.9%</td>
-      <td colspan="2" class="mu">5거래일째 진행</td>
+      <td colspan="2" class="mu end">5거래일째 진행</td>
     </tr>
     
     <tr class="weak">
       <td><b>메틀러 톨레도 인터내셔널</b><small>MTD · 10/14 돌파</small></td>
       <td class="up">+3.5%</td>
-      <td colspan="2" class="mu">추세 끝 · 30거래일</td>
+      <td colspan="2" class="mu end">추세 끝 · 30거래일</td>
     </tr>
     
     
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   
 
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 그날 S&P 500에 있던 종목에서 돌파 때 샀다면 714번, 2025년 한 해를 빼면 한 번 평균 −0.02R로 같은 종목들을 아무 날에나 산 경우(+0.17R)보다 못했어요. 이긴 비율은 30%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 앞 돌파가 끝나기 전엔 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만(상승률 순위도 그날 종목끼리), 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
@@ -2061,37 +2063,37 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
     <tr class="">
       <td><b>일라이 릴리</b><small>LLY · 9/23 돌파</small></td>
       <td class="up">+17.2%</td>
-      <td colspan="2" class="mu">50거래일째 진행</td>
+      <td colspan="2" class="mu end">50거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>트래블러스 컴퍼니스</b><small>TRV · 11/30 돌파</small></td>
       <td class="dn">−1.5%</td>
-      <td colspan="2" class="mu">3거래일째 진행</td>
+      <td colspan="2" class="mu end">3거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>타르가 리소스</b><small>TRGP · 11/25 돌파</small></td>
       <td class="up">+6.1%</td>
-      <td colspan="2" class="mu">5거래일째 진행</td>
+      <td colspan="2" class="mu end">5거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>로퍼 테크놀로지스</b><small>ROP · 12/2 돌파</small></td>
       <td class="dn">−0.4%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>콜페이</b><small>CPAY · 12/2 돌파</small></td>
       <td class="up">+0.7%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   
 
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 그날 S&P 500에 있던 종목에서 돌파 때 샀다면 1,190번, 2025년 한 해를 빼면 한 번 평균 +0.21R, 이긴 비율 36%로 같은 추세 종목을 아무 날에나 산 경우(+0.10R, 29%)보다 나았어요. 하지만 <b>2021년 이후만 보면 +0.05R로 아무 날(+0.07R)과 거의 같았어요.</b> 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>종가가 200일선 위, 200일선이 오르는 중, 50일선이 200일선 위, 52주 고점에서 25% 안, 52주 저점에서 30% 넘게 오름. 최근 6개월 안 흔들림이 2번 이상이고 매번 앞보다 15% 넘게 얕아짐(처음 40% 이하·마지막 10% 이하), 최근 10일 평균 거래량이 50일 평균보다 적음(마크 미너비니의 VCP를 일봉 규칙으로 옮긴 것). 돌파한 날 거래량은 보여주기만 하고 거르지 않아요 — 평소의 1.4배 이상만 남기면 과거 시험에서 성적이 나빠졌어요. 넘을 선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래(산 가격에서 8%보다 멀면 사지 않음), 추세 끝은 20일 최저가를 깰 때예요. 아무 날 기준선은 손절폭을 VCP 중앙값(4.6%)으로 맞췄어요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만, 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
@@ -2122,67 +2124,67 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
     <tr class="">
       <td><b>앱러빈</b><small>APP · 11/30 돌파</small></td>
       <td class="dn">−4.3%</td>
-      <td colspan="2" class="mu">3거래일째 진행</td>
+      <td colspan="2" class="mu end">3거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>리제네론 파마슈티컬스</b><small>REGN · 11/24 돌파</small></td>
       <td class="up">+2.1%</td>
-      <td colspan="2" class="mu">6거래일째 진행</td>
+      <td colspan="2" class="mu end">6거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>아이덱스 래보라토리스</b><small>IDXX · 11/25 돌파</small></td>
       <td class="dn">−0.2%</td>
-      <td colspan="2" class="mu">5거래일째 진행</td>
+      <td colspan="2" class="mu end">5거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>치폴레 멕시칸 그릴</b><small>CMG · 11/24 돌파</small></td>
       <td class="up">+4.1%</td>
-      <td colspan="2" class="mu">6거래일째 진행</td>
+      <td colspan="2" class="mu end">6거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>CDW</b><small>CDW · 11/27 돌파</small></td>
       <td class="up">+2.6%</td>
-      <td colspan="2" class="mu">4거래일째 진행</td>
+      <td colspan="2" class="mu end">4거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>베스트 바이</b><small>BBY · 11/27 돌파</small></td>
       <td class="dn">−0.9%</td>
-      <td colspan="2" class="mu">4거래일째 진행</td>
+      <td colspan="2" class="mu end">4거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>트랙터 서플라이</b><small>TSCO · 11/24 돌파</small></td>
       <td class="dn">−4.3%</td>
-      <td colspan="2" class="mu">6거래일째 진행</td>
+      <td colspan="2" class="mu end">6거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>젠 디지털</b><small>GEN · 10/30 돌파</small></td>
       <td class="up">+9.9%</td>
-      <td colspan="2" class="mu">23거래일째 진행</td>
+      <td colspan="2" class="mu end">23거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>차터 커뮤니케이션</b><small>CHTR · 11/25 돌파</small></td>
       <td class="up">+5.9%</td>
-      <td colspan="2" class="mu">5거래일째 진행</td>
+      <td colspan="2" class="mu end">5거래일째 진행</td>
     </tr>
     
     <tr class="weak">
       <td><b>메틀러 톨레도 인터내셔널</b><small>MTD · 10/14 돌파</small></td>
       <td class="up">+3.5%</td>
-      <td colspan="2" class="mu">추세 끝 · 30거래일</td>
+      <td colspan="2" class="mu end">추세 끝 · 30거래일</td>
     </tr>
     
     
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   
 
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 그날 S&P 500에 있던 종목에서 돌파 때 샀다면 714번, 2025년 한 해를 빼면 한 번 평균 −0.02R로 같은 종목들을 아무 날에나 산 경우(+0.17R)보다 못했어요. 이긴 비율은 30%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 앞 돌파가 끝나기 전엔 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만(상승률 순위도 그날 종목끼리), 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
@@ -2244,19 +2246,19 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
     <tr class="">
       <td><b>LLY</b><small>LLY · 9/23 돌파</small></td>
       <td class="up">+17.3%</td>
-      <td colspan="2" class="mu">45거래일째 진행</td>
+      <td colspan="2" class="mu end">45거래일째 진행</td>
     </tr>
     
     <tr class="weak">
       <td><b>BNY</b><small>BNY · 11/3 돌파</small></td>
       <td class="dn">−3.5%</td>
-      <td colspan="2" class="mu">손절로 끝 · 12거래일</td>
+      <td colspan="2" class="mu end">손절로 끝 · 12거래일</td>
     </tr>
     
     
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   
 
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 그날 S&P 500에 있던 종목에서 돌파 때 샀다면 1,190번, 2025년 한 해를 빼면 한 번 평균 +0.21R, 이긴 비율 36%로 같은 추세 종목을 아무 날에나 산 경우(+0.10R, 29%)보다 나았어요. 하지만 <b>2021년 이후만 보면 +0.05R로 아무 날(+0.07R)과 거의 같았어요.</b> 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>종가가 200일선 위, 200일선이 오르는 중, 50일선이 200일선 위, 52주 고점에서 25% 안, 52주 저점에서 30% 넘게 오름. 최근 6개월 안 흔들림이 2번 이상이고 매번 앞보다 15% 넘게 얕아짐(처음 40% 이하·마지막 10% 이하), 최근 10일 평균 거래량이 50일 평균보다 적음(마크 미너비니의 VCP를 일봉 규칙으로 옮긴 것). 돌파한 날 거래량은 보여주기만 하고 거르지 않아요 — 평소의 1.4배 이상만 남기면 과거 시험에서 성적이 나빠졌어요. 넘을 선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래(산 가격에서 8%보다 멀면 사지 않음), 추세 끝은 20일 최저가를 깰 때예요. 아무 날 기준선은 손절폭을 VCP 중앙값(4.6%)으로 맞췄어요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만, 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
@@ -2322,49 +2324,49 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
     <tr class="">
       <td><b>리제네론 파마슈티컬스</b><small>REGN · 11/24 돌파</small></td>
       <td class="up">+0.1%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>치폴레 멕시칸 그릴</b><small>CMG · 11/24 돌파</small></td>
       <td class="up">+0.8%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>트랙터 서플라이</b><small>TSCO · 11/24 돌파</small></td>
       <td class="up">+2.3%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>젠 디지털</b><small>GEN · 10/30 돌파</small></td>
       <td class="up">+5.9%</td>
-      <td colspan="2" class="mu">18거래일째 진행</td>
+      <td colspan="2" class="mu end">18거래일째 진행</td>
     </tr>
     
     <tr class="">
       <td><b>펜테어</b><small>PNR · 11/24 돌파</small></td>
       <td class="up">+3.2%</td>
-      <td colspan="2" class="mu">1거래일째 진행</td>
+      <td colspan="2" class="mu end">1거래일째 진행</td>
     </tr>
     
     <tr class="weak">
       <td><b>메틀러 톨레도 인터내셔널</b><small>MTD · 10/14 돌파</small></td>
       <td class="up">+3.5%</td>
-      <td colspan="2" class="mu">추세 끝 · 30거래일</td>
+      <td colspan="2" class="mu end">추세 끝 · 30거래일</td>
     </tr>
     
     <tr class="weak">
       <td><b>해즈브로</b><small>HAS · 11/11 돌파</small></td>
       <td class="dn">−5.0%</td>
-      <td colspan="2" class="mu">손절로 끝 · 6거래일</td>
+      <td colspan="2" class="mu end">손절로 끝 · 6거래일</td>
     </tr>
     
     
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   
 
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — 2016년부터 그날 S&P 500에 있던 종목에서 돌파 때 샀다면 714번, 2025년 한 해를 빼면 한 번 평균 −0.02R로 같은 종목들을 아무 날에나 산 경우(+0.17R)보다 못했어요. 이긴 비율은 30%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div><p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 앞 돌파가 끝나기 전엔 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만(상승률 순위도 그날 종목끼리), 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
@@ -2402,4 +2404,4 @@ body{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px 
 <script>document.querySelectorAll('.phone').forEach(ph=>ph.querySelectorAll('[data-bw-tab]').forEach(b=>b.onclick=()=>{
 ph.querySelectorAll('[data-bw-tab]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
 ph.querySelectorAll('[data-bw-pane]').forEach(p=>p.hidden=p.dataset.bwPane!==b.dataset.bwTab)}));
-document.querySelectorAll('details.bw-fine').forEach(d=>d.open=true);</script></body></html>
+</script></body></html>

@@ -40,6 +40,6 @@ body{{font-family:Pretendard,sans-serif;background:#F2F3F5;margin:0;padding:24px
 <script>document.querySelectorAll('.phone').forEach(ph=>ph.querySelectorAll('[data-bw-tab]').forEach(b=>b.onclick=()=>{{
 ph.querySelectorAll('[data-bw-tab]').forEach(x=>{{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});
 ph.querySelectorAll('[data-bw-pane]').forEach(p=>p.hidden=p.dataset.bwPane!==b.dataset.bwTab)}}));
-document.querySelectorAll('details.bw-fine').forEach(d=>d.open=true);</script></body></html>'''
+</script></body></html>'''
 open('docs/prototypes/2026-12-04-vcp-market-line.html','w',encoding='utf-8').write(html)
 print(len(guide))

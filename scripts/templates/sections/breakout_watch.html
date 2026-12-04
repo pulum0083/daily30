@@ -52,13 +52,13 @@
     <tr class="{{ '' if x.state == 'live' else 'weak' }}">
       <td><b>{{ x.name }}</b><small>{{ x.t }} · {{ x.from_md }} 돌파</small></td>
       <td class="{{ cls(x.pct) }}">{{ sg(x.pct) }}</td>
-      <td colspan="2" class="mu">{{ x.label }}</td>
+      <td colspan="2" class="mu end">{{ x.label }}</td>
     </tr>
     {% endfor %}
     {% endif %}
     </tbody>
   </table></div>
-  <p class="bw-note">막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치.{% if vcp %} 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막).{% endif %} 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p>
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치.{% if vcp %} 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막).{% endif %} 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   {% endif %}
 {% endmacro %}
 <div class="open-section bw-section">
