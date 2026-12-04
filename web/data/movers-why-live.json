@@ -1,46 +1,65 @@
 {
-  "generated_at": "2026-12-04T13:31:22.020261+09:00",
+  "generated_at": "2026-12-04T14:01:28.378090+09:00",
   "date": "2026-12-04",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -3.23,
-      "surge": 1.01,
-      "events": []
-    },
-    {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "changePct": -2.99,
+      "changePct": -3.53,
       "surge": 1.09,
       "events": [
         {
-          "time": "11:10",
-          "headline": "역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사주 매입으로 '책임경영' 행보",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1vMXU0dHNaSk5VRUg0QjJKYTItMk9JVFVUUVdVMjZQUXR0RnpCak5HQWd1WXprc0tYSW9HRGtaUk4tY0E5RENfZzc0UjJLOUNWYW9CeTdPOUVtVkhEd0JoemJOa2s0a2V1LVZXNQ?oc=5",
-          "source": "와이드경제",
-          "why": "역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사주 매입으로 '책임경영' 행보",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "10:16",
+          "headline": "삼성전자, 외국인 6일 연속 순매수행진... 주가 +4.23%",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FWlZvdnB6YVBQRTFGTzdCNG5XemE3TGYzcHRlQzNVbnhFU3dnUlNTRTlWS3p4X2RpeE8tdHE3bTJzMXdVVW1KM2tDS3p0eHZ3OEdaR25fR1NpXzd6?oc=5",
+          "source": "뉴스핌",
+          "why": "외국인이 6일 연속 삼성전자를 순매수하며 주가가 4.23% 상승했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
         },
         {
-          "time": "09:35",
-          "headline": "역대급 실적에도 주가 하락…삼전·닉스 경영진, 자사주 매입으로 '책임경영'",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ESzI0dDU2SjVJNVotWXBkX01RbUpwc3ljd1A2TWdtQ001a04xNFVVWXlacEdwRjlyQW8zRmlIRGpZV0VIYmJpcEluOVVrT3FJY3ZMN2lEbjFPbnE2VnI2cNIBeEFVX3lxTE41OGs1NWNkT0JMaHhQbFJSTllRLUlPcllFUWppSGVTSFh1WlJNbjVib2dmalpSaW5zbVlIM0RWRjVic2ZESDZLT2lpWFVfRzIxRl95TjhrSEYzSVh5SWZ5c1c2X180ZXFETXM5bi10SkJOUHNPMGtjMA?oc=5",
-          "source": "뉴시스",
-          "why": "역대급 실적에도 주가 하락…삼전·닉스 경영진, 자사주 매입으로 '책임경영'",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "10:42",
+          "headline": "SK하이닉스 주가 장중 5%대 상승, 미국 반도체주 훈풍에 삼성전자도 강세",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9tamhvQlZiTG44VFJWdGtIUkUzMVZXeWJfRTg5UnNIbjlhMWJWaV9nR052TE4tbTQ5SHdhSUNtbDl5Q2JIZ2lfVUhiYkRqeFJFWC1PaXQ3X1hTbEpNdmRMYUJoeXU5cklTZGJNQ1JYb0JveDQ?oc=5",
+          "source": "비즈니스포스트",
+          "why": "SK하이닉스 주가 장중 5%대 상승, 미국 반도체주 훈풍에 삼성전자도 강세 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
         }
       ]
     },
     {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "changePct": -4.26,
+      "surge": 1.15,
+      "events": []
+    },
+    {
       "code": "005380",
       "name": "현대차",
-      "changePct": -2.14,
-      "surge": 1.38,
-      "events": []
+      "changePct": -2.5,
+      "surge": 1.44,
+      "events": [
+        {
+          "time": "10:07",
+          "headline": "전기차 생산세액공제, 현대차·기아 주가엔 호재...하나증권 \"국내 생산 가치 재평가\"",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Xdmg1UWp5YTEyZUJPejE1SlNLeEhGMDJXbENfU2ROVEtmRExDbjMwMHdRTlRFTi1KbUNIUnlzVmdnSFU1WE13S1hZTk5vb2E2NXI1dUEtSkUzRXhYT3ZBdW5lRk9JcXRsQ3Zxaw?oc=5",
+          "source": "생생비즈플러스",
+          "why": "정부의 전기차 생산세액공제 방안이 국내 생산 가치를 재평가하며 현대차·기아 주가에 긍정적인 영향을 줄 것으로 분석된다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:06",
+          "headline": "하나증권 \"전기차 경쟁 강화방안, 내년 현대차·기아 주가에 긍정적\"",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE84aTVkSkNXVXV0clVqOXZPOVZLNzlNOEFzcUtkc1hnc1RwbUMzWjV1R0l6WkxoTWl0dEVyODZ3RkZiSjhRb1BlT2paTTNTdkFaMFhaQTdGaU1oNUnSAWBBVV95cUxNS3I0TENyUTg4Y2hGb3d2c0UtbHREUFRUdUZNWURlSm5BelN2OGwyNmxTcUNUa2hqS0FXbWxZNEw2WE9hUWI2ZlJ3TEY1ZHJGWU1kaDYtQnhmT0VMdFZKeV8?oc=5",
+          "source": "연합뉴스",
+          "why": "하나증권 \"전기차 경쟁 강화방안, 내년 현대차·기아 주가에 긍정적\" (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
