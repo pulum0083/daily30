@@ -1,6 +1,7 @@
 # 지수 최상급 주장(사상 최고 등) 실측 대조와 예측 확률을 선행 신호 범위로 당기는 게이트
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -185,3 +186,135 @@ def validate_index_superlatives(analysis, corrections, warnings, blocks):
         hits = find_superlative_violations(t, idx_real)
         if hits:
             blocks.append(f"지수 최상급 주장이 실측과 모순 ({hits}): {strip_tags(t)[:80]}")
+
+
+# ── 환율 최고·최저 주장 실측 대조 (2026-12-04 실사고) ─────────────────────────────
+# 뉴스 원문 "원화 가치 26개월 만에 최고"가 요약 단계에서 "원/달러 환율 26개월 만에 최고"로 바뀌어,
+# 코스피 아침 타이틀이 "환율도 26개월 최고를 찍었다"로 나갔다. 실제 환율은 1,317원으로
+# 26개월 만의 **최저**였다(원화 강세 = 환율 하락). 지수 최상급 게이트는 환율을 보지 않았다.
+_FX_SUBJ_RE = re.compile(r"(?:원\s*/\s*달러|원·달러|달러\s*/\s*원|원달러)?\s*환율(이|은|을|과|도|의|만|이나)?")
+_FX_HIGH_RE = re.compile(r"최고(?:치)?|고점")
+_FX_LOW_RE = re.compile(r"최저(?:치)?|저점")
+_FX_SENT_END_RE = re.compile(r"[.!?。]\s|[.!?。]$|\n")
+_FX_SWAP_PARTICLE = {"이": "가", "은": "는", "을": "를", "과": "와", "이나": "나"}
+_FX_GAP = 30   # 환율 → 최고/최저 사이 최대 글자 수(같은 문장 안)
+
+
+def _fx_closes():
+    """원/달러 일봉 종가(3년, 오래된→최신). 실패 시 []."""
+    try:
+        import yfinance as yf
+        hist = yf.Ticker("KRW=X").history(period="3y").dropna(subset=["Close"])
+        return [float(x) for x in hist["Close"].tolist()]
+    except Exception as e:
+        print(f"[validate] 원/달러 실측 조회 실패(환율 최상급 대조 생략): {e}", file=sys.stderr)
+        return []
+
+
+def _fx_claims(text):
+    """text 안 '환율 … 최고/최저' 주장들. [(subj_match, kind, months)] — 같은 문장, 30자 안, 사이에 '원화'가 없을 때만."""
+    plain = text or ""
+    out = []
+    for m in _FX_SUBJ_RE.finditer(plain):
+        tail = plain[m.end():m.end() + _FX_GAP]
+        cut = _FX_SENT_END_RE.search(tail)
+        if cut:
+            tail = tail[:cut.start()]
+        hi, lo = _FX_HIGH_RE.search(tail), _FX_LOW_RE.search(tail)
+        hit = min((x for x in (hi, lo) if x), key=lambda x: x.start(), default=None)
+        if not hit or "원화" in tail[:hit.start()]:
+            continue
+        kind = "high" if hit is hi else "low"
+        sentence = plain[max(0, m.start() - 40):m.end() + _FX_GAP]
+        mm = re.search(r"(\d+)\s*(개월|년)", sentence)
+        months = (int(mm.group(1)) * (12 if mm.group(2) == "년" else 1)) if mm else 12
+        out.append((m, kind, months))
+    return out
+
+
+def fx_claim_state(kind, months, closes):
+    """'ok'(주장 맞음) · 'flip'(정반대 끝 — 원화 가치 주장으로 바꾸면 맞다) · 'wrong' · None(판단 불가)."""
+    n = max(2, min(len(closes), round(months * 21) + 1))
+    win = closes[-n:]
+    if len(win) < 2:
+        return None
+    now, top, bottom = win[-1], max(win), min(win)
+    at_high, at_low = now >= top * 0.99, now <= bottom * 1.01
+    if kind == "high":
+        return "ok" if at_high else ("flip" if at_low else "wrong")
+    return "ok" if at_low else ("flip" if at_high else "wrong")
+
+
+def _fx_swap(m):
+    """'환율이' → '원화 가치가' (받침 따라 조사 맞춤)."""
+    p = m.group(1) or ""
+    return "원화 가치" + _FX_SWAP_PARTICLE.get(p, p)
+
+
+def _fx_fix_text(text, closes):
+    """(고친 text, 사유 목록, 고칠 수 없는 사유 목록)."""
+    fixed, notes, bad = text, [], []
+    for m, kind, months in reversed(_fx_claims(text)):
+        st = fx_claim_state(kind, months, closes)
+        if st == "flip":
+            fixed = fixed[:m.start()] + (" " if m.group(0).startswith(" ") else "") + _fx_swap(m) + fixed[m.end():]
+            notes.append(f"환율 '{'최고' if kind == 'high' else '최저'}' 주장이 실측과 반대({months}개월 기준 "
+                         f"지금 {closes[-1]:,.1f}원) → 주어를 '원화 가치'로")
+        elif st == "wrong":
+            bad.append(f"환율 '{'최고' if kind == 'high' else '최저'}' 주장이 실측과 다름({months}개월 기준 지금 {closes[-1]:,.1f}원)")
+    return fixed, notes, bad
+
+
+def fix_fx_extreme_claims(analysis, corrections, blocks, closes=None):
+    """환율의 '(N개월 만) 최고·최저' 주장을 원/달러 실측과 대조한다(전 타입).
+
+    정반대 끝(환율 최저인데 '환율 최고')이면 주어를 '원화 가치'로 바꾼다 — 환율 최저 = 원화 가치 최고라
+    한 단어로 사실이 된다. 어느 끝도 아니면 리스트 항목은 빼고, 스칼라 산문은 발행을 막는다(§28).
+    주장이 없으면 조회하지 않고, 조회에 실패하면 판단하지 않는다(fail-open).
+    """
+    def has_claim(obj):
+        if isinstance(obj, str):
+            return bool(_fx_claims(obj))
+        if isinstance(obj, dict):
+            return any(has_claim(v) for v in obj.values())
+        if isinstance(obj, list):
+            return any(has_claim(v) for v in obj)
+        return False
+
+    if not has_claim(analysis):
+        return
+    if closes is None:
+        closes = _fx_closes()
+    if len(closes) < 30:
+        return
+
+    def walk(obj, path, in_list):
+        if isinstance(obj, str):
+            fixed, notes, bad = _fx_fix_text(obj, closes)
+            for n in notes:
+                corrections.append(f"{path}: {n}")
+            if bad:
+                return fixed, (bad if in_list else None), (None if in_list else bad)
+            return fixed, None, None
+        if isinstance(obj, dict):
+            drop_any, block_any = [], []
+            for k in list(obj):
+                obj[k], d, b = walk(obj[k], f"{path}.{k}", in_list)
+                drop_any += d or []
+                block_any += b or []
+            return obj, (drop_any or None), (block_any or None)
+        if isinstance(obj, list):
+            kept = []
+            for i, v in enumerate(obj):
+                v2, d, b = walk(v, f"{path}[{i}]", True)
+                if d:
+                    corrections.append(f"{path}[{i}] 항목 제거 ({d}): {strip_tags(json.dumps(v, ensure_ascii=False))[:60]}")
+                    continue
+                kept.append(v2)
+            return kept, None, None
+        return obj, None, None
+
+    for k in list(analysis):
+        analysis[k], _, b = walk(analysis[k], k, False)
+        for r in b or []:
+            blocks.append(f"{k}: {r}")

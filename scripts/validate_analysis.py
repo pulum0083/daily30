@@ -44,7 +44,7 @@ from gate_prose import (  # noqa: F401
 )
 from gate_superlative import (  # noqa: F401
     _SUPERLATIVE_HIGH_RE, _SUPERLATIVE_LOW_RE, _SUPERLATIVE_LIST_FIELDS, _index_extremes, find_superlative_violations, _superlative_texts,
-    clamp_prediction_to_prior, clamp_us_prediction_to_prior, validate_index_superlatives,
+    clamp_prediction_to_prior, clamp_us_prediction_to_prior, validate_index_superlatives, fix_fx_extreme_claims,
 )
 from gate_events import (  # noqa: F401
     _PREVIEW_TENSE_RE, _EVENT_ACRONYM_RE, _event_keywords, find_event_tense_violations, validate_event_tense, fix_event_day_words, fix_fomc_minutes_month,
@@ -140,6 +140,7 @@ def validate(analysis, latest, btype):
 
     # 2-d-3) 지수 '사상 최고/최저' 정성 주장 실측 대조 (전 타입)
     validate_index_superlatives(a, corrections, warnings, blocks)
+    fix_fx_extreme_claims(a, corrections, blocks)   # 환율 '26개월 최고' 같은 주장 — 반대면 주어를 원화 가치로(2026-12-04)
 
     # 2-d-2) 이미 끝난 경제 이벤트를 예고형으로 쓴 서술 차단 (§29)
     validate_event_tense(a, (latest or {}).get("economic_calendar"), corrections, warnings, blocks)
