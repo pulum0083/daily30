@@ -92,10 +92,12 @@ def build_sector_pages():
                 "wk52_low_fmt": _fmt_krw(measured["wk52_low"]),
                 "spark20": measured.get("spark20", []),
                 "foreign_rate": measured.get("foreign_rate"),
+                "mcap": measured.get("mcap"),
             })
 
-        # 등락률 높은 순 정렬 (None은 맨 뒤) — 섹터에서 지금 뭐가 움직이는지 우선 노출
-        stocks.sort(key=lambda s: (s["change_pct"] is None, -(s["change_pct"] or 0)))
+        # 시가총액 큰 순(2026-12-04 사용자 결정 — 예전엔 등락률 순). 시총을 못 읽은 종목은
+        # 뒤로 가고 유니버스 순서를 지킨다(정렬이 안정적이다).
+        stocks.sort(key=lambda s: -(s["mcap"] or 0))
 
         pcts = [s["change_pct"] for s in stocks if s["change_pct"] is not None]
         avg_pct = sum(pcts) / len(pcts) if pcts else 0

@@ -10,6 +10,7 @@
    '직전 완료 세션 종가 대비'(validate_analysis 기준)와 어긋난다.
    CI에서는 kospi-close 잡(16:30 KST 이후)에서만 실행한다."""
 import json
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -70,6 +71,33 @@ def _naver_day_rows(code):
     except ImportError:
         from scripts.kr_official_closes import official_day_rows
     return official_day_rows(code)
+
+
+def parse_mcap_eok(text):
+    """네이버 '시총' 표기("17조 8,139억", "9,876억")를 억원 정수로. 못 읽으면 None."""
+    if not text:
+        return None
+    s = str(text).replace(",", "").replace(" ", "")
+    m = re.fullmatch(r"(?:(\d+)조)?(?:(\d+)억)?(?:원)?", s)
+    if not m or not (m.group(1) or m.group(2)):
+        return None
+    return int(m.group(1) or 0) * 10000 + int(m.group(2) or 0)
+
+
+def _naver_mcap(code):
+    """네이버 종목 정보의 시가총액(억원). 섹터 페이지의 종목 순서에만 쓴다 — 화면에 숫자로 싣지 않는다.
+    실패 시 None(그 종목은 목록 뒤로 간다)."""
+    url = f"https://m.stock.naver.com/api/stock/{code}/integration"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        d = json.loads(urllib.request.urlopen(req, timeout=10).read())
+    except Exception as e:
+        print(f"[snapshot] 시총 {code} 실패: {e}", file=sys.stderr)
+        return None
+    for x in d.get("totalInfos") or []:
+        if x.get("code") == "marketValue":
+            return parse_mcap_eok(x.get("value"))
+    return None
 
 
 def _naver_closes(code):
@@ -173,6 +201,10 @@ def _build_one(symbol, name, sector, market):
     if foreign is not None:
         rec["foreign_rate"] = foreign
         rec["foreign_spark"] = foreign_spark
+    if market == "kr":
+        mcap = _naver_mcap(symbol)
+        if mcap:
+            rec["mcap"] = mcap
     return rec, bar_date
 
 
