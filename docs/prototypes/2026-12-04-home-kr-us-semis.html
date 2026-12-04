@@ -1,0 +1,90 @@
+<!-- 시안: 종목 홈에 '지금 한미 반도체' 카드를 넣을 자리 — 장중·장 마감 뒤 (2026-12-04) -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[시안] 종목 홈 — 지금 한미 반도체 자리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--canvas:#FFF;--soft:#F9FAFB;--inset:#EEF1F5;--hair:#E5E7EB;--ink:#13151A;--muted:#5B6472;--primary:#006EFF;
+  --up:#E03131;--dn:#2775ED;--upbar:#E86464;--dnbar:#5D97F1;--us:#8B5CF6;--gap:#F3F4F6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:var(--soft);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.note b{color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--hair);background:var(--canvas);color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;padding:16px 16px 14px}
+.h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h .t{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+.h .t::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--primary)}
+.live{font-size:11px;font-weight:700;color:var(--muted);background:var(--inset);border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:5px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--up)}
+.h .r{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.say{font-size:17px;font-weight:800;letter-spacing:-.3px;margin:12px 0 4px}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.up{color:var(--up)}.dn{color:var(--dn)}
+/* 곡선 */
+.plot{position:relative;height:190px;margin:6px 0 4px 34px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ax{position:absolute;left:-34px;width:30px;text-align:right;font-size:10.5px;color:var(--muted);transform:translateY(-50%)}
+.xt{position:relative;height:16px;margin-left:34px;font-size:10.5px;color:var(--muted)}
+.xt span{position:absolute;transform:translateX(-50%)}
+.lab{position:absolute;font-size:11px;font-weight:700;white-space:nowrap;transform:translate(6px,-50%)}
+.gapl{position:absolute;top:4px;font-size:10.5px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:2px 0 10px}
+.leg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:5px}
+.leg i.us{border-color:var(--us)}.leg i.ah{border-color:var(--us);border-top-style:dashed}
+/* 묶음 표 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--hair);padding-top:12px}
+.grp .gh{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.grp .row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.grp .row b{font-variant-numeric:tabular-nums}
+.foot{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+/* B안 */
+.big{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:6px 0 14px}
+.big .c{background:var(--soft);border-radius:10px;padding:12px}
+.big .c .k{font-size:12px;font-weight:700;color:var(--muted)}
+.big .c .v{font-size:26px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px}
+.big .c .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.big .vs{font-size:12px;font-weight:800;color:var(--muted)}
+.strip-h{font-size:12.5px;font-weight:700;margin:0 0 6px}
+.strip{display:flex;gap:3px}
+.strip div{flex:1;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.strip .same{background:#DCFCE7;color:#15803D}.strip .diff{background:#FEF3C7;color:#B45309}.strip .na{background:var(--gap);color:var(--muted)}
+.strip-x{display:flex;gap:3px;margin-top:3px}.strip-x span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.pairs{margin-top:14px;border-top:1px solid var(--hair)}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.pair .w{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--inset);border-radius:999px;padding:3px 8px;white-space:nowrap}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.big .c .v{font-size:21px}.h .r{margin-left:0;width:100%}.pair{grid-template-columns:1fr 1fr}.pair .w{grid-column:1/-1;justify-self:start}}
+
+.col{display:flex;flex-direction:column;gap:14px}
+.col[hidden]{display:none}
+.ph{background:var(--canvas);border:1px dashed #D5DAE1;border-radius:12px;padding:13px 16px}
+.pht{font-size:13.5px;font-weight:800;color:#8A93A1;display:flex;align-items:center;gap:8px}
+.phn{font-size:11px;font-weight:600;color:#A0A8B4;background:var(--gap);border-radius:999px;padding:2px 8px}
+.phl{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.phl i{display:block;height:8px;border-radius:4px;background:#EEF1F5}
+.card.new{position:relative;border:2px solid var(--primary);box-shadow:0 0 0 4px rgba(0,110,255,.08)}
+.newtag{position:absolute;top:-11px;left:14px;font-size:11px;font-weight:800;color:#fff;background:var(--primary);border-radius:999px;padding:3px 9px}
+.strip-x span{white-space:nowrap}
+</style></head><body><div class="wrap">
+<p class="note"><b>시안 · 값은 예시예요(실측 아님).</b> 종목 홈에서 '지금 한미 반도체' 카드가 들어갈 자리예요. 다른 블록은 회색 자리표시로만 그렸어요. 아침(07:30~09:00)·미국 브리핑 발행 뒤·주말에는 카드를 숨겨요.</p>
+<div class="tabs"><button aria-pressed="true" data-v="i">장중 13:40</button><button aria-pressed="false" data-v="c">장 마감 뒤 17:30</button></div>
+<div class="col" data-v="i"><div class="ph"><div class="pht">LIVE 지수 · 수급 (코스피·코스닥·원/달러)<span class="phn">홈 위 공통</span></div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i></div></div><div class="ph"><div class="pht">메뉴: 전체 · 특이신호</div><div class="phl"><i style="width:92%"></i></div></div><div class="ph"><div class="pht">📈 어제랑 비교해서 — 장중 대결판<span class="phn">첫 카드</span></div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:64%"></i><i style="width:88%"></i></div></div><section class="card new"><span class="newtag">새 카드</span>
+  <div class="h"><span class="t">🇰🇷🇺🇸 지금 한미 반도체</span><span class="live">LIVE · 60초</span><span class="r">13:40 기준</span></div>
+  <p class="say">미국 메모리도 같은 방향으로 오르고 있어요</p>
+  <div class="big"><div class="c"><div class="k">한국 메모리</div><div class="v"><span class="up">+2.28%</span></div><div class="s">삼성전자·SK하이닉스 · 전일 종가 대비</div></div><div class="vs">vs</div>
+  <div class="c"><div class="k">미국 메모리</div><div class="v"><span class="up">+1.84%</span></div><div class="s">MU·SNDK · 직전 정규장 종가 대비</div></div></div>
+  <p class="strip-h">30분마다 같은 방향으로 움직였나</p><div class="strip"><div class="na">보합</div><div class="same">같음</div><div class="na">쉼</div><div class="na">쉼</div><div class="na">보합</div><div class="na">보합</div><div class="same">같음</div><div class="same">같음</div><div class="na">보합</div><div class="na">보합</div><div class="na">·</div><div class="na">·</div><div class="na">·</div></div><div class="strip-x"><span>09:00</span><span></span><span>10:00</span><span></span><span>11:00</span><span></span><span>12:00</span><span></span><span>13:00</span><span></span><span>14:00</span><span></span><span>15:00</span></div>
+  <div class="pairs"><div class="pair"><span>삼성전자 <b><span class="up">+1.84%</span></b></span><span>MU <b><span class="up">+1.62%</span></b></span><span class="w">같은 방향</span></div><div class="pair"><span>SK하이닉스 <b><span class="up">+2.71%</span></b></span><span>SNDK <b><span class="up">+2.05%</span></b></span><span class="w">같은 방향</span></div><div class="pair"><span>SK하이닉스 <b><span class="up">+2.71%</span></b></span><span>NVDA <b><span class="up">+0.74%</span></b></span><span class="w">같은 방향</span></div></div><p class="foot">30분 칸은 그 30분 동안 한국 메모리와 미국 메모리가 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 '보합'. 미국이 쉬는 10:00~11:00은 회색이에요.</p></section><div class="ph"><div class="pht">⚡ 오늘의 특이 신호</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">📈 코스피 주도주</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">🇺🇸 지금 미국</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">📐 장기 신호</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">📰 최근 브리핑</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i></div></div></div>
+<div class="col" data-v="c" hidden><div class="ph"><div class="pht">LIVE 지수 · 수급<span class="phn">홈 위 공통</span></div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i></div></div><div class="ph"><div class="pht">메뉴: 전체 · 특이신호</div><div class="phl"><i style="width:92%"></i></div></div><section class="card new"><span class="newtag">새 카드</span>
+  <div class="h"><span class="t">🇰🇷🇺🇸 지금 한미 반도체</span><span class="live">미국 LIVE · 60초</span><span class="r">17:30 기준</span></div>
+  <p class="say">한국은 종가로 끝났고, 미국 메모리는 오름폭을 줄였어요</p>
+  <div class="big"><div class="c"><div class="k">한국 메모리 · 오늘 종가</div><div class="v"><span class="up">+2.41%</span></div><div class="s">삼성전자·SK하이닉스 · 15:30 종가</div></div><div class="vs">vs</div>
+  <div class="c"><div class="k">미국 메모리</div><div class="v"><span class="up">+1.12%</span></div><div class="s">MU·SNDK · 직전 정규장 종가 대비</div></div></div>
+  <p class="strip-h">30분마다 같은 방향으로 움직였나</p><div class="strip"><div class="na">보합</div><div class="same">같음</div><div class="na">쉼</div><div class="na">쉼</div><div class="na">보합</div><div class="na">보합</div><div class="same">같음</div><div class="same">같음</div><div class="na">보합</div><div class="na">보합</div><div class="same">같음</div><div class="diff">반대</div><div class="same">같음</div></div><div class="strip-x"><span>09:00</span><span></span><span>10:00</span><span></span><span>11:00</span><span></span><span>12:00</span><span></span><span>13:00</span><span></span><span>14:00</span><span></span><span>15:00</span></div>
+  <div class="pairs"><div class="pair"><span>삼성전자 <b><span class="up">+1.95%</span></b></span><span>MU <b><span class="up">+0.88%</span></b></span><span class="w">같은 방향</span></div><div class="pair"><span>SK하이닉스 <b><span class="up">+2.87%</span></b></span><span>SNDK <b><span class="up">+1.36%</span></b></span><span class="w">같은 방향</span></div><div class="pair"><span>SK하이닉스 <b><span class="up">+2.87%</span></b></span><span>NVDA <b><span class="dn">−0.22%</span></b></span><span class="w">반대 방향</span></div></div><p class="foot">한국은 15:30 정규장 종가로 멈췄고, 미국은 오버나이트 실시간이에요. 30분 띠는 한국 장중(09:00~15:30)만 그려요.</p></section><div class="ph"><div class="pht">🇺🇸 지금 미국<span class="phn">17:00부터 맨 위</span></div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">📈 코스피 주도주 (애프터·추정가)</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">🌆 코스피 마감 카드<span class="phn">시간대 카드</span></div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:64%"></i></div></div><div class="ph"><div class="pht">🧭 코스피 섹터 한눈에</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">⚡ 오늘의 특이 신호</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div><div class="ph"><div class="pht">📐 장기 신호</div><div class="phl"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div></div></div>
+</div>
+<script>document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.col').forEach(s=>s.hidden=s.dataset.v!==b.dataset.v)});</script>
+</body></html>
