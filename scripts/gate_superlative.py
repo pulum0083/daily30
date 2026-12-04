@@ -318,3 +318,86 @@ def fix_fx_extreme_claims(analysis, corrections, blocks, closes=None):
         analysis[k], _, b = walk(analysis[k], k, False)
         for r in b or []:
             blocks.append(f"{k}: {r}")
+
+
+# ── 달러 강세·약세 주장 실측 대조 (2026-12-04 점검 — 9/9 미국 브리핑 '국채금리·달러 강세') ────────
+# 달러 인덱스는 직전 정규장 99.16 → 98.84(−0.32%)로 내렸는데 이슈 제목이 '달러 강세'였다.
+# '원/달러'·'원달러'는 환율이라 대상이 아니다(위 환율 게이트). 강세가 진정·꺾임처럼 끝나는 말이나
+# 조건·전망이 바로 붙으면 판단하지 않는다.
+_DOLLAR_RE = re.compile(r"(?<!원/)(?<!원·)(?<!원)달러\s*(?:가|는|도|의|화)?\s*(강세|약세)")
+_DOLLAR_SKIP_RE = re.compile(r"진정|꺾|완화|둔화|주춤|멈|되돌|반납|약해|누그러|끝|우려|가능|경계|리스크|부담|"
+                             r"전망|예상|경우|라면|되면|이면|시 ")
+_DOLLAR_MIN_MOVE = 0.15   # %, 이보다 작게 움직였으면 판단하지 않는다
+
+
+def _dxy_change():
+    """달러 인덱스 마지막 봉의 전 봉 대비 등락(%). 07:25엔 직전 미국장, 21:15엔 그날 진행 중인 봉. 실패 시 None."""
+    try:
+        import yfinance as yf
+        h = yf.Ticker("DX-Y.NYB").history(period="10d").dropna(subset=["Close"])["Close"]
+        if len(h) < 2:
+            return None
+        return (float(h.iloc[-1]) / float(h.iloc[-2]) - 1) * 100
+    except Exception as e:
+        print(f"[validate] 달러 인덱스 조회 실패(달러 방향 대조 생략): {e}", file=sys.stderr)
+        return None
+
+
+def _dollar_wrong(text, chg):
+    """text 안 '달러 강세/약세' 주장 중 실측과 반대인 것의 사유 목록."""
+    plain = strip_tags(text or "")
+    out = []
+    for m in _DOLLAR_RE.finditer(plain):
+        if _DOLLAR_SKIP_RE.search(plain[m.end():m.end() + 10]):
+            continue
+        claim = m.group(1)
+        if (claim == "강세" and chg <= -_DOLLAR_MIN_MOVE) or (claim == "약세" and chg >= _DOLLAR_MIN_MOVE):
+            out.append(f"'달러 {claim}' 주장이나 달러 인덱스 실측 {chg:+.2f}%")
+    return out
+
+
+def fix_dollar_direction_claims(analysis, corrections, blocks, chg="fetch"):
+    """'달러 강세·약세' 주장을 달러 인덱스 방향과 대조한다(전 타입).
+
+    반대면 리스트 항목(이슈·근거 등)은 빼고, 스칼라 산문(타이틀·보조 문장)은 발행을 막는다(§28과 같다).
+    주장이 없으면 조회하지 않고, 조회 실패·움직임이 작으면 판단하지 않는다.
+    """
+    def texts(o):
+        if isinstance(o, str):
+            yield o
+        elif isinstance(o, dict):
+            for v in o.values():
+                yield from texts(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from texts(v)
+
+    if not any(_DOLLAR_RE.search(strip_tags(t)) for t in texts(analysis)):
+        return
+    if chg == "fetch":
+        chg = _dxy_change()
+    if chg is None or abs(chg) < _DOLLAR_MIN_MOVE:
+        return
+
+    def walk(obj, path):
+        if isinstance(obj, dict):
+            for k in list(obj):
+                obj[k] = walk(obj[k], f"{path}.{k}")
+            return obj
+        if isinstance(obj, list):
+            kept = []
+            for i, v in enumerate(obj):
+                hits = [h for t in texts(v) for h in _dollar_wrong(t, chg)]
+                if hits:
+                    corrections.append(f"{path}[{i}] 항목 제거 ({hits}): "
+                                       f"{strip_tags(json.dumps(v, ensure_ascii=False))[:60]}")
+                    continue
+                kept.append(v)
+            return kept
+        if isinstance(obj, str):
+            for h in _dollar_wrong(obj, chg):
+                blocks.append(f"{path}: {h} — {strip_tags(obj)[:80]}")
+        return obj
+
+    for k in list(analysis):
+        analysis[k] = walk(analysis[k], k)
