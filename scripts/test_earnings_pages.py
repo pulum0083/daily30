@@ -75,3 +75,11 @@ def test_발표_전_타이틀_숫자가_실측과_같다():
 def test_서머타임에_따라_미국_개장_시각():
     assert ep.us_open_kst("2026-12-10") == "23:30"
     assert ep.us_open_kst("2026-07-10") == "22:30"
+
+
+def test_홈_줄_두번째_사실은_회사마다():
+    ev = {"guide": {"items": [["매출", "615억 ± 15억 달러", ""], ["AI 반도체 매출", "217억 달러", ""]]}}
+    st = {"next_n": 12, "next_up": 6, "next_max": 35.95}
+    assert ep.home_fact({**ev, "home_fact": ["guide", 1]}, st) == "회사 AI 반도체 매출 전망 217억 달러"
+    assert ep.home_fact({**ev, "home_fact": ["next_max"]}, st) == "지난 12번 중 가장 크게 움직인 날 +36.0%"
+    assert ep.home_fact(ev, st) == "지난 12번 다음 날 6번 올랐어요"

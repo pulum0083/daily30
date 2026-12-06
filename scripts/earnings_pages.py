@@ -254,6 +254,18 @@ def context(ev, data, today: date):
             "url": f"/earnings/{ev['id']}/"}
 
 
+def home_fact(ev, st):
+    """홈 줄 작은 글씨의 두 번째 사실 — 회사마다 타이틀과 겹치지 않는 것(설정 home_fact).
+    ["guide", i] = 회사 전망 i번째 항목, ["next_max"] = 지난 발표 다음 날 가장 크게 움직인 날. 없으면 다음 날 오른 횟수."""
+    hf = ev.get("home_fact") or []
+    if hf[:1] == ["guide"] and len(hf) > 1:
+        k, v, _ = ev["guide"]["items"][hf[1]]
+        return f"회사 {k} 전망 {v}"
+    if hf[:1] == ["next_max"] and st.get("next_max") is not None:
+        return f"지난 {st['next_n']}번 중 가장 크게 움직인 날 {sg(st['next_max'])}"
+    return f"지난 {st['next_n']}번 다음 날 {st['next_up']}번 올랐어요"
+
+
 def home_row(ev, data, today: date):
     """홈 '실적 발표' 줄 — 한국 반응일 뒤 SHOW_AFTER_DAYS일까지만."""
     c = context(ev, data, today)
@@ -265,8 +277,7 @@ def home_row(ev, data, today: date):
         if res.get("hynix") is not None:
             desc += f" · SK하이닉스 {sg(res['hynix'], 2)}"
     else:
-        desc = (f"EPS 예상 {cons['eps']:.2f}달러 · " if cons.get("eps") else "") + \
-               f"지난 {st['next_n']}번 다음 날 {st['next_up']}번 올랐어요"
+        desc = (f"EPS 예상 {cons['eps']:.2f}달러 · " if cons.get("eps") else "") + home_fact(ev, st)
     return {"id": ev["id"], "name": ev["name"], "kr_day": c["kr_day"], "title": c["title"], "desc": desc,
             "url": c["url"], "done": bool(res and res.get("ah") is not None),
             "bars": [r["next"] for r in reversed(data["past"]) if r["next"] is not None]}
