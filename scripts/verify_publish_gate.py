@@ -140,6 +140,10 @@ def expected_pages() -> list:
              (WEB_DIR / "stocks" / "monthly-ma5" / "index.html", f"{SITE_BASE}/stocks/monthly-ma5/"),     # 월봉 5개월선 안착(2026-12-01)
              (WEB_DIR / "accuracy" / "index.html", f"{SITE_BASE}/accuracy/"),        # 예측 성적표(2026-11-05, §80)
              (WEB_DIR / "methodology" / "index.html", f"{SITE_BASE}/methodology/")]
+    earn = CONFIG_DIR / "earnings_events.json"   # 실적 이벤트 페이지(2026-12-06)
+    if earn.exists():
+        pages += [(WEB_DIR / "earnings" / ev["id"] / "index.html", f"{SITE_BASE}/earnings/{ev['id']}/")
+                  for ev in _load(earn).get("events", [])]
     universe = CONFIG_DIR / "stock_universe.json"
     if universe.exists():
         for key in _load(universe).get("sectors", {}):

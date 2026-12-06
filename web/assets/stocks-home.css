@@ -764,66 +764,66 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .sbx-block .sb-note{padding:0 16px 12px}  /* 펼치기 줄이 빠져 카드 아래 여백을 직접 둔다(2026-10-27) */
 
 /* §68 ⑤ 장기 신호(2026-11-09 개정) — 줄마다 이름·큰 숫자·한 줄 설명·작은 그래프, 누르면 상세 페이지. 하루 종일 보인다 */
-#struct-sig[hidden]{display:none}
-#struct-sig .lt-r{display:grid;grid-template-columns:1fr 104px 14px;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair);text-decoration:none;color:inherit;background:#fff}
-#struct-sig .lt-r:hover{background:#F8FAFF}
-#struct-sig .lt-t{display:block;min-width:0}
-#struct-sig .lt-k{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
-#struct-sig .lt-k em{font-style:normal;font-weight:500;font-size:11px;white-space:nowrap}
-#struct-sig .lt-v{display:flex;align-items:center;gap:7px;margin-top:1px;font-size:17px;font-weight:900;color:#0F172A;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
-#struct-sig .lt-v small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
-#struct-sig .lt-d{display:block;font-size:12px;color:#334155;margin-top:2px;line-height:1.45}
-#struct-sig .lt-go{color:#94A3B8;font-size:16px;font-weight:700}
-#struct-sig .lt-g{position:relative;display:block;height:34px}
-#struct-sig .lt-g svg{display:block;width:100%;height:100%;overflow:visible}
-#struct-sig .lt-g .l{fill:none;stroke:#334155;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-#struct-sig .lt-g .a{fill:#0F172A;opacity:.06}
-#struct-sig .lt-g line{stroke:#94A3B8;stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
-#struct-sig .lt-g>i{position:absolute;right:-3px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#2775ED}
-#struct-sig .lt-g .p18{fill:none;stroke:#E8909A;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-#struct-sig .lt-g.mt>i{right:auto;margin-left:-3.5px}  /* 중간선거 비교 — 점이 오른쪽 끝이 아니라 2026년 마지막 날 자리 */
+:is(#struct-sig,#earn-sig)[hidden]{display:none}
+:is(#struct-sig,#earn-sig) .lt-r{display:grid;grid-template-columns:1fr 104px 14px;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair);text-decoration:none;color:inherit;background:#fff}
+:is(#struct-sig,#earn-sig) .lt-r:hover{background:#F8FAFF}
+:is(#struct-sig,#earn-sig) .lt-t{display:block;min-width:0}
+:is(#struct-sig,#earn-sig) .lt-k{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-k em{font-style:normal;font-weight:500;font-size:11px;white-space:nowrap}
+:is(#struct-sig,#earn-sig) .lt-v{display:flex;align-items:center;gap:7px;margin-top:1px;font-size:17px;font-weight:900;color:#0F172A;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+:is(#struct-sig,#earn-sig) .lt-v small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+:is(#struct-sig,#earn-sig) .lt-d{display:block;font-size:12px;color:#334155;margin-top:2px;line-height:1.45}
+:is(#struct-sig,#earn-sig) .lt-go{color:#94A3B8;font-size:16px;font-weight:700}
+:is(#struct-sig,#earn-sig) .lt-g{position:relative;display:block;height:34px}
+:is(#struct-sig,#earn-sig) .lt-g svg{display:block;width:100%;height:100%;overflow:visible}
+:is(#struct-sig,#earn-sig) .lt-g .l{fill:none;stroke:#334155;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g .a{fill:#0F172A;opacity:.06}
+:is(#struct-sig,#earn-sig) .lt-g line{stroke:#94A3B8;stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g>i{position:absolute;right:-3px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#2775ED}
+:is(#struct-sig,#earn-sig) .lt-g .p18{fill:none;stroke:#E8909A;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g.mt>i{right:auto;margin-left:-3.5px}  /* 중간선거 비교 — 점이 오른쪽 끝이 아니라 2026년 마지막 날 자리 */
 /* 나스닥 100 베어 마켓(2026-12-01) — 고점(위 0선)에서 이번 하락이 얼마나 깊이 내려왔는지 면으로. −20% 아래는 빨간 띠 */
-#struct-sig .lt-g.nb .bz{fill:#E86464;opacity:.12}
-#struct-sig .lt-g.nb line{stroke:#E86464;stroke-dasharray:2 2}
-#struct-sig .lt-g.nb .a{fill:#2775ED;opacity:.16}
-#struct-sig .lt-g.nb .l{fill:none;stroke:#2775ED;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-#struct-sig .lt-g.nb>i{right:auto;margin-left:-3.5px}
-#struct-sig .lt-g.nb .bzl{position:absolute;right:0;transform:translateY(-120%);font-size:9.5px;font-weight:700;color:#C92A2A}
+:is(#struct-sig,#earn-sig) .lt-g.nb .bz{fill:#E86464;opacity:.12}
+:is(#struct-sig,#earn-sig) .lt-g.nb line{stroke:#E86464;stroke-dasharray:2 2}
+:is(#struct-sig,#earn-sig) .lt-g.nb .a{fill:#2775ED;opacity:.16}
+:is(#struct-sig,#earn-sig) .lt-g.nb .l{fill:none;stroke:#2775ED;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g.nb>i{right:auto;margin-left:-3.5px}
+:is(#struct-sig,#earn-sig) .lt-g.nb .bzl{position:absolute;right:0;transform:translateY(-120%);font-size:9.5px;font-weight:700;color:#C92A2A}
 /* 트럼프 1기 vs 2기(2026-11-21, C3안) — 막대 클래스는 p1·p2(.lt-g .a는 S&P 줄 면 채우기라 겹친다) — 1·2·3·4년 칸마다 1기 끝 값(분홍)·2기 끝 값(검정), 진행 중인 해의 2기 지금은 빗금 */
-#struct-sig .lt-g.tb4{display:flex;gap:6px;height:34px;margin-bottom:12px}
-#struct-sig .tb4 .c{position:relative;flex:1}
-#struct-sig .tb4 .c i{position:absolute;width:42%;border-radius:2px 2px 0 0}
-#struct-sig .tb4 .c i.p1{left:6%;background:#E8909A}
-#struct-sig .tb4 .c i.p2{right:6%;background:#0F172A}
-#struct-sig .tb4 .c i.p2.cur{background:repeating-linear-gradient(135deg,#0F172A 0 2px,#64748B 2px 4px)}
-#struct-sig .tb4 small{position:absolute;left:-4px;right:-4px;bottom:-13px;text-align:center;font-size:9.5px;color:var(--muted)}
-#struct-sig .lt-gg{display:flex;flex-direction:column;justify-content:center}
-#struct-sig .lt-gg .t{position:relative;display:block;height:6px;background:#F1F5F9;border-radius:3px}
-#struct-sig .lt-gg .t i{position:absolute;top:0;bottom:0}
-#struct-sig .lt-gg .t i.z1{background:#FDECC8}
-#struct-sig .lt-gg .t i.z2{background:#FBD5D5;border-radius:0 3px 3px 0}
-#struct-sig .lt-gg .t u{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.15)}
-#struct-sig .lt-gg u.ok{background:#16A34A} #struct-sig .lt-gg u.caution{background:#D97706} #struct-sig .lt-gg u.warn{background:#DC2626}
-#struct-sig .lt-gg .s{position:relative;display:block;height:12px;margin-top:3px;font-size:9.5px;color:var(--muted)}
-#struct-sig .lt-gg .s b{position:absolute;font-weight:500;transform:translateX(-50%)}
-#struct-sig .lt-gg .s b:first-child{transform:none}
-#struct-sig .lt-f{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--hair);background:#F8FAFC;font-size:12.5px;color:var(--muted)}
-#struct-sig .lt-f a{color:#2563EB;font-weight:800;text-decoration:none}
+:is(#struct-sig,#earn-sig) .lt-g.tb4{display:flex;gap:6px;height:34px;margin-bottom:12px}
+:is(#struct-sig,#earn-sig) .tb4 .c{position:relative;flex:1}
+:is(#struct-sig,#earn-sig) .tb4 .c i{position:absolute;width:42%;border-radius:2px 2px 0 0}
+:is(#struct-sig,#earn-sig) .tb4 .c i.p1{left:6%;background:#E8909A}
+:is(#struct-sig,#earn-sig) .tb4 .c i.p2{right:6%;background:#0F172A}
+:is(#struct-sig,#earn-sig) .tb4 .c i.p2.cur{background:repeating-linear-gradient(135deg,#0F172A 0 2px,#64748B 2px 4px)}
+:is(#struct-sig,#earn-sig) .tb4 small{position:absolute;left:-4px;right:-4px;bottom:-13px;text-align:center;font-size:9.5px;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-gg{display:flex;flex-direction:column;justify-content:center}
+:is(#struct-sig,#earn-sig) .lt-gg .t{position:relative;display:block;height:6px;background:#F1F5F9;border-radius:3px}
+:is(#struct-sig,#earn-sig) .lt-gg .t i{position:absolute;top:0;bottom:0}
+:is(#struct-sig,#earn-sig) .lt-gg .t i.z1{background:#FDECC8}
+:is(#struct-sig,#earn-sig) .lt-gg .t i.z2{background:#FBD5D5;border-radius:0 3px 3px 0}
+:is(#struct-sig,#earn-sig) .lt-gg .t u{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.15)}
+:is(#struct-sig,#earn-sig) .lt-gg u.ok{background:#16A34A} #struct-sig .lt-gg u.caution{background:#D97706} #struct-sig .lt-gg u.warn{background:#DC2626}
+:is(#struct-sig,#earn-sig) .lt-gg .s{position:relative;display:block;height:12px;margin-top:3px;font-size:9.5px;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-gg .s b{position:absolute;font-weight:500;transform:translateX(-50%)}
+:is(#struct-sig,#earn-sig) .lt-gg .s b:first-child{transform:none}
+:is(#struct-sig,#earn-sig) .lt-f{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--hair);background:#F8FAFC;font-size:12.5px;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-f a{color:#2563EB;font-weight:800;text-decoration:none}
 @media(min-width:720px){#struct-sig .lt-r{grid-template-columns:1fr 220px 14px;column-gap:28px}#struct-sig .lt-g{height:40px}}
 /* 월봉 5개월선 줄(2026-12-02 A안) — 최근 석 달 칸, 칸 하나가 종목 하나(이번 달 파랑). 이름은 휴대폰에서 짧게 */
-#struct-sig .lt-k .k-s{display:none}
+:is(#struct-sig,#earn-sig) .lt-k .k-s{display:none}
 @media(max-width:719px){#struct-sig .lt-k .k-l{display:none}#struct-sig .lt-k .k-s{display:inline}}
-#struct-sig .lt-g.mc{display:flex;gap:6px}
-#struct-sig .mc .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
-#struct-sig .mc .c i{display:block;width:70%;max-width:26px;height:7px;border-radius:2px;background:#CBD5E1}
-#struct-sig .mc .c.now i{background:#2775ED}
-#struct-sig .mc .c small{font-size:9.5px;color:var(--muted);line-height:1;white-space:nowrap}
-#struct-sig .mc .c.now small{color:#2775ED;font-weight:700}
-#struct-sig .pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
-#struct-sig .pill.ok{background:#ECFDF3;color:#15803D}
-#struct-sig .pill.caution{background:#FFF7E6;color:#B45309}
-#struct-sig .pill.warn{background:#FEF2F2;color:#E03131}
-#struct-sig .pill.nb{background:#EFF4FE;color:#2775ED}
+:is(#struct-sig,#earn-sig) .lt-g.mc{display:flex;gap:6px}
+:is(#struct-sig,#earn-sig) .mc .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
+:is(#struct-sig,#earn-sig) .mc .c i{display:block;width:70%;max-width:26px;height:7px;border-radius:2px;background:#CBD5E1}
+:is(#struct-sig,#earn-sig) .mc .c.now i{background:#2775ED}
+:is(#struct-sig,#earn-sig) .mc .c small{font-size:9.5px;color:var(--muted);line-height:1;white-space:nowrap}
+:is(#struct-sig,#earn-sig) .mc .c.now small{color:#2775ED;font-weight:700}
+:is(#struct-sig,#earn-sig) .pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+:is(#struct-sig,#earn-sig) .pill.ok{background:#ECFDF3;color:#15803D}
+:is(#struct-sig,#earn-sig) .pill.caution{background:#FFF7E6;color:#B45309}
+:is(#struct-sig,#earn-sig) .pill.warn{background:#FEF2F2;color:#E03131}
+:is(#struct-sig,#earn-sig) .pill.nb{background:#EFF4FE;color:#2775ED}
 /* §68 ⑥ 주말 카드 — 이번 주 정리 세 칸 */
 .hh-new.wk{color:var(--muted)}
 .hh-wk3{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--muted)}
@@ -884,20 +884,20 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #home .home-cols,#home .home-full,#home .home-side{display:contents}
 /* 기본(슬롯 미정) — 예전 모바일 순서. 모든 블록에 id 선택자로 명시한다(.sig-block{order:-1} 같은 옛 규칙이 이기지 않게). */
 #home #home-hero{order:0} #home #vs-root{order:1} #home #us-evening{order:2}
-#home #us-linked-widget{order:4} #home #struct-sig{order:5} #home #sig-block{order:6} #home .sbx-block{order:7}
+#home #us-linked-widget{order:4} #home #earn-sig,#home #struct-sig{order:5} #home #sig-block{order:6} #home .sbx-block{order:7}
 #home.slot-intraday #sig-block{order:2} #home.slot-intraday #us-linked-widget{order:3} #home.slot-intraday .sbx-block{order:4}
 #home.slot-close .sbx-block{order:2} #home.slot-close #sig-block{order:3} #home.slot-close #us-linked-widget{order:4}
 #home.slot-intraday #us-evening{order:8}   /* 지금 미국 — 장중엔 섹터 아래(2026-11-16 하루 종일 노출) */
-#home.slot-intraday #struct-sig,#home.slot-close #struct-sig{order:9}   /* 장기 신호 — 장중·마감엔 맨 아래(2026-11-09) */
+#home.slot-intraday #earn-sig,#home.slot-close #earn-sig,#home.slot-intraday #struct-sig,#home.slot-close #struct-sig{order:9}   /* 장기 신호 — 장중·마감엔 맨 아래(2026-11-09) */
 /* 마감 슬롯에서 밤사이 미국이 보이면(평일 17:00~, ueGate가 #home에 ue-on을 붙인다)
    밤사이 미국 → 지금 이시각 추정가 → 마감 브리핑 카드 순 — 사용자 결정 2026-10-27. */
 #home.slot-close.ue-on #us-evening{order:-2} #home.slot-close.ue-on #us-linked-widget{order:-1}
 #home.slot-morning #us-evening,#home.slot-evening #us-evening{order:2}
 #home.slot-morning #us-linked-widget,#home.slot-evening #us-linked-widget{order:4}
-#home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}
+#home.slot-morning #earn-sig,#home.slot-evening #earn-sig,#home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}
 #home.slot-morning .sbx-block,#home.slot-evening .sbx-block{order:6}
 #home.slot-morning #sig-block,#home.slot-evening #sig-block{order:7}
-#home.slot-weekend #struct-sig{order:2} #home.slot-weekend .sbx-block{order:3} #home.slot-weekend #us-linked-widget{order:4}
+#home.slot-weekend #earn-sig,#home.slot-weekend #struct-sig{order:2} #home.slot-weekend .sbx-block{order:3} #home.slot-weekend #us-linked-widget{order:4}
 #home.slot-weekend #us-evening{order:5} #home.slot-weekend #sig-block{order:7}
 /* PC 전용 — 섹터 막대 2열(1~4 왼쪽, 5~8 오른쪽) */
 @media(min-width:720px){
@@ -982,3 +982,15 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #why-moved .lw-news .mt{font-size:11.5px;color:var(--muted);margin-top:4px}
 #why-moved .lw-news img{flex:0 0 64px;width:64px;height:48px;border-radius:8px;object-fit:cover;background:#F1F5F9;border:1px solid #E5E7EB}
 #why-moved .lw-empty{font-size:12px;color:var(--muted);padding:8px 2px}
+
+/* 실적 발표(2026-12-06) — 장기 신호와 같은 줄 형식. 큰 글씨 자리에 한 문장 타이틀, 작은 그래프는 지난 발표 다음 날 등락 막대 */
+#earn-sig .lt-tt{display:block;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px;color:#0F172A;word-break:keep-all}
+#earn-sig .lt-v{margin-top:3px}
+#earn-sig .lt-k em{color:#0F172A;font-weight:800}
+#earn-sig .lt-g.eb{display:flex;align-items:stretch;gap:2px;height:34px;margin-bottom:12px}
+#earn-sig .lt-g.eb::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid #E2E8F0}
+#earn-sig .lt-g.eb .c{position:relative;flex:1;display:block}
+#earn-sig .lt-g.eb .c i{position:absolute;left:12%;right:12%;display:block;min-height:1px}
+#earn-sig .lt-g.eb .c i.u{background:#E86464;border-radius:1px 1px 0 0}
+#earn-sig .lt-g.eb .c i.d{background:#5D97F1;border-radius:0 0 1px 1px}
+#earn-sig .lt-g.eb small{position:absolute;left:0;right:0;bottom:-14px;text-align:center;font-size:9.5px;color:var(--muted);white-space:nowrap}

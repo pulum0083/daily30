@@ -291,3 +291,29 @@ test('주말 헤드라인 — 첫날이 가장 크면 지난주 종가 대비 �
   const week = [{ date: '2026-10-26', close: 5469.47, pct: -1.46 }, { date: '2026-10-27', close: 5490, pct: 0.38 }];
   assert.equal(api.weekStepHead(prev, week), '5,550 → 5,490, 월요일 하루에 <span class="dn">−81p</span>');
 });
+
+// 실적 발표 줄(2026-12-06) — 장기 신호 위, 같은 줄 형식. 한국 반응일 뒤 3일까지만, 막대는 지난 발표 다음 날 등락
+const ER = { id: 'avgo', name: '브로드컴', kr_day: '2026-12-10', title: 'EPS는 12전 12승, 주가는 6승 6패',
+  desc: 'EPS 예상 3.83달러 · 지난 12번 다음 날 6번 올랐어요', url: '/earnings/avgo/', done: false, bars: [2.39, -6.99, 24.43] };
+test('실적 발표 줄 — 링크·타이틀·D-day·막대', () => {
+  const h = api.earnRow(ER, '2026-12-06');
+  assert.match(h, /href="\/earnings\/avgo\/"/);
+  assert.match(h, /브로드컴 실적 · 12\/10\(목\) 새벽/);
+  assert.match(h, /<em>D-4<\/em>/);
+  assert.match(h, /lt-tt">EPS는 12전 12승, 주가는 6승 6패</);
+  assert.equal((h.match(/<span class="c">/g) || []).length, 3);
+  assert.match(h, /지난 3번 다음 날/);
+  assert.match(api.earnRow(ER, '2026-12-10'), /<em>오늘 새벽<\/em>/);
+  assert.match(api.earnRow({ ...ER, done: true }, '2026-12-10'), /<em>발표 끝남<\/em>/);
+  assert.notEqual(api.earnRow(ER, '2026-12-13'), '');    // 반응일 뒤 3일까지
+  assert.equal(api.earnRow(ER, '2026-12-14'), '');
+  assert.equal(api.earnRow({ ...ER, title: '' }, '2026-12-06'), '');
+});
+test('실적 발표 블록 — 날짜순, 줄이 없으면 비운다', () => {
+  const later = { ...ER, id: 'mu', name: '마이크론', kr_day: '2026-12-18', url: '/earnings/mu/' };
+  const h = api.earnHtml({ rows: [later, ER] }, '2026-12-06');
+  assert.ok(h.indexOf('/earnings/avgo/') < h.indexOf('/earnings/mu/'));
+  assert.match(h, /📅<\/span>실적 발표/);
+  assert.equal(api.earnHtml({ rows: [] }, '2026-12-06'), '');
+  assert.equal(api.earnHtml(null, '2026-12-06'), '');
+});

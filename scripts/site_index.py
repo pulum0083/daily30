@@ -593,6 +593,14 @@ def write_sitemap_xml():
         {"loc": f"{BASE}/stocks/trump-terms/",           "changefreq": "daily",   "priority": "0.6"},
         {"loc": f"{BASE}/stocks/ndx-bear/",              "changefreq": "daily",   "priority": "0.6"},
         {"loc": f"{BASE}/stocks/monthly-ma5/",           "changefreq": "daily",   "priority": "0.6"},
+    ]
+    # 실적 이벤트 페이지(2026-12-06) — 회사마다 주소 하나, 분기마다 갱신(scripts/config/earnings_events.json)
+    try:
+        for ev in json.loads((Path(__file__).resolve().parent / "config" / "earnings_events.json").read_text(encoding="utf-8"))["events"]:
+            urls.append({"loc": f"{BASE}/earnings/{ev['id']}/", "changefreq": "daily", "priority": "0.7"})
+    except Exception:
+        pass
+    urls += [
         {"loc": f"{BASE}/weekly/",                       "changefreq": "weekly",  "priority": "0.7"},
         {"loc": f"{BASE}/accuracy/",                     "changefreq": "daily",   "priority": "0.7"},
         {"loc": f"{BASE}/methodology/",                  "changefreq": "monthly", "priority": "0.6"},
