@@ -884,20 +884,20 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #home .home-cols,#home .home-full,#home .home-side{display:contents}
 /* 기본(슬롯 미정) — 예전 모바일 순서. 모든 블록에 id 선택자로 명시한다(.sig-block{order:-1} 같은 옛 규칙이 이기지 않게). */
 #home #home-hero{order:0} #home #vs-root{order:1} #home #us-evening{order:2}
-#home #us-linked-widget{order:4} #home #earn-sig,#home #struct-sig{order:5} #home #sig-block{order:6} #home .sbx-block{order:7}
+#home #us-linked-widget{order:4} #home #struct-sig{order:5} #home #sig-block{order:6} #home .sbx-block{order:7}
 #home.slot-intraday #sig-block{order:2} #home.slot-intraday #us-linked-widget{order:3} #home.slot-intraday .sbx-block{order:4}
 #home.slot-close .sbx-block{order:2} #home.slot-close #sig-block{order:3} #home.slot-close #us-linked-widget{order:4}
 #home.slot-intraday #us-evening{order:8}   /* 지금 미국 — 장중엔 섹터 아래(2026-11-16 하루 종일 노출) */
-#home.slot-intraday #earn-sig,#home.slot-close #earn-sig,#home.slot-intraday #struct-sig,#home.slot-close #struct-sig{order:9}   /* 장기 신호 — 장중·마감엔 맨 아래(2026-11-09) */
+#home.slot-intraday #struct-sig,#home.slot-close #struct-sig{order:9}   /* 장기 신호 — 장중·마감엔 맨 아래(2026-11-09) */
 /* 마감 슬롯에서 밤사이 미국이 보이면(평일 17:00~, ueGate가 #home에 ue-on을 붙인다)
    밤사이 미국 → 지금 이시각 추정가 → 마감 브리핑 카드 순 — 사용자 결정 2026-10-27. */
 #home.slot-close.ue-on #us-evening{order:-2} #home.slot-close.ue-on #us-linked-widget{order:-1}
 #home.slot-morning #us-evening,#home.slot-evening #us-evening{order:2}
 #home.slot-morning #us-linked-widget,#home.slot-evening #us-linked-widget{order:4}
-#home.slot-morning #earn-sig,#home.slot-evening #earn-sig,#home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}
+#home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}
 #home.slot-morning .sbx-block,#home.slot-evening .sbx-block{order:6}
 #home.slot-morning #sig-block,#home.slot-evening #sig-block{order:7}
-#home.slot-weekend #earn-sig,#home.slot-weekend #struct-sig{order:2} #home.slot-weekend .sbx-block{order:3} #home.slot-weekend #us-linked-widget{order:4}
+#home.slot-weekend #struct-sig{order:2} #home.slot-weekend .sbx-block{order:3} #home.slot-weekend #us-linked-widget{order:4}
 #home.slot-weekend #us-evening{order:5} #home.slot-weekend #sig-block{order:7}
 /* PC 전용 — 섹터 막대 2열(1~4 왼쪽, 5~8 오른쪽) */
 @media(min-width:720px){
@@ -910,7 +910,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #dev-slot-bar a.on{background:#0F172A;border-color:#0F172A;color:#fff}
 
 /* 최근 브리핑(§70) — 크롤러가 읽는 정적 목록. 홈 맨 아래(모든 시간대). 제목이 주인공, 날짜·종류는 작은 회색(§4) */
-#home #recent-briefings{order:99}
+#home #earn-sig{order:98} #home #recent-briefings{order:99}   /* 실적 발표 — 모든 시간대에 최근 브리핑 바로 위(2026-12-06) */
 /* 장중엔 '어디가 이끄나'(대결판)가 섹터를 보여준다 — 계산 기준이 달라 한 화면에 섹터 숫자가 둘이 됐다(2026-10-29) */
 #home.slot-intraday .sbx-block{display:none}
 #recent-briefings .block__t{margin:0}
