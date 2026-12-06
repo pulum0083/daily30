@@ -1,10 +1,30 @@
 {
   "slots": {
+    "2026-12-07": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-07/kospi/",
+        "headline": "VIX가 하루 만에 급등하며 리스크오프 신호를 켰어요.",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-04": {
       "kospi": {
         "state": "ready",
         "url": "/briefings/2026-12-04/kospi/",
         "headline": "수출 1,216억 달러 찍은 날, 원화도 26개월 만에 가장 강해졌다",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -23,6 +43,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-04/us/",
         "headline": "OpenAI 매출 경고 한 방에 AI 랠리 전체가 휘청였다",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
@@ -877,43 +898,12 @@
         "headline": "개미만 팔았다, 5,929억 외국인 매수에 코스피 +3.09%",
         "title": "5,638.34",
         "price": "5,638.34",
-        "time": "",
-        "chg": 3.09
+        "time": ""
       },
       "us": {
         "state": "ready",
         "url": "/briefings/2026-10-27/us/",
         "headline": "메모리값 바닥 찍었나 — MU·DRAM ETF가 먼저 손 들었다",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:16"
-      }
-    },
-    "2026-10-26": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-26/kospi/",
-        "headline": "메타는 울었는데 솔리다임은 웃었다, 오늘의 숙제",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-26/close/",
-        "headline": "7개월 최저치인데 기관은 6,047억 사들였다",
-        "title": "5,469.47",
-        "price": "5,469.47",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-26/us/",
-        "headline": "3거래일 급락 뒤, 선물이 먼저 반등을 선언했다",
         "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",

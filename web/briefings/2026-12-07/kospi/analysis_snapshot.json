@@ -1,0 +1,286 @@
+{
+  "prediction": {
+    "direction": "하락 우위",
+    "up_pct": 10,
+    "down_pct": 90,
+    "confidence": 82,
+    "basis": "open"
+  },
+  "reason_title": "AI 거품 경고, 반도체 -6.4%·엔비디아 -7.8% 동반 추락",
+  "todays_view": {
+    "view_title": "VIX가 하루 만에 급등하며 리스크오프 신호를 켰어요.",
+    "dek": "지난 금요일 미국 증시에서 <b>오라클</b>이 <b>-9.44%</b>, <b>엔비디아</b>가 <b>-7.81%</b>, <b>브로드컴</b>이 <b>-7.82%</b> 빠지며 AI 인프라 밸류에이션 부담이 한꺼번에 터졌어요. 반도체 섹터(SOX) 전체가 <b>-6.40%</b> 급락한 만큼 오늘 코스피도 그 충격을 그대로 떠안을 자리예요.",
+    "recap": [
+      {
+        "text": "외국인이 코스피에서 <b>9,579억원</b> 순매도로 돌아섰어요. 직전까지 반도체를 3.6조원어치 쓸어담던 흐름과는 정반대 움직임이에요.",
+        "codes": []
+      },
+      {
+        "text": "EWY(MSCI 한국 ETF)가 <b>-4.58%</b> 급락했어요. 국내 휴장 시간대 외국인 자금이 한국 익스포저를 빠르게 줄였다는 신호예요.",
+        "codes": []
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "event",
+        "text": "12월 10일 새벽 FOMC(금리 발표·파월 후임 워시 의장 기자회견)를 앞두고 있어 이번 주 내내 관망 심리가 짙어질 수 있어요.",
+        "source": "calendar"
+      },
+      {
+        "tag": "watch",
+        "text": "반도체 섹터의 낙폭이 오늘 개장에서 얼마나 되돌려지는지, 아니면 패닉이 이어지는지가 1순위 관전 포인트예요.",
+        "source": null
+      },
+      {
+        "tag": "watch",
+        "text": "외국인이 오늘도 순매도를 이어가는지, 아니면 저가 매수로 돌아서는지 확인하세요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>VIX가 하루 만에 급등하며 리스크오프 신호를 켰어요.</b> VIX가 <b>+17.39%</b> 뛰며 <b>21.67</b>까지 올라 20선을 넘었어요. 안전자산 선호가 되살아난 전형적인 패닉 구간이에요.",
+      "codes": []
+    },
+    {
+      "text": "<b>미 지수선물이 여전히 하락 방향을 가리키고 있어요.</b> NQ선물 <b>-2.60%</b>, S&P선물 <b>-1.49%</b>로 금요일 종가 이후에도 반등 기미가 없어요. 외국인은 직전 거래일 코스피에서도 <b>9,579억원</b> 순매도했어요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-07T07:29:16.472570+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-07T07:27:23.802851+09:00",
+    "briefing_date": "2026-12-07",
+    "us_session_date": "2026-12-04",
+    "session_label": "지난 금요일",
+    "cards": [
+      {
+        "title": "세일즈포스-OpenAI '챗GPT포스' 공개",
+        "sides": [
+          {
+            "side": "up",
+            "label": "세일즈포스",
+            "marks": [
+              {
+                "ticker": "CRM",
+                "name": "CRM",
+                "pct": -1.45
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "세일즈포스는 <b>내렸어요</b>"
+      },
+      {
+        "title": "지난 금요일 비농업고용 — 연준 다음 스텝의 저울추",
+        "sides": [
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": -1.47
+              }
+            ],
+            "proxy": "S&P500"
+          }
+        ],
+        "check_line": "지수 전반은 <b>내렸어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-07",
+    "generated_at": "2026-12-07T07:27:25.012320+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": [],
+    "repeat_hidden": [
+      "메리츠금융지주"
+    ]
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-04",
+    "direction": "상승 우위",
+    "ok": true,
+    "open_pct": 1.83
+  },
+  "prior_signals": {
+    "sox": -6.4,
+    "nasdaq": -2.37,
+    "nq": -2.6,
+    "ewy_resid": 0.428,
+    "vix": 17.389,
+    "ai_ah": 0.0
+  },
+  "prev_supply": {
+    "date": "20261204",
+    "individual": -4439,
+    "institution": 4631,
+    "foreign": -9579
+  },
+  "us_session_map": {
+    "session": "2026-12-04",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": -1.47
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": -2.37
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": -0.77
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": -6.4
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": -7.81
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": -8.01
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": -7.82
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": -4.47
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": -4.69
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": -9.44
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": -0.28
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": -3.66
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": -1.65
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": -0.29
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": -2.17
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": -3.32
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "XLK",
+        "name": "기술",
+        "pct": -3.76
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": -0.55
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": -0.68
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": 1.0
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 0.13
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": -0.27
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": 1.57
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": -0.96
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": 0.75
+      },
+      {
+        "ticker": "XLRE",
+        "name": "부동산",
+        "pct": 1.07
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": -0.54
+      },
+      {
+        "ticker": "CIBR",
+        "name": "보안",
+        "pct": 0.66
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": -1.3
+      }
+    ]
+  }
+}
