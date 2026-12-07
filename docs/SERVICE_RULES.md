@@ -3167,4 +3167,5 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
   · 숫자는 설정의 `guide.bars`(`last`·`guide` 숫자 또는 `{v,lo,hi}`·`cons`=data.json `consensus`의 rev·eps)와 `last_q.bars`(`prev`=1년 전 같은 분기, `now`), 출처는 `last_q.prev_source`. 1년 전 매출·EPS는 야후 분기 실적(`quarterly_income_stmt`)·`past`로 확인했고, 사업부 숫자는 1년 전 발표문 값이다. 숫자 칸 문자열과 어긋나면 테스트가 잡는다.
   · 회사 전망이 증가율(%)뿐인 지표(오라클 매출·클라우드)는 막대에 넣지 않는다 — 절대값으로 바꾸면 회사가 말하지 않은 숫자가 된다. 범위만 있는 전망은 막대를 가운데까지 그리고 글자는 범위 그대로 쓴다. 값이 둘 미만인 묶음은 뺀다.
   · 회사를 더하거나 다음 분기로 넘길 때 `bars`도 함께 고친다(`earnings_pages.bar_groups`).
+- **EPS 분기별 세로 막대**(2026-12-07 사용자 요청) — '지난 분기는 어땠나요' 아래 카드 'EPS는 분기마다 어떻게 늘었나'. 지난 12번 실제 조정 EPS(오래된 것부터, 막대 위 회색 눈금 = 발표 전 시장 예상)와 끝 칸 '이번'. 이번 칸은 발표 전엔 시장 예상(점선 막대 + 범위), 발표 뒤 실제가 들어오면 실제(파랑) — 시장 예상은 발표 전 마지막 값으로 굳는다. 마이너스 분기(마이크론 2023)는 0선 아래로 그린다. 값 글자는 끝 두 칸만, 나머지는 툴팁. 숫자는 data.json `past`·`consensus`·`result` 그대로(`earnings_pages.eps_chart`, 기록이 4개 미만이면 카드를 뺀다).
 - 테스트 `scripts/test_earnings_pages.py`, `web/assets/home-hero.test.mjs`(earnRow·earnHtml).

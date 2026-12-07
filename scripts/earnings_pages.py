@@ -300,6 +300,43 @@ def bar_groups(ev, data):
     return expect, last
 
 
+def eps_chart(data):
+    """EPS(조정) 분기별 세로 막대 — 지난 발표(past, 오래된 것부터) + 이번 분기.
+    이번 분기는 발표 전엔 시장 예상(점선·범위), 발표 뒤 실제가 들어오면 실제(예상은 눈금). 숫자는 data.json 그대로(§0).
+    좌표는 0선 기준 %(bottom·h) — 마이너스 분기(마이크론 2023)는 0선 아래로 그린다."""
+    cols = [{"label": f"{r['date'][2:4]}.{int(r['date'][5:7])}", "v": r["eps_act"], "est": r["eps_est"],
+             "kind": "act", "lo": None, "hi": None} for r in reversed(data.get("past") or []) if r.get("eps_act") is not None]
+    if len(cols) < 4:
+        return None
+    cons, res = data.get("consensus") or {}, data.get("result") or {}
+    if res.get("eps_act") is not None:
+        cols.append({"label": "이번", "v": res["eps_act"], "est": cons.get("eps"), "kind": "now", "lo": None, "hi": None})
+    elif cons.get("eps") is not None:
+        cols.append({"label": "이번", "v": cons["eps"], "est": None, "kind": "cons",
+                     "lo": cons.get("eps_lo"), "hi": cons.get("eps_hi")})
+    vals = [x for c in cols for x in (c["v"], c["est"], c["lo"], c["hi"]) if x is not None]
+    lo_, hi_ = min(0, min(vals)), max(0, max(vals))
+    span = (hi_ - lo_) * 1.15 or 1                    # 위쪽 15%는 값 글자 자리
+    z = -lo_ / span * 100
+
+    def y(v):
+        return round(z + v / span * 100, 2)
+
+    n = len(cols)
+    for i, c in enumerate(cols):
+        top = y(c["v"])
+        c.update(bottom=min(z, top), h=round(abs(top - z), 2), top=max(z, top),
+                 est_y=y(c["est"]) if c["est"] is not None else None,
+                 lo_y=y(c["lo"]) if c["lo"] is not None else None, hi_y=y(c["hi"]) if c["hi"] is not None else None,
+                 txt=f"{c['v']:.2f}", show=(i >= n - 2),               # 값 글자는 마지막 두 칸만(나머진 툴팁)
+                 tick=((n - 1 - i) % 3 == 0))                          # 아래 날짜는 끝에서 3칸마다
+        c["tip"] = (f"{c['label']} 발표 · 예상 {c['est']:.2f} → 실제 {c['v']:.2f}달러" if c["kind"] == "act" and c["est"] is not None
+                    else f"{c['label']} 발표 · 실제 {c['v']:.2f}달러" if c["kind"] == "act"
+                    else f"이번 분기 실제 {c['v']:.2f}달러" + (f" · 예상 {c['est']:.2f}" if c["est"] is not None else "") if c["kind"] == "now"
+                    else f"이번 분기 시장 예상 {c['v']:.2f}달러" + (f"(범위 {c['lo']:.2f}~{c['hi']:.2f})" if c["lo"] is not None else ""))
+    return {"cols": cols, "zero": round(z, 2), "neg": lo_ < 0, "n_past": sum(1 for c in cols if c["kind"] == "act")}
+
+
 def context(ev, data, today: date):
     st = stats(data["past"])
     bars_expect, bars_last = bar_groups(ev, data)
@@ -311,7 +348,8 @@ def context(ev, data, today: date):
     return {"ev": ev, "d": data, "st": st, "title": title, "kr_day": kd, "kr_label": kday(kd),
             "kr_long": f"{kdd.month}월 {kdd.day}일({WD[kdd.weekday()]})",
             "us_label": kday(ev["us_date"]), "dday": dday, "res": res, "us_open": us_open_kst(kd),
-            "url": f"/earnings/{ev['id']}/", "bars_expect": bars_expect, "bars_last": bars_last}
+            "url": f"/earnings/{ev['id']}/", "bars_expect": bars_expect, "bars_last": bars_last,
+            "eps_chart": eps_chart(data)}
 
 
 def home_fact(ev, st):

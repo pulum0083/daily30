@@ -47,6 +47,27 @@
   .er-bg .wk::before{left:0}.er-bg .wk::after{right:0}
   .er-bg .n{font-size:13px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .er-bg .n.prev,.er-bg .n.last{font-weight:600;color:var(--muted)}
+  .er-eps{position:relative;height:150px;margin:14px 0 0;display:flex;gap:4px}
+  .er-eps .c{position:relative;flex:1;min-width:0}
+  .er-eps .b{position:absolute;left:12%;right:12%;background:var(--ink);border-radius:2px 2px 0 0}
+  .er-eps .b.neg{border-radius:0 0 2px 2px}
+  .er-eps .c.cons .b{background:transparent;border:1.5px dashed var(--muted);border-bottom:0}
+  .er-eps .c.now .b{background:var(--primary)}
+  .er-eps .est{position:absolute;left:2%;right:2%;height:0;border-top:2px solid var(--muted)}
+  .er-eps .wk{position:absolute;left:50%;width:0;border-left:1.5px solid var(--ink)}
+  .er-eps .wk::before,.er-eps .wk::after{content:"";position:absolute;left:-4px;width:8px;height:1.5px;background:var(--ink)}
+  .er-eps .wk::before{top:0}.er-eps .wk::after{bottom:0}
+  .er-eps .vt{position:absolute;left:50%;transform:translate(-50%,-3px);font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .er-eps .c.cons .vt{color:var(--muted)}
+  .er-eps .z{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--hairline)}
+  .er-epx{display:flex;gap:4px;margin-top:6px}
+  .er-epx span{flex:1;min-width:0;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .er-epx span.last{color:var(--ink);font-weight:700}
+  .er-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--muted);margin-top:10px}
+  .er-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ink);margin-right:5px;vertical-align:-1px}
+  .er-leg i.est{height:0;border-top:2px solid var(--muted);border-radius:0;background:none;vertical-align:3px}
+  .er-leg i.cons{background:none;border:1.5px dashed var(--muted)}
+  .er-leg i.now{background:var(--primary)}
   .er-src{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.55}
   .er-sub{font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
   .er-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -152,6 +173,24 @@
     </div>
     <p class="er-src">출처: {{ ev.last_q.source }} · 주가는 야후 일봉·1시간봉{% if bars_last and ev.last_q.prev_source %} · {{ ev.last_q.prev_source }}{% endif %}</p>
   </section>
+
+  {% if eps_chart %}{% set e = eps_chart %}
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>EPS는 분기마다 어떻게 늘었나</h2><small>조정 EPS · 달러</small></div>
+    <div class="er-eps" role="img" aria-label="{{ ev.name }} 조정 EPS 지난 {{ e.n_past }}분기와 이번 분기">
+      <span class="z" style="bottom:{{ e.zero }}%"></span>
+      {% for c in e.cols %}<div class="c {{ c.kind }}" title="{{ c.tip }}">
+        <span class="b{% if c.bottom < e.zero %} neg{% endif %}" style="bottom:{{ c.bottom }}%;height:{{ c.h }}%"></span>
+        {% if c.est_y is not none %}<span class="est" style="bottom:{{ c.est_y }}%"></span>{% endif %}
+        {% if c.lo_y is not none %}<span class="wk" style="bottom:{{ c.lo_y }}%;height:{{ c.hi_y - c.lo_y }}%"></span>{% endif %}
+        {% if c.show %}<span class="vt" style="bottom:{{ [c.top, c.hi_y or 0] | max }}%">{{ c.txt }}</span>{% endif %}
+      </div>{% endfor %}
+    </div>
+    <div class="er-epx">{% for c in e.cols %}<span{% if loop.last %} class="last"{% endif %}>{% if c.tick or loop.last %}{{ c.label }}{% endif %}</span>{% endfor %}</div>
+    <div class="er-leg"><span><i></i>실제</span><span><i class="est"></i>발표 전 시장 예상</span>{% if e.cols[-1].kind == 'cons' %}<span><i class="cons"></i>이번 분기 시장 예상(범위)</span>{% elif e.cols[-1].kind == 'now' %}<span><i class="now"></i>이번 분기 실제</span>{% endif %}</div>
+    <p class="er-src">아래 날짜는 미국 발표 연·월이에요. 막대에 마우스를 올리면 그 분기 예상·실제가 보여요. 출처: 야후 파이낸스 실적 기록·애널리스트 집계{% if ev.eps_override %}(야후가 비워 둔 분기는 회사 발표문){% endif %}</p>
+  </section>
+  {% endif %}
 
   {% if d.past %}
   <section class="ltp-card">

@@ -148,6 +148,27 @@
   .er-bg .wk::before{left:0}.er-bg .wk::after{right:0}
   .er-bg .n{font-size:13px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .er-bg .n.prev,.er-bg .n.last{font-weight:600;color:var(--muted)}
+  .er-eps{position:relative;height:150px;margin:14px 0 0;display:flex;gap:4px}
+  .er-eps .c{position:relative;flex:1;min-width:0}
+  .er-eps .b{position:absolute;left:12%;right:12%;background:var(--ink);border-radius:2px 2px 0 0}
+  .er-eps .b.neg{border-radius:0 0 2px 2px}
+  .er-eps .c.cons .b{background:transparent;border:1.5px dashed var(--muted);border-bottom:0}
+  .er-eps .c.now .b{background:var(--primary)}
+  .er-eps .est{position:absolute;left:2%;right:2%;height:0;border-top:2px solid var(--muted)}
+  .er-eps .wk{position:absolute;left:50%;width:0;border-left:1.5px solid var(--ink)}
+  .er-eps .wk::before,.er-eps .wk::after{content:"";position:absolute;left:-4px;width:8px;height:1.5px;background:var(--ink)}
+  .er-eps .wk::before{top:0}.er-eps .wk::after{bottom:0}
+  .er-eps .vt{position:absolute;left:50%;transform:translate(-50%,-3px);font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .er-eps .c.cons .vt{color:var(--muted)}
+  .er-eps .z{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--hairline)}
+  .er-epx{display:flex;gap:4px;margin-top:6px}
+  .er-epx span{flex:1;min-width:0;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .er-epx span.last{color:var(--ink);font-weight:700}
+  .er-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--muted);margin-top:10px}
+  .er-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ink);margin-right:5px;vertical-align:-1px}
+  .er-leg i.est{height:0;border-top:2px solid var(--muted);border-radius:0;background:none;vertical-align:3px}
+  .er-leg i.cons{background:none;border:1.5px dashed var(--muted)}
+  .er-leg i.now{background:var(--primary)}
   .er-src{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.55}
   .er-sub{font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
   .er-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -267,6 +288,84 @@
     </div>
     <p class="er-src">출처: Broadcom 3분기 실적 발표문(SEC 8-K, 2026-09-02) · 주가는 야후 일봉·1시간봉 · 1년 전: 매출·EPS는 야후 파이낸스 분기 실적, AI 반도체는 Broadcom 2025년 3분기 실적 발표문</p>
   </section>
+
+  
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>EPS는 분기마다 어떻게 늘었나</h2><small>조정 EPS · 달러</small></div>
+    <div class="er-eps" role="img" aria-label="브로드컴 조정 EPS 지난 12분기와 이번 분기">
+      <span class="z" style="bottom:0.0%"></span>
+      <div class="c act" title="23.12 발표 · 예상 1.10 → 실제 1.11달러">
+        <span class="b" style="bottom:0.0%;height:24.69%"></span>
+        <span class="est" style="bottom:24.46%"></span>
+        
+        
+      </div><div class="c act" title="24.3 발표 · 예상 1.04 → 실제 1.10달러">
+        <span class="b" style="bottom:0.0%;height:24.46%"></span>
+        <span class="est" style="bottom:23.13%"></span>
+        
+        
+      </div><div class="c act" title="24.6 발표 · 예상 1.08 → 실제 1.10달러">
+        <span class="b" style="bottom:0.0%;height:24.46%"></span>
+        <span class="est" style="bottom:24.02%"></span>
+        
+        
+      </div><div class="c act" title="24.9 발표 · 예상 1.21 → 실제 1.24달러">
+        <span class="b" style="bottom:0.0%;height:27.58%"></span>
+        <span class="est" style="bottom:26.91%"></span>
+        
+        
+      </div><div class="c act" title="24.12 발표 · 예상 1.39 → 실제 1.42달러">
+        <span class="b" style="bottom:0.0%;height:31.58%"></span>
+        <span class="est" style="bottom:30.91%"></span>
+        
+        
+      </div><div class="c act" title="25.3 발표 · 예상 1.51 → 실제 1.60달러">
+        <span class="b" style="bottom:0.0%;height:35.58%"></span>
+        <span class="est" style="bottom:33.58%"></span>
+        
+        
+      </div><div class="c act" title="25.6 발표 · 예상 1.57 → 실제 1.58달러">
+        <span class="b" style="bottom:0.0%;height:35.14%"></span>
+        <span class="est" style="bottom:34.92%"></span>
+        
+        
+      </div><div class="c act" title="25.9 발표 · 예상 1.66 → 실제 1.69달러">
+        <span class="b" style="bottom:0.0%;height:37.58%"></span>
+        <span class="est" style="bottom:36.92%"></span>
+        
+        
+      </div><div class="c act" title="25.12 발표 · 예상 1.87 → 실제 1.95달러">
+        <span class="b" style="bottom:0.0%;height:43.37%"></span>
+        <span class="est" style="bottom:41.59%"></span>
+        
+        
+      </div><div class="c act" title="26.3 발표 · 예상 2.02 → 실제 2.05달러">
+        <span class="b" style="bottom:0.0%;height:45.59%"></span>
+        <span class="est" style="bottom:44.92%"></span>
+        
+        
+      </div><div class="c act" title="26.6 발표 · 예상 2.40 → 실제 2.44달러">
+        <span class="b" style="bottom:0.0%;height:54.26%"></span>
+        <span class="est" style="bottom:53.37%"></span>
+        
+        
+      </div><div class="c act" title="26.9 발표 · 예상 3.24 → 실제 3.32달러">
+        <span class="b" style="bottom:0.0%;height:73.84%"></span>
+        <span class="est" style="bottom:72.06%"></span>
+        
+        <span class="vt" style="bottom:73.84%">3.32</span>
+      </div><div class="c cons" title="이번 분기 시장 예상 3.83달러(범위 3.53~3.91)">
+        <span class="b" style="bottom:0.0%;height:85.18%"></span>
+        
+        <span class="wk" style="bottom:78.51%;height:8.449999999999989%"></span>
+        <span class="vt" style="bottom:86.96%">3.83</span>
+      </div>
+    </div>
+    <div class="er-epx"><span>23.12</span><span></span><span></span><span>24.9</span><span></span><span></span><span>25.6</span><span></span><span></span><span>26.3</span><span></span><span></span><span class="last">이번</span></div>
+    <div class="er-leg"><span><i></i>실제</span><span><i class="est"></i>발표 전 시장 예상</span><span><i class="cons"></i>이번 분기 시장 예상(범위)</span></div>
+    <p class="er-src">아래 날짜는 미국 발표 연·월이에요. 막대에 마우스를 올리면 그 분기 예상·실제가 보여요. 출처: 야후 파이낸스 실적 기록·애널리스트 집계(야후가 비워 둔 분기는 회사 발표문)</p>
+  </section>
+  
 
   
   <section class="ltp-card">

@@ -126,3 +126,31 @@ def test_설정의_막대_숫자는_숫자_칸과_같다():
                 g = g.get("v", g.get("lo"))
             if g is not None:
                 assert ep._num(g, b["unit"]).replace(",", "") in texts, (ev["id"], b["k"])
+
+
+def _past(vals):
+    return [{"date": f"2026-{12 - i:02d}-01", "eps_est": e, "eps_act": a} for i, (e, a) in enumerate(vals)]
+
+
+def test_EPS_세로막대_발표_전엔_시장예상이_끝칸():
+    data = {"past": _past([(3.24, 3.32), (2.4, 2.44), (2.02, 2.05), (1.87, 1.95)]),
+            "consensus": {"eps": 3.83, "eps_lo": 3.53, "eps_hi": 3.91}, "result": None}
+    c = ep.eps_chart(data)
+    assert [x["kind"] for x in c["cols"]] == ["act"] * 4 + ["cons"]
+    assert [x["v"] for x in c["cols"][:4]] == [1.95, 2.05, 2.44, 3.32]           # 오래된 것부터
+    assert c["cols"][-1]["txt"] == "3.83" and c["cols"][-1]["lo_y"] < c["cols"][-1]["hi_y"]
+    assert c["zero"] == 0 and not c["neg"]
+    assert [x["show"] for x in c["cols"]] == [False, False, False, True, True]  # 값 글자는 끝 두 칸
+
+
+def test_EPS_세로막대_발표_뒤엔_실제와_마이너스():
+    data = {"past": _past([(1.0, 1.2), (0.5, 0.6), (-0.2, 0.4), (-1.01, -0.95)]),
+            "consensus": {"eps": 1.5}, "result": {"eps_act": 1.7}}
+    c = ep.eps_chart(data)
+    assert c["cols"][-1]["kind"] == "now" and c["cols"][-1]["est_y"] is not None
+    first = c["cols"][0]                                       # -0.95 → 0선 아래
+    assert c["neg"] and first["bottom"] < c["zero"] and round(first["bottom"] + first["h"], 2) == c["zero"]
+
+
+def test_EPS_세로막대_기록이_적으면_뺀다():
+    assert ep.eps_chart({"past": _past([(1, 1.1), (1, 1.2)]), "consensus": {"eps": 1.3}}) is None
