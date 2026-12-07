@@ -47,6 +47,11 @@ test('휴대폰 — \'거래 적은 영역\'은 지도 칸이 아니라 아래 �
   assert.doesNotMatch(pc, /usm-etcw/);
 });
 
+test('맨 아래 설명은 기본 접힘', () => {
+  const h = m.html({ date: '2026-12-04', groups: G }, 840);
+  assert.match(h, /<details class="usm-ftd"><summary>[^<]+<\/summary><p class="usm-ft">/);
+});
+
 test('칸 나누기 — 넓이가 값에 비례하고 전체를 꽉 채운다', () => {
   const cells = m.squarify([[6, 'a'], [3, 'b'], [1, 'c']], 100, 50);
   const area = cells.reduce((s, c) => s + c[2] * c[3], 0);

@@ -1100,3 +1100,9 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-etcg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .usm-etcw .usm-er{font-size:12.5px;padding:4px 4px}
 .usm-er.on{background:#E5E8EB;font-weight:700}
+/* 영역 지도 맨 아래 설명 — 기본 접힘(2026-12-07) */
+.usm-ftd{margin-top:12px}
+.usm-ftd summary{font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
+.usm-ftd summary::-webkit-details-marker{display:none}
+.usm-ftd summary::after{content:' ▾'}.usm-ftd[open] summary::after{content:' ▴'}
+#us-evening .usm-ftd .usm-ft{margin-top:6px}

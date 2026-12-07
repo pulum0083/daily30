@@ -200,9 +200,10 @@
       +'<p class="ue-sd">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 색과 숫자는 묶음 평균 등락, 칸 아래 띠는 소속 종목을 등락 순으로 칠한 거예요. 칸을 누르면 종목이 펼쳐져요.</p>'
       +pills+(line?'<p class="usm-say">'+line+'</p>':'')
       +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+listHtml(g)+LEGEND
-      +'<p class="usm-ft">테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
+      +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
   }
 
+  var ftOpen=false;   // 맨 아래 설명은 기본 접힘(2026-12-07) — 펼쳐 두면 2분마다 다시 그려도 펼친 채로 둔다
   var last=null, lastW=0, pollId=null, curPoll=0, openS=null, sel=null;
   function item(s){
     var r=null;
@@ -235,6 +236,7 @@
       tip.style.left=Math.max(0,x)+'px'; tip.style.top=y+'px';
     });
     el.addEventListener('mouseleave',hideTip);
+    el.addEventListener('toggle',function(e){ if(e.target.classList&&e.target.classList.contains('usm-ftd')) ftOpen=e.target.open; },true);
     el.addEventListener('click',function(e){
       if(e.target.closest('.usm-tip.sheet .ut-x')){ openSheet(el,null); return; }
       // 칸·쏠림 단추·'그 밖' 줄 — 그 묶음 종목을 펼친다(같은 것을 다시 누르면 닫는다)
