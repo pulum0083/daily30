@@ -1121,3 +1121,5 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-etc::-webkit-scrollbar{display:none}
 .usm-etc .usm-en{position:sticky;top:-7px;margin:-7px -8px 4px;padding:7px 8px 4px;background:#F2F4F6;z-index:1}
 .usm-etc.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
+/* 칸 내용이 넘쳐도 위(묶음 이름)는 잘리지 않게 — 가운데 정렬이 넘치면 위아래를 함께 잘랐다(2026-12-07) */
+.usm-g{justify-content:safe center}

@@ -63,6 +63,12 @@ test('점 분포 — 0이 가운데, ±6% 밖은 끝에 붙이고 ‹ › 표시
   assert.equal(m.band({ band: [] }), '');
 });
 
+test('점만 그리기 — 낮은 칸은 눈금·종목 수 줄 없이', () => {
+  const b = m.band({ now: -2, band: [-1, -3], dn2: 1 }, false);
+  assert.match(b, /usm-dots/);
+  assert.doesNotMatch(b, /usm-ax|usm-bk/);
+});
+
 test('칸 나누기 — 넓이가 값에 비례하고 전체를 꽉 채운다', () => {
   const cells = m.squarify([[6, 'a'], [3, 'b'], [1, 'c']], 100, 50);
   const area = cells.reduce((s, c) => s + c[2] * c[3], 0);

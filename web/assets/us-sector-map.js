@@ -95,15 +95,16 @@
   // 같이 움직였는지와 얼마나 움직였는지를 함께 보여준다. 축 밖 종목은 끝에 붙이고 ‹ › 표시, 검은 막대는 묶음 평균.
   var DOT_MAX=6;
   function dotX(v){ return ((Math.max(-DOT_MAX,Math.min(DOT_MAX,v))+DOT_MAX)/(2*DOT_MAX)*100).toFixed(1); }
-  function band(g){
+  // full=false면 점만(눈금·종목 수 줄 없이) — 높이가 낮은 칸에서 이름이 위아래로 잘리지 않게(2026-12-07 휴대폰 AI 인프라 칸)
+  function band(g,full){
     var b=g.band||[]; if(!b.length) return '';
     var lo=b.some(function(v){ return v<-DOT_MAX; }), hi=b.some(function(v){ return v>DOT_MAX; });
     return '<div class="usm-dots"><span class="z"></span>'
       +b.map(function(v){ return '<i class="'+(Math.abs(v)<0.25?'fl':v>0?'up':'dn')+'" style="left:'+dotX(v)+'%"></i>'; }).join('')
       +(typeof g.now==='number'?'<b style="left:'+dotX(g.now)+'%"></b>':'')
       +(lo?'<span class="o l">‹</span>':'')+(hi?'<span class="o r">›</span>':'')+'</div>'
-      +'<div class="usm-ax"><span>−6%</span><span>0</span><span>+6%</span></div>'
-      +'<div class="usm-bk">'+b.length+'종목'+(g.up2?' · ▲2%↑ '+g.up2:'')+(g.dn2?' · ▼2%↓ '+g.dn2:'')+'</div>';
+      +(full===false?'':'<div class="usm-ax"><span>−6%</span><span>0</span><span>+6%</span></div>'
+      +'<div class="usm-bk">'+b.length+'종목'+(g.up2?' · ▲2%↑ '+g.up2:'')+(g.dn2?' · ▼2%↓ '+g.dn2:'')+'</div>');
   }
   // '거래 적은 영역' 줄들 — 지도 칸 안(PC)과 지도 아래 넓은 띠(휴대폰)가 같이 쓴다
   function etcRows(g){ return g.etc.map(function(e){ return '<div class="usm-er" data-g="'+esc(e.key)+'"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join(''); }
@@ -121,7 +122,7 @@
       if(g.etc){
         return '<div class="usm-t usm-etc" style="'+st+'">'+etcHead()+etcRows(g)+'</div>';
       }
-      return '<div class="usm-t usm-g '+tone(g.now)+(g.hot?' usm-hot':'')+(small?' sm':'')+'" data-g="'+esc(g.key)+'" style="'+st+'"><div class="usm-n">'+esc(g.name)+'</div><div class="usm-v">'+pc(g.now)+'</div>'+(h>=92&&w>=96?band(g):'')+'</div>';
+      return '<div class="usm-t usm-g '+tone(g.now)+(g.hot?' usm-hot':'')+(small?' sm':'')+'" data-g="'+esc(g.key)+'" style="'+st+'"><div class="usm-n">'+esc(g.name)+'</div><div class="usm-v">'+pc(g.now)+'</div>'+(w>=96&&h>=130?band(g):w>=96&&h>=86?band(g,false):'')+'</div>';
     }).join('');
   }
   // '지금 쏠린 묶음' — 서버가 정한 hot(같은 방향 2% 넘게 움직인 종목 수)이 있는 묶음, 크게 움직인 순
