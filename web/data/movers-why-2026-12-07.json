@@ -1,45 +1,64 @@
 {
-  "generated_at": "2026-12-07T14:31:32.053766+09:00",
+  "generated_at": "2026-12-07T15:01:25.565831+09:00",
   "date": "2026-12-07",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -1.75,
-      "surge": 0.76,
+      "changePct": -1.91,
+      "surge": 0.8,
       "events": [
-        {
-          "time": "14:20",
-          "headline": "“삼성전자 목표가 30만원 유지”…다올證 “20조원대 美 냉각업체 인수 긍정적”",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4xM3pPT2g1UGtwVFo1LTVQYVo3RXFScW5ibkQ3Vzl4czc3ZEQ2SFhnYk1ka1NrWGR5N09mZnRnQ2RxaGkzY2JGeGRGRDhwNFNGNHBXWTdOUXRPdzY3cFZHTGFWRlY?oc=5",
-          "source": "디지털데일리",
-          "why": "다올증권은 삼성전자의 20조원대 미국 냉각업체 인수설에 대해 긍정적으로 평가하며 목표주가 30만원을 유지했다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "pos"
-        },
         {
           "time": "10:24",
           "headline": "마이크론 목표주가 격차 확대는 '경고장' 평가, 삼성전자 SK하이닉스에 불안 키워",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5WSVl4cm1wSVBiUHlZOUxVOXFobFQzRFUtTnNKMk44T0xsZWNCLU9oM2JwU0NCLVNkdlRpRm9ObllUVDQxSlBoWUNkeXNrV1ozYWFCR2RUUzlPQS10UmRRNFlNSXZfWEJmaGRtQ1Q0aUI5X28?oc=5",
           "source": "비즈니스포스트",
-          "why": "마이크론 목표주가 격차 확대는 '경고장' 평가, 삼성전자 SK하이닉스에 불안 키워 (개별 인과 단정 안 함)",
+          "why": "마이크론의 목표주가 격차 확대는 삼성전자와 SK하이닉스에 불안감을 키우는 경고장으로 평가된다. (개별 인과 단정 안 함)",
           "tier": "related",
-          "sentiment": "neu"
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:59",
+          "headline": "삼성전자·SK하이닉스, 美 반도체주 급락 여파.. '혼조세'",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdjVnb2k5aUFlVmNvajdlRXVzc2ZKN3FzUXhLenZzM2ItQk9Dakd6TVVOUXQ2VkFxUU1tbU15cHpFNzVHMEhTTU8wOEFFdmxUZ3BOMVVsaXgwWGNMQ2dXR0hydU9lVUMwMWpnYzBrY01XTHpjNy1oZDFWWFJRZGNXcHEyczg?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "삼성전자·SK하이닉스, 美 반도체주 급락 여파.. '혼조세' (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
         }
       ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -1.84,
-      "surge": 0.7,
-      "events": []
+      "changePct": -2.31,
+      "surge": 0.74,
+      "events": [
+        {
+          "time": "11:28",
+          "headline": "‘67만전자·470만닉스’ 목표 철회한 노무라…“59만전자·380만닉스 간다”",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lXzRscDBpQUo2OGxiMmdaRlgyV2dtQmpyR0lHQTJQWllzVVhuNWh2RnBkc0NPTEhIeU5FOE5MUWxzUm1BU3pLc2lnaDhpaDNLeXc?oc=5",
+          "source": "매일경제",
+          "why": "노무라 증권이 삼성전자와 SK하이닉스의 목표주가를 하향 조정하며 시장에 불안감을 키웠다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:27",
+          "headline": "“삼전·하이닉스 5조8000억원어치 팔더니”…급락한 카지노주 542억원어치 사들인 개미들",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwZS1qLVZkVThWVXRqLTNtd3I2Ym9aZnU5OFcyWjNPQXhncTMybm92S1NYbjkyeHpKUE1reW9DWC10NTViVHZJNTQyWHkzUmpCRzBVU2xn?oc=5",
+          "source": "헤럴드경제",
+          "why": "“삼전·하이닉스 5조8000억원어치 팔더니”…급락한 카지노주 542억원어치 사들인 개미들",
+          "tier": "why",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
       "changePct": -1.11,
-      "surge": 0.44,
+      "surge": 0.46,
       "events": [
         {
           "time": "10:21",
