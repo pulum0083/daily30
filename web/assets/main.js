@@ -724,9 +724,10 @@
       if (night) pollNight(); else pollDay();
     }
     pollTiles();
-    setInterval(pollTiles, 60000);
-    // 탭에 다시 돌아왔을 때(오래 켜뒀다 재방문) 날짜가 바뀌었으면 즉시 곡선을 새 거래일로 복구한다.
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) leadersDayRoll(); });
+    // 백그라운드 탭에서는 부르지 않는다 — 열어만 둔 탭이 API를 계속 깨우지 않게(2026-12-07 Vercel CPU 절약).
+    setInterval(function () { if (!document.hidden) pollTiles(); }, 60000);
+    // 탭에 다시 돌아오면 인터벌을 기다리지 않고 바로 받는다(날짜가 바뀌었으면 곡선도 새 거래일로 — pollTiles 안의 leadersDayRoll).
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pollTiles(); });
 
     w.querySelectorAll('.leaders-widget__tile').forEach(function (t) {
       t.addEventListener('click', function () {

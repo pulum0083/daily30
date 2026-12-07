@@ -386,6 +386,7 @@
     renderMacro();
   }
   function load(){
+    if(loaded && document.hidden) return;   // 백그라운드 탭 — 돌아오면 아래 visibilitychange가 바로 받는다
     if(!loaded) skeleton();
     var syms=TICKERS.map(function(t){return t.sym;}).concat([NASDAQ]).join(',');
     Promise.all([
@@ -412,7 +413,9 @@
       setPoll(isLive ? POLL_LIVE : POLL_IDLE);
     });
   }
-  var pollId=null, POLL_LIVE=60000, POLL_IDLE=60000, curPoll=0;
+  // 미국 세션(정규·프리·애프터·주간거래)이 하나도 열려 있지 않으면 값이 안 바뀌므로 5분마다(2026-12-07 Vercel CPU 절약)
+  var pollId=null, POLL_LIVE=60000, POLL_IDLE=300000, curPoll=0;
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && pollId) load(); });
   function setPoll(ms){
     if(pollId && curPoll===ms) return;
     if(pollId) clearInterval(pollId);

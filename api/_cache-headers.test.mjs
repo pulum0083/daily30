@@ -19,7 +19,9 @@ import assert from 'node:assert/strict';
 // (운영 규칙 0 · SERVICE_RULES §10 "표기와 스케줄의 1:1 대응").
 // 폴링 주기를 바꾸면 여기도 같이 바꿔야 한다 — 그게 이 테스트의 존재 이유다.
 const POLLED = [
-  { name: 'stocks-live', mod: './stocks-live.mjs', pollSec: 60,  strict: true, req: { query: { codes: '005930', us: '' } } },
+  // stocks-live는 열린 장이 없으면 일부러 5분 캐시다(아래 별도 테스트) — 주기 검사는 '장이 열린 응답' 헤더로 한다.
+  { name: 'stocks-live', mod: './stocks-live.mjs', pollSec: 60,  strict: true, req: { query: { codes: '005930', us: '' } },
+    liveCc: async () => (await import('./stocks-live.mjs')).liveCacheControl({ codes: 1, krLive: true, us: [] }) },
   { name: 'market',      mod: './market.mjs',      pollSec: 60,  strict: true, req: { query: {} } },   // 밤사이 미국 60초
   { name: 'kospi-live',  mod: './kospi-live.mjs',  pollSec: 60,  strict: true, req: { query: {} } },   // LIVE 지수 카드 60초
   { name: 'hl-night',    mod: './hl-night.mjs',    pollSec: 60,  strict: true, req: { query: {} } },
@@ -57,7 +59,7 @@ async function callHandler(modPath, req) {
   return res;
 }
 
-for (const { name, mod, pollSec, strict, req } of POLLED) {
+for (const { name, mod, pollSec, strict, req, liveCc } of POLLED) {
   test(`${name}: 엣지 공유 캐시를 설정한다 (no-store 금지)`, async () => {
     const res = await callHandler(mod, req);
     const cc = res.get('cache-control');
@@ -74,8 +76,7 @@ for (const { name, mod, pollSec, strict, req } of POLLED) {
   });
 
   test(`${name}: s-maxage가 최단 소비자 주기(${pollSec}초)를 넘지 않는다`, async () => {
-    const res = await callHandler(mod, req);
-    const cc = res.get('cache-control');
+    const cc = liveCc ? await liveCc() : (await callHandler(mod, req)).get('cache-control');
     const ttl = Number(/s-maxage=(\d+)/i.exec(cc)?.[1] ?? -1);
 
     // 폴링 주기보다 길게 잡으면 사용자가 보는 값이 실제로 낡는다(§0 실측 원칙).
@@ -90,9 +91,20 @@ for (const { name, mod, pollSec, strict, req } of POLLED) {
   // 최대 s-maxage+swr이고, 이 합이 폴링 주기 이상이면 폴링 두 번에 한 번은 같은 값이 온다
   // (2026-11-13 밤사이 미국 — '60초 갱신' 표기인데 실제 2분마다 바뀌었다). strict 대상만 검사한다.
   if (strict) test(`${name}: s-maxage+swr이 폴링 주기(${pollSec}초)보다 작다`, async () => {
-    const cc = (await callHandler(mod, req)).get('cache-control');
+    const cc = liveCc ? await liveCc() : (await callHandler(mod, req)).get('cache-control');
     const ttl = Number(/s-maxage=(\d+)/i.exec(cc)?.[1] ?? 0);
     const swr = Number(/stale-while-revalidate=(\d+)/i.exec(cc)?.[1] ?? 0);
     assert.ok(ttl + swr < pollSec, `${name}: s-maxage ${ttl} + swr ${swr} ≥ ${pollSec}초 — 폴링마다 새 값이 오지 않는다: "${cc}"`);
   });
 }
+
+// 2026-12-07 — 열린 장이 하나도 없는 응답은 값이 바뀌지 않으므로 5분 캐시(Vercel Active CPU 절약, 사용자 결정 A안).
+test('stocks-live: 열린 장이 없으면 5분, 하나라도 열려 있으면 20초', async () => {
+  const { liveCacheControl: cc } = await import('./stocks-live.mjs');
+  assert.match(cc({ codes: 1, krLive: false, us: [{ state: 'closed' }] }), /s-maxage=300/);
+  assert.match(cc({ codes: 0, krLive: true, us: [] }), /s-maxage=300/);          // 한국 종목을 안 물었으면 한국 장은 상관없다
+  for (const state of ['open', 'pre', 'post', 'overnight']) {
+    assert.match(cc({ codes: 0, krLive: false, us: [{ state: 'closed' }, { state }] }), /s-maxage=20,/);
+  }
+  assert.match(cc({ codes: 3, krLive: true, us: [] }), /s-maxage=20,/);
+});

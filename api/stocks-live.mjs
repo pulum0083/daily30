@@ -200,6 +200,16 @@ async function withOvernightAll(quotes, nowMs = Date.now()) {
   return quotes.map((q) => withOvernight(q, trades[naverToYahoo(q.sym).toUpperCase()]));
 }
 
+const US_LIVE = new Set(['open', 'pre', 'post', 'overnight']);
+
+// 열린 장(한국 정규장·애프터장, 미국 정규·프리·애프터·주간거래)이 응답에 하나도 없으면 값이 바뀌지 않으므로
+// 엣지 캐시를 5분으로 늘린다 — 주말·밤에 같은 값을 20초마다 다시 계산하지 않게(2026-12-07 Vercel Active CPU 75% 알림).
+// 장이 열리는 순간엔 최대 5분 늦게 바뀐다(사용자 결정 A안).
+export function liveCacheControl({ codes, krLive, us }) {
+  const live = (codes > 0 && krLive) || (us || []).some((q) => US_LIVE.has(q.state));
+  return live ? 's-maxage=20, stale-while-revalidate=20' : 's-maxage=300, stale-while-revalidate=60';
+}
+
 export default async function handler(req, res) {
   // 최단 소비자는 60초 폴링(밤사이 미국·주도주). 엣지는 s-maxage가 지나도 stale-while-revalidate
   // 동안 옛 값을 먼저 주므로, 화면 값의 나이는 최대 s-maxage+swr이다. 예전 60+120이면 60초마다
@@ -216,6 +226,7 @@ export default async function handler(req, res) {
       Promise.all(codes.map(open ? fetchOne : (c) => closedWithAfter(c))).then(a => a.filter(Boolean)),
       Promise.all(usSyms.map(fetchOverseas)).then(a => a.filter(Boolean)).then(withOvernightAll),
     ]);
+    res.setHeader('Cache-Control', liveCacheControl({ codes: codes.length, krLive: open || afterHoursOpen(), us }));
     return res.status(200).json({ open, prices, us });
   } catch (e) {
     return res.status(502).json({ error: String(e), prices: [], us: [] });
