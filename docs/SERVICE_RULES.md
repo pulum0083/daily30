@@ -3208,7 +3208,7 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - 원천: 로빈후드 공개 시세(quotes)·종목 정보(fundamentals, 시총·거래량·30일 평균·업종) — 100종목씩 각 5번. 종목 정보는 인스턴스에서 1시간 재사용. 공식 API가 아니라 막히면 이 영역만 빠진다.
 - **지금 등락 = 직전 종가일(`previous_close_date`) 16:00 ET 뒤 체결(정규장·연장시간대 중 나중 것) ÷ 직전 종가.** 그 뒤 체결이 없는 종목은 비운다 — 직전 정규장 마지막 체결은 종가 경매 전 가격이라(NVDA 138.63 vs 공식 종가 138.81) 쓰면 거짓 등락이 생긴다. ±25% 가드(§79). 영역 등락은 지금 가격이 있는 종목의 시총 가중 평균. 날짜 라벨은 가장 많은 `previous_close_date`('12/4(금) 종가 대비').
 - 한 줄 판정은 가장 많이 오른·내린 영역으로 고르는 고정 문구(LLM 없음).
-- API: `/api/stocks-live?sectors=1`(새 라우트 아님). 10분 안 체결이 있으면 s-maxage 30+20초, 아니면 5분. 화면(`web/assets/us-sector-map.js`)은 장이 열려 있으면 60초, 아니면 5분마다, 백그라운드 탭에선 건너뛴다.
+- API: `/api/stocks-live?sectors=1`(새 라우트 아님). 10분 안 체결이 있으면 s-maxage 60+60초(화면 값이 최대 2분 늦다 — 2026-12-07 사용자 결정, 처음 30+20초에서 Active CPU를 절반으로), 아니면 5분. 한 번에 CPU 약 50~60ms로 박스 시세와 비슷하고, 누군가 페이지를 열어 둔 시간에 비례한다. 화면(`web/assets/us-sector-map.js`)은 장이 열려 있으면 60초, 아니면 5분마다, 백그라운드 탭에선 건너뛴다.
 - 구성 종목 목록은 `api/_sp500-sectors.mjs`(생성물). `data/sp500_constituents.json`이 바뀌면 `python3 scripts/gen_us_sector_members.py`로 다시 만든다(분기 리밸런싱 정도라 자동화하지 않았다).
 - 정규장 중(23:30~06:00)에 fundamentals 거래량이 실시간으로 늘어나는지는 아직 확인하지 않았다 — 늘지 않으면 칸 크기는 늘 직전 정규장 몫이다.
 - 테스트 `api/_us-sector-flow.test.mjs`, `web/assets/us-sector-map.test.mjs`.

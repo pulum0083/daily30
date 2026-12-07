@@ -44,9 +44,9 @@ test('영역 집계 — 거래대금 몫·시총 가중 등락·상위 4종목, 
   assert.equal(r.groups[0].key, 'semi');      // 거래대금 몫 큰 순
 });
 
-test('캐시 — 10분 안 체결이 있으면 30+20초, 아니면 5분', () => {
+test('캐시 — 10분 안 체결이 있으면 60+60초, 아니면 5분', () => {
   const now = Date.parse('2026-12-07T04:20:00Z');
-  assert.equal(sectorCacheControl({ latestAt: '2026-12-07T04:15:00Z' }, now), 's-maxage=30, stale-while-revalidate=20');
+  assert.equal(sectorCacheControl({ latestAt: '2026-12-07T04:15:00Z' }, now), 's-maxage=60, stale-while-revalidate=60');
   assert.equal(sectorCacheControl({ latestAt: '2026-12-05T01:00:00Z' }, now), 's-maxage=300, stale-while-revalidate=60');
   assert.equal(sectorCacheControl(null, now), 's-maxage=300, stale-while-revalidate=60');
 });

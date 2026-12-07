@@ -211,12 +211,13 @@ export function liveCacheControl({ codes, krLive, us }) {
   return live ? 's-maxage=20, stale-while-revalidate=20' : 's-maxage=300, stale-while-revalidate=60';
 }
 
-// 영역 지도 — 10분 안에 체결이 있으면 장이 열린 것으로 보고 30+20초, 아니면 5분(값이 안 바뀐다).
-// 한 번에 로빈후드 10번을 부르므로 박스 시세(20+20)보다 길게 잡는다. 60초 폴링보다 짧아 매번 새 값이 온다.
+// 영역 지도 — 10분 안에 체결이 있으면 장이 열린 것으로 보고 60+60초, 아니면 5분(값이 안 바뀐다).
+// 한 번에 로빈후드 5번(1시간에 한 번은 10번)을 부르므로 박스 시세(20+20)보다 길게 잡는다.
+// 영역 단위 흐름이라 화면 값이 최대 2분 늦어도 된다(2026-12-07 사용자 결정 — Active CPU 절반으로).
 export function sectorCacheControl(sectors, nowMs = Date.now()) {
   const at = Date.parse(sectors?.latestAt || '');
   const live = isFinite(at) && nowMs - at < 600e3;
-  return live ? 's-maxage=30, stale-while-revalidate=20' : 's-maxage=300, stale-while-revalidate=60';
+  return live ? 's-maxage=60, stale-while-revalidate=60' : 's-maxage=300, stale-while-revalidate=60';
 }
 
 export default async function handler(req, res) {
