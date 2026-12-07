@@ -49,7 +49,7 @@ test('화면 — 날짜 라벨·지도·범례, 영역이 적으면 그리지 �
   const h = m.html({ date: '2026-12-04', groups: G }, 840);
   assert.match(h, /12\/4\(금\) 종가 대비/);
   assert.match(h, /지금 돈은 어디로/);
-  assert.match(h, /그 밖 2개 영역/);
+  assert.match(h, /거래 적은 영역<small>몫 3%↓/);
   assert.match(h, /data-g="semi"/);
   assert.match(h, /usm-band/);                 // 큰 칸엔 종목 띠
   assert.doesNotMatch(h, /usm-lst/);           // 고르기 전엔 목록이 없다
@@ -132,4 +132,17 @@ test('0.0%로 보이는 값은 회색 — 색은 보이는 자릿수로 정한�
   assert.equal(m.tone(0.049), 't0'); assert.equal(m.tone(-0.049), 't0'); assert.equal(m.tone(0.06), 'u1');
   // 펼친 목록 — ULTA +0.03%는 '0.0%' 회색
   assert.match(m.listHtml({ key: 'disc', name: '경기소비재', now: 0.2, n: 1, list: [{ s: 'ULTA', now: 0.03 }] }), /<b class="z">0\.0%<\/b>/);
+});
+
+test('펼친 목록 맨 위 대표 ETF 한 줄 — 묶음 평균과의 차이', () => {
+  const g = { key: 'semi', name: '반도체', now: -4.45, n: 23, members: 23, list: [{ s: 'NVDA', now: -5.4 }], etf: { s: 'SOXX', name: 'iShares 반도체 ETF', now: -4.25 } };
+  const h = m.listHtml(g);
+  assert.match(h, /usm-etf[\s\S]*SOXX[\s\S]*iShares 반도체 ETF/);
+  assert.match(h, /묶음 평균보다 0\.2%p 덜 빠짐/);
+  assert.ok(h.indexOf('usm-etf') < h.indexOf('usm-lgr'));   // 종목 칸보다 위
+  assert.equal(m.etfCmp(1.2, 0.8), '묶음 평균보다 0.4%p 더 오름');
+  assert.equal(m.etfCmp(0.5, 0.8), '묶음 평균보다 0.3%p 덜 오름');
+  assert.equal(m.etfCmp(-5, -4.4), '묶음 평균보다 0.6%p 더 빠짐');
+  assert.equal(m.etfCmp(0.81, 0.8), '묶음 평균과 같음');
+  assert.doesNotMatch(m.listHtml({ ...g, etf: undefined }), /usm-etf/);   // ETF 값이 없으면 줄째 빠진다
 });

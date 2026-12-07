@@ -40,6 +40,17 @@ export const GROUP_NAMES = {
   fin: '금융', ind: '산업재', energy: '에너지', mat: '소재', re: '부동산', util: '유틸리티',
 };
 
+// 묶음마다 대표 ETF 1개 — 펼친 목록 맨 위 한 줄(2026-12-07 사용자 결정 A안, docs/prototypes/2026-12-07-sector-map-etf.html).
+// 묶음 평균과 범위가 다를 수 있다(DTCR은 전력·냉각이 없고, XLK·XLC·XLY는 테마로 떼어 낸 종목까지 담는다) — 그래서 화면이 평균과의 차이를 함께 적는다.
+export const GROUP_ETF = {
+  semi: ['SOXX', 'iShares 반도체 ETF'], big: ['MAGS', '라운드힐 매그니피센트 7 ETF'], sw: ['IGV', 'iShares 소프트웨어 ETF'],
+  sec: ['CIBR', '퍼스트트러스트 사이버보안 ETF'], ai: ['DTCR', '글로벌X 데이터센터·디지털 인프라 ETF'],
+  tech: ['XLK', 'SPDR 기술 섹터 ETF'], comm: ['XLC', 'SPDR 커뮤니케이션 섹터 ETF'], disc: ['XLY', 'SPDR 경기소비재 섹터 ETF'],
+  stap: ['XLP', 'SPDR 필수소비재 섹터 ETF'], health: ['XLV', 'SPDR 헬스케어 섹터 ETF'], fin: ['XLF', 'SPDR 금융 섹터 ETF'],
+  ind: ['XLI', 'SPDR 산업재 섹터 ETF'], energy: ['XLE', 'SPDR 에너지 섹터 ETF'], mat: ['XLB', 'SPDR 소재 섹터 ETF'],
+  re: ['XLRE', 'SPDR 부동산 섹터 ETF'], util: ['XLU', 'SPDR 유틸리티 섹터 ETF'],
+};
+
 // 뉴욕 현지 날짜(YYYY-MM-DD) h시의 실제 시각(ms) — 서머타임 자동
 export function nyMs(ymd, h) {
   const [y, mo, d] = ymd.split('-').map(Number);
@@ -103,7 +114,8 @@ export function tipOf(sym, q, f, now, names = {}) {
 }
 
 // members: [[sym, key]], quotes: {SYM: quote}, funds: {SYM: fundamentals}
-export function buildSectorFlow(members, quotes, funds, names = {}) {
+// etfQuotes: {SYM: quote} — 묶음 대표 ETF. 기준 날짜(직전 종가일)가 종목들과 같고 그 뒤 체결이 있을 때만 붙인다.
+export function buildSectorFlow(members, quotes, funds, names = {}, etfQuotes = {}) {
   const acc = {};
   const dates = {};
   let latest = 0;
@@ -143,6 +155,12 @@ export function buildSectorFlow(members, quotes, funds, names = {}) {
     return g;
   }).sort((x, y) => y.share - x.share);
   const date = Object.entries(dates).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  for (const g of groups) {
+    const e = GROUP_ETF[g.key], q = e && etfQuotes[e[0]];
+    if (!q || !date || q.previous_close_date !== date) continue;
+    const n = quoteNow(q);
+    if (n) g.etf = { s: e[0], name: e[1], now: r2(n.pct) };
+  }
   return { date, latestAt: latest ? new Date(latest).toISOString() : null, groups, themes: Object.fromEntries(Object.entries(THEMES).map(([k, t]) => [k, t.syms])) };
 }
 
@@ -185,5 +203,11 @@ export async function fetchSectorFlow(fetchFn = fetch, nowMs = Date.now()) {
     fundMemo = { at: nowMs, data: funds };
   }
   if (Object.keys(quotes).length < 400) throw new Error('quotes too few');
-  return buildSectorFlow(SP500_MEMBERS, quotes, fundMemo.data, SP500_NAMES);
+  // 대표 ETF — 실패해도 지도는 그대로 낸다(ETF 줄만 빠진다)
+  const etfQuotes = {};
+  try {
+    const ej = await rhGet(`quotes/?bounds=24_5&symbols=${Object.values(GROUP_ETF).map((e) => e[0]).join(',')}`, fetchFn);
+    for (const q of ej?.results || []) if (q?.symbol) etfQuotes[q.symbol] = q;
+  } catch { /* ETF 없이 */ }
+  return buildSectorFlow(SP500_MEMBERS, quotes, fundMemo.data, SP500_NAMES, etfQuotes);
 }

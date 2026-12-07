@@ -1017,6 +1017,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}
 .usm-etc{background:#F2F4F6;padding:7px 8px}
 .usm-en{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;white-space:nowrap}
+.usm-en small{font-weight:600;color:#94A3B8;font-size:10.5px;margin-left:3px}
 .usm-er{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:1px 0}
 .usm-er span{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usm-er b{font-variant-numeric:tabular-nums}
 .usm-er .up{color:#E03131}.usm-er .dn{color:#2775ED}.usm-er .z{color:#94A3B8}
@@ -1065,3 +1066,11 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-tip.sheet .ut-x{float:right;border:0;background:none;font-size:16px;line-height:1;color:#94A3B8;cursor:pointer;margin:-2px -4px 0 0;padding:2px 4px}
 @media (max-width:560px){.usm-er{font-size:11px}}
 #us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */
+
+/* 펼친 목록 맨 위 대표 ETF 한 줄(2026-12-07 사용자 결정 A안) */
+.usm-etf{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
+.usm-etf .k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none}
+.usm-etf .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-etf .nm b{color:#0F172A}
+.usm-etf .v{font-weight:800;font-variant-numeric:tabular-nums}.usm-etf .cmp{font-size:11px;color:var(--muted);white-space:nowrap}
+.usm-etf .up{color:#E03131}.usm-etf .dn{color:#2775ED}.usm-etf .z{color:#94A3B8}
+@media (max-width:560px){.usm-etf .cmp{display:none}}

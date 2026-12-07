@@ -112,3 +112,16 @@ test('툴팁 정보 — 이름·지금 체결가·직전 종가·거래량·52�
   const t2 = tipOf('ZZZ', NVDA, { volume: '1' }, null, {});
   assert.deepEqual(Object.keys(t2).sort(), ['cd', 'cl', 'vol']);
 });
+
+test('대표 ETF — 같은 기준 날짜이고 종가 뒤 체결이 있을 때만 붙인다', () => {
+  const q = (sym, px, pc = 100, d = '2026-12-04') => ({ symbol: sym, last_non_reg_trade_price: String(px), venue_last_non_reg_trade_time: '2026-12-07T04:00:00Z', previous_close: String(pc), previous_close_date: d });
+  const f = (cap, vol, avg, industry = 'X') => ({ market_cap: String(cap), volume: String(vol), average_volume_30_days: String(avg), industry });
+  const members = [['NVDA', 'tech'], ['XOM', 'energy']];
+  const quotes = { NVDA: q('NVDA', 98), XOM: q('XOM', 102) };
+  const funds = { NVDA: f(300, 6, 6, 'Semiconductors'), XOM: f(30, 1, 1) };
+  const r = buildSectorFlow(members, quotes, funds, {}, { SOXX: q('SOXX', 97), XLE: q('XLE', 101, 100, '2026-12-03') });
+  const by = Object.fromEntries(r.groups.map((g) => [g.key, g]));
+  assert.deepEqual(by.semi.etf, { s: 'SOXX', name: 'iShares 반도체 ETF', now: -3 });
+  assert.equal(by.energy.etf, undefined);   // 기준 날짜가 다르면 붙이지 않는다
+  assert.equal(buildSectorFlow(members, quotes, funds).groups.find((g) => g.key === 'semi').etf, undefined);
+});
