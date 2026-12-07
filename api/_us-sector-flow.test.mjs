@@ -1,7 +1,7 @@
 // _us-sector-flow.mjs '지금 돈은 어디로' — 지금 등락 기준·영역 집계·반도체 분리 회귀 테스트(네트워크 없음)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { quoteNow, buildSectorFlow, nyMs, sectorWindowOpen, pickTop, tipOf } from './_us-sector-flow.mjs';
+import { quoteNow, buildSectorFlow, nyMs, sectorWindowOpen, tipOf, hotOf, listOf, groupKey } from './_us-sector-flow.mjs';
 import { sectorCacheControl } from './stocks-live.mjs';
 
 // 2026-12-07 13:15 KST 실측 모양(NVDA) — 직전 정규장 마지막 체결은 종가 경매 전 가격이라 쓰지 않는다
@@ -24,12 +24,12 @@ test('지금 등락 — 직전 종가일 16:00 ET 뒤 체결 중 나중 것 ÷ �
   assert.equal(Math.round(reg.pct * 100) / 100, 0.86);
 });
 
-test('영역 집계 — 거래대금 몫·시총 가중 등락·칸 안 종목, 반도체는 기술에서 떼어 낸다', () => {
+test('영역 집계 — 거래대금 몫·시총 가중 등락·종목 띠·목록, 반도체는 기술에서 떼어 낸다', () => {
   const q = (sym, px, pc = 100) => ({ symbol: sym, last_non_reg_trade_price: String(px), venue_last_non_reg_trade_time: '2026-12-07T04:00:00Z', previous_close: String(pc), previous_close_date: '2026-12-04' });
   const f = (cap, vol, avg, industry = 'X') => ({ market_cap: String(cap), volume: String(vol), average_volume_30_days: String(avg), industry });
-  const members = [['NVDA', 'tech'], ['AAPL', 'tech'], ['XOM', 'energy'], ['CVX', 'energy']];
-  const quotes = { NVDA: q('NVDA', 98), AAPL: q('AAPL', 101), XOM: q('XOM', 102), CVX: { ...q('CVX', 0), venue_last_non_reg_trade_time: '2026-12-04T20:00:00Z' } };
-  const funds = { NVDA: f(300, 6, 6, 'Semiconductors'), AAPL: f(100, 2, 4), XOM: f(30, 1, 1), CVX: f(10, 1, 1) };
+  const members = [['NVDA', 'tech'], ['IBM', 'tech'], ['XOM', 'energy'], ['CVX', 'energy']];
+  const quotes = { NVDA: q('NVDA', 98), IBM: q('IBM', 101), XOM: q('XOM', 102), CVX: { ...q('CVX', 0), venue_last_non_reg_trade_time: '2026-12-04T20:00:00Z' } };
+  const funds = { NVDA: f(300, 6, 6, 'Semiconductors'), IBM: f(100, 2, 4), XOM: f(30, 1, 1), CVX: f(10, 1, 1) };
   const r = buildSectorFlow(members, quotes, funds);
   assert.equal(r.date, '2026-12-04');
   const by = Object.fromEntries(r.groups.map((g) => [g.key, g]));
@@ -40,9 +40,12 @@ test('영역 집계 — 거래대금 몫·시총 가중 등락·칸 안 종목, 
   assert.equal(by.semi.now, -2);
   assert.equal(by.energy.now, 2);             // 종가 뒤 체결이 없는 CVX는 가중에서 빠진다
   assert.equal(by.energy.n, 1);
-  assert.deepEqual(by.energy.top.map(({ s, now }) => ({ s, now })), [{ s: 'XOM', now: 2 }, { s: 'CVX', now: null }]);   // 시총 순
-  assert.equal(by.energy.top[0].t.px, 102);   // 툴팁 정보가 칸 종목에 붙는다
-  assert.equal(by.energy.top[1].t.px, undefined);   // 종가 뒤 체결이 없으면 지금 가격을 비운다
+  assert.equal(by.energy.members, 2);
+  assert.deepEqual(by.energy.band, [2]);                 // 띠 — 지금 가격이 있는 종목만
+  assert.deepEqual(by.energy.list.map((x) => x.s), ['XOM']);   // 목록 — 지금 가격이 없는 CVX는 빠진다
+  assert.equal(by.energy.list[0].t.px, 102);             // 툴팁 정보가 목록 종목에 붙는다
+  assert.equal(by.tech.name, 'IT 하드웨어·서비스');
+  assert.equal(by.semi.theme, true);
   assert.equal(r.groups[0].key, 'semi');      // 거래대금 몫 큰 순
 });
 
@@ -62,24 +65,39 @@ test('수집 시간 — 한국 08:00 ~ 다음 날 01:00, 01:00~08:00엔 하지 �
   assert.equal(sectorWindowOpen(kst(23, 40)), true);
 });
 
-test('칸 안 4종목 — 시총 상위 3 + 거래 1.5배 이상 중 더 들어온 거래대금이 가장 큰 1, 없으면 시총 4위', () => {
-  const st = [
-    { s: 'AAPL', cap: 500, now: -0.1, vr: 0.8 }, { s: 'MSFT', cap: 400, now: -0.2, vr: 1.0 },
-    { s: 'CSCO', cap: 50, now: -0.5, vr: 0.9 }, { s: 'PLTR', cap: 45, now: -1, vr: 0.7 },
-    { s: 'ORCL', cap: 44, now: 2.1, vr: 1.84, extra: 900 }, { s: 'ADBE', cap: 20, now: 0.3, vr: 1.6, extra: 100 },
-    { s: 'FFIV', cap: 2, now: 1.2, vr: 2.3, extra: 50 },   // 배수는 가장 크지만 더 들어온 돈이 적다
-  ];
-  assert.deepEqual(pickTop(st), [{ s: 'AAPL', now: -0.1 }, { s: 'MSFT', now: -0.2 }, { s: 'CSCO', now: -0.5 }, { s: 'ORCL', now: 2.1, vr: 1.8 }]);
-  // 시총 상위 3 안의 급증은 넷째 칸을 차지하지 않는다
-  const calm = st.map((x) => ({ ...x, vr: x.s === 'AAPL' ? 3 : 1 }));
-  assert.deepEqual(pickTop(calm).map((x) => x.s), ['AAPL', 'MSFT', 'CSCO', 'PLTR']);
-  assert.equal(pickTop(calm)[3].vr, undefined);
+test('테마 — 종목 목록이 먼저, 그다음 업종 반도체, 나머지는 원래 영역', () => {
+  assert.equal(groupKey('PANW', 'tech', 'Packaged Software'), 'sec');
+  assert.equal(groupKey('FTNT', 'tech', 'Information Technology Services'), 'sec');
+  assert.equal(groupKey('AMAT', 'tech', 'Industrial Machinery'), 'semi');   // 장비는 업종이 달라도 반도체
+  assert.equal(groupKey('NVDA', 'tech', 'Semiconductors'), 'semi');
+  assert.equal(groupKey('GOOGL', 'comm', 'Internet Software/Services'), 'big');
+  assert.equal(groupKey('VST', 'util', 'Electric Utilities'), 'ai');
+  assert.equal(groupKey('IBM', 'tech', 'Information Technology Services'), 'tech');
+});
+
+test('쏠림 — 평균 ±1% 이상, 같은 방향 2% 넘게 3종목 이상이면서 40% 이상', () => {
+  assert.equal(hotOf(3.06, [4.1, 3.5, 3.1, 3.1, 2.9, 2.5, 1.7]), 6);   // 2026-12-07 보안
+  assert.equal(hotOf(-2.81, [-4.5, -4, -3.6, -3.3, -2.7, -2.5, -2.2, -2.1, -2, -1.9, -1.8, -1, -1, -0.5, -0.3, -0.2, 0, 0.1, 0.2, 0.3, 0.5, -1.5, -1.2]), 0);   // 23종목 중 9개 — 40% 미만
+  assert.equal(hotOf(0.8, [3, 3, 3, 3]), 0);    // 평균이 1% 안
+  assert.equal(hotOf(2, [3, 2.5, 1]), 0);        // 2종목뿐
+  assert.equal(hotOf(null, [3, 3, 3]), 0);
+});
+
+test('펼칠 종목 — 묶음 방향으로 큰 순 12개, 거래 1.5배 이상이면 배수', () => {
+  const st = Array.from({ length: 15 }, (_, i) => ({ s: 'S' + i, now: i - 7, vr: i === 0 ? 2.34 : 1 }));
+  const up = listOf(st, 1);
+  assert.equal(up.length, 12);
+  assert.equal(up[0].s, 'S14');
+  const dn = listOf(st, -1);
+  assert.equal(dn[0].s, 'S0');
+  assert.equal(dn[0].vr, 2.3);
+  assert.equal(dn[1].vr, undefined);
 });
 
 test('SNDK는 업종과 상관없이 반도체 칸', () => {
   const q = { last_non_reg_trade_price: '101', venue_last_non_reg_trade_time: '2026-12-07T04:00:00Z', previous_close: '100', previous_close_date: '2026-12-04' };
   const f = { market_cap: '10', volume: '1', average_volume_30_days: '1', industry: 'Electronic Computers' };
-  const r = buildSectorFlow([['SNDK', 'tech'], ['AAPL', 'tech']], { SNDK: q, AAPL: q }, { SNDK: f, AAPL: f });
+  const r = buildSectorFlow([['SNDK', 'tech'], ['IBM', 'tech']], { SNDK: q, IBM: q }, { SNDK: f, IBM: f });
   assert.deepEqual(r.groups.map((g) => g.key).sort(), ['semi', 'tech']);
 });
 

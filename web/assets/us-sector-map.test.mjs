@@ -10,11 +10,12 @@ runInContext(readFileSync(new URL('./us-sector-map.js', import.meta.url), 'utf8'
 const m = sb.window.__usm;
 
 const G = [
-  { key: 'semi', name: '반도체', share: 27.5, now: -1.54, top: [{ s: 'NVDA', now: -1.57 }, { s: 'AVGO', now: -0.99 }, { s: 'MU', now: -2.21 }, { s: 'AMD', now: -2.39 }] },
-  { key: 'tech', name: '기술', share: 22, now: -0.27, top: [{ s: 'AAPL', now: -0.07 }] },
-  { key: 'stap', name: '필수소비재', share: 4.3, now: 0.01, top: [{ s: 'WMT', now: 0.17 }] },
-  { key: 'energy', name: '에너지', share: 2.3, now: 0.13, top: [] },
-  { key: 're', name: '부동산', share: 1.4, now: -0.43, top: [] },
+  { key: 'semi', name: '반도체', theme: true, share: 27.5, now: -1.54, n: 4, members: 4, up2: 0, dn2: 1, band: [-1, -1.6, -2.2, -2.4],
+    list: [{ s: 'AMD', now: -2.39 }, { s: 'MU', now: -2.21 }, { s: 'NVDA', now: -1.57, t: { ko: '엔비디아' } }, { s: 'AVGO', now: -0.99 }] },
+  { key: 'tech', name: 'IT 하드웨어·서비스', share: 22, now: -0.27, n: 1, members: 1, band: [-0.1], list: [{ s: 'IBM', now: -0.07 }] },
+  { key: 'stap', name: '필수소비재', share: 4.3, now: 0.01, n: 1, members: 1, band: [0.2], list: [{ s: 'WMT', now: 0.17 }] },
+  { key: 'energy', name: '에너지', share: 2.3, now: 0.13, band: [], list: [] },
+  { key: 're', name: '부동산', share: 1.4, now: -0.43, band: [], list: [] },
 ];
 
 test('한 줄 판정 — 숫자에서 고정 문구, 받침에 맞는 조사', () => {
@@ -49,9 +50,31 @@ test('화면 — 날짜 라벨·지도·범례, 영역이 적으면 그리지 �
   assert.match(h, /12\/4\(금\) 종가 대비/);
   assert.match(h, /지금 돈은 어디로/);
   assert.match(h, /그 밖 2개 영역/);
-  assert.match(h, /NVDA/);
+  assert.match(h, /data-g="semi"/);
+  assert.match(h, /usm-band/);                 // 큰 칸엔 종목 띠
+  assert.doesNotMatch(h, /usm-lst/);           // 고르기 전엔 목록이 없다
+  assert.match(h, /usm-say/);                  // 쏠린 묶음이 없으면 한 줄 판정
   assert.equal(m.html({ date: '2026-12-04', groups: G.slice(0, 3) }, 840), '');
   assert.equal(m.html(null, 840), '');
+});
+
+test('쏠린 묶음 — 단추로 위에 꺼내고, 작아도 \'그 밖\'으로 접지 않는다', () => {
+  const g = [...G.slice(0, 4), { key: 'sec', name: '보안', theme: true, share: 2.7, now: 3.06, n: 7, members: 7, hot: 6, band: [4, 3, 3, 3, 2.9, 2.5, 1.7], list: [] }, G[4]];
+  const h = m.html({ date: '2026-12-04', groups: g }, 840);
+  assert.match(h, /<button type="button" class="usm-pill" data-g="sec">보안 <b class="up">\+3\.06%<\/b><small>6\/7종목 \+2%↑<\/small>/);
+  assert.match(h, /usm-g [^"]*usm-hot[^"]*" data-g="sec"/);
+  assert.doesNotMatch(h, /usm-say/);           // 쏠린 묶음이 있으면 판정 문장 대신 단추
+  assert.equal(m.groupsOf(g).find((x) => x.etc).etc.length, 2);   // 에너지·부동산만 접힌다
+});
+
+test('펼친 목록 — 고른 묶음 종목, 거래 배수, 나머지 종목 수', () => {
+  const h = m.html({ date: '2026-12-04', groups: G }, 840, 'semi');
+  assert.match(h, /<div class="usm-lst" data-g="semi">/);
+  assert.match(h, /data-s="NVDA"><span><b>NVDA<\/b> 엔비디아<\/span>/);
+  const l = m.listHtml({ key: 'sec', name: '보안', now: 3, n: 15, members: 15, list: [{ s: 'FFIV', now: 4.1, vr: 2.3 }] });
+  assert.match(l, /🔥 2\.3배/);
+  assert.match(l, /외 14종목/);
+  assert.equal(m.listHtml(null), '');
 });
 
 test('보이는 시간 — 한국 08:00 ~ 다음 날 01:00', () => {
@@ -72,25 +95,6 @@ test('시간대 표시 — 가장 최근 체결의 뉴욕 시각, 10분 넘게 �
   assert.equal(m.sessionName(...at('2026-12-07T15:00:00Z')), '정규장');            // 10:00 ET
   assert.equal(m.sessionName(...at('2026-12-07T22:00:00Z')), '애프터장');          // 17:00 ET
   assert.equal(m.sessionName(...at('2026-12-08T01:30:00Z')), '주간거래');          // 20:30 ET
-});
-
-test('휴대폰 전용 거래 급증 줄 — 배수가 있는 종목만, 넓은 화면엔 없다', () => {
-  const g = [{ key: 'tech', name: '기술', share: 30, now: -0.3, top: [{ s: 'AAPL', now: -0.3 }, { s: 'ORCL', now: -0.9, vr: 1.8 }] },
-    ...G.slice(0, 4)];
-  const sl = m.surgeList(g);
-  assert.match(sl, /평소보다 거래가 몰린 종목/);
-  assert.match(sl, /기술 <b>ORCL<\/b> <span class="dn">-0.9%<\/span> · 거래 1.8배/);
-  assert.doesNotMatch(sl, /AAPL/);
-  assert.equal(m.surgeList(G), '');
-  assert.match(m.html({ date: '2026-12-04', groups: g }, 313), /usm-sl/);
-  assert.doesNotMatch(m.html({ date: '2026-12-04', groups: g }, 790), /usm-sl/);
-});
-
-test('거래 급증 줄 — 배수 큰 순으로 4개만', () => {
-  const vrs = [1.8, 2.2, 1.8, 1.6, 1.5, 1.9, 1.5];
-  const g = vrs.map((vr, i) => ({ key: 'k' + i, name: '영역' + i, share: 10, now: 0, top: [{ s: 'T' + i, now: 0, vr }] }));
-  const names = [...m.surgeList(g).matchAll(/<b>(T\d)<\/b>/g)].map((x) => x[1]);
-  assert.deepEqual(names, ['T1', 'T5', 'T0', 'T2']);
 });
 
 test('종목 툴팁 — 이름·지금 체결가·거래 배수·52주 위치, 없는 값은 그 줄을 뺀다', () => {
@@ -121,18 +125,11 @@ test('종목 툴팁 — 이름·지금 체결가·거래 배수·52주 위치, �
   assert.equal(m.where(150, 100, 250), '52주 범위 중간');
 });
 
-test('지도 칸에 title 대신 data-s — 툴팁이 같은 정보를 보여준다', () => {
-  const h = m.html({ date: '2026-12-04', groups: G }, 840);
-  assert.match(h, /data-s="NVDA"/);
-  assert.doesNotMatch(h, /usm-s[^>]*title=/);
-});
-
 test('0.0%로 보이는 값은 회색 — 색은 보이는 자릿수로 정한다', () => {
   assert.equal(m.cls(0.04, 1), 'z'); assert.equal(m.cls(-0.04, 1), 'z');
   assert.equal(m.cls(0.04), 'up');   // 소수 두 자리(+0.04%)로 보이면 빨강
   assert.equal(m.cls(0.004), 'z'); assert.equal(m.cls(0.06, 1), 'up');
   assert.equal(m.tone(0.049), 't0'); assert.equal(m.tone(-0.049), 't0'); assert.equal(m.tone(0.06), 'u1');
-  // 휴대폰 거래 급증 줄 — ULTA +0.03%는 '0.0%' 회색
-  const g = [{ name: '경기소비재', top: [{ s: 'ULTA', now: 0.03, vr: 2.2 }] }];
-  assert.match(m.surgeList(g), /<span class="z">0\.0%<\/span>/);
+  // 펼친 목록 — ULTA +0.03%는 '0.0%' 회색
+  assert.match(m.listHtml({ key: 'disc', name: '경기소비재', now: 0.2, n: 1, list: [{ s: 'ULTA', now: 0.03 }] }), /<b class="z">0\.0%<\/b>/);
 });

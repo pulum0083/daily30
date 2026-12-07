@@ -1015,17 +1015,6 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
 .usm-map{position:relative;border-radius:8px;overflow:hidden}
 .usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}
-.usm-g{background:#fff;padding:0}
-.usm-h{display:flex;justify-content:space-between;align-items:center;gap:4px;height:20px;padding:0 4px;font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
-.usm-h span{overflow:hidden;text-overflow:ellipsis}
-.usm-h .up{color:#E03131}.usm-h .dn{color:#2775ED}.usm-h .z{color:#94A3B8}
-.usm-in{position:absolute;left:0;right:0;top:22px;bottom:0}
-.usm-s{position:absolute;box-sizing:border-box;border:1.5px solid #fff;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
-.usm-s b{font-size:13px;font-weight:800;white-space:nowrap}.usm-s span{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.usm-s.sm b{font-size:11px}
-.usm-s.usm-surge::after{content:"🔥 " attr(data-vr);position:absolute;top:3px;right:3px;background:#F59E0B;color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:1px 4px;line-height:1.3;white-space:nowrap}   /* 거래 급증 칸 — 주황 배지(2026-12-07 B안). 오르내림 색과 헷갈리지 않게 주황. 클래스 이름은 .sg와 겹치지 않게 usm-surge */
-.usm-s.usm-surge.usm-tight::after{content:"🔥";background:none;padding:0;top:1px;right:1px}
-.usm-s.xs b{font-size:9.5px;letter-spacing:-.3px}   /* 폭 40px 안 되는 칸 — GOOGL·COST 같은 티커가 잘리지 않게 */
 .usm-etc{background:#F2F4F6;padding:7px 8px}
 .usm-en{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;white-space:nowrap}
 .usm-er{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:1px 0}
@@ -1034,15 +1023,33 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm .t0{background:#F2F4F6;color:#334155}
 .usm .u1{background:#FDECEC;color:#B42318}.usm .u2{background:#F8B4B4;color:#7A1414}.usm .u3{background:#E86464;color:#fff}.usm .u4{background:#C92A2A;color:#fff}
 .usm .d1{background:#EAF1FD;color:#1C4FA0}.usm .d2{background:#B5CEF7;color:#173F80}.usm .d3{background:#5D97F1;color:#fff}.usm .d4{background:#1F5FC4;color:#fff}
-.usm-sl{margin-top:10px;padding-top:8px;border-top:1px solid #F1F5F9}   /* 휴대폰 전용 — 거래가 몰린 종목 한 줄(E안) */
-.usm-sl p{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#0F172A}
-.usm-sv{display:inline-flex;align-items:center;gap:4px;margin:0 6px 6px 0;font-size:12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:999px;padding:3px 9px;color:#9A3412;white-space:nowrap}
-.usm-sv b{color:#0F172A}.usm-sv .up{color:#E03131}.usm-sv .dn{color:#2775ED}.usm-sv .z{color:#94A3B8}
 .usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
 .usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
 .usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}
 .usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
-.usm-s[data-s]{cursor:pointer}.usm-s.on{outline:2px solid #0F172A;outline-offset:-2px;z-index:2}
+/* 4안(2026-12-07, docs/prototypes/2026-12-07-sector-map-themes-v3.html) — 칸 = 묶음 이름·평균 + 종목 띠, 누르면 종목 목록 */
+#us-sector-map{position:relative}
+.usm-g{display:flex;flex-direction:column;justify-content:center;padding:6px 8px;cursor:pointer}
+.usm-n{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usm-v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+.usm-g.sm .usm-n{font-size:11.5px}.usm-g.sm .usm-v{font-size:14px}
+.usm-band{display:flex;gap:1px;height:10px;margin-top:6px;border-radius:3px;overflow:hidden;background:#fff;padding:1px;box-sizing:border-box}
+.usm-band i{flex:1;min-width:2px}.usm .usm-band .t0{background:#E5E8EB}
+.usm-bk{font-size:11px;font-weight:700;margin-top:3px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usm-g.usm-hot{box-shadow:inset 0 0 0 3px #F59E0B}   /* 쏠린 묶음 — 오르내림 색과 헷갈리지 않게 주황 */
+.usm-g.on{box-shadow:inset 0 0 0 2px #0F172A}         /* 고른 칸 — 2px(2026-12-07 사용자 결정, 3px은 두꺼웠다) */
+.usm-er[data-g]{cursor:pointer;border-radius:3px}.usm-er[data-g]:hover{background:#E5E8EB}
+.usm-hot2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}.usm-hot2 p{margin:0 4px 0 0;font-size:12.5px;font-weight:800;color:#0F172A}
+.usm-pill{border:1px solid #FED7AA;background:#FFF7ED;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;color:#334155;cursor:pointer;white-space:nowrap}
+.usm-pill b{font-weight:800}.usm-pill small{font-size:11px;color:#9A3412;margin-left:2px}
+.usm-pill .up,.usm-lst .up{color:#E03131}.usm-pill .dn,.usm-lst .dn{color:#2775ED}.usm-pill .z,.usm-lst .z{color:#94A3B8}
+.usm-lst{margin-top:10px;border:1px solid #E5E8EB;border-radius:10px;padding:10px 12px;background:#F8FAFC}
+.usm-lh{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px;color:#0F172A}
+.usm-lgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 14px;font-size:12.5px}
+.usm-li{display:flex;justify-content:space-between;gap:6px;padding:2px 3px;border-radius:4px}.usm-li[data-s]{cursor:default}.usm-li[data-s]:hover,.usm-li.on{background:#EEF2F6}
+.usm-li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-li span b{color:#0F172A}.usm-li>b{font-variant-numeric:tabular-nums}
+.usm-li em{font-style:normal;font-size:11px;font-weight:800;color:#9A3412}.usm-li.more span{color:var(--muted)}
+@media (max-width:560px){.usm-li[data-s]{cursor:pointer}}
 /* 종목 툴팁(2026-12-07, docs/prototypes/2026-12-07-sector-map-tooltip.html) — PC는 커서 옆, 휴대폰은 지도 아래 카드(.sheet) */
 .usm-tip{position:absolute;z-index:20;width:284px;background:#fff;border:1px solid #E5E8EB;border-radius:10px;box-shadow:0 6px 20px rgba(15,23,42,.14);padding:10px 12px;pointer-events:none;font-size:12.5px;line-height:1.45;color:#191F28;text-align:left}
 .usm-tip .ut-nm{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;min-width:0}.usm-tip .ut-nm b{font-size:14px;font-weight:800}.usm-tip .ut-nm span{font-size:13px;font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1056,5 +1063,5 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-tip .ut-ends{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums}
 .usm-tip.sheet{position:static;width:auto;box-shadow:none;margin-top:10px;pointer-events:auto;background:#F8FAFC}
 .usm-tip.sheet .ut-x{float:right;border:0;background:none;font-size:16px;line-height:1;color:#94A3B8;cursor:pointer;margin:-2px -4px 0 0;padding:2px 4px}
-@media (max-width:560px){.usm-s:not(.xs) b{font-size:11.5px}.usm-s span{font-size:11px}.usm-er{font-size:11px}}
+@media (max-width:560px){.usm-er{font-size:11px}}
 #us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */

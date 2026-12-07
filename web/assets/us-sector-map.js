@@ -1,9 +1,9 @@
-// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 영역 지도(칸 크기 = 거래대금 몫, 칸 안 = 시총 상위 3 + 거래 급증 1, 색 = 지금 등락)
-// 2026-12-07 사용자 결정 B3안(docs/prototypes/2026-12-07-us-sector-flow-b3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
-// 종목 칸 툴팁 — PC는 마우스를 올리면 커서 옆에, 휴대폰은 누르면 지도 아래 카드로(docs/prototypes/2026-12-07-sector-map-tooltip.html).
+// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 테마·영역 지도(칸 크기 = 거래대금 몫, 색·숫자 = 묶음 평균 등락, 띠 = 소속 종목 등락)
+// 2026-12-07 사용자 결정 4안(docs/prototypes/2026-12-07-sector-map-themes-v3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
+// 위 '지금 쏠린 묶음' 단추와 칸을 누르면 그 묶음 종목이 지도 아래 펼쳐진다. 종목 줄 툴팁 — PC는 마우스, 휴대폰은 눌러서(…-tooltip.html).
 (function(){
   var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
-  var HDR=22;           // 영역 칸 머리 줄 높이(px)
+  var HOT_MIN=7;        // 쏠린 묶음은 거래대금 몫이 작아도 칸을 이만큼(%)은 키워 보인다(보안 2.7%가 '그 밖'에 묻히던 문제)
   var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
 
   // 색은 보이는 숫자 기준 — 소수 n자리로 0.0%가 되면 회색(0.04%를 '+'색 0.0%로 보이지 않게, 2026-12-07)
@@ -80,7 +80,7 @@
   // 작은 영역을 '그 밖' 하나로 — 묶을 영역이 하나뿐이면 그대로 둔다
   function groupsOf(groups){
     var big=[], small=[];
-    groups.forEach(function(g){ (g.share>=SMALL?big:small).push(g); });
+    groups.forEach(function(g){ (g.share>=SMALL||g.hot?big:small).push(g); });   // 쏠린 묶음은 접지 않는다
     if(small.length<2) return groups.slice();
     var s=0; small.forEach(function(g){ s+=g.share; });
     small.sort(function(a,b){ return b.share-a.share; });
@@ -90,30 +90,37 @@
     return 'left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+(w/W*100).toFixed(2)+'%;height:'+(h/H*100).toFixed(2)+'%';
   }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  // 칸 안 띠 — 소속 종목을 지금 등락 큰 순으로 한 칸씩 칠한다(누르지 않아도 몇 종목이 함께 움직이는지 보인다)
+  function band(g){
+    var b=g.band||[]; if(!b.length) return '';
+    return '<div class="usm-band">'+b.map(function(v){ return '<i class="'+tone(v)+'"></i>'; }).join('')+'</div>'
+      +'<div class="usm-bk">'+b.length+'종목'+(g.up2?' · ▲2%↑ '+g.up2:'')+(g.dn2?' · ▼2%↓ '+g.dn2:'')+'</div>';
+  }
   function mapHtml(groups,W,H){
     var cells=squarify(groupsOf(groups).filter(function(g){ return g.share>0; })
-      .sort(function(a,b){ return b.share-a.share; }).map(function(g){ return [g.share,g]; }),W,H);
-    var mob=W<=560;
+      .map(function(g){ return [g.hot?Math.max(g.share,HOT_MIN):g.share,g]; }).sort(function(a,b){ return b[0]-a[0]; }),W,H);
     return cells.map(function(c){
-      var x=c[0], y=c[1], w=c[2], h=c[3], g=c[4], st=pos(x,y,w,h,W,H);
+      var w=c[2], h=c[3], g=c[4], st=pos(c[0],c[1],w,h,W,H), small=w<84||h<62;
       if(g.etc){
-        var rows=g.etc.map(function(e){ return '<div class="usm-er"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
+        var rows=g.etc.map(function(e){ return '<div class="usm-er" data-g="'+esc(e.key)+'"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
         return '<div class="usm-t usm-etc" style="'+st+'"><div class="usm-en">그 밖 '+g.etc.length+'개 영역</div>'+rows+'</div>';
       }
-      // 칸 안 4종목(시총 상위 3 + 거래 급증 1)을 같은 크기로(B3안)
-      var ih=Math.max(h-HDR,1), top=(g.top||[]).slice(0,4);
-      var sub=squarify(top.map(function(t){ return [1,t]; }),w,ih);
-      // 납작한 칸에 4종목이 한 줄로 서면 칸이 너무 좁아 티커가 잘린다 → 2×2로 놓는다
-      if(top.length===4&&ih>=44&&sub.some(function(c){ return c[2]<40; }))
-        sub=top.map(function(t,i){ return [(i%2)*w/2, Math.floor(i/2)*ih/2, w/2, ih/2, t]; });
-      var inner=sub.map(function(s){
-        var t=s[4], small=s[2]<(mob?46:40)||s[3]<(mob?34:30), xs=s[2]<40;
-        // 넷째 칸이 '거래 급증' 종목이면(vr) 오른쪽 위에 주황 배지 '🔥 1.8배'(작은 칸은 🔥만, CSS) — 2026-12-07 B안
-        var vr=(typeof t.vr==='number')?t.vr.toFixed(1)+'배':'', tight=small||s[2]<72||s[3]<70;   // 가운데 두 줄(약 32px)과 위쪽 배지가 겹치지 않으려면 높이 70px 이상 — 아니면 🔥만
-        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+(vr?' usm-surge'+(tight?' usm-tight':''):'')+'"'+(vr?' data-vr="'+vr+'"':'')+' data-s="'+esc(t.s)+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+'</div>';
-      }).join('');
-      return '<div class="usm-t usm-g" style="'+st+'"><div class="usm-h"><span>'+esc(g.name)+'</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-in">'+inner+'</div></div>';
+      return '<div class="usm-t usm-g '+tone(g.now)+(g.hot?' usm-hot':'')+(small?' sm':'')+'" data-g="'+esc(g.key)+'" style="'+st+'"><div class="usm-n">'+esc(g.name)+'</div><div class="usm-v">'+pc(g.now)+'</div>'+(h>=92&&w>=96?band(g):'')+'</div>';
     }).join('');
+  }
+  // '지금 쏠린 묶음' — 서버가 정한 hot(같은 방향 2% 넘게 움직인 종목 수)이 있는 묶음, 크게 움직인 순
+  function hotPills(groups){
+    var hs=groups.filter(function(g){ return g.hot; }).sort(function(a,b){ return Math.abs(b.now)-Math.abs(a.now); });
+    if(!hs.length) return '';
+    return '<div class="usm-hot2"><p>지금 쏠린 묶음</p>'+hs.map(function(g){ return '<button type="button" class="usm-pill" data-g="'+esc(g.key)+'">'+esc(g.name)+' <b class="'+cls(g.now)+'">'+pc(g.now)+'</b><small>'+g.hot+'/'+g.n+'종목 '+(g.now>0?'+2%↑':'−2%↓')+'</small></button>'; }).join('')+'</div>';
+  }
+  // 펼친 종목 목록 — 서버가 묶음 방향으로 크게 움직인 순 12개를 준다. 종목 줄에 마우스를 올리면(휴대폰은 누르면) 툴팁
+  function listHtml(g){
+    if(!g||!(g.list||[]).length) return '';
+    var more=(g.n||0)-g.list.length;
+    return '<div class="usm-lst" data-g="'+esc(g.key)+'"><div class="usm-lh"><span>'+esc(g.name)+' '+(g.members||g.n)+'종목</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-lgr">'
+      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+x.vr.toFixed(1)+'배</em>':'')+'</span><b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
+      +(more>0?'<div class="usm-li more"><span>외 '+more+'종목</span></div>':'')+'</div></div>';
   }
   // ── 종목 툴팁 ── 숫자는 API가 준 그대로(받은 값이 없으면 그 줄을 뺀다)
   function nyMin(ms){
@@ -157,52 +164,46 @@
     }
     return out.join('');
   }
-  // 휴대폰(560px 이하)은 칸이 좁아 배지에 🔥만 남는다 — 지도 아래에 거래가 몰린 종목을 배수와 함께 한 줄로 모은다(2026-12-07 시안 E안)
-  function surgeList(groups){
-    var items=[];
-    groups.forEach(function(g){ (g.top||[]).forEach(function(t){ if(typeof t.vr==='number') items.push({g:g.name, t:t}); }); });
-    items.sort(function(a,b){ return b.t.vr-a.t.vr; });   // 배수 큰 순으로 4개만(2026-12-07 — 7줄이면 너무 길었다)
-    items=items.slice(0,4).map(function(x){ return '<span class="usm-sv">'+esc(x.g)+' <b>'+esc(x.t.s)+'</b> <span class="'+cls(x.t.now,1)+'">'+pc(x.t.now,1)+'</span> · 거래 '+x.t.vr.toFixed(1)+'배</span>'; });
-    return items.length?'<div class="usm-sl"><p>🔥 평소보다 거래가 몰린 종목</p>'+items.join('')+'</div>':'';
-  }
   var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
-  function html(data,W){
+  function html(data,W,sel){
     if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
-    var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now());
+    var H=W<=560?440:380, dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now()), pills=hotPills(data.groups), line=pills?'':say(data.groups);
+    var g=sel&&data.groups.filter(function(x){ return x.key===sel; })[0];
     var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
     return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
-      +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 3종목과, 평소보다 거래가 가장 많이 늘어난 1종목이에요.</p>'
-      +(line?'<p class="usm-say">'+line+'</p>':'')
-      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+(W<=560?surgeList(data.groups):'')+LEGEND
-      +'<p class="usm-ft">미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 영역 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
+      +'<p class="ue-sd">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 색과 숫자는 묶음 평균 등락, 칸 아래 띠는 소속 종목을 등락 순으로 칠한 거예요. 칸을 누르면 종목이 펼쳐져요.</p>'
+      +pills+(line?'<p class="usm-say">'+line+'</p>':'')
+      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+listHtml(g)+LEGEND
+      +'<p class="usm-ft">테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
   }
 
-  var last=null, lastW=0, pollId=null, curPoll=0, openS=null;
+  var last=null, lastW=0, pollId=null, curPoll=0, openS=null, sel=null;
   function item(s){
     var r=null;
-    (last&&last.groups||[]).forEach(function(g){ (g.top||[]).forEach(function(t){ if(t.s===s) r=t; }); });
+    (last&&last.groups||[]).forEach(function(g){ (g.list||[]).forEach(function(t){ if(t.s===s) r=t; }); });
     return r;
   }
   function hideTip(){ var t=document.querySelector('#us-sector-map .usm-tip:not(.sheet)'); if(t) t.remove(); }
-  // 휴대폰 카드 — 지도 바로 아래. 같은 칸을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
+  // 휴대폰 카드 — 펼친 목록 바로 아래. 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
   function openSheet(el,s){
     var old=el.querySelector('.usm-tip.sheet'); if(old) old.remove();
-    el.querySelectorAll('.usm-s.on').forEach(function(x){ x.classList.remove('on'); });
-    var it=item(s), map=el.querySelector('.usm-map'), cell=el.querySelector('.usm-s[data-s="'+s+'"]');
-    if(!it||!map||!cell){ openS=null; return; }
-    openS=s; cell.classList.add('on');
+    el.querySelectorAll('.usm-li.on').forEach(function(x){ x.classList.remove('on'); });
+    var it=item(s), lst=el.querySelector('.usm-lst'), row=el.querySelector('.usm-li[data-s="'+s+'"]');
+    if(!it||!lst||!row){ openS=null; return; }
+    openS=s; row.classList.add('on');
     var c=document.createElement('div'); c.className='usm-tip sheet'; c.innerHTML=tipHtml(it,true);
-    map.insertAdjacentElement('afterend',c);
+    lst.insertAdjacentElement('afterend',c);
   }
   function bindTip(el){
     if(el.__tipBound) return; el.__tipBound=true;
     el.addEventListener('mousemove',function(e){
-      var map=el.querySelector('.usm-map'), cell=e.target.closest&&e.target.closest('.usm-s[data-s]');
-      if(!map||lastW<=560||!cell){ hideTip(); return; }
-      var tip=map.querySelector('.usm-tip');
-      if(!tip){ tip=document.createElement('div'); tip.className='usm-tip'; map.appendChild(tip); }
-      if(tip.getAttribute('data-s')!==cell.getAttribute('data-s')){ tip.innerHTML=tipHtml(item(cell.getAttribute('data-s'))||{s:cell.getAttribute('data-s')}); tip.setAttribute('data-s',cell.getAttribute('data-s')); }
-      var r=map.getBoundingClientRect(), x=e.clientX-r.left+14, y=e.clientY-r.top+14;
+      var row=e.target.closest&&e.target.closest('.usm-li[data-s]');
+      if(lastW<=560||!row){ hideTip(); return; }
+      var tip=el.querySelector('.usm-tip:not(.sheet)');
+      if(!tip){ tip=document.createElement('div'); tip.className='usm-tip'; el.appendChild(tip); }
+      var s=row.getAttribute('data-s');
+      if(tip.getAttribute('data-s')!==s){ tip.innerHTML=tipHtml(item(s)||{s:s}); tip.setAttribute('data-s',s); }
+      var r=el.getBoundingClientRect(), x=e.clientX-r.left+14, y=e.clientY-r.top+14;
       if(x+tip.offsetWidth>r.width) x=e.clientX-r.left-tip.offsetWidth-14;
       if(y+tip.offsetHeight>r.height) y=Math.max(0,e.clientY-r.top-tip.offsetHeight-14);
       tip.style.left=Math.max(0,x)+'px'; tip.style.top=y+'px';
@@ -210,9 +211,16 @@
     el.addEventListener('mouseleave',hideTip);
     el.addEventListener('click',function(e){
       if(e.target.closest('.usm-tip.sheet .ut-x')){ openSheet(el,null); return; }
+      // 칸·쏠림 단추·'그 밖' 줄 — 그 묶음 종목을 펼친다(같은 것을 다시 누르면 닫는다)
+      var gEl=e.target.closest('.usm-g[data-g], .usm-pill[data-g], .usm-er[data-g]');
+      if(gEl){
+        var k=gEl.getAttribute('data-g'); sel=sel===k?null:k; openS=null; render();
+        var l=el.querySelector('.usm-lst'); if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'});
+        return;
+      }
       if(lastW>560) return;
-      var cell=e.target.closest('.usm-s[data-s]'); if(!cell) return;
-      var s=cell.getAttribute('data-s');
+      var row=e.target.closest('.usm-li[data-s]'); if(!row) return;
+      var s=row.getAttribute('data-s');
       openSheet(el,openS===s?null:s);
     });
   }
@@ -228,9 +236,14 @@
     var el=root(); if(!el) return;
     var W=el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0;
     if(!W){ if(last) setTimeout(render,1000); return; }   // 박스가 아직 숨어 있으면(시간대 판정 전) 잠시 뒤 다시
-    var h=html(last,W);
+    if(sel&&!(last&&last.groups.some(function(g){ return g.key===sel; }))) sel=null;
+    var h=html(last,W,sel);
     el.hidden=!h;
-    if(h){ el.innerHTML=h; lastW=W; bindTip(el); if(openS&&W<=560) openSheet(el,openS); else openS=null; }
+    if(h){
+      el.innerHTML=h; lastW=W; bindTip(el);
+      if(sel){ var on=el.querySelector('.usm-g[data-g="'+sel+'"]'); if(on) on.classList.add('on'); }
+      if(openS&&W<=560) openSheet(el,openS); else openS=null;
+    }
   }
   function setPoll(ms){
     if(pollId&&curPoll===ms) return;
@@ -242,7 +255,7 @@
   function off(){
     var el=document.getElementById('us-sector-map');
     if(el){ el.hidden=true; el.innerHTML=''; }
-    last=null; lastW=0; openS=null;
+    last=null; lastW=0; openS=null; sel=null;
     setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 08:00이 되면 다시 부른다
   }
   function load(){
@@ -259,7 +272,7 @@
       });
   }
   var rt=null;
-  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, surgeList:surgeList, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, hotPills:hotPills, listHtml:listHtml, band:band, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
   if(typeof document!=='undefined'&&document.getElementById){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
     window.addEventListener('resize',function(){
