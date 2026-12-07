@@ -892,22 +892,14 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 /* 마감 슬롯에서 밤사이 미국이 보이면(평일 17:00~, ueGate가 #home에 ue-on을 붙인다)
    밤사이 미국 → 지금 이시각 추정가 → 마감 브리핑 카드 순 — 사용자 결정 2026-10-27. */
 #home.slot-close.ue-on #us-evening{order:-2} #home.slot-close.ue-on #us-linked-widget{order:-1}
-/* 지금 한미 반도체(2026-12-07) — 장중엔 대결판(1) 바로 아래·특이 신호(2) 위, 마감 뒤엔 지금 미국 바로 위. 그 밖의 슬롯엔 숨긴다(사용자 결정 2026-12-04). */
-#home #kr-us-semis{display:none}
-#home.slot-intraday #kr-us-semis:not([hidden]){display:block;order:1}
-#home.slot-close #kr-us-semis:not([hidden]){display:block;order:2}
-#home.slot-close.ue-on #kr-us-semis:not([hidden]){order:-3}
-.kus .block__h{gap:8px}
-.kus-r{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
-.kus-live{font-size:11px;font-weight:700;color:var(--muted);background:var(--canvas);border:1px solid var(--hair);border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px}
-.kus-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#E03131}
-.kus-at{font-size:11.5px;color:var(--muted)}
-.kus-b{background:var(--canvas);padding:12px 16px 14px}
-.kus-say{font-size:16.5px;font-weight:800;letter-spacing:-.3px;color:#0F172A;margin:2px 0 12px;word-break:keep-all}
+/* 한미 반도체(2026-12-07) — 지금 미국 박스 안. 한국 장중·마감 뒤(미국 브리핑 전)에만 보인다(home-hero.js가 붙이는 slot 클래스). */
+#us-evening .kus{display:none}
+#home.slot-intraday #us-evening .kus:not([hidden]),#home.slot-close #us-evening .kus:not([hidden]){display:block}
+.kus-say{font-size:15px;font-weight:700;letter-spacing:-.3px;color:#0F172A;margin:0 0 10px;word-break:keep-all}
 .kus-big{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px}
 .kus-c{background:var(--soft);border-radius:10px;padding:12px}
 .kus-c .k{font-size:12px;font-weight:700;color:var(--muted)}
-.kus-c .v{font-size:26px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px}
+.kus-c .v{font-size:24px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px}
 .kus-c .s{font-size:11.5px;color:var(--muted);margin-top:2px}
 .kus .up{color:#E03131}.kus .dn{color:#2775ED}.kus .flat{color:var(--muted)}
 .kus-vs{font-size:12px;font-weight:800;color:var(--muted)}
@@ -919,9 +911,10 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .kus-pairs{margin-top:12px;border-top:1px solid var(--hair)}
 .kus-pair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:13px}
 .kus-pair b{font-variant-numeric:tabular-nums}
+.kus-pair:last-child{border-bottom:0}
 .kus-pair .w{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .kus-foot{font-size:11px;color:var(--muted);line-height:1.6;margin:10px 0 0;word-break:keep-all}
-@media (max-width:600px){.kus-c .v{font-size:21px}.kus-at{display:none}.kus-pair{font-size:12.5px;gap:6px}.kus-pair .w{font-size:11px;padding:3px 7px}}
+@media (max-width:600px){.kus-c .v{font-size:21px}.kus-pair{font-size:12.5px;gap:6px}.kus-pair .w{font-size:11px;padding:3px 7px}}
 #home.slot-morning #us-evening,#home.slot-evening #us-evening{order:2}
 #home.slot-morning #us-linked-widget,#home.slot-evening #us-linked-widget{order:4}
 #home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}

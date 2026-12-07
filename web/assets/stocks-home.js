@@ -389,8 +389,10 @@
     if(loaded && document.hidden) return;   // 백그라운드 탭 — 돌아오면 아래 visibilitychange가 바로 받는다
     if(!loaded) skeleton();
     var syms=TICKERS.map(function(t){return t.sym;}).concat([NASDAQ]).join(',');
+    // 한미 반도체(kr-us-semis.js) — 한국 장중·마감 뒤엔 삼성전자·SK하이닉스를 같은 요청에 붙인다(따로 부르지 않는다).
+    var krus=window.__krus, krCodes=krus?krus.codes():[];
     Promise.all([
-      fetch('/api/stocks-live?us='+encodeURIComponent(syms),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('/api/stocks-live?us='+encodeURIComponent(syms)+(krCodes.length?'&codes='+krCodes.join(','):''),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
       fetch('/api/market',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
     ]).then(function(res){
       var live=res[0], mkt=res[1];
@@ -402,13 +404,15 @@
         sessionState=rep.state||'closed';
         basisAt=rep.tradedAt||null;
         // 하나라도 정규장·프리장·애프터장·주간거래면 라이브로 간주
-        isLive=live.us.some(function(x){ return x.state==='open'||x.state==='pre'||x.state==='post'||x.state==='overnight'; });
+        isLive=live.us.some(function(x){ return x.state==='open'||x.state==='pre'||x.state==='post'||x.state==='overnight'; })
+          || (krCodes.length>0 && live.open===true);   // 한미 반도체가 한국 장중 값을 보일 땐 미국이 쉬어도 60초
       }
       if(mkt&&mkt.forex&&typeof mkt.forex.price==='number') fx=mkt.forex.price;
       if(mkt&&mkt.vix&&typeof mkt.vix.price==='number') vix=mkt.vix;
       if(!fx&&!loaded){ cur='usd'; syncToggle(); }
       if(!loaded){ loaded=true; render(); }
       else patch();
+      if(window.__krus) window.__krus.render(krCodes.length?live:null);
       updateLiveBadge();
       setPoll(isLive ? POLL_LIVE : POLL_IDLE);
     });

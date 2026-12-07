@@ -1,5 +1,5 @@
-// 종목 홈 '지금 한미 반도체' 카드 — 한국 메모리 vs 미국 메모리(23시간 거래) 같은 방향인지(2026-11-30 B안, 12-04 자리 확정)
-// 숫자는 /api/stocks-live 실측 그대로다. 한국은 전일 공식 종가 대비, 미국은 직전 정규장 종가 대비(주간거래·프리마켓 포함).
+// 종목 홈 '지금 미국' 박스 안 '한미 반도체' — 한국 메모리 vs 미국 메모리(23시간 거래) 같은 방향인지(2026-11-30 B안, 12-07 지금 미국에 합침)
+// 숫자는 지금 미국 박스가 받은 /api/stocks-live 응답 그대로다(stocks-home.js가 codes를 붙여 부르고 render를 호출한다). 한국은 전일 공식 종가 대비, 미국은 직전 정규장 종가 대비(주간거래·프리마켓 포함).
 // 문장은 숫자 부호로 고르는 고정 문구다(LLM 없음, §0). 값이 하나라도 없으면 그 칸·문장을 비운다.
 (function () {
   'use strict';
@@ -68,7 +68,6 @@
 
   function kstNow() { return new Date(Date.now() + 9 * 3600000); }
   function todayKst() { return kstNow().toISOString().slice(0, 10).replace(/-/g, ''); }
-  function hm(d) { return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
 
   function build(live, slot, today) {
     var kp = {}, up = {};
@@ -88,9 +87,8 @@
     return '<div class="kus-c"><div class="k">' + k + '</div><div class="v">' + (v == null ? '<span class="flat">—</span>' : '<span class="' + cls(v) + '">' + pct(v) + '</span>') +
       '</div><div class="s">' + s + '</div></div>';
   }
-  function html(m, slot, asOf, band) {
-    var h = '<div class="block__h"><span class="block__t"><span class="ic">🇰🇷🇺🇸</span>지금 한미 반도체</span>' +
-      '<span class="kus-r"><span class="kus-live">LIVE · 60초</span><span class="kus-at">' + asOf + ' 기준</span></span></div><div class="kus-b">';
+  function html(m, slot, band) {
+    var h = '<div class="ue-st"><h4>한미 반도체</h4></div><p class="ue-sd">삼성전자·SK하이닉스와 마이크론·샌디스크가 지금 같은 방향인지 봐요.</p>';
     if (m.say) h += '<p class="kus-say">' + m.say + '</p>';
     h += '<div class="kus-big">' + bigCell('한국 메모리', m.kr, slot === 'close' ? '삼성전자·SK하이닉스 · 오늘 종가' : '삼성전자·SK하이닉스 · 전일 종가 대비') +
       '<div class="kus-vs">vs</div>' + bigCell('미국 메모리', m.us, 'MU·SNDK · 직전 정규장 종가 대비') + '</div>';
@@ -107,37 +105,34 @@
     h += '<p class="kus-foot">' + (slot === 'close'
       ? '한국은 15:30 정규장 종가로 멈췄고, 미국은 지금 거래 중인 가격이에요(한국 시간 11:00~18:00 오버나이트, 18:00부터 프리마켓).'
       : '미국은 한국 시간 11:00부터 오버나이트로 거래돼요(10:00~11:00은 쉬는 시간). 미국 등락은 직전 정규장 종가 대비예요.') +
-      (band && band.length ? ' 30분 칸은 그 30분 동안 두 쪽이 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 보합이에요.' : '') + '</p></div>';
+      (band && band.length ? ' 30분 칸은 그 30분 동안 두 쪽이 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 보합이에요.' : '') + '</p>';
     return h;
   }
 
-  var root = typeof document !== 'undefined' && document.getElementById('kr-us-semis');
+  // 지금 미국 박스가 부를 때 — 한국 장중·마감 뒤(미국 브리핑 전)에만 한국 코드를 붙인다.
   function slotNow() {
-    var home = document.getElementById('home');
+    var home = typeof document !== 'undefined' && document.getElementById('home');
     if (!home) return null;
     return home.classList.contains('slot-intraday') ? 'intraday' : home.classList.contains('slot-close') ? 'close' : null;
   }
-  var busy = false;
-  function load() {
-    if (!root || busy || document.hidden) return;
+  function render(live) {
+    var root = document.getElementById('kr-us-semis');
+    if (!root) return;
     var slot = slotNow();
-    if (!slot) { root.hidden = true; return; }
-    busy = true;
-    var q = '/api/stocks-live?codes=' + KR.map(function (x) { return x.code; }).join(',') + '&us=' + US.map(function (x) { return x.sym; }).join(',');
-    fetch(q, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (live) {
-      busy = false;
-      var m = build(live, slot, todayKst());
-      if (m.kr == null && m.us == null) { root.hidden = true; return; }   // 둘 다 없으면 카드를 뺀다
-      root.innerHTML = html(m, slot, hm(kstNow()), null);
-      root.hidden = false;
-    });
+    var m = slot && live ? build(live, slot, todayKst()) : null;
+    if (!m || (m.kr == null && m.us == null)) { root.hidden = true; return; }   // 둘 다 없으면 뺀다
+    root.innerHTML = html(m, slot, null);
+    root.hidden = false;
   }
+  function codes() { return slotNow() ? KR.map(function (x) { return x.code; }) : []; }
 
-  window.__krus = { sayLine: sayLine, pairWord: pairWord, bandCells: bandCells, krPct: krPct, usPct: usPct, build: build, html: html };
-  if (!root) return;
-  load();
-  setInterval(load, 60000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
-  var home = document.getElementById('home');   // home-hero.js가 시간대 클래스를 붙이면 바로 다시 판정
-  if (home && typeof MutationObserver === 'function') new MutationObserver(load).observe(home, { attributes: true, attributeFilter: ['class'] });
+  window.__krus = { sayLine: sayLine, pairWord: pairWord, bandCells: bandCells, krPct: krPct, usPct: usPct, build: build, html: html,
+                   render: render, codes: codes };
+  // home-hero.js가 시간대 클래스를 바꾸면 지금 미국 박스를 바로 다시 불러 한국 코드를 붙이거나 뗀다.
+  var home = typeof document !== 'undefined' && document.getElementById('home');
+  var last = home ? slotNow() : null;
+  if (home && typeof MutationObserver === 'function') new MutationObserver(function () {
+    var s = slotNow();
+    if (s !== last) { last = s; if (typeof window.__ueLoad === 'function') window.__ueLoad(); }
+  }).observe(home, { attributes: true, attributeFilter: ['class'] });
 })();
