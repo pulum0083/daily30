@@ -85,3 +85,10 @@ test('휴대폰 전용 거래 급증 줄 — 배수가 있는 종목만, 넓은 
   assert.match(m.html({ date: '2026-12-04', groups: g }, 313), /usm-sl/);
   assert.doesNotMatch(m.html({ date: '2026-12-04', groups: g }, 790), /usm-sl/);
 });
+
+test('거래 급증 줄 — 배수 큰 순으로 4개만', () => {
+  const vrs = [1.8, 2.2, 1.8, 1.6, 1.5, 1.9, 1.5];
+  const g = vrs.map((vr, i) => ({ key: 'k' + i, name: '영역' + i, share: 10, now: 0, top: [{ s: 'T' + i, now: 0, vr }] }));
+  const names = [...m.surgeList(g).matchAll(/<b>(T\d)<\/b>/g)].map((x) => x[1]);
+  assert.deepEqual(names, ['T1', 'T5', 'T0', 'T2']);
+});

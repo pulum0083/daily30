@@ -116,7 +116,9 @@
   // 휴대폰(560px 이하)은 칸이 좁아 배지에 🔥만 남는다 — 지도 아래에 거래가 몰린 종목을 배수와 함께 한 줄로 모은다(2026-12-07 시안 E안)
   function surgeList(groups){
     var items=[];
-    groups.forEach(function(g){ (g.top||[]).forEach(function(t){ if(typeof t.vr==='number') items.push('<span class="usm-sv">'+esc(g.name)+' <b>'+esc(t.s)+'</b> <span class="'+cls(t.now)+'">'+pc(t.now,1)+'</span> · 거래 '+t.vr.toFixed(1)+'배</span>'); }); });
+    groups.forEach(function(g){ (g.top||[]).forEach(function(t){ if(typeof t.vr==='number') items.push({g:g.name, t:t}); }); });
+    items.sort(function(a,b){ return b.t.vr-a.t.vr; });   // 배수 큰 순으로 4개만(2026-12-07 — 7줄이면 너무 길었다)
+    items=items.slice(0,4).map(function(x){ return '<span class="usm-sv">'+esc(x.g)+' <b>'+esc(x.t.s)+'</b> <span class="'+cls(x.t.now)+'">'+pc(x.t.now,1)+'</span> · 거래 '+x.t.vr.toFixed(1)+'배</span>'; });
     return items.length?'<div class="usm-sl"><p>🔥 평소보다 거래가 몰린 종목</p>'+items.join('')+'</div>':'';
   }
   var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
