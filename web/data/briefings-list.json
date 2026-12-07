@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-08": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-08/kospi/",
+        "headline": "메타는 웃었는데 반도체는 또 울었다",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:28"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-07": {
       "kospi": {
         "state": "ready",
@@ -877,43 +896,12 @@
         "headline": "SK하이닉스 어닝서프라이즈, 코스피 하루 만에 +6.63%",
         "title": "6,012.44",
         "price": "6,012.44",
-        "time": "",
-        "chg": 6.63
+        "time": ""
       },
       "us": {
         "state": "ready",
         "url": "/briefings/2026-10-28/us/",
         "headline": "앤트로픽 상장 D-데이, 메모리가 먼저 웃었다",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:16"
-      }
-    },
-    "2026-10-27": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-27/kospi/",
-        "headline": "코스피 5500 붕괴 다음날, 뉴욕은 반도체부터 다시 샀다",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-27/close/",
-        "headline": "개미만 팔았다, 5,929억 외국인 매수에 코스피 +3.09%",
-        "title": "5,638.34",
-        "price": "5,638.34",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-27/us/",
-        "headline": "메모리값 바닥 찍었나 — MU·DRAM ETF가 먼저 손 들었다",
         "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
