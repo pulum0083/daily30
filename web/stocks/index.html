@@ -30,9 +30,9 @@
 <script src="/assets/ds-subnav.js?v=3" defer></script>
 <script src="/assets/vs-yesterday.js?v=34" defer></script>
 <script src="/assets/home-hero.js?v=34" defer></script>
-<script src="/assets/kr-us-semis.js?v=5" defer></script>
+<script src="/assets/kr-us-semis.js?v=6" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/assets/stocks-home.css?v=82">
+<link rel="stylesheet" href="/assets/stocks-home.css?v=83">
 <link rel="stylesheet" href="/assets/ds-subnav.css?v=1">
 <link rel="stylesheet" href="/assets/vs-yesterday.css?v=24">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262578476089316" crossorigin="anonymous"></script>
@@ -98,10 +98,10 @@
           <button type="button" data-cur="usd">달러</button>
         </div>
       </div>
-      <!-- 한미 반도체(2026-12-07, 미국 23시간 거래) — 한국 장중·마감 뒤(미국 브리핑 전)에만. 숫자는 이 박스의 stocks-live 응답 그대로(kr-us-semis.js) -->
-      <div class="ue-sec kus" id="kr-us-semis" hidden></div>
       <div class="ue-grid" id="ue-grid"></div>
       <div id="ue-cap" style="font-size:11px;color:var(--muted);margin-top:9px;">주간거래·프리장·정규장·애프터장은 실시간, 그 밖엔 직전 종가</div>
+      <!-- 한미 반도체(2026-12-07, 미국 23시간 거래) — 한국 장중·마감 뒤(미국 브리핑 전)에만. 숫자는 이 박스의 stocks-live 응답 그대로(kr-us-semis.js) -->
+      <div class="ue-sec kus" id="kr-us-semis" hidden></div>
     </div>
 
     <div id="us-linked-widget"><div class="usw-head" style="display:flex;align-items:center;margin-bottom:11px;flex-wrap:wrap;gap:2px 0;"><span id="usw-title" style="font-size:15px;font-weight:800;color:#0F172A;">📈 코스피 주도주</span><a class="help-q" href="/glossary/#leaders" data-tip-title="코스피 주도주" data-tip="세 종목의 <b>지금 가격</b>을 한 줄씩 보여줘요.<br><br><b>지금 가격</b><br>· 장중(09:00~15:30) — 실시간 체결가<br>· 15:31~15:59 — 그날 정규장 종가<br>· 16:00~20:00 — KRX 애프터장 체결가<br>· 20:00 이후·휴장일 — 종가에 하이퍼리퀴드 24h 무기한선물의 야간 변동률을 실은 추정가(실제 체결가 아님)<br>어느 가격인지는 제목 줄 오른쪽에 적어요.<br><br><b>가격 아래 등락</b><br>언제나 전 거래일 종가 대비라 시간대가 바뀌어도 이어져요.<br><br><b>이름 아래 작은 줄</b><br>어제 같은 시각의 등락이에요. 장중·애프터장엔 지난 거래일 같은 시각(다 끝난 1분봉 기준이라 몇 분 늦어요), 밤엔 전 거래일 같은 시각의 추정가(같은 방식으로 다시 계산)예요. 주말·연휴 밤과 15:31~15:59엔 전 거래일 종가 등락이에요.">?</a><span class="ld-src" id="ld-src" style="margin-left:auto;"></span><span class="usw-sub" id="ld-sub" style="flex-basis:100%;margin-top:4px;font-size:12px;color:var(--muted);">전 거래일 종가 대비</span></div><div class="ldl-list" id="ld-list"><div class="ldl-row"><div class="ldl-nm"><b>삼성전자</b></div><div class="ldl-r"><div class="ldl-px num">—</div></div></div><div class="ldl-row"><div class="ldl-nm"><b>SK하이닉스</b></div><div class="ldl-r"><div class="ldl-px num">—</div></div></div><div class="ldl-row"><div class="ldl-nm"><b>현대차</b></div><div class="ldl-r"><div class="ldl-px num">—</div></div></div></div><div id="why-moved"><div class="lw-h">📰 주도주 뉴스<span class="lw-note" id="lw-upd">세 종목 · 최신순</span></div><div class="lw-news" id="lw-news"></div></div></div>

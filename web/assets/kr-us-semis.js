@@ -117,7 +117,7 @@
     if (!home) return null;
     return home.classList.contains('slot-intraday') ? 'intraday' : home.classList.contains('slot-close') ? 'close' : null;
   }
-  // 지금 미국 박스 그리드는 갱신 때마다 통째로 다시 그려진다 — 노드를 붙잡아 두고 코스피 선행 ETF 섹션 바로 뒤에 다시 끼운다(사용자 결정 2026-12-07).
+  // 노드를 붙잡아 두고 그릴 때마다 자리를 확인한다.
   var rootEl = null, rdOpen = false;   // '읽는 법' 펼침 상태 — 60초마다 다시 그려도 유지
   function getRoot() {
     if (!rootEl && typeof document !== 'undefined') {
@@ -126,9 +126,10 @@
     }
     return rootEl;
   }
+  // 자리는 AI 인프라 주식(그리드 마지막)과 그 아래 환율·시세 기준 줄(#ue-cap) 다음 — 박스 맨 아래(2026-12-07 사용자 결정, 코스피 선행 ETF → AI 인프라 → 한미 반도체)
   function place() {
-    var root = getRoot(), first = root && document.querySelector('#ue-grid > .ue-sec');
-    if (first && first.nextSibling !== root) first.parentNode.insertBefore(root, first.nextSibling);
+    var root = getRoot(), cap = root && document.getElementById('ue-cap');
+    if (cap && cap.nextSibling !== root) cap.parentNode.insertBefore(root, cap.nextSibling);
   }
   function render(live) {
     var root = getRoot();

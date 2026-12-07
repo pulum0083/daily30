@@ -898,6 +898,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #home.slot-close.ue-on #us-evening{order:-2} #home.slot-close.ue-on #us-linked-widget{order:-1}
 /* 한미 반도체(2026-12-07) — 지금 미국 박스 안. 한국 장중·마감 뒤(미국 브리핑 전)에만 보인다(home-hero.js가 붙이는 slot 클래스). */
 #us-evening .kus{display:none}
+#us-evening #ue-cap+.kus{margin-top:14px;padding-top:14px}   /* 박스 맨 아래 — AI 인프라의 기준 줄 다음(2026-12-07) */
 #home.slot-intraday #us-evening .kus:not([hidden]),#home.slot-close #us-evening .kus:not([hidden]){display:block}
 .kus-say{font-size:13.5px;font-weight:700;letter-spacing:-.2px;color:#334155;margin:6px 0 10px;word-break:keep-all}   /* 소제목(14px)보다 작게(2026-12-07 나안) */
 .kus-big{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px}
