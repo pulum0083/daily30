@@ -3,7 +3,7 @@
 (function(){
   var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
   var HDR=22;           // 영역 칸 머리 줄 높이(px)
-  var POLL_LIVE=60000, POLL_IDLE=300000;
+  var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
 
   function cls(v){ return (typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.005)?'z':(v>0?'up':'dn'); }
   function pc(v,n){
