@@ -52,6 +52,17 @@ test('맨 아래 설명은 기본 접힘', () => {
   assert.match(h, /<details class="usm-ftd"><summary>[^<]+<\/summary><p class="usm-ft">/);
 });
 
+test('점 분포 — 0이 가운데, ±6% 밖은 끝에 붙이고 ‹ › 표시', () => {
+  const b = m.band({ now: -2, band: [0, -3, -11.3], dn2: 2 });
+  assert.match(b, /class="fl" style="left:50.0%"/);
+  assert.match(b, /class="dn" style="left:25.0%"/);
+  assert.match(b, /class="dn" style="left:0.0%"/);
+  assert.match(b, /<b style="left:33.3%">/);
+  assert.match(b, /class="o l"/);
+  assert.doesNotMatch(b, /class="o r"/);
+  assert.equal(m.band({ band: [] }), '');
+});
+
 test('칸 나누기 — 넓이가 값에 비례하고 전체를 꽉 채운다', () => {
   const cells = m.squarify([[6, 'a'], [3, 'b'], [1, 'c']], 100, 50);
   const area = cells.reduce((s, c) => s + c[2] * c[3], 0);
@@ -66,7 +77,8 @@ test('화면 — 날짜 라벨·지도·범례, 영역이 적으면 그리지 �
   assert.match(h, /지금 돈은 어디로/);
   assert.match(h, /거래 적은 영역<small>몫 3%↓/);
   assert.match(h, /data-g="semi"/);
-  assert.match(h, /usm-band/);                 // 큰 칸엔 종목 띠
+  assert.match(h, /usm-dots/);                 // 큰 칸엔 종목 점 분포
+  assert.match(h, /class="help-q" href="\/glossary\/#us-sector-map"/);
   assert.doesNotMatch(h, /usm-lst/);           // 고르기 전엔 목록이 없다
   assert.match(h, /usm-say/);                  // 쏠린 묶음이 없으면 한 줄 판정
   assert.equal(m.html({ date: '2026-12-04', groups: G.slice(0, 3) }, 840), '');

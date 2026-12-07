@@ -1,4 +1,4 @@
-// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 테마·영역 지도(칸 크기 = 거래대금 몫, 색·숫자 = 묶음 평균 등락, 띠 = 소속 종목 등락)
+// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 테마·영역 지도(칸 크기 = 거래대금 몫, 색·숫자 = 묶음 평균 등락, 점 = 소속 종목 등락)
 // 2026-12-07 사용자 결정 4안(docs/prototypes/2026-12-07-sector-map-themes-v3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
 // 위 '지금 쏠린 묶음' 단추와 칸을 누르면 그 묶음 종목이 지도 아래 펼쳐진다. 종목 줄 툴팁 — PC는 마우스, 휴대폰은 눌러서(…-tooltip.html).
 (function(){
@@ -91,10 +91,18 @@
     return 'left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+(w/W*100).toFixed(2)+'%;height:'+(h/H*100).toFixed(2)+'%';
   }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  // 칸 안 띠 — 소속 종목을 지금 등락 큰 순으로 한 칸씩 칠한다(누르지 않아도 몇 종목이 함께 움직이는지 보인다)
+  // 칸 안 점 분포(2026-12-07 A안, docs/prototypes/2026-12-07-sector-band-variants.html) — 소속 종목마다 점 하나를 −6%~+6% 축에 찍는다.
+  // 같이 움직였는지와 얼마나 움직였는지를 함께 보여준다. 축 밖 종목은 끝에 붙이고 ‹ › 표시, 검은 막대는 묶음 평균.
+  var DOT_MAX=6;
+  function dotX(v){ return ((Math.max(-DOT_MAX,Math.min(DOT_MAX,v))+DOT_MAX)/(2*DOT_MAX)*100).toFixed(1); }
   function band(g){
     var b=g.band||[]; if(!b.length) return '';
-    return '<div class="usm-band">'+b.map(function(v){ return '<i class="'+tone(v)+'"></i>'; }).join('')+'</div>'
+    var lo=b.some(function(v){ return v<-DOT_MAX; }), hi=b.some(function(v){ return v>DOT_MAX; });
+    return '<div class="usm-dots"><span class="z"></span>'
+      +b.map(function(v){ return '<i class="'+(Math.abs(v)<0.25?'fl':v>0?'up':'dn')+'" style="left:'+dotX(v)+'%"></i>'; }).join('')
+      +(typeof g.now==='number'?'<b style="left:'+dotX(g.now)+'%"></b>':'')
+      +(lo?'<span class="o l">‹</span>':'')+(hi?'<span class="o r">›</span>':'')+'</div>'
+      +'<div class="usm-ax"><span>−6%</span><span>0</span><span>+6%</span></div>'
       +'<div class="usm-bk">'+b.length+'종목'+(g.up2?' · ▲2%↑ '+g.up2:'')+(g.dn2?' · ▼2%↓ '+g.dn2:'')+'</div>';
   }
   // '거래 적은 영역' 줄들 — 지도 칸 안(PC)과 지도 아래 넓은 띠(휴대폰)가 같이 쓴다
@@ -196,11 +204,11 @@
     var mob=W<=560, H=mob?400:380, dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now()), pills=hotPills(data.groups), line=pills?'':say(data.groups);
     var g=sel&&data.groups.filter(function(x){ return x.key===sel; })[0];
     var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
-    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
+    return '<div class="ue-st"><h4>지금 돈은 어디로<a class="help-q" href="/glossary/#us-sector-map" data-tip-title="지금 돈은 어디로 읽는 법" data-tip="칸 하나가 S&amp;P 500의 한 묶음(테마나 영역)이에요.&lt;br&gt;&lt;br&gt;· &lt;b&gt;칸 크기&lt;/b&gt; — 최근 정규장 거래대금 몫. 클수록 돈이 많이 오간 곳이에요.&lt;br&gt;· &lt;b&gt;색·큰 숫자&lt;/b&gt; — 묶음 평균 등락(시가총액 가중). 빨강은 오름, 파랑은 내림.&lt;br&gt;· &lt;b&gt;칸 아래 점&lt;/b&gt; — 소속 종목 하나하나. 가운데 선이 0%, 왼쪽 끝 −6%·오른쪽 끝 +6%예요. 점이 한쪽에 몰려 있으면 다 같이 움직인 거고, 흩어져 있으면 종목마다 갈린 거예요. 검은 막대는 묶음 평균.&lt;br&gt;· &lt;b&gt;주황 테두리&lt;/b&gt; — 여러 종목이 같은 방향으로 2% 넘게 움직인 묶음이에요.&lt;br&gt;&lt;br&gt;칸을 누르면 그 묶음 종목과 대표 ETF가 펼쳐져요.">?</a></h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
       +'<p class="ue-sd">칸 크기는 거래대금, 색은 등락. 누르면 종목이 보여요.</p>'
       +pills+(line?'<p class="usm-say">'+line+'</p>':'')
       +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+listHtml(g)+LEGEND
-      +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 아래 띠는 소속 종목을 등락 순으로 칠한 거예요. 테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
+      +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 아래 점은 소속 종목 하나하나로, −6%~+6% 축 위 위치가 그 종목 등락이고 검은 막대는 묶음 평균이에요(축 밖 종목은 끝에 ‹ ›). 테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
   }
 
   var ftOpen=false;   // 맨 아래 설명은 기본 접힘(2026-12-07) — 펼쳐 두면 2분마다 다시 그려도 펼친 채로 둔다
@@ -269,6 +277,7 @@
     el.hidden=!h;
     if(h){
       el.innerHTML=h; lastW=W; bindTip(el);
+      if(typeof window.__bindHelpQ==='function') window.__bindHelpQ(el);   // 제목 옆 ?(다시 그릴 때마다 새로 붙인다)
       if(sel){ el.querySelectorAll('.usm-g[data-g="'+sel+'"], .usm-er[data-g="'+sel+'"]').forEach(function(on){ on.classList.add('on'); }); }
       if(openS&&W<=560) openSheet(el,openS); else openS=null;
     }

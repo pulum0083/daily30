@@ -1106,3 +1106,13 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-ftd summary::-webkit-details-marker{display:none}
 .usm-ftd summary::after{content:' ▾'}.usm-ftd[open] summary::after{content:' ▴'}
 #us-evening .usm-ftd .usm-ft{margin-top:6px}
+/* 영역 지도 칸 아래 점 분포(2026-12-07 A안) — 종목마다 점, 가운데 0선, 검은 막대 = 묶음 평균, 축 ±6% */
+.usm-dots{position:relative;height:18px;margin-top:6px;background:#fff;border-radius:4px}
+.usm-dots .z{position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:#94A3B8}
+.usm-dots i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;opacity:.55}
+.usm-dots i.up{background:#E03131}.usm-dots i.dn{background:#2775ED}.usm-dots i.fl{background:#94A3B8}
+.usm-dots b{position:absolute;top:1px;bottom:1px;width:2px;margin-left:-1px;background:#0F172A;border-radius:1px}
+.usm-dots .o{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;font-weight:800;color:#0F172A;line-height:1}
+.usm-dots .o.l{left:2px}.usm-dots .o.r{right:2px}
+.usm-ax{display:flex;justify-content:space-between;font-size:9.5px;opacity:.8;margin-top:2px;font-variant-numeric:tabular-nums}
+#us-evening .ue-st h4{display:inline-flex;align-items:center}

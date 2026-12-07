@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- 영역 지도 칸 아래 종목 띠 — 지금 방식과 다른 표현 세 가지 시안(실데이터 2026-12-07 23:50 KST) -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영역 지도 종목 띠 — 다른 표현 시안</title>
+<style>
+body{margin:0;background:#F4F5F7;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#13151A}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:20px;margin:0 0 6px}.lead{font-size:13.5px;color:#6B7280;margin:0 0 6px;line-height:1.6}
+h2{font-size:15px;margin:30px 0 4px;display:flex;gap:8px;align-items:center}
+h2 .tag{font-size:11px;font-weight:800;background:#13151A;color:#fff;border-radius:999px;padding:2px 9px}
+h2 .tag.now{background:#94A3B8}
+.why{font-size:12.5px;color:#6B7280;margin:0 0 10px;line-height:1.6}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border:1px solid #E5E8EB;border-radius:12px;padding:8px}
+@media(max-width:620px){.row{grid-template-columns:repeat(2,1fr)}}
+.t{border-radius:7px;padding:10px 10px 12px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.n{font-size:13.5px;font-weight:800}.v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bk{font-size:11px;font-weight:700;margin-top:3px;opacity:.9;white-space:nowrap}
+.t0{background:#F2F4F6;color:#334155}.u1{background:#FDECEC;color:#B42318}.u2{background:#F8B4B4;color:#7A1414}.u3{background:#E86464;color:#fff}.u4{background:#C92A2A;color:#fff}
+.d1{background:#EAF1FD;color:#1C4FA0}.d2{background:#B5CEF7;color:#173F80}.d3{background:#5D97F1;color:#fff}.d4{background:#1F5FC4;color:#fff}
+/* 지금 */
+.band{display:flex;gap:1px;height:10px;margin-top:6px;border-radius:3px;overflow:hidden;background:#fff;padding:1px;box-sizing:border-box}
+.band i{flex:1;min-width:2px}.band .t0{background:#E5E8EB}
+/* 공통 흰 판 */
+.pad{margin-top:7px;background:#fff;border-radius:4px;position:relative;box-sizing:border-box}
+/* A — 점 분포 */
+.dots{height:20px}
+.dots .z{position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:#94A3B8}
+.dots i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;opacity:.55}
+.dots i.up{background:#E03131}.dots i.dn{background:#2775ED}.dots i.fl{background:#94A3B8}
+.dots b{position:absolute;top:1px;bottom:1px;width:2px;margin-left:-1px;background:#0F172A;border-radius:1px}
+.dots .o{position:absolute;top:50%;transform:translateY(-50%);font-size:9px;font-weight:800;color:#0F172A}
+.axis{display:flex;justify-content:space-between;font-size:9.5px;opacity:.8;margin-top:2px;font-variant-numeric:tabular-nums}
+/* B — 오른·내린 비율 */
+.ratio{display:flex;height:12px;padding:2px;gap:2px}
+.ratio i{display:block;height:100%;border-radius:2px}
+.ratio .up2{background:#C92A2A}.ratio .up{background:#F08C8C}.ratio .fl{background:#D5DAE0}.ratio .dn{background:#8FB6F4}.ratio .dn2{background:#1F5FC4}
+.rlab{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:3px}
+/* C — 세로 막대 */
+.bars{height:30px;display:flex;align-items:stretch;gap:1px;padding:2px}
+.bars span{flex:1;position:relative;min-width:1px}
+.bars span i{position:absolute;left:0;right:0;border-radius:1px}
+.bars span i.up{bottom:50%;background:#E03131}.bars span i.dn{top:50%;background:#2775ED}
+.bars .mid{position:absolute;left:2px;right:2px;top:50%;height:1px;background:#CBD5E1}
+.note{font-size:12px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:9px 12px;margin-top:22px;line-height:1.65}
+</style></head><body><div class="wrap">
+<h1>영역 지도 칸 아래 종목 띠 — 다른 표현</h1>
+<p class="lead">2026-12-07 23:50(미국 정규장) 실제 값이에요. 반도체(23종목, 거의 다 하락) · 빅테크(6종목, 하나만 −11%) · 커뮤니케이션(18종목, 다 상승) · 산업재(78종목, 섞임)처럼 모양이 다른 네 묶음으로 비교해요.</p>
+
+<h2><span class="tag now">지금</span>종목마다 한 칸, 색으로</h2>
+<p class="why">몇 종목이 같은 방향인지는 보이지만, 얼마나 움직였는지는 색 단계(±1.5%까지)로만 보여요. 빅테크 −11%와 −2%가 같은 진한 파랑이에요. 산업재처럼 종목이 많으면 칸이 2px로 뭉개져요.</p>
+<div class="row" id="r0"></div>
+
+<h2><span class="tag">A안</span>점 분포 — 0 기준 가로 축에 종목 점</h2>
+<p class="why">종목마다 점 하나를 −6%~+6% 축에 찍어요. 다 같이 빠졌는지(반도체), 하나만 크게 빠졌는지(빅테크 맨 왼쪽 ‹ 표시), 0 근처에 몰렸는지(산업재)가 한눈에 보여요. 검은 세로 막대는 묶음 평균이에요.</p>
+<div class="row" id="rA"></div>
+
+<h2><span class="tag">B안</span>오른 종목·내린 종목 비율 막대</h2>
+<p class="why">가장 단순해요. 막대 하나를 종목 수 비율로 나눠 진한 빨강(2% 넘게 오름)·연한 빨강·회색(보합)·연한 파랑·진한 파랑(2% 넘게 내림)으로 칠해요. 종목이 많아도 뭉개지지 않지만, 얼마나 크게 빠졌는지는 안 보여요.</p>
+<div class="row" id="rB"></div>
+
+<h2><span class="tag">C안</span>종목별 세로 막대 — 0선 위아래로</h2>
+<p class="why">종목마다 가는 막대를 0선에서 위(상승)·아래(하락)로 등락만큼 세워요(±6%에서 자름). 지금 띠와 순서는 같지만 크기가 보여요. 종목이 많으면 막대가 머리카락처럼 가늘어져요.</p>
+<div class="row" id="rC"></div>
+
+<p class="note">제 추천은 <b>A안(점 분포)</b>이에요. '같이 움직였나'와 '얼마나 움직였나'를 함께 보여주고, 종목이 많아도 점이 겹쳐 진해질 뿐 무너지지 않아요. 칸이 작으면(높이 92px 미만) 지금처럼 띠를 빼요.</p>
+</div>
+<script>
+var G=[
+ {n:'반도체',v:-5.59,c:23,u2:0,d2:19,b:[-0.9,-1.5,-1.5,-1.6,-2.1,-2.5,-2.5,-2.6,-2.9,-3.5,-3.5,-4.2,-4.5,-4.7,-5,-5,-5.6,-5.7,-5.8,-6.3,-6.7,-8.6,-11.1]},
+ {n:'빅테크',v:0.3,c:6,u2:1,d2:1,b:[2.8,1.4,1.3,1,0.7,-11.3]},
+ {n:'커뮤니케이션',v:1.73,c:18,u2:10,d2:0,b:[3,3,2.9,2.7,2.7,2.6,2.3,2.2,2.1,2.1,1.8,1.6,1.5,1.5,1.3,0.8,0.8,0.7]},
+ {n:'산업재',v:-0.87,c:78,u2:5,d2:12,b:[3.9,3.2,3,2.4,2.1,2,1.9,1.1,0.9,0.8,0.7,0.6,0.4,0.4,0.2,0.2,0.2,0.1,0,0,-0.1,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.3,-0.3,-0.3,-0.3,-0.3,-0.5,-0.5,-0.5,-0.5,-0.6,-0.6,-0.7,-0.8,-0.8,-0.9,-0.9,-1,-1,-1,-1.1,-1.1,-1.2,-1.2,-1.3,-1.3,-1.4,-1.4,-1.4,-1.5,-1.5,-1.5,-1.5,-1.6,-1.6,-1.6,-1.8,-1.9,-1.9,-1.9,-2.1,-2.3,-2.4,-2.5,-2.5,-2.7,-2.7,-3.2,-3.9,-4,-4.2,-7.4]}];
+function tone(v){var a=Math.abs(v);if(a<0.25)return 't0';var k=a<0.75?1:a<1.5?2:a<3?3:4;return(v>0?'u':'d')+k;}
+function pc(v){return(v>0?'+':'')+v.toFixed(2)+'%';}
+function head(g){return '<div class="n">'+g.n+'</div><div class="v">'+pc(g.v)+'</div>';}
+function bk(g){return '<div class="bk">'+g.c+'종목'+(g.u2?' · ▲2%↑ '+g.u2:'')+(g.d2?' · ▼2%↓ '+g.d2:'')+'</div>';}
+var M=6;function x(v){return (Math.max(-M,Math.min(M,v))+M)/(2*M)*100;}
+function fill(id,f){document.getElementById(id).innerHTML=G.map(function(g){return '<div class="t '+tone(g.v)+'">'+head(g)+f(g)+'</div>';}).join('');}
+fill('r0',function(g){return '<div class="band">'+g.b.map(function(v){return '<i class="'+(Math.abs(v)<0.25?'t0':tone(v))+'"></i>';}).join('')+'</div>'+bk(g);});
+fill('rA',function(g){
+  var lo=g.b.some(function(v){return v<-M;}), hi=g.b.some(function(v){return v>M;});
+  return '<div class="pad dots"><span class="z"></span>'+g.b.map(function(v){return '<i class="'+(Math.abs(v)<0.25?'fl':v>0?'up':'dn')+'" style="left:'+x(v).toFixed(1)+'%"></i>';}).join('')
+   +'<b style="left:'+x(g.v).toFixed(1)+'%"></b>'+(lo?'<span class="o" style="left:2px">‹</span>':'')+(hi?'<span class="o" style="right:2px">›</span>':'')+'</div>'
+   +'<div class="axis"><span>−6%</span><span>0</span><span>+6%</span></div>'+bk(g);});
+fill('rB',function(g){
+  var k={up2:0,up:0,fl:0,dn:0,dn2:0};g.b.forEach(function(v){k[v>=2?'up2':v>=0.25?'up':v>-0.25?'fl':v>-2?'dn':'dn2']++;});
+  var up=k.up2+k.up, dn=k.dn2+k.dn;
+  return '<div class="pad ratio">'+['up2','up','fl','dn','dn2'].filter(function(c){return k[c];}).map(function(c){return '<i class="'+c+'" style="flex:'+k[c]+'"></i>';}).join('')+'</div>'
+   +'<div class="rlab"><span>▲ '+up+'</span><span>▼ '+dn+'</span></div>';});
+fill('rC',function(g){
+  return '<div class="pad bars"><div class="mid"></div>'+g.b.map(function(v){var h=Math.min(Math.abs(v),M)/M*50;return '<span><i class="'+(v>=0?'up':'dn')+'" style="height:'+Math.max(h,1.5).toFixed(1)+'%"></i></span>';}).join('')+'</div>'+bk(g);});
+</script></body></html>
