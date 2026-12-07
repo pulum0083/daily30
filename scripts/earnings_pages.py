@@ -241,8 +241,68 @@ def collect(ev, today: date, prev: dict | None):
             "collected": datetime.now(KST).isoformat(timespec="minutes")}
 
 
+def _num(v, unit):
+    if unit == "달러":
+        return f"{v:.2f}"
+    if unit == "%":                       # 86.25 → 86.25, 87 → 87.0 (발표문 자릿수를 깎지 않는다)
+        return f"{v:.2f}" if round(v * 100) % 10 else f"{v:.1f}"
+    return f"{v:,.0f}" if float(v).is_integer() else f"{v:,.1f}"
+
+
+def _bar_group(k, unit, rows):
+    """막대 한 묶음 — rows: (이름, 값 또는 {v,lo,hi}, 칸 종류). 값이 없는 줄은 뺀다. 눈금은 0부터 묶음 최댓값까지."""
+    out = []
+    for label, val, kind in rows:
+        if val is None:
+            continue
+        lo = hi = None
+        if isinstance(val, dict):
+            lo, hi = val.get("lo"), val.get("hi")
+            if val.get("v") is not None:
+                v, txt = val["v"], _num(val["v"], unit)
+            elif lo is not None and hi is not None:     # 범위만 있는 전망 — 막대는 가운데까지, 글자는 범위 그대로
+                v, txt = (lo + hi) / 2, f"{_num(lo, unit)}~{_num(hi, unit)}"
+            else:
+                continue
+        else:
+            v, txt = val, _num(val, unit)
+        out.append({"label": label, "v": v, "lo": lo, "hi": hi, "txt": txt, "kind": kind})
+    if len(out) < 2:
+        return None
+    top = max(max(r["v"], r["hi"] or 0) for r in out)
+    for r in out:
+        r["w"] = round(r["v"] / top * 100, 2)
+        if r["lo"] is not None:
+            r["lw"], r["hw"] = round(r["lo"] / top * 100, 2), round(r["hi"] / top * 100, 2)
+    return {"k": k, "unit": unit, "rows": out}
+
+
+def bar_groups(ev, data):
+    """'무엇을 기대하나요'·'지난 분기는 어땠나요' 막대그래프. 숫자는 설정(회사 발표)과 data.json(야후 집계) 그대로다(§0)."""
+    cons = data.get("consensus") or {}
+    expect = []
+    for b in (ev.get("guide") or {}).get("bars", []):
+        c = b.get("cons")
+        cv = None
+        if c and cons.get(c) is not None:
+            cv = {"v": cons[c], "lo": cons.get(f"{c}_lo"), "hi": cons.get(f"{c}_hi")}
+            if cv["lo"] is None or cv["hi"] is None:
+                cv = cons[c]
+        g = _bar_group(b["k"], b["unit"], [("지난 분기", b.get("last"), "last"),
+                                           ("회사 전망", b.get("guide"), "guide"),
+                                           ("시장 예상", cv, "cons")])
+        if g:
+            expect.append(g)
+    lq = ev.get("last_q") or {}
+    qname = lq.get("label", "").split(" · ")[0] or "지난 분기"
+    last = [g for g in (_bar_group(b["k"], b["unit"], [("1년 전", b.get("prev"), "prev"), (qname, b.get("now"), "now")])
+                        for b in lq.get("bars", [])) if g]
+    return expect, last
+
+
 def context(ev, data, today: date):
     st = stats(data["past"])
+    bars_expect, bars_last = bar_groups(ev, data)
     res = data.get("result")
     title = (post_title(ev["name"], res) if res else None) or ev["title_pre"]
     kd = kr_date(ev["us_date"])
@@ -251,7 +311,7 @@ def context(ev, data, today: date):
     return {"ev": ev, "d": data, "st": st, "title": title, "kr_day": kd, "kr_label": kday(kd),
             "kr_long": f"{kdd.month}월 {kdd.day}일({WD[kdd.weekday()]})",
             "us_label": kday(ev["us_date"]), "dday": dday, "res": res, "us_open": us_open_kst(kd),
-            "url": f"/earnings/{ev['id']}/"}
+            "url": f"/earnings/{ev['id']}/", "bars_expect": bars_expect, "bars_last": bars_last}
 
 
 def home_fact(ev, st):

@@ -83,3 +83,46 @@ def test_홈_줄_두번째_사실은_회사마다():
     assert ep.home_fact({**ev, "home_fact": ["guide", 1]}, st) == "회사 AI 반도체 매출 전망 217억 달러"
     assert ep.home_fact({**ev, "home_fact": ["next_max"]}, st) == "지난 12번 중 가장 크게 움직인 날 +36.0%"
     assert ep.home_fact(ev, st) == "지난 12번 다음 날 6번 올랐어요"
+
+
+def test_막대_기대_카드는_지난분기_회사전망_시장예상():
+    ev = {"guide": {"bars": [{"k": "매출", "unit": "억 달러", "last": 296, "guide": 348, "cons": "rev"},
+                             {"k": "EPS(조정)", "unit": "달러", "last": 1.92, "guide": {"lo": 1.85, "hi": 1.93},
+                              "cons": "eps"}]},
+          "last_q": {"label": "3분기 · 9/2 발표", "bars": []}}
+    data = {"consensus": {"rev": 349, "rev_lo": 345, "rev_hi": 356, "eps": None}}
+    expect, last = ep.bar_groups(ev, data)
+    rev = expect[0]["rows"]
+    assert [(r["label"], r["txt"]) for r in rev] == [("지난 분기", "296"), ("회사 전망", "348"), ("시장 예상", "349")]
+    assert rev[2]["hw"] == 100 and rev[2]["lo"] == 345            # 눈금 끝은 범위 위쪽
+    eps = expect[1]["rows"]                                        # 시장 예상이 없으면 그 줄만 빠진다
+    assert [r["label"] for r in eps] == ["지난 분기", "회사 전망"]
+    assert eps[1]["txt"] == "1.85~1.93"                            # 범위만 있는 전망은 글자도 범위
+    assert last == []
+
+
+def test_막대_지난분기_카드는_1년전과_비교():
+    ev = {"guide": {"bars": []},
+          "last_q": {"label": "4분기 · 9/30 발표",
+                     "bars": [{"k": "매출총이익률(조정)", "unit": "%", "prev": 45.7, "now": 87.0},
+                              {"k": "매출", "unit": "억 달러", "prev": None, "now": 542}]}}
+    _, last = ep.bar_groups(ev, {})
+    assert len(last) == 1                                          # 1년 전 값이 없으면 묶음째 뺀다
+    assert [(r["label"], r["txt"], r["w"]) for r in last[0]["rows"]] == [("1년 전", "45.7", 52.53),
+                                                                        ("4분기", "87.0", 100.0)]
+    assert ep._num(86.25, "%") == "86.25"
+
+
+def test_설정의_막대_숫자는_숫자_칸과_같다():
+    """막대 숫자가 아래 숫자 칸(발표문 문자열)과 어긋나지 않게."""
+    events = json.loads((ROOT / "scripts/config/earnings_events.json").read_text(encoding="utf-8"))["events"]
+    for ev in events:
+        texts = " ".join(v for _, v, _ in ev["last_q"]["items"] + ev["guide"]["items"]).replace(",", "")
+        for b in ev["last_q"]["bars"]:
+            assert ep._num(b["now"], b["unit"]).replace(",", "") in texts, (ev["id"], b["k"])
+        for b in ev["guide"]["bars"]:
+            g = b.get("guide")
+            if isinstance(g, dict):
+                g = g.get("v", g.get("lo"))
+            if g is not None:
+                assert ep._num(g, b["unit"]).replace(",", "") in texts, (ev["id"], b["k"])

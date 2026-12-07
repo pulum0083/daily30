@@ -134,6 +134,20 @@
   .er-kv .k{font-size:12px;color:var(--muted)}
   .er-kv .v{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
   .er-kv .r{font-size:12px;color:var(--muted);margin-top:2px}
+  .er-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px;margin:12px 0 16px}
+  .er-bg h3{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 8px}
+  .er-bg h3 small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .er-bg .g{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center}
+  .er-bg .l{font-size:12px;color:var(--muted);white-space:nowrap}
+  .er-bg .tr{position:relative;height:14px}
+  .er-bg .b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+  .er-bg .b.prev,.er-bg .b.last{background:var(--muted);opacity:.35}
+  .er-bg .b.cons{background:var(--muted)}
+  .er-bg .wk{position:absolute;top:50%;height:0;border-top:1.5px solid var(--ink)}
+  .er-bg .wk::before,.er-bg .wk::after{content:"";position:absolute;top:-6px;width:1.5px;height:10px;background:var(--ink)}
+  .er-bg .wk::before{left:0}.er-bg .wk::after{right:0}
+  .er-bg .n{font-size:13px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .er-bg .n.prev,.er-bg .n.last{font-weight:600;color:var(--muted)}
   .er-src{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.55}
   .er-sub{font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
   .er-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -215,6 +229,13 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>무엇을 기대하나요</h2></div>
+    <div class="er-bars"><div class="er-bg">
+      <h3>매출 <small>억 달러</small></h3>
+      <div class="g"><span class="l">지난 분기</span><span class="tr"><span class="b last" style="width:89.77%"></span></span><span class="n last">193</span><span class="l">시장 예상</span><span class="tr"><span class="b cons" style="width:99.07%"></span><span class="wk" style="left:98.6%;width:1.4000000000000057%"></span></span><span class="n cons">213</span></div>
+    </div><div class="er-bg">
+      <h3>EPS(조정) <small>달러</small></h3>
+      <div class="g"><span class="l">지난 분기</span><span class="tr"><span class="b last" style="width:94.12%"></span></span><span class="n last">1.92</span><span class="l">회사 전망</span><span class="tr"><span class="b guide" style="width:92.65%"></span><span class="wk" style="left:90.69%;width:3.9200000000000017%"></span></span><span class="n guide">1.85~1.93</span><span class="l">시장 예상</span><span class="tr"><span class="b cons" style="width:92.65%"></span><span class="wk" style="left:88.73%;width:11.269999999999996%"></span></span><span class="n cons">1.89</span></div>
+    </div></div>
     <div class="er-kv">
       
       <div><div class="k">EPS(조정) 시장 예상</div><div class="v">1.89달러</div><div class="r">범위 1.81~2.04달러</div></div>
@@ -226,12 +247,25 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>지난 분기는 어땠나요</h2><small>1분기 · 9/10 발표</small></div>
+    <div class="er-bars"><div class="er-bg">
+      <h3>매출 <small>억 달러</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:77.36%"></span></span><span class="n prev">149.3</span><span class="l">1분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">193</span></div>
+    </div><div class="er-bg">
+      <h3>EPS(조정) <small>달러</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:76.56%"></span></span><span class="n prev">1.47</span><span class="l">1분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">1.92</span></div>
+    </div><div class="er-bg">
+      <h3>클라우드 인프라 매출 <small>억 달러</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:44.59%"></span></span><span class="n prev">33</span><span class="l">1분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">74</span></div>
+    </div><div class="er-bg">
+      <h3>남은 수주(RPO) <small>억 달러</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:68.52%"></span></span><span class="n prev">4,550</span><span class="l">1분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">6,640</span></div>
+    </div></div>
     <div class="er-kv">
       <div><div class="k">매출</div><div class="v">193억 달러</div><div class="r">1년 전보다 +30%</div></div><div><div class="k">EPS(조정)</div><div class="v">1.92달러</div><div class="r">1년 전보다 +30%</div></div><div><div class="k">클라우드 인프라 매출</div><div class="v">74억 달러</div><div class="r">1년 전보다 +121%</div></div><div><div class="k">남은 수주(RPO)</div><div class="v">6,640억 달러</div><div class="r">1년 전보다 +2,090억 달러</div></div>
       
       <div><div class="k">다음 날 주가</div><div class="v"><span class="dn">−1.74%</span></div><div class="r">한국 07시 시간외는 <span class="up">+4.78%</span></div></div>
     </div>
-    <p class="er-src">출처: Oracle 1분기 실적 발표문(SEC 8-K, 2026-09-10) · 주가는 야후 일봉·1시간봉</p>
+    <p class="er-src">출처: Oracle 1분기 실적 발표문(SEC 8-K, 2026-09-10) · 주가는 야후 일봉·1시간봉 · 1년 전: 매출·EPS는 야후 파이낸스 분기 실적, 클라우드 인프라·RPO는 Oracle 2026 회계연도 1분기 실적 발표문</p>
   </section>
 
   

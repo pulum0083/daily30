@@ -7,6 +7,12 @@
 {%- else -%}{% set t = ('+' if v > 0 else ('−' if v < 0 else '')) ~ ('%.2f' | format(v | abs)) ~ '%' %}<span class="{{ 'up' if v > 0 else ('dn' if v < 0 else 'flat') }}">{% if b %}<b>{{ t }}</b>{% else %}{{ t }}{% endif %}</span>
 {%- endif -%}
 {%- endmacro %}
+{% macro bars(groups) -%}
+{% if groups %}<div class="er-bars">{% for g in groups %}<div class="er-bg">
+      <h3>{{ g.k }} <small>{{ g.unit }}</small></h3>
+      <div class="g">{% for r in g.rows %}<span class="l">{{ r.label }}</span><span class="tr"><span class="b {{ r.kind }}" style="width:{{ r.w }}%"></span>{% if r.lo is not none %}<span class="wk" style="left:{{ r.lw }}%;width:{{ r.hw - r.lw }}%"></span>{% endif %}</span><span class="n {{ r.kind }}">{{ r.txt }}</span>{% endfor %}</div>
+    </div>{% endfor %}</div>{% endif %}
+{%- endmacro %}
 {% block title %}{{ ev.name }} 실적 발표일 한국 시간 {{ kr_long }} — 예상치·지난 반응 | 더블샷(Double-Shot){% endblock %}
 {% block og_title %}{{ title }}{% endblock %}
 {% block og_desc %}{{ ev.name }}({{ ev.ticker }}) {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤, 한국 시간 {{ kr_label }} 새벽에 나와요. 시장 예상, 회사 전망, 지난 {{ st.n }}번 발표 뒤 {{ ev.name }}·SK하이닉스·삼성전자·코스피 반응을 실측으로 정리했어요.{% endblock %}
@@ -27,6 +33,20 @@
   .er-kv .k{font-size:12px;color:var(--muted)}
   .er-kv .v{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
   .er-kv .r{font-size:12px;color:var(--muted);margin-top:2px}
+  .er-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px;margin:12px 0 16px}
+  .er-bg h3{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 8px}
+  .er-bg h3 small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .er-bg .g{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center}
+  .er-bg .l{font-size:12px;color:var(--muted);white-space:nowrap}
+  .er-bg .tr{position:relative;height:14px}
+  .er-bg .b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+  .er-bg .b.prev,.er-bg .b.last{background:var(--muted);opacity:.35}
+  .er-bg .b.cons{background:var(--muted)}
+  .er-bg .wk{position:absolute;top:50%;height:0;border-top:1.5px solid var(--ink)}
+  .er-bg .wk::before,.er-bg .wk::after{content:"";position:absolute;top:-6px;width:1.5px;height:10px;background:var(--ink)}
+  .er-bg .wk::before{left:0}.er-bg .wk::after{right:0}
+  .er-bg .n{font-size:13px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .er-bg .n.prev,.er-bg .n.last{font-weight:600;color:var(--muted)}
   .er-src{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.55}
   .er-sub{font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
   .er-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -112,6 +132,7 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>무엇을 기대하나요</h2></div>
+    {{ bars(bars_expect) }}
     <div class="er-kv">
       {% set c = d.consensus %}
       {% if c and c.eps %}<div><div class="k">EPS(조정) 시장 예상</div><div class="v">{{ '%.2f' | format(c.eps) }}달러</div><div class="r">{% if c.eps_lo and c.eps_hi %}범위 {{ '%.2f' | format(c.eps_lo) }}~{{ '%.2f' | format(c.eps_hi) }}달러{% endif %}</div></div>{% endif %}
@@ -123,12 +144,13 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>지난 분기는 어땠나요</h2><small>{{ ev.last_q.label }}</small></div>
+    {{ bars(bars_last) }}
     <div class="er-kv">
       {% for k, v, r in ev.last_q['items'] %}<div><div class="k">{{ k }}</div><div class="v">{{ v }}</div><div class="r">{{ r }}</div></div>{% endfor %}
       {% set lq = d.past[0] if d.past else none %}
       {% if lq %}<div><div class="k">다음 날 주가</div><div class="v">{{ p(lq.next) }}</div><div class="r">{% if lq.ah is not none %}한국 07시 시간외는 {{ p(lq.ah) }}{% endif %}</div></div>{% endif %}
     </div>
-    <p class="er-src">출처: {{ ev.last_q.source }} · 주가는 야후 일봉·1시간봉</p>
+    <p class="er-src">출처: {{ ev.last_q.source }} · 주가는 야후 일봉·1시간봉{% if bars_last and ev.last_q.prev_source %} · {{ ev.last_q.prev_source }}{% endif %}</p>
   </section>
 
   {% if d.past %}

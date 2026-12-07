@@ -134,6 +134,20 @@
   .er-kv .k{font-size:12px;color:var(--muted)}
   .er-kv .v{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
   .er-kv .r{font-size:12px;color:var(--muted);margin-top:2px}
+  .er-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px;margin:12px 0 16px}
+  .er-bg h3{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 8px}
+  .er-bg h3 small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .er-bg .g{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center}
+  .er-bg .l{font-size:12px;color:var(--muted);white-space:nowrap}
+  .er-bg .tr{position:relative;height:14px}
+  .er-bg .b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+  .er-bg .b.prev,.er-bg .b.last{background:var(--muted);opacity:.35}
+  .er-bg .b.cons{background:var(--muted)}
+  .er-bg .wk{position:absolute;top:50%;height:0;border-top:1.5px solid var(--ink)}
+  .er-bg .wk::before,.er-bg .wk::after{content:"";position:absolute;top:-6px;width:1.5px;height:10px;background:var(--ink)}
+  .er-bg .wk::before{left:0}.er-bg .wk::after{right:0}
+  .er-bg .n{font-size:13px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .er-bg .n.prev,.er-bg .n.last{font-weight:600;color:var(--muted)}
   .er-src{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.55}
   .er-sub{font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
   .er-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -215,6 +229,16 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>무엇을 기대하나요</h2></div>
+    <div class="er-bars"><div class="er-bg">
+      <h3>매출 <small>억 달러</small></h3>
+      <div class="g"><span class="l">지난 분기</span><span class="tr"><span class="b last" style="width:83.64%"></span></span><span class="n last">542</span><span class="l">회사 전망</span><span class="tr"><span class="b guide" style="width:94.91%"></span><span class="wk" style="left:92.59%;width:4.6299999999999955%"></span></span><span class="n guide">615</span><span class="l">시장 예상</span><span class="tr"><span class="b cons" style="width:95.22%"></span><span class="wk" style="left:89.66%;width:10.340000000000003%"></span></span><span class="n cons">617</span></div>
+    </div><div class="er-bg">
+      <h3>EPS(조정) <small>달러</small></h3>
+      <div class="g"><span class="l">지난 분기</span><span class="tr"><span class="b last" style="width:83.13%"></span></span><span class="n last">33.42</span><span class="l">회사 전망</span><span class="tr"><span class="b guide" style="width:94.9%"></span><span class="wk" style="left:92.41%;width:4.980000000000004%"></span></span><span class="n guide">38.15</span><span class="l">시장 예상</span><span class="tr"><span class="b cons" style="width:95.0%"></span><span class="wk" style="left:89.18%;width:10.819999999999993%"></span></span><span class="n cons">38.19</span></div>
+    </div><div class="er-bg">
+      <h3>매출총이익률(조정) <small>%</small></h3>
+      <div class="g"><span class="l">지난 분기</span><span class="tr"><span class="b last" style="width:100.0%"></span></span><span class="n last">87.0</span><span class="l">회사 전망</span><span class="tr"><span class="b guide" style="width:99.14%"></span></span><span class="n guide">86.25</span></div>
+    </div></div>
     <div class="er-kv">
       
       <div><div class="k">EPS(조정) 시장 예상</div><div class="v">38.19달러</div><div class="r">범위 35.85~40.20달러</div></div>
@@ -226,12 +250,22 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>지난 분기는 어땠나요</h2><small>4분기 · 9/30 발표</small></div>
+    <div class="er-bars"><div class="er-bg">
+      <h3>매출 <small>억 달러</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:20.89%"></span></span><span class="n prev">113.2</span><span class="l">4분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">542</span></div>
+    </div><div class="er-bg">
+      <h3>EPS(조정) <small>달러</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:9.07%"></span></span><span class="n prev">3.03</span><span class="l">4분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">33.42</span></div>
+    </div><div class="er-bg">
+      <h3>매출총이익률(조정) <small>%</small></h3>
+      <div class="g"><span class="l">1년 전</span><span class="tr"><span class="b prev" style="width:52.53%"></span></span><span class="n prev">45.7</span><span class="l">4분기</span><span class="tr"><span class="b now" style="width:100.0%"></span></span><span class="n now">87.0</span></div>
+    </div></div>
     <div class="er-kv">
       <div><div class="k">매출</div><div class="v">542억 달러</div><div class="r">1년 전 113억 달러</div></div><div><div class="k">EPS(조정)</div><div class="v">33.42달러</div><div class="r">예상 31.82달러</div></div><div><div class="k">매출총이익률(조정)</div><div class="v">87.0%</div><div class="r">1년 전 45.7%</div></div>
       
       <div><div class="k">다음 날 주가</div><div class="v"><span class="up">+3.03%</span></div><div class="r">한국 07시 시간외는 <span class="dn">−0.71%</span></div></div>
     </div>
-    <p class="er-src">출처: Micron 4분기 실적 발표문(SEC 8-K, 2026-09-30) · 주가는 야후 일봉·1시간봉</p>
+    <p class="er-src">출처: Micron 4분기 실적 발표문(SEC 8-K, 2026-09-30) · 주가는 야후 일봉·1시간봉 · 1년 전: 매출·EPS는 야후 파이낸스 분기 실적, 매출총이익률은 Micron 4분기 실적 발표문</p>
   </section>
 
   
