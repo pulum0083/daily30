@@ -5,7 +5,9 @@ python3 scripts/us_premarket_flow.py --date YYYY-MM-DD   # → data/us_premarket
 미국 23시간 거래(2026-12-06 21:00 ET 시작)로 한국 낮(11:00~18:00 KST)에 개별 종목이 거래된다. 계획 docs/plans/2026-11-30-us-23h-signals/.
 - 지금 가격·직전 정규장 종가 대비 등락(합계)은 fetch_data가 잡은 값(data/latest_us.json)을 그대로 쓴다 — 같은 페이지 맨 위
   '지금 프리마켓' 띠와 숫자가 갈리지 않게(§30). fetch_data에 없는 종목만 야후에서 직접 계산한다.
-- 나누는 점은 그날 04:00 ET(겨울 18:00 KST)의 마지막 1분봉 체결가. 그 봉이 없으면 그 종목 줄을 뺀다(§0 — 다른 시각 값으로 채우지 않는다).
+- 나누는 점은 그날 04:00 ET(겨울 18:00 KST) 전 마지막 체결 봉. 그 봉이 없으면 그 종목 줄을 뺀다(§0 — 다른 시각 값으로 채우지 않는다).
+  개별 종목은 로빈후드 공개 5분봉(`marketdata/historicals`, bounds=24_5 — 오버나이트 세션 봉이 있다, 체결 없는 봉은 interpolated라 뺀다),
+  지수 선물은 야후 1분봉(원래 거의 24시간). 야후·네이버 1분봉엔 개별 종목 오버나이트 봉이 없다(2026-12-07 첫 세션 실측).
 - 오버나이트 칸 = 직전 정규장 종가 → 04:00 ET(애프터장 포함), 프리마켓 칸 = 합계 − 오버나이트 칸(두 칸을 더하면 합계).
 - 한 줄 요약은 메모리(MU·SNDK) 두 칸 부호로 고르는 고정 문구다(LLM 없음).
 """
@@ -150,6 +152,25 @@ def yahoo_bars(sym):
     return [(t, c) for t, c in zip(r.get("timestamp") or [], q.get("close") or []) if c is not None]
 
 
+def robinhood_bars(syms):
+    """로빈후드 공개 5분봉 — {심볼: [(봉 끝 epoch, 종가), ...]}, 체결이 없는 봉(interpolated)은 뺀다.
+    봉 시각은 시작 시각이라 끝(+5분)으로 바꿔 '그 시각까지의 마지막 체결가'로 쓴다. 공식 API가 아니라 막히면 빈 dict(그 줄들이 빠진다)."""
+    url = ("https://api.robinhood.com/marketdata/historicals/?symbols=" + ",".join(syms)
+           + "&interval=5minute&span=day&bounds=24_5")
+    out = {}
+    for r in _get(url).get("results") or []:
+        if not r:
+            continue
+        bars = []
+        for b in r.get("historicals") or []:
+            if b.get("interpolated"):
+                continue
+            t = datetime.fromisoformat(b["begins_at"].replace("Z", "+00:00")).timestamp() + 300
+            bars.append((t, float(b["close_price"])))
+        out[r["symbol"]] = bars
+    return out
+
+
 def yahoo_base_now(sym, prev_session: date):
     """fetch_data에 없는 종목 — 직전 정규장 일봉 종가와 지금(마지막 1분봉)."""
     r = _get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10d&interval=1d")["chart"]["result"][0]
@@ -177,9 +198,15 @@ def main():
         return 1
     prev = prev_us_session(d)
     bars, now = {}, {}
+    stocks = [sym for _, sym, _, _, _ in ROWS if "=" not in sym]
+    try:
+        bars.update(robinhood_bars(stocks))
+    except Exception as e:                           # 막히면 종목 줄이 빠지고 선물만 남는다(4줄 미만이면 섹션 생략)
+        print(f"[premarket_flow] 로빈후드 5분봉 조회 실패: {e}", file=sys.stderr)
     for _, sym, _, _, src in ROWS:
         try:
-            bars[sym] = yahoo_bars(sym)
+            if "=" in sym:
+                bars[sym] = yahoo_bars(sym)
             if src is None:
                 now[sym] = yahoo_base_now(sym, prev)
         except Exception as e:                       # 한 종목 실패는 그 줄만 빠진다

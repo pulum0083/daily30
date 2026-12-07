@@ -392,7 +392,7 @@
     // 한미 반도체(kr-us-semis.js) — 한국 장중·마감 뒤엔 삼성전자·SK하이닉스를 같은 요청에 붙인다(따로 부르지 않는다).
     var krus=window.__krus, krCodes=krus?krus.codes():[];
     Promise.all([
-      fetch('/api/stocks-live?us='+encodeURIComponent(syms)+(krCodes.length?'&codes='+krCodes.join(','):''),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('/api/stocks-live?us='+encodeURIComponent(syms)+(krCodes.length?'&codes='+krCodes.join(',')+'&band=1':''),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
       fetch('/api/market',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
     ]).then(function(res){
       var live=res[0], mkt=res[1];

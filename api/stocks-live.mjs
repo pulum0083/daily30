@@ -11,6 +11,7 @@ import { fetchClosedSession } from './_kr-regular-session.mjs';
 // 한국 낮(뉴욕 20:00~04:00) 미국 주간거래 실제 체결가 — 야후·네이버엔 없다(2026-11-16).
 import { overnightSessionStart, fetchOvernightTrades, withOvernight } from './_us-overnight.mjs';
 import { toNum } from './_naver-quote.mjs';
+import { fetchKrUsBand } from './_kr-us-band.mjs';
 const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
 const HDR_M = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.stock.naver.com/' };
 
@@ -222,12 +223,15 @@ export default async function handler(req, res) {
     const usSyms = (req.query?.us || '').toString()
       .split(',').map(s => s.trim()).filter(s => /^[A-Za-z]{1,6}(\.[A-Za-z])?$/.test(s)).slice(0, 20);
     const open = krMarketOpen();
-    const [prices, us] = await Promise.all([
+    // band=1 — 지금 미국 박스 '한미 반도체' 30분 띠(_kr-us-band.mjs). 실패하면 띠만 빠진다.
+    const wantBand = String(req.query?.band || '') === '1';
+    const [prices, us, band] = await Promise.all([
       Promise.all(codes.map(open ? fetchOne : (c) => closedWithAfter(c))).then(a => a.filter(Boolean)),
       Promise.all(usSyms.map(fetchOverseas)).then(a => a.filter(Boolean)).then(withOvernightAll),
+      wantBand ? fetchKrUsBand().catch(() => null) : null,
     ]);
     res.setHeader('Cache-Control', liveCacheControl({ codes: codes.length, krLive: open || afterHoursOpen(), us }));
-    return res.status(200).json({ open, prices, us });
+    return res.status(200).json(band ? { open, prices, us, band } : { open, prices, us });
   } catch (e) {
     return res.status(502).json({ error: String(e), prices: [], us: [] });
   }

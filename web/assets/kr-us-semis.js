@@ -47,18 +47,18 @@
     return x === y ? '같은 방향' : '반대 방향';
   }
 
-  // 30분 칸 — kr·us: [[분(09:00=0), 등락%], ...] 오래된 것부터. 09:00~15:30 13칸.
-  // 칸마다 그 30분 시작·끝 값의 변화 방향을 맞댄다. 미국 값이 없는 칸은 10:00~11:00이면 '쉼', 아니면 비운다(§0).
-  function at(pts, m) { var v = null; for (var i = 0; i < pts.length; i++) { if (pts[i][0] <= m) v = pts[i][1]; else break; } return v; }
+  // 30분 칸 — kr·us: 30분 경계 점 [[분(09:00=0), 등락%], ...](/api/stocks-live?band=1, _kr-us-band.mjs). 09:00~15:30 13칸.
+  // 칸마다 시작·끝 경계 점의 변화 방향을 맞댄다. 경계 점이 없으면 앞 값을 끌어 쓰지 않는다 — 미국은 그 30분에 체결이 없었다는 뜻이라
+  // 10:00~11:00(미국 쉬는 시간)이면 '쉼', 아니면 비운다(§0).
+  function exact(pts, m) { for (var i = 0; i < pts.length; i++) if (pts[i][0] === m) return pts[i][1]; return null; }
   function bandCells(kr, us, upto) {
     var out = [];
     for (var a = 0; a < 390; a += 30) {
       var b = Math.min(a + 30, 390), hm = (9 + Math.floor(a / 60)) + ':' + (a % 60 ? '30' : '00');
       if (upto != null && b > upto) { out.push({ t: hm, st: 'todo' }); continue; }
-      var k0 = at(kr, a), k1 = at(kr, b), u0 = at(us, a), u1 = at(us, b);
-      var usIn = us.some(function (p) { return p[0] >= a && p[0] <= b; });
+      var k0 = exact(kr, a), k1 = exact(kr, b), u0 = exact(us, a), u1 = exact(us, b);
       if (k0 == null || k1 == null) { out.push({ t: hm, st: 'na' }); continue; }
-      if (!usIn || u0 == null || u1 == null) { out.push({ t: hm, st: a >= 60 && a < 120 ? 'rest' : 'na' }); continue; }
+      if (u0 == null || u1 == null) { out.push({ t: hm, st: a >= 60 && a < 120 ? 'rest' : 'na' }); continue; }
       var dk = dir(k1 - k0), du = dir(u1 - u0);
       out.push({ t: hm, st: !dk || !du ? 'flat' : dk === du ? 'same' : 'diff' });
     }
@@ -121,7 +121,12 @@
     var slot = slotNow();
     var m = slot && live ? build(live, slot, todayKst()) : null;
     if (!m || (m.kr == null && m.us == null)) { root.hidden = true; return; }   // 둘 다 없으면 뺀다
-    root.innerHTML = html(m, slot, null);
+    var bd = live.band, band = null;
+    if (bd && Array.isArray(bd.kr) && Array.isArray(bd.us) && bd.kr.length) {
+      band = bandCells(bd.kr, bd.us, bd.kr[bd.kr.length - 1][0]);
+      if (!band.some(function (c) { return c.st === 'same' || c.st === 'diff' || c.st === 'flat'; })) band = null;   // 판정한 칸이 하나도 없으면 띠를 빼둔다
+    }
+    root.innerHTML = html(m, slot, band);
     root.hidden = false;
   }
   function codes() { return slotNow() ? KR.map(function (x) { return x.code; }) : []; }
