@@ -1011,7 +1011,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 
 /* 지금 돈은 어디로 — S&P 500 영역 지도(2026-12-07 B3안, us-sector-map.js). 칸 크기 = 거래대금 몫, 색 = 지금 등락 9단계 */
 #us-evening #ue-cap+.usm{margin-top:14px;padding-top:14px}
-.usm-ses{font-weight:700;color:#334155}.usm-ses i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#E03131;margin-right:4px;vertical-align:1px}   /* 지금 체결 시간대 — 배지와 같은 빨간 점 */
+#us-evening .ue-st span.usm-lab{display:inline-flex;align-items:center;gap:6px}   /* 지금 체결 시간대 태그(.upd-badge 그대로) + 기준 날짜 */
 .usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
 .usm-map{position:relative;border-radius:8px;overflow:hidden}
 .usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}
@@ -1037,3 +1037,4 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}
 .usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
 @media (max-width:560px){.usm-s:not(.xs) b{font-size:11.5px}.usm-s span{font-size:11px}.usm-er{font-size:11px}}
+#us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */

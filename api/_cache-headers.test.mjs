@@ -99,12 +99,12 @@ for (const { name, mod, pollSec, strict, req, liveCc } of POLLED) {
 }
 
 // 2026-12-07 — 열린 장이 하나도 없는 응답은 값이 바뀌지 않으므로 5분 캐시(Vercel Active CPU 절약, 사용자 결정 A안).
-test('stocks-live: 열린 장이 없으면 5분, 하나라도 열려 있으면 20초', async () => {
+test('stocks-live: 열린 장이 없으면 5분, 한국 종목을 물으면 20초, 미국만 물으면(지금 미국 박스 2분 폴링) 60+50초', async () => {
   const { liveCacheControl: cc } = await import('./stocks-live.mjs');
   assert.match(cc({ codes: 1, krLive: false, us: [{ state: 'closed' }] }), /s-maxage=300/);
   assert.match(cc({ codes: 0, krLive: true, us: [] }), /s-maxage=300/);          // 한국 종목을 안 물었으면 한국 장은 상관없다
   for (const state of ['open', 'pre', 'post', 'overnight']) {
-    assert.match(cc({ codes: 0, krLive: false, us: [{ state: 'closed' }, { state }] }), /s-maxage=20,/);
+    assert.match(cc({ codes: 0, krLive: false, us: [{ state: 'closed' }, { state }] }), /s-maxage=60, stale-while-revalidate=50/);   // 지금 미국 박스 2분 폴링
   }
   assert.match(cc({ codes: 3, krLive: true, us: [] }), /s-maxage=20,/);
 });

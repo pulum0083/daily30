@@ -115,8 +115,8 @@
   function html(data,W){
     if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
     var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now());
-    var lab=(ses?'<b class="usm-ses"><i></i>'+ses+'</b>'+(dl?' · ':''):'')+dl;
-    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span>'+lab+'</span>':'')+'</div>'
+    var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
+    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
       +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 4종목이에요.</p>'
       +(line?'<p class="usm-say">'+line+'</p>':'')
       +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+LEGEND

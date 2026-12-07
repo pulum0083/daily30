@@ -341,7 +341,7 @@
     if(isLive && label){
       b.classList.remove('closed');
       // 꼬리(· 60초 갱신)는 폰에서 숨긴다 — 머리 줄에 원화/달러 토글까지 한 줄로 넣기 위해(2026-10-28)
-      b.innerHTML='<span class="dot"></span>'+label+' · 60초';
+      b.innerHTML='<span class="dot"></span>'+label+' · 2분';
     }else{
       b.classList.add('closed');
       var dt='';
@@ -414,7 +414,8 @@
     });
   }
   // 미국 세션(정규·프리·애프터·주간거래)이 하나도 열려 있지 않으면 값이 안 바뀌므로 5분마다(2026-12-07 Vercel CPU 절약)
-  var pollId=null, POLL_LIVE=60000, POLL_IDLE=300000, curPoll=0;
+  // 장이 열려 있어도 2분(2026-12-07 사용자 결정 — Active CPU 절반). stocks-live 캐시(60+50초)와 짝이다.
+  var pollId=null, POLL_LIVE=120000, POLL_IDLE=300000, curPoll=0;
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && pollId) load(); });
   function setPoll(ms){
     if(pollId && curPoll===ms) return;

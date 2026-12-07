@@ -206,18 +206,21 @@ const US_LIVE = new Set(['open', 'pre', 'post', 'overnight']);
 // 열린 장(한국 정규장·애프터장, 미국 정규·프리·애프터·주간거래)이 응답에 하나도 없으면 값이 바뀌지 않으므로
 // 엣지 캐시를 5분으로 늘린다 — 주말·밤에 같은 값을 20초마다 다시 계산하지 않게(2026-12-07 Vercel Active CPU 75% 알림).
 // 장이 열리는 순간엔 최대 5분 늦게 바뀐다(사용자 결정 A안).
+// 미국 종목만 묻는 요청(us=, codes 없음)은 지금 미국 박스 하나다 — 박스는 2분마다 부르므로 60+50초(합이 2분보다 짧아
+// 폴링마다 새 값, 2026-12-07 사용자 결정으로 Active CPU 절반). 한국 종목을 묻는 주도주·섹터 페이지는 60초 폴링이라 20+20 그대로.
 export function liveCacheControl({ codes, krLive, us }) {
   const live = (codes > 0 && krLive) || (us || []).some((q) => US_LIVE.has(q.state));
-  return live ? 's-maxage=20, stale-while-revalidate=20' : 's-maxage=300, stale-while-revalidate=60';
+  if (!live) return 's-maxage=300, stale-while-revalidate=60';
+  return codes > 0 ? 's-maxage=20, stale-while-revalidate=20' : 's-maxage=60, stale-while-revalidate=50';
 }
 
-// 영역 지도 — 10분 안에 체결이 있으면 장이 열린 것으로 보고 60+60초, 아니면 5분(값이 안 바뀐다).
+// 영역 지도 — 10분 안에 체결이 있으면 장이 열린 것으로 보고 60+50초(2분 폴링보다 짧게), 아니면 5분(값이 안 바뀐다).
 // 한 번에 로빈후드 5번(1시간에 한 번은 10번)을 부르므로 박스 시세(20+20)보다 길게 잡는다.
 // 영역 단위 흐름이라 화면 값이 최대 2분 늦어도 된다(2026-12-07 사용자 결정 — Active CPU 절반으로).
 export function sectorCacheControl(sectors, nowMs = Date.now()) {
   const at = Date.parse(sectors?.latestAt || '');
   const live = isFinite(at) && nowMs - at < 600e3;
-  return live ? 's-maxage=60, stale-while-revalidate=60' : 's-maxage=300, stale-while-revalidate=60';
+  return live ? 's-maxage=60, stale-while-revalidate=50' : 's-maxage=300, stale-while-revalidate=60';
 }
 
 export default async function handler(req, res) {
