@@ -3,6 +3,7 @@
 // 위 '지금 쏠린 묶음' 단추와 칸을 누르면 그 묶음 종목이 지도 아래 펼쳐진다. 종목 줄 툴팁 — PC는 마우스, 휴대폰은 눌러서(…-tooltip.html).
 (function(){
   var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
+  var SMALL_MOB=5;      // 휴대폰은 지도가 좁아 5% 미만까지 아래 띠로 옮긴다(2026-12-07)
   var HOT_MIN=7;        // 쏠린 묶음은 거래대금 몫이 작아도 칸을 이만큼(%)은 키워 보인다(보안 2.7%가 '그 밖'에 묻히던 문제)
   var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
 
@@ -78,9 +79,9 @@
     return out;
   }
   // 작은 영역을 '그 밖' 하나로 — 묶을 영역이 하나뿐이면 그대로 둔다
-  function groupsOf(groups){
-    var big=[], small=[];
-    groups.forEach(function(g){ (g.share>=SMALL||g.hot?big:small).push(g); });   // 쏠린 묶음은 접지 않는다
+  function groupsOf(groups,lim){
+    var big=[], small=[]; lim=lim||SMALL;
+    groups.forEach(function(g){ (g.share>=lim||g.hot?big:small).push(g); });   // 쏠린 묶음은 접지 않는다
     if(small.length<2) return groups.slice();
     var s=0; small.forEach(function(g){ s+=g.share; });
     small.sort(function(a,b){ return b.share-a.share; });
@@ -96,14 +97,21 @@
     return '<div class="usm-band">'+b.map(function(v){ return '<i class="'+tone(v)+'"></i>'; }).join('')+'</div>'
       +'<div class="usm-bk">'+b.length+'종목'+(g.up2?' · ▲2%↑ '+g.up2:'')+(g.dn2?' · ▼2%↓ '+g.dn2:'')+'</div>';
   }
-  function mapHtml(groups,W,H){
-    var cells=squarify(groupsOf(groups).filter(function(g){ return g.share>0; })
+  // '거래 적은 영역' 줄들 — 지도 칸 안(PC)과 지도 아래 넓은 띠(휴대폰)가 같이 쓴다
+  function etcRows(g){ return g.etc.map(function(e){ return '<div class="usm-er" data-g="'+esc(e.key)+'"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join(''); }
+  function etcHead(lim){ return '<div class="usm-en">거래 적은 영역<small>몫 '+(lim||SMALL)+'%↓</small></div>'; }
+  // 휴대폰(560px 이하)은 '거래 적은 영역'을 지도 칸에서 빼 지도 아래 전체 폭 띠로 둔다 — 칸 안에선 이름이 'IT 하…'로 잘렸다(2026-12-07)
+  function etcWide(groups){
+    var g=groupsOf(groups,SMALL_MOB).filter(function(x){ return x.etc&&x.share>0; })[0];
+    return g?'<div class="usm-etcw">'+etcHead(SMALL_MOB)+'<div class="usm-etcg">'+etcRows(g)+'</div></div>':'';
+  }
+  function mapHtml(groups,W,H,noEtc){
+    var cells=squarify(groupsOf(groups,noEtc?SMALL_MOB:SMALL).filter(function(g){ return g.share>0&&!(noEtc&&g.etc); })
       .map(function(g){ return [g.hot?Math.max(g.share,HOT_MIN):g.share,g]; }).sort(function(a,b){ return b[0]-a[0]; }),W,H);
     return cells.map(function(c){
       var w=c[2], h=c[3], g=c[4], st=pos(c[0],c[1],w,h,W,H), small=w<84||h<62;
       if(g.etc){
-        var rows=g.etc.map(function(e){ return '<div class="usm-er" data-g="'+esc(e.key)+'"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
-        return '<div class="usm-t usm-etc" style="'+st+'"><div class="usm-en">거래 적은 영역<small>몫 '+SMALL+'%↓</small></div>'+rows+'</div>';
+        return '<div class="usm-t usm-etc" style="'+st+'">'+etcHead()+etcRows(g)+'</div>';
       }
       return '<div class="usm-t usm-g '+tone(g.now)+(g.hot?' usm-hot':'')+(small?' sm':'')+'" data-g="'+esc(g.key)+'" style="'+st+'"><div class="usm-n">'+esc(g.name)+'</div><div class="usm-v">'+pc(g.now)+'</div>'+(h>=92&&w>=96?band(g):'')+'</div>';
     }).join('');
@@ -185,13 +193,13 @@
   var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
   function html(data,W,sel){
     if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
-    var H=W<=560?440:380, dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now()), pills=hotPills(data.groups), line=pills?'':say(data.groups);
+    var mob=W<=560, H=mob?400:380, dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now()), pills=hotPills(data.groups), line=pills?'':say(data.groups);
     var g=sel&&data.groups.filter(function(x){ return x.key===sel; })[0];
     var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
     return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
       +'<p class="ue-sd">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 색과 숫자는 묶음 평균 등락, 칸 아래 띠는 소속 종목을 등락 순으로 칠한 거예요. 칸을 누르면 종목이 펼쳐져요.</p>'
       +pills+(line?'<p class="usm-say">'+line+'</p>':'')
-      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+listHtml(g)+LEGEND
+      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+listHtml(g)+LEGEND
       +'<p class="usm-ft">테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
   }
 
@@ -259,7 +267,7 @@
     el.hidden=!h;
     if(h){
       el.innerHTML=h; lastW=W; bindTip(el);
-      if(sel){ var on=el.querySelector('.usm-g[data-g="'+sel+'"]'); if(on) on.classList.add('on'); }
+      if(sel){ el.querySelectorAll('.usm-g[data-g="'+sel+'"], .usm-er[data-g="'+sel+'"]').forEach(function(on){ on.classList.add('on'); }); }
       if(openS&&W<=560) openSheet(el,openS); else openS=null;
     }
   }
@@ -290,7 +298,7 @@
       });
   }
   var rt=null;
-  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, hotPills:hotPills, listHtml:listHtml, etfCmp:etfCmp, band:band, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, hotPills:hotPills, listHtml:listHtml, etfCmp:etfCmp, band:band, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, etcWide:etcWide, mapHtml:mapHtml, html:html, dateLabel:dateLabel};
   if(typeof document!=='undefined'&&document.getElementById){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
     window.addEventListener('resize',function(){

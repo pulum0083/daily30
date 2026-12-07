@@ -37,6 +37,16 @@ test('3% 미만 영역은 \'그 밖\' 하나로', () => {
   assert.deepEqual([...g[3].etc.map((x) => x.name)], ['에너지', '부동산']);
 });
 
+test('휴대폰 — \'거래 적은 영역\'은 지도 칸이 아니라 아래 전체 폭 띠', () => {
+  const h = m.html({ date: '2026-12-04', groups: G }, 360);
+  assert.doesNotMatch(h, /usm-t usm-etc/);
+  assert.match(h, /usm-etcw[\s\S]*거래 적은 영역[\s\S]*data-g="energy"/);
+  assert.ok(h.indexOf('usm-etcw') > h.indexOf('usm-map'));
+  const pc = m.html({ date: '2026-12-04', groups: G }, 840);
+  assert.match(pc, /usm-t usm-etc/);
+  assert.doesNotMatch(pc, /usm-etcw/);
+});
+
 test('칸 나누기 — 넓이가 값에 비례하고 전체를 꽉 채운다', () => {
   const cells = m.squarify([[6, 'a'], [3, 'b'], [1, 'c']], 100, 50);
   const area = cells.reduce((s, c) => s + c[2] * c[3], 0);

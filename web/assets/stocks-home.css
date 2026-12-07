@@ -1094,3 +1094,9 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #us-evening .usm-lst{margin-top:12px}
 #us-evening .usm-lg{margin-top:14px}
 #us-evening .usm-ft{margin-top:10px}
+/* 휴대폰 '거래 적은 영역' — 지도 아래 전체 폭 띠, 두 줄 칸(us-sector-map.js etcWide) */
+.usm-etcw{margin-top:6px;background:#F2F4F6;border-radius:8px;padding:9px 12px}
+.usm-etcw .usm-en{margin-bottom:6px}
+.usm-etcg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.usm-etcw .usm-er{font-size:12.5px;padding:4px 4px}
+.usm-er.on{background:#E5E8EB;font-weight:700}
