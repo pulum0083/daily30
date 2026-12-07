@@ -6,7 +6,8 @@
   var HDR=22;           // 영역 칸 머리 줄 높이(px)
   var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
 
-  function cls(v){ return (typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.005)?'z':(v>0?'up':'dn'); }
+  // 색은 보이는 숫자 기준 — 소수 n자리로 0.0%가 되면 회색(0.04%를 '+'색 0.0%로 보이지 않게, 2026-12-07)
+  function cls(v,n){ return (typeof v!=='number'||!isFinite(v)||Number(v.toFixed(n==null?2:n))===0)?'z':(v>0?'up':'dn'); }
   function pc(v,n){
     if(typeof v!=='number'||!isFinite(v)) return '—';
     n=n==null?2:n;
@@ -15,7 +16,7 @@
   }
   // 색 9단계 — 경계 ±0.25 · ±0.75 · ±1.5%. 오르내림에만 빨강·파랑을 쓴다.
   function tone(v){
-    if(typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.05) return 't0';
+    if(typeof v!=='number'||!isFinite(v)||Number(v.toFixed(1))===0) return 't0';   // 칸은 소수 한 자리로 보인다 — 0.0%면 회색
     var a=Math.abs(v), k=a<0.25?1:a<0.75?2:a<1.5?3:4;
     return (v>0?'u':'d')+k;
   }
@@ -161,7 +162,7 @@
     var items=[];
     groups.forEach(function(g){ (g.top||[]).forEach(function(t){ if(typeof t.vr==='number') items.push({g:g.name, t:t}); }); });
     items.sort(function(a,b){ return b.t.vr-a.t.vr; });   // 배수 큰 순으로 4개만(2026-12-07 — 7줄이면 너무 길었다)
-    items=items.slice(0,4).map(function(x){ return '<span class="usm-sv">'+esc(x.g)+' <b>'+esc(x.t.s)+'</b> <span class="'+cls(x.t.now)+'">'+pc(x.t.now,1)+'</span> · 거래 '+x.t.vr.toFixed(1)+'배</span>'; });
+    items=items.slice(0,4).map(function(x){ return '<span class="usm-sv">'+esc(x.g)+' <b>'+esc(x.t.s)+'</b> <span class="'+cls(x.t.now,1)+'">'+pc(x.t.now,1)+'</span> · 거래 '+x.t.vr.toFixed(1)+'배</span>'; });
     return items.length?'<div class="usm-sl"><p>🔥 평소보다 거래가 몰린 종목</p>'+items.join('')+'</div>':'';
   }
   var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
@@ -258,7 +259,7 @@
       });
   }
   var rt=null;
-  window.__usm={tipHtml:tipHtml, where:where, shares:shares, surgeList:surgeList, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, surgeList:surgeList, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
   if(typeof document!=='undefined'&&document.getElementById){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
     window.addEventListener('resize',function(){

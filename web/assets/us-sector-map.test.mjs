@@ -126,3 +126,13 @@ test('지도 칸에 title 대신 data-s — 툴팁이 같은 정보를 보여준
   assert.match(h, /data-s="NVDA"/);
   assert.doesNotMatch(h, /usm-s[^>]*title=/);
 });
+
+test('0.0%로 보이는 값은 회색 — 색은 보이는 자릿수로 정한다', () => {
+  assert.equal(m.cls(0.04, 1), 'z'); assert.equal(m.cls(-0.04, 1), 'z');
+  assert.equal(m.cls(0.04), 'up');   // 소수 두 자리(+0.04%)로 보이면 빨강
+  assert.equal(m.cls(0.004), 'z'); assert.equal(m.cls(0.06, 1), 'up');
+  assert.equal(m.tone(0.049), 't0'); assert.equal(m.tone(-0.049), 't0'); assert.equal(m.tone(0.06), 'u1');
+  // 휴대폰 거래 급증 줄 — ULTA +0.03%는 '0.0%' 회색
+  const g = [{ name: '경기소비재', top: [{ s: 'ULTA', now: 0.03, vr: 2.2 }] }];
+  assert.match(m.surgeList(g), /<span class="z">0\.0%<\/span>/);
+});
