@@ -106,9 +106,9 @@
         sub=top.map(function(t,i){ return [(i%2)*w/2, Math.floor(i/2)*ih/2, w/2, ih/2, t]; });
       var inner=sub.map(function(s){
         var t=s[4], small=s[2]<(mob?46:40)||s[3]<(mob?34:30), xs=s[2]<40;
-        // 넷째 칸이 '거래 급증' 종목이면(vr) 칸이 넉넉할 때 '거래 N배'를 한 줄 더 적는다
-        var vr=(typeof t.vr==='number')?'거래 '+t.vr.toFixed(1)+'배':'', roomy=s[3]>=(mob?58:52)&&!small;
-        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+(vr?' usm-surge':'')+'" title="'+esc(t.s)+' '+pc(t.now)+(vr?' · '+vr+'(평소 대비)':'')+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+(vr&&roomy?'<em>'+vr+'</em>':'')+'</div>';
+        // 넷째 칸이 '거래 급증' 종목이면(vr) 오른쪽 위에 주황 배지 '🔥 1.8배'(작은 칸은 🔥만, CSS) — 2026-12-07 B안
+        var vr=(typeof t.vr==='number')?t.vr.toFixed(1)+'배':'', tight=small||s[2]<72||s[3]<70;   // 가운데 두 줄(약 32px)과 위쪽 배지가 겹치지 않으려면 높이 70px 이상 — 아니면 🔥만
+        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+(vr?' usm-surge'+(tight?' usm-tight':''):'')+'"'+(vr?' data-vr="'+vr+'"':'')+' title="'+esc(t.s)+' '+pc(t.now)+(vr?' · 거래 '+vr+'(평소 대비)':'')+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+'</div>';
       }).join('');
       return '<div class="usm-t usm-g" style="'+st+'"><div class="usm-h"><span>'+esc(g.name)+'</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-in">'+inner+'</div></div>';
     }).join('');

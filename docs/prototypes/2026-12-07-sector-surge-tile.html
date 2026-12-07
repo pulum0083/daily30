@@ -1,0 +1,292 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시안 — 영역 지도 '거래 급증' 칸</title>
+<style>
+:root{--muted:#5B6472;--inset:#EEF1F5;--hair:#E5E8EB}
+body{margin:0;background:#F5F6F8;font-family:Pretendard,-apple-system,sans-serif;color:#191F28}
+.wrap{max-width:1240px;margin:20px auto;padding:0 14px}
+.note{font-size:13px;color:#5B6472;line-height:1.6;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{border:1px solid #E5E8EB;background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}.tabs button.on{background:#191F28;color:#fff;border-color:#191F28}
+.why{font-size:12.5px;color:#334155;margin:0 0 12px;line-height:1.6;min-height:40px}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:15px 16px;box-sizing:border-box}
+.pc{width:822px}.mo{width:345px}
+.cap{font-size:11.5px;color:#5B6472;margin:0 0 6px}
+#us-evening .ue-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ue-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ue-st h4{margin:0;font-size:14px;font-weight:800;color:#0F172A}
+.ue-st span{font-size:12px;color:var(--muted);white-space:nowrap}
+.ue-st span.usm-lab{display:inline-flex;align-items:center;gap:6px}.ue-st .upd-badge{font-size:11px}
+.ue-sd{font-size:11.5px;color:var(--muted);margin:3px 0 8px}
+@keyframes blink{50%{opacity:.3}}
+.upd-badge{display:inline-flex;align-items:center;gap:3px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;vertical-align:middle;}
+.upd-badge .dot{width:4px;height:4px;border-radius:50%;background:#EF4444;animation:blink 1.2s ease-in-out infinite;}
+.upd-badge.is-live{background:var(--inset);color:var(--muted);}   /* 갱신 배지는 회색 + 빨간 점만(2026-10-29) — 연빨강 바탕이 '오름'으로 읽혔다 */
+.upd-badge.closed .dot{background:var(--muted);animation:none;}
+#us-evening #ue-cap+.usm{margin-top:14px;padding-top:14px}
+#us-evening .ue-st span.usm-lab{display:inline-flex;align-items:center;gap:6px}   /* 지금 체결 시간대 태그(.upd-badge 그대로) + 기준 날짜 */
+.usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
+.usm-map{position:relative;border-radius:8px;overflow:hidden}
+.usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}
+.usm-g{background:#fff;padding:0}
+.usm-h{display:flex;justify-content:space-between;align-items:center;gap:4px;height:20px;padding:0 4px;font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
+.usm-h span{overflow:hidden;text-overflow:ellipsis}
+.usm-h .up{color:#E03131}.usm-h .dn{color:#2775ED}.usm-h .z{color:#94A3B8}
+.usm-in{position:absolute;left:0;right:0;top:22px;bottom:0}
+.usm-s{position:absolute;box-sizing:border-box;border:1.5px solid #fff;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.usm-s b{font-size:13px;font-weight:800;white-space:nowrap}.usm-s span{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.usm-s.sm b{font-size:11px}
+.usm-s em{font-style:normal;font-size:10.5px;font-weight:700;opacity:.85;margin-top:1px;white-space:nowrap}   /* 넷째 칸 '거래 N배' — 거래 급증 종목 */
+.usm-s.usm-surge{box-shadow:inset 0 0 0 1.5px rgba(15,23,42,.35)}   /* 거래 급증 칸은 안쪽 테두리로 구분(.sg는 기존 규칙과 겹쳐 쓰지 않는다) */
+.usm-s.xs b{font-size:9.5px;letter-spacing:-.3px}   /* 폭 40px 안 되는 칸 — GOOGL·COST 같은 티커가 잘리지 않게 */
+.usm-etc{background:#F2F4F6;padding:7px 8px}
+.usm-en{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;white-space:nowrap}
+.usm-er{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:1px 0}
+.usm-er span{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usm-er b{font-variant-numeric:tabular-nums}
+.usm-er .up{color:#E03131}.usm-er .dn{color:#2775ED}.usm-er .z{color:#94A3B8}
+.usm .t0{background:#F2F4F6;color:#334155}
+.usm .u1{background:#FDECEC;color:#B42318}.usm .u2{background:#F8B4B4;color:#7A1414}.usm .u3{background:#E86464;color:#fff}.usm .u4{background:#C92A2A;color:#fff}
+.usm .d1{background:#EAF1FD;color:#1C4FA0}.usm .d2{background:#B5CEF7;color:#173F80}.usm .d3{background:#5D97F1;color:#fff}.usm .d4{background:#1F5FC4;color:#fff}
+.usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
+.usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
+.usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}
+.usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+@media (max-width:560px){.usm-s:not(.xs) b{font-size:11.5px}.usm-s span{font-size:11px}.usm-er{font-size:11px}}
+/* ---- 안별 급증 칸 ---- */
+.v-a .usm-s.usm-surge{}
+/* B 주황 배지 */
+.v-b .usm-s.usm-surge{box-shadow:none}
+.v-b .usm-s.usm-surge em{display:none}
+.v-b .usm-s.usm-surge::after{content:"🔥 " attr(data-vr);position:absolute;top:3px;right:3px;background:#F59E0B;color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:1px 4px;line-height:1.3;white-space:nowrap}
+.v-b .usm-s.usm-surge.sm::after,.v-b .usm-s.usm-surge.xs::after{content:"🔥";background:none;padding:0;top:1px;right:1px}
+/* C 아래 띠 */
+.v-c .usm-s.usm-surge{box-shadow:none;justify-content:center;padding-bottom:16px}
+.v-c .usm-s.usm-surge em{display:none}
+.v-c .usm-s.usm-surge::after{content:"거래 " attr(data-vr);position:absolute;left:0;right:0;bottom:0;background:#0F172A;color:#fff;font-size:10px;font-weight:800;text-align:center;line-height:16px;white-space:nowrap;overflow:hidden}
+.v-c .usm-s.usm-surge.sm,.v-c .usm-s.usm-surge.xs{padding-bottom:6px}
+.v-c .usm-s.usm-surge.sm::after,.v-c .usm-s.usm-surge.xs::after{content:"";height:5px;line-height:5px}
+/* D 빗금 + 번개 */
+.v-d .usm-s.usm-surge{box-shadow:inset 0 0 0 2px #F59E0B;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 4px,transparent 4px 9px)}
+.v-d .usm-s.usm-surge b::before{content:"⚡";margin-right:1px}
+.v-d .usm-s.usm-surge em{color:inherit}
+.v-d .usm-s.usm-surge.xs b::before{content:""}
+/* E 따로 떼기 — 칸 밖 아래 한 줄 */
+.v-e .usm-s.usm-surge{box-shadow:none}
+.v-e .usm-s.usm-surge em{display:none}
+.v-e .usm-s.usm-surge::after{content:"↑";position:absolute;top:2px;right:4px;font-size:11px;font-weight:900;color:#B45309}
+.elist{display:none;margin-top:10px;border-top:1px solid #F1F5F9;padding-top:8px}
+.v-e .elist{display:block}
+.elist h5{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#0F172A}
+.elist .it{display:inline-flex;align-items:center;gap:5px;margin:0 6px 6px 0;font-size:12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:999px;padding:3px 9px;color:#9A3412}
+.elist .it b{color:#0F172A}.elist .it .up{color:#E03131}.elist .it .dn{color:#2775ED}
+</style></head><body><div class="wrap">
+<p class="note">시안 · '지금 돈은 어디로' 넷째 칸(거래 급증 종목) 표시 — 2026-12-07 06:46 UTC 실측 데이터. 왼쪽 PC 폭(790px), 오른쪽 휴대폰 폭(313px). 화면 코드는 사이트의 us-sector-map.js 그대로이고 급증 칸 모양만 바꿨어요. 급증 칸 색이 오르내림(빨강·파랑)과 헷갈리지 않게, 강조는 주황·검정만 썼어요.</p>
+<div class="tabs"><button class="on" data-v="a">A 지금</button><button data-v="b">B 🔥 배지</button><button data-v="c">C 아래 띠</button><button data-v="d">D 주황 테두리 + 빗금</button><button data-v="e">E 지도 아래 따로 모음</button></div>
+<p class="why" id="why"></p>
+<div class="row"><div><p class="cap">PC</p><div class="card pc usm v-a" id="pc"></div></div><div><p class="cap">휴대폰</p><div class="card mo usm v-a" id="mo"></div></div></div>
+</div>
+<script>var DATA={"date": "2026-12-04", "latestAt": "2026-12-07T06:46:37.127Z", "groups": [{"key": "semi", "name": "반도체", "share": 31, "ushare": 29.6, "ratio": 0.92, "now": -2, "n": 19, "top": [{"s": "NVDA", "now": -1.74}, {"s": "AVGO", "now": -1.19}, {"s": "MU", "now": -3.24}, {"s": "AMD", "now": -2.58}]}, {"key": "tech", "name": "기술", "share": 18.5, "ushare": 17.6, "ratio": 0.92, "now": -0.3, "n": 57, "top": [{"s": "AAPL", "now": -0.31}, {"s": "MSFT", "now": -0.2}, {"s": "CSCO", "now": -0.65}, {"s": "ORCL", "now": -0.94, "vr": 1.8}]}, {"key": "disc", "name": "경기소비재", "share": 9.2, "ushare": 9.4, "ratio": 0.85, "now": -0.35, "n": 47, "top": [{"s": "AMZN", "now": -0.5}, {"s": "TSLA", "now": -0.53}, {"s": "HD", "now": -0.04}, {"s": "ULTA", "now": 0.75, "vr": 2.2}]}, {"key": "health", "name": "헬스케어", "share": 8, "ushare": 8, "ratio": 0.88, "now": -0.12, "n": 59, "top": [{"s": "LLY", "now": -0.07}, {"s": "JNJ", "now": 0.01}, {"s": "ABBV", "now": 0}, {"s": "VEEV", "now": -0.62, "vr": 1.8}]}, {"key": "ind", "name": "산업재", "share": 7.8, "ushare": 8.9, "ratio": 0.76, "now": -0.44, "n": 83, "top": [{"s": "GE", "now": -0.66}, {"s": "RTX", "now": -0.16}, {"s": "CAT", "now": -1.32}, {"s": "GEV", "now": -2.89}]}, {"key": "fin", "name": "금융", "share": 7.4, "ushare": 7.4, "ratio": 0.88, "now": -0.14, "n": 75, "top": [{"s": "JPM", "now": -0.48}, {"s": "V", "now": -0.08}, {"s": "MA", "now": -0.09}, {"s": "COIN", "now": 1.27, "vr": 1.6}]}, {"key": "comm", "name": "커뮤니케이션", "share": 6.3, "ushare": 6.6, "ratio": 0.83, "now": -0.17, "n": 21, "top": [{"s": "GOOGL", "now": 0.08}, {"s": "META", "now": -0.49}, {"s": "NFLX", "now": -0.03}, {"s": "DIS", "now": -0.21}]}, {"key": "stap", "name": "필수소비재", "share": 4.3, "ushare": 4.3, "ratio": 0.87, "now": 0.06, "n": 32, "top": [{"s": "WMT", "now": 0.21}, {"s": "COST", "now": -0.1}, {"s": "KO", "now": 0.19}, {"s": "HRL", "now": 0, "vr": 1.5}]}, {"key": "energy", "name": "에너지", "share": 2.3, "ushare": 2.7, "ratio": 0.75, "now": 0.14, "n": 21, "top": [{"s": "XOM", "now": 0.31}, {"s": "CVX", "now": -0.02}, {"s": "COP", "now": 0.19}, {"s": "MPC", "now": 0.72}]}, {"key": "util", "name": "유틸리티", "share": 2.2, "ushare": 2.3, "ratio": 0.84, "now": -0.26, "n": 30, "top": [{"s": "NEE", "now": 0.07}, {"s": "SO", "now": 0.31}, {"s": "DUK", "now": 0.19}, {"s": "NRG", "now": -1.87, "vr": 1.8}]}, {"key": "mat", "name": "소재", "share": 1.6, "ushare": 1.7, "ratio": 0.84, "now": -0.26, "n": 24, "top": [{"s": "LIN", "now": -0.43}, {"s": "NEM", "now": -0.24}, {"s": "ECL", "now": -0.11}, {"s": "LYB", "now": 0.22, "vr": 1.5}]}, {"key": "re", "name": "부동산", "share": 1.4, "ushare": 1.5, "ratio": 0.76, "now": -0.26, "n": 30, "top": [{"s": "WELL", "now": 0}, {"s": "PLD", "now": -1.84}, {"s": "EQIX", "now": -0.98}, {"s": "AMT", "now": 0}]}]};</script>
+<script>// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 영역 지도(칸 크기 = 거래대금 몫, 칸 안 = 시총 상위 3 + 거래 급증 1, 색 = 지금 등락)
+// 2026-12-07 사용자 결정 B3안(docs/prototypes/2026-12-07-us-sector-flow-b3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
+(function(){
+  var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
+  var HDR=22;           // 영역 칸 머리 줄 높이(px)
+  var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
+
+  function cls(v){ return (typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.005)?'z':(v>0?'up':'dn'); }
+  function pc(v,n){
+    if(typeof v!=='number'||!isFinite(v)) return '—';
+    n=n==null?2:n;
+    var r=v.toFixed(n); if(Number(r)===0) return (0).toFixed(n)+'%';
+    return (v>0?'+':'')+r+'%';
+  }
+  // 색 9단계 — 경계 ±0.25 · ±0.75 · ±1.5%. 오르내림에만 빨강·파랑을 쓴다.
+  function tone(v){
+    if(typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.05) return 't0';
+    var a=Math.abs(v), k=a<0.25?1:a<0.75?2:a<1.5?3:4;
+    return (v>0?'u':'d')+k;
+  }
+  function josa(w,a,b){
+    var c=w.charCodeAt(w.length-1);
+    return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?w+a:w+b;
+  }
+  // 한 줄 판정 — 숫자에서 고정 문구로만 고른다(LLM 없음).
+  function say(groups){
+    var g=groups.filter(function(x){ return typeof x.now==='number'&&isFinite(x.now); });
+    if(g.length<2) return '';
+    g.sort(function(a,b){ return b.now-a.now; });
+    var top=g[0], bot=g[g.length-1];
+    if(top.now>=0.05&&bot.now<=-0.05)
+      return josa(bot.name,'이','가')+' 가장 많이 내리고('+pc(bot.now)+') '+josa(top.name,'은','는')+' 가장 많이 올라요('+pc(top.now)+').';
+    if(top.now<0.05) return '모든 영역이 내리거나 제자리예요. '+josa(bot.name,'이','가')+' 가장 많이 밀려요('+pc(bot.now)+').';
+    return '모든 영역이 오르거나 제자리예요. '+josa(top.name,'이','가')+' 가장 많이 올라요('+pc(top.now)+').';
+  }
+  function dateLabel(ymd){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||''); if(!m) return '';
+    var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+    return (+m[2])+'/'+(+m[3])+'('+'일월화수목금토'[d.getUTCDay()]+') 종가 대비';
+  }
+  // 지금 어느 시간대 체결인지 — 가장 최근 체결(latestAt)의 뉴욕 시각으로 정한다. 10분 안 체결이 없으면 빈 문자열(장이 쉬는 중).
+  function sessionName(latestAt,nowMs){
+    var at=Date.parse(latestAt||'');
+    if(!isFinite(at)||nowMs-at>600e3) return '';
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(at));
+    var hm=Number(p.find(function(x){return x.type==='hour';}).value)*60+Number(p.find(function(x){return x.type==='minute';}).value);
+    if(hm<240||hm>=1200) return '주간거래';
+    if(hm<570) return '프리장';
+    if(hm<960) return '정규장';
+    return '애프터장';
+  }
+  // 칸 나누기(squarified treemap) — items: [[값, 데이터]], 큰 값부터. 결과 [x,y,w,h,데이터]
+  function squarify(items,W,H){
+    var out=[], x=0, y=0, w=W, h=H; items=items.slice();
+    while(items.length){
+      var horiz=w>=h, side=horiz?h:w, total=0, i;
+      for(i=0;i<items.length;i++) total+=items[i][0];
+      var row=[], best=null;
+      for(i=0;i<items.length;i++){
+        var tr=row.concat([items[i]]), s=0, j; for(j=0;j<tr.length;j++) s+=tr[j][0];
+        var th=s/total*(horiz?w:h), worst=0;
+        for(j=0;j<tr.length;j++){ var l=tr[j][0]/s*side; worst=Math.max(worst, Math.max(l/th, th/l)); }
+        if(best!==null&&worst>best) break;
+        row=tr; best=worst;
+      }
+      var rs=0; row.forEach(function(it){ rs+=it[0]; });
+      var thick=rs/total*(horiz?w:h), off=0;
+      row.forEach(function(it){
+        var l=it[0]/rs*side;
+        out.push(horiz?[x,y+off,thick,l,it[1]]:[x+off,y,l,thick,it[1]]);
+        off+=l;
+      });
+      if(horiz){ x+=thick; w-=thick; } else { y+=thick; h-=thick; }
+      items=items.slice(row.length);
+    }
+    return out;
+  }
+  // 작은 영역을 '그 밖' 하나로 — 묶을 영역이 하나뿐이면 그대로 둔다
+  function groupsOf(groups){
+    var big=[], small=[];
+    groups.forEach(function(g){ (g.share>=SMALL?big:small).push(g); });
+    if(small.length<2) return groups.slice();
+    var s=0; small.forEach(function(g){ s+=g.share; });
+    small.sort(function(a,b){ return b.share-a.share; });
+    return big.concat([{key:'etc', name:'그 밖', share:s, etc:small}]);
+  }
+  function pos(x,y,w,h,W,H){
+    return 'left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+(w/W*100).toFixed(2)+'%;height:'+(h/H*100).toFixed(2)+'%';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mapHtml(groups,W,H){
+    var cells=squarify(groupsOf(groups).filter(function(g){ return g.share>0; })
+      .sort(function(a,b){ return b.share-a.share; }).map(function(g){ return [g.share,g]; }),W,H);
+    var mob=W<=560;
+    return cells.map(function(c){
+      var x=c[0], y=c[1], w=c[2], h=c[3], g=c[4], st=pos(x,y,w,h,W,H);
+      if(g.etc){
+        var rows=g.etc.map(function(e){ return '<div class="usm-er"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
+        return '<div class="usm-t usm-etc" style="'+st+'"><div class="usm-en">그 밖 '+g.etc.length+'개 영역</div>'+rows+'</div>';
+      }
+      // 칸 안 4종목(시총 상위 3 + 거래 급증 1)을 같은 크기로(B3안)
+      var ih=Math.max(h-HDR,1), top=(g.top||[]).slice(0,4);
+      var sub=squarify(top.map(function(t){ return [1,t]; }),w,ih);
+      // 납작한 칸에 4종목이 한 줄로 서면 칸이 너무 좁아 티커가 잘린다 → 2×2로 놓는다
+      if(top.length===4&&ih>=44&&sub.some(function(c){ return c[2]<40; }))
+        sub=top.map(function(t,i){ return [(i%2)*w/2, Math.floor(i/2)*ih/2, w/2, ih/2, t]; });
+      var inner=sub.map(function(s){
+        var t=s[4], small=s[2]<(mob?46:40)||s[3]<(mob?34:30), xs=s[2]<40;
+        // 넷째 칸이 '거래 급증' 종목이면(vr) 칸이 넉넉할 때 '거래 N배'를 한 줄 더 적는다
+        var vr=(typeof t.vr==='number')?'거래 '+t.vr.toFixed(1)+'배':'', roomy=s[3]>=(mob?58:52)&&!small;
+        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+(vr?' usm-surge':'')+'" title="'+esc(t.s)+' '+pc(t.now)+(vr?' · '+vr+'(평소 대비)':'')+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+(vr&&roomy?'<em>'+vr+'</em>':'')+'</div>';
+      }).join('');
+      return '<div class="usm-t usm-g" style="'+st+'"><div class="usm-h"><span>'+esc(g.name)+'</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-in">'+inner+'</div></div>';
+    }).join('');
+  }
+  var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
+  function html(data,W){
+    if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
+    var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now());
+    var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
+    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
+      +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 3종목과, 평소보다 거래가 가장 많이 늘어난 1종목이에요.</p>'
+      +(line?'<p class="usm-say">'+line+'</p>':'')
+      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+LEGEND
+      +'<p class="usm-ft">미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 영역 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
+  }
+
+  var last=null, lastW=0, pollId=null, curPoll=0;
+  function root(){
+    var el=document.getElementById('us-sector-map');
+    if(el) return el;
+    var box=document.getElementById('us-evening'); if(!box) return null;
+    el=document.createElement('div'); el.className='ue-sec usm'; el.id='us-sector-map'; el.hidden=true;
+    box.appendChild(el);
+    return el;
+  }
+  function render(){
+    var el=root(); if(!el) return;
+    var W=el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0;
+    if(!W){ if(last) setTimeout(render,1000); return; }   // 박스가 아직 숨어 있으면(시간대 판정 전) 잠시 뒤 다시
+    var h=html(last,W);
+    el.hidden=!h;
+    if(h){ el.innerHTML=h; lastW=W; }
+  }
+  function setPoll(ms){
+    if(pollId&&curPoll===ms) return;
+    if(pollId) clearInterval(pollId);
+    curPoll=ms; pollId=setInterval(load,ms);
+  }
+  // 보이는 시간 — 한국 시각 08:00 ~ 다음 날 01:00(미국 정규장 시작 뒤 1시간 반까지). 01:00~08:00엔 영역을 빼고 부르지도 않는다(2026-12-07 사용자 결정).
+  function shownAt(ms){ var h=new Date(ms+9*3600e3).getUTCHours(); return h>=8||h<1; }
+  function off(){
+    var el=document.getElementById('us-sector-map');
+    if(el){ el.hidden=true; el.innerHTML=''; }
+    last=null; lastW=0;
+    setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 08:00이 되면 다시 부른다
+  }
+  function load(){
+    if(!shownAt(Date.now())){ off(); return; }
+    if(last&&document.hidden) return;
+    fetch('/api/stocks-live?sectors=1',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){
+        if(!shownAt(Date.now())){ off(); return; }
+        var s=j&&j.sectors;
+        if(s) last=s;
+        render();
+        var at=Date.parse((s&&s.latestAt)||'');
+        setPoll(isFinite(at)&&Date.now()-at<600e3?POLL_LIVE:POLL_IDLE);
+      });
+  }
+  var rt=null;
+  window.__usm={shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  if(typeof document!=='undefined'&&document.getElementById){
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
+    window.addEventListener('resize',function(){
+      clearTimeout(rt); rt=setTimeout(function(){ var el=document.getElementById('us-sector-map'); if(el&&last&&el.clientWidth!==lastW&&shownAt(Date.now())) render(); },150);
+    });
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
+  }
+})();
+</script>
+<script>
+var WHY={
+ a:'지금 사이트 — 안쪽 회색 테두리와 칸 안 "거래 1.8배" 한 줄. 차분하지만 눈에 잘 안 띄어요. 작은 칸에선 글자가 빠져 테두리만 남아요.',
+ b:'오른쪽 위 주황 배지 "🔥 1.8배". 지도 전체에서 급증 칸이 바로 보여요. 작은 칸은 🔥만 남아요. 배지가 티커를 가리지 않게 모서리에 붙였어요.',
+ c:'칸 아래에 검은 띠 "거래 1.8배". 칸 색(등락)과 겹치지 않아 가장 또렷하게 읽혀요. 작은 칸은 띠만 얇게 남아요.',
+ d:'주황 테두리 + 옅은 빗금 + 티커 앞 ⚡. 칸 모양 자체가 달라 보여 "다른 종류"라는 게 분명해요. 대신 지도가 조금 어수선해 보일 수 있어요.',
+ e:'지도 안엔 작은 ↑ 표시만 두고, 지도 아래 "거래가 몰린 종목" 줄에 영역·종목·등락·배수를 칩으로 모아요. 지도는 깔끔하고 급증 종목은 한 번에 훑어요. 높이가 한 줄 늘어요.'
+};
+function paint(v){
+  ['pc','mo'].forEach(function(id){
+    var el=document.getElementById(id); el.className='card '+(id)+' usm v-'+v;
+    var W=id==='pc'?790:313;
+    el.innerHTML=window.__usm.html(DATA,W);
+    el.querySelectorAll('.usm-surge').forEach(function(t){ var m=/거래 ([\d.]+배)/.exec(t.title||''); if(m) t.setAttribute('data-vr',m[1]); });
+    // E안: 지도 아래 모음
+    var items=[]; DATA.groups.forEach(function(g){ (g.top||[]).forEach(function(t){ if(typeof t.vr==='number') items.push({g:g.name,t:t}); }); });
+    var e=document.createElement('div'); e.className='elist';
+    e.innerHTML='<h5>🔥 평소보다 거래가 몰린 종목</h5>'+items.map(function(x){ var n=x.t.now; var c=n>0.05?'up':n<-0.05?'dn':''; return '<span class="it">'+x.g+' <b>'+x.t.s+'</b> <span class="'+c+'">'+window.__usm.pc(n,1)+'</span> · 거래 '+x.t.vr.toFixed(1)+'배</span>'; }).join('');
+    var lg=el.querySelector('.usm-lg'); if(lg) lg.parentNode.insertBefore(e, lg);
+  });
+  document.getElementById('why').textContent=WHY[v];
+}
+document.querySelectorAll('.tabs button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); paint(b.dataset.v); }; });
+paint('a');
+</script></body></html>
