@@ -115,9 +115,17 @@
     if (!home) return null;
     return home.classList.contains('slot-intraday') ? 'intraday' : home.classList.contains('slot-close') ? 'close' : null;
   }
+  // 지금 미국 박스 그리드는 갱신 때마다 통째로 다시 그려진다 — 노드를 붙잡아 두고 코스피 선행 ETF 섹션 바로 뒤에 다시 끼운다(사용자 결정 2026-12-07).
+  var rootEl = null;
+  function getRoot() { if (!rootEl && typeof document !== 'undefined') rootEl = document.getElementById('kr-us-semis'); return rootEl; }
+  function place() {
+    var root = getRoot(), first = root && document.querySelector('#ue-grid > .ue-sec');
+    if (first && first.nextSibling !== root) first.parentNode.insertBefore(root, first.nextSibling);
+  }
   function render(live) {
-    var root = document.getElementById('kr-us-semis');
+    var root = getRoot();
     if (!root) return;
+    place();
     var slot = slotNow();
     var m = slot && live ? build(live, slot, todayKst()) : null;
     if (!m || (m.kr == null && m.us == null)) { root.hidden = true; return; }   // 둘 다 없으면 뺀다
@@ -132,7 +140,7 @@
   function codes() { return slotNow() ? KR.map(function (x) { return x.code; }) : []; }
 
   window.__krus = { sayLine: sayLine, pairWord: pairWord, bandCells: bandCells, krPct: krPct, usPct: usPct, build: build, html: html,
-                   render: render, codes: codes };
+                   render: render, codes: codes, place: place };
   // home-hero.js가 시간대 클래스를 바꾸면 지금 미국 박스를 바로 다시 불러 한국 코드를 붙이거나 뗀다.
   var home = typeof document !== 'undefined' && document.getElementById('home');
   var last = home ? slotNow() : null;

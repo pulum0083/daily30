@@ -323,6 +323,7 @@
       +'<div class="ue-leads">'+LEAD.map(leadHtml).join('')+'</div></div>'
       +'<div class="ue-sec"><div class="ue-st"><h4>AI 인프라 주식</h4>'+(ac.n?'<span>'+ac.n+'개 중 <b class="up">'+ac.up+' 상승</b> · <b class="dn">'+ac.dn+' 하락</b></span>':'')+'</div>'
       +'<div class="ue-ais">'+AI_GROUPS.map(function(g){ return '<div class="ue-g"><div class="ue-gt">'+g.g+'</div>'+g.items.map(function(t){ return aiRowHtml(t, mx); }).join('')+'</div>'; }).join('')+'</div></div>';
+    if(window.__krus) window.__krus.place();   // 한미 반도체를 코스피 선행 ETF 바로 뒤에 다시 끼운다(그리드를 통째로 다시 그리므로)
   }
   // 맨 위 한 줄 — 나스닥 QQQ·VIX(§68 ④). SOXX는 선행 ETF 칸에만 한 번 둔다.
   function renderMacro(){
