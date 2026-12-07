@@ -7,10 +7,14 @@
 //   · 지금 등락 = 직전 종가(previous_close_date) 이후 체결가 ÷ 직전 종가. 그 뒤 체결이 없는 종목은 비운다.
 //     직전 정규장 마지막 체결(종가 경매 전 가격)은 쓰지 않는다 — 공식 종가와 달라 거짓 등락이 생긴다.
 //   · 영역 등락 = 지금 가격이 있는 종목들의 시가총액 가중 평균.
-//   · 반도체는 GICS '기술' 안에서 업종이 Semiconductors인 종목을 떼어 낸다.
+//   · 반도체는 GICS '기술' 안에서 업종이 Semiconductors인 종목을 떼어 낸다. 메모리 회사 SNDK는 업종이 달라도 반도체로 둔다(SEMI_EXTRA).
+//   · 칸 안 4종목 = 시가총액 상위 3 + 나머지 중 거래가 평소(30일 평균)의 1.5배 이상이고 더 들어온 거래대금이 가장 큰 1종목(
+//     없으면 시총 4위). 그날 돈이 몰린 종목을 한 칸 보여 준다(2026-12-07 사용자 결정 3안). 배수는 vr로 내려 화면이 '거래 N배'로 적는다.
 import { SP500_MEMBERS } from './_sp500-sectors.mjs';
 
 const RH = 'https://api.robinhood.com/marketdata';
+const SEMI_EXTRA = new Set(['SNDK']);   // GICS·업종 분류로는 반도체가 아니지만 메모리 회사라 반도체 칸에 둔다(2026-12-07 사용자 결정)
+export const SURGE_MIN = 1.5;           // 넷째 칸 '거래 급증' 기준 — 평소(30일 평균) 거래량의 몇 배 이상
 export const GROUP_NAMES = {
   semi: '반도체', tech: '기술', comm: '커뮤니케이션', disc: '경기소비재', stap: '필수소비재', health: '헬스케어',
   fin: '금융', ind: '산업재', energy: '에너지', mat: '소재', re: '부동산', util: '유틸리티',
@@ -48,6 +52,18 @@ export function quoteNow(q) {
 }
 
 const r2 = (v) => Math.round(v * 100) / 100;
+
+// 시가총액 상위 3 + 나머지 중 거래가 SURGE_MIN배 이상 늘어난 종목 가운데 '평소보다 더 들어온 거래대금'(extra)이 가장 큰 1.
+// 배수만으로 고르면 원래 거래가 적은 작은 종목(FFIV·HRL)이 매번 뽑혀 '돈이 몰린 곳'과 어긋났다. 없으면 시총 4위.
+export function pickTop(st) {
+  const byCap = [...st].sort((x, y) => y.cap - x.cap);
+  const out = byCap.slice(0, 3).map(({ s, now }) => ({ s, now }));
+  const rest = byCap.slice(3);
+  const surge = rest.filter((x) => x.vr >= SURGE_MIN).sort((x, y) => (y.extra || 0) - (x.extra || 0))[0];
+  if (surge) out.push({ s: surge.s, now: surge.now, vr: Math.round(surge.vr * 10) / 10 });
+  else if (rest[0]) out.push({ s: rest[0].s, now: rest[0].now });
+  return out;
+}
 const r1 = (v) => Math.round(v * 10) / 10;
 
 // members: [[sym, key]], quotes: {SYM: quote}, funds: {SYM: fundamentals}
@@ -58,7 +74,7 @@ export function buildSectorFlow(members, quotes, funds) {
   for (const [sym, key0] of members) {
     const f = funds[sym], q = quotes[sym];
     if (!f || !q) continue;
-    const key = key0 === 'tech' && f.industry === 'Semiconductors' ? 'semi' : key0;
+    const key = SEMI_EXTRA.has(sym) || (key0 === 'tech' && f.industry === 'Semiconductors') ? 'semi' : key0;
     const pc = parseFloat(q.adjusted_previous_close || q.previous_close);
     const cap = parseFloat(f.market_cap), vol = parseFloat(f.volume), avg = parseFloat(f.average_volume_30_days);
     if (!(pc > 0) || !(cap > 0)) continue;
@@ -68,7 +84,7 @@ export function buildSectorFlow(members, quotes, funds) {
     if (avg > 0) a.adv += avg * pc;
     const now = quoteNow(q);
     if (now) { a.cw += cap; a.cwp += cap * now.pct; a.n += 1; latest = Math.max(latest, now.at); }
-    a.st.push({ s: sym, cap, now: now ? r2(now.pct) : null });
+    a.st.push({ s: sym, cap, now: now ? r2(now.pct) : null, vr: vol > 0 && avg > 0 ? vol / avg : null, extra: vol > 0 && avg > 0 ? (vol - avg) * pc : 0 });
   }
   const tot = Object.values(acc).reduce((s, a) => s + a.dv, 0);
   const tota = Object.values(acc).reduce((s, a) => s + a.adv, 0);
@@ -80,7 +96,7 @@ export function buildSectorFlow(members, quotes, funds) {
     ratio: a.adv > 0 ? r2(a.dv / a.adv) : null,
     now: a.cw > 0 ? r2(a.cwp / a.cw) : null,
     n: a.n,
-    top: a.st.sort((x, y) => y.cap - x.cap).slice(0, 4).map(({ s, now }) => ({ s, now })),
+    top: pickTop(a.st),
   })).sort((x, y) => y.share - x.share);
   const date = Object.entries(dates).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
   return { date, latestAt: latest ? new Date(latest).toISOString() : null, groups };

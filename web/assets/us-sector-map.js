@@ -1,4 +1,4 @@
-// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 영역 지도(칸 크기 = 거래대금 몫, 칸 안 = 시총 상위 4종목, 색 = 지금 등락)
+// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 영역 지도(칸 크기 = 거래대금 몫, 칸 안 = 시총 상위 3 + 거래 급증 1, 색 = 지금 등락)
 // 2026-12-07 사용자 결정 B3안(docs/prototypes/2026-12-07-us-sector-flow-b3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
 (function(){
   var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
@@ -98,7 +98,7 @@
         var rows=g.etc.map(function(e){ return '<div class="usm-er"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
         return '<div class="usm-t usm-etc" style="'+st+'"><div class="usm-en">그 밖 '+g.etc.length+'개 영역</div>'+rows+'</div>';
       }
-      // 칸 안은 시가총액 상위 4종목을 같은 크기로(B3안)
+      // 칸 안 4종목(시총 상위 3 + 거래 급증 1)을 같은 크기로(B3안)
       var ih=Math.max(h-HDR,1), top=(g.top||[]).slice(0,4);
       var sub=squarify(top.map(function(t){ return [1,t]; }),w,ih);
       // 납작한 칸에 4종목이 한 줄로 서면 칸이 너무 좁아 티커가 잘린다 → 2×2로 놓는다
@@ -106,7 +106,9 @@
         sub=top.map(function(t,i){ return [(i%2)*w/2, Math.floor(i/2)*ih/2, w/2, ih/2, t]; });
       var inner=sub.map(function(s){
         var t=s[4], small=s[2]<(mob?46:40)||s[3]<(mob?34:30), xs=s[2]<40;
-        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+'" title="'+esc(t.s)+' '+pc(t.now)+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+'</div>';
+        // 넷째 칸이 '거래 급증' 종목이면(vr) 칸이 넉넉할 때 '거래 N배'를 한 줄 더 적는다
+        var vr=(typeof t.vr==='number')?'거래 '+t.vr.toFixed(1)+'배':'', roomy=s[3]>=(mob?58:52)&&!small;
+        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+(vr?' usm-surge':'')+'" title="'+esc(t.s)+' '+pc(t.now)+(vr?' · '+vr+'(평소 대비)':'')+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+(vr&&roomy?'<em>'+vr+'</em>':'')+'</div>';
       }).join('');
       return '<div class="usm-t usm-g" style="'+st+'"><div class="usm-h"><span>'+esc(g.name)+'</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-in">'+inner+'</div></div>';
     }).join('');
@@ -117,7 +119,7 @@
     var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now());
     var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
     return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
-      +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 4종목이에요.</p>'
+      +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 3종목과, 평소보다 거래가 가장 많이 늘어난 1종목이에요.</p>'
       +(line?'<p class="usm-say">'+line+'</p>':'')
       +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+LEGEND
       +'<p class="usm-ft">미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 영역 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
