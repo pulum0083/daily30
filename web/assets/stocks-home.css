@@ -897,33 +897,6 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
    밤사이 미국 → 지금 이시각 추정가 → 마감 브리핑 카드 순 — 사용자 결정 2026-10-27. */
 #home.slot-close.ue-on #us-evening{order:-2} #home.slot-close.ue-on #us-linked-widget{order:-1}
 /* 한미 반도체(2026-12-07) — 지금 미국 박스 안. 한국 장중·마감 뒤(미국 브리핑 전)에만 보인다(home-hero.js가 붙이는 slot 클래스). */
-#us-evening .kus{display:none}
-#us-evening #ue-cap+.kus{margin-top:14px;padding-top:14px}   /* 박스 맨 아래 — AI 인프라의 기준 줄 다음(2026-12-07) */
-#home.slot-intraday #us-evening .kus:not([hidden]),#home.slot-close #us-evening .kus:not([hidden]){display:block}
-.kus-say{font-size:13.5px;font-weight:700;letter-spacing:-.2px;color:#334155;margin:6px 0 10px;word-break:keep-all}   /* 소제목(14px)보다 작게(2026-12-07 나안) */
-.kus-big{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px}
-.kus-c{background:var(--soft);border-radius:10px;padding:12px}
-.kus-c .k{font-size:12px;font-weight:700;color:var(--muted)}
-.kus-c .v{font-size:24px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px}
-.kus-c .s{font-size:11.5px;color:var(--muted);margin-top:2px}
-.kus .up{color:#E03131}.kus .dn{color:#2775ED}.kus .flat{color:var(--muted)}
-.kus-vs{font-size:12px;font-weight:800;color:var(--muted)}
-.kus-sh{font-size:12.5px;font-weight:700;color:#0F172A;margin:0 0 6px}
-.kus-strip,.kus-sx{display:flex;gap:3px}
-.kus-strip div{flex:1;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--soft);color:var(--muted)}
-.kus-strip .same{background:#DCFCE7;color:#15803D}.kus-strip .diff{background:#FEF3C7;color:#B45309}
-.kus-sx{margin-top:3px}.kus-sx span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
-.kus-strip .na{background:transparent;color:#94A3B8}.kus-strip .todo{background:transparent;border-bottom:1px dashed #D5DBE3;border-radius:0}   /* 체결 없던 칸은 흐리게, 아직 안 온 칸은 점선 밑줄만 */
-.kus-pairs{margin-top:12px;border-top:1px solid var(--hair)}
-.kus-pair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:13px}
-.kus-pair b{font-variant-numeric:tabular-nums}
-.kus-pair:last-child{border-bottom:0}
-.kus-pair .w{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
-.kus-pair .w.same{background:#DCFCE7;color:#15803D}.kus-pair .w.diff{background:#FEF3C7;color:#B45309}   /* 띠와 같은 뜻의 초록·노랑 */
-.kus-rd{margin-top:10px}.kus-rd summary{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}.kus-rd summary::-webkit-details-marker{display:none}
-.kus-rd summary::after{content:' ▾'}.kus-rd[open] summary::after{content:' ▴'}
-.kus-rd p{font-size:12px;color:#334155;line-height:1.6;margin:6px 0 0;word-break:keep-all}
-@media (max-width:600px){.kus-c .v{font-size:21px}.kus-pair{font-size:12.5px;gap:6px}.kus-pair .w{font-size:11px;padding:3px 7px}}
 #home.slot-morning #us-evening,#home.slot-evening #us-evening{order:2}
 #home.slot-morning #us-linked-widget,#home.slot-evening #us-linked-widget{order:4}
 #home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}
@@ -1035,3 +1008,31 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #home .sig-intro{padding:2px 16px 10px;font-size:12px;color:var(--muted)}
 #home .sig-intro .sig-all{font-weight:700;color:var(--primary);cursor:pointer;white-space:nowrap;text-decoration:none}
 #recent-briefings .rb-intro{padding-top:0}
+
+/* 지금 돈은 어디로 — S&P 500 영역 지도(2026-12-07 B3안, us-sector-map.js). 칸 크기 = 거래대금 몫, 색 = 지금 등락 9단계 */
+#us-evening #ue-cap+.usm{margin-top:14px;padding-top:14px}
+.usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
+.usm-map{position:relative;border-radius:8px;overflow:hidden}
+.usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}
+.usm-g{background:#fff;padding:0}
+.usm-h{display:flex;justify-content:space-between;align-items:center;gap:4px;height:20px;padding:0 4px;font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
+.usm-h span{overflow:hidden;text-overflow:ellipsis}
+.usm-h .up{color:#E03131}.usm-h .dn{color:#2775ED}.usm-h .z{color:#94A3B8}
+.usm-in{position:absolute;left:0;right:0;top:22px;bottom:0}
+.usm-s{position:absolute;box-sizing:border-box;border:1.5px solid #fff;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.usm-s b{font-size:13px;font-weight:800;white-space:nowrap}.usm-s span{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.usm-s.sm b{font-size:11px}
+.usm-s.xs b{font-size:9.5px;letter-spacing:-.3px}   /* 폭 40px 안 되는 칸 — GOOGL·COST 같은 티커가 잘리지 않게 */
+.usm-etc{background:#F2F4F6;padding:7px 8px}
+.usm-en{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;white-space:nowrap}
+.usm-er{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:1px 0}
+.usm-er span{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usm-er b{font-variant-numeric:tabular-nums}
+.usm-er .up{color:#E03131}.usm-er .dn{color:#2775ED}.usm-er .z{color:#94A3B8}
+.usm .t0{background:#F2F4F6;color:#334155}
+.usm .u1{background:#FDECEC;color:#B42318}.usm .u2{background:#F8B4B4;color:#7A1414}.usm .u3{background:#E86464;color:#fff}.usm .u4{background:#C92A2A;color:#fff}
+.usm .d1{background:#EAF1FD;color:#1C4FA0}.usm .d2{background:#B5CEF7;color:#173F80}.usm .d3{background:#5D97F1;color:#fff}.usm .d4{background:#1F5FC4;color:#fff}
+.usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
+.usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
+.usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}
+.usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+@media (max-width:560px){.usm-s:not(.xs) b{font-size:11.5px}.usm-s span{font-size:11px}.usm-er{font-size:11px}}

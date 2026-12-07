@@ -323,7 +323,6 @@
       +'<div class="ue-leads">'+LEAD.map(leadHtml).join('')+'</div></div>'
       +'<div class="ue-sec"><div class="ue-st"><h4>AI 인프라 주식</h4>'+(ac.n?'<span>'+ac.n+'개 중 <b class="up">'+ac.up+' 상승</b> · <b class="dn">'+ac.dn+' 하락</b></span>':'')+'</div>'
       +'<div class="ue-ais">'+AI_GROUPS.map(function(g){ return '<div class="ue-g"><div class="ue-gt">'+g.g+'</div>'+g.items.map(function(t){ return aiRowHtml(t, mx); }).join('')+'</div>'; }).join('')+'</div></div>';
-    if(window.__krus) window.__krus.place();   // 한미 반도체를 코스피 선행 ETF 바로 뒤에 다시 끼운다(그리드를 통째로 다시 그리므로)
   }
   // 맨 위 한 줄 — 나스닥 QQQ·VIX(§68 ④). SOXX는 선행 ETF 칸에만 한 번 둔다.
   function renderMacro(){
@@ -390,10 +389,8 @@
     if(loaded && document.hidden) return;   // 백그라운드 탭 — 돌아오면 아래 visibilitychange가 바로 받는다
     if(!loaded) skeleton();
     var syms=TICKERS.map(function(t){return t.sym;}).concat([NASDAQ]).join(',');
-    // 한미 반도체(kr-us-semis.js) — 한국 장중·마감 뒤엔 삼성전자·SK하이닉스를 같은 요청에 붙인다(따로 부르지 않는다).
-    var krus=window.__krus, krCodes=krus?krus.codes():[];
     Promise.all([
-      fetch('/api/stocks-live?us='+encodeURIComponent(syms)+(krCodes.length?'&codes='+krCodes.join(',')+'&band=1':''),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('/api/stocks-live?us='+encodeURIComponent(syms),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
       fetch('/api/market',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
     ]).then(function(res){
       var live=res[0], mkt=res[1];
@@ -405,15 +402,13 @@
         sessionState=rep.state||'closed';
         basisAt=rep.tradedAt||null;
         // 하나라도 정규장·프리장·애프터장·주간거래면 라이브로 간주
-        isLive=live.us.some(function(x){ return x.state==='open'||x.state==='pre'||x.state==='post'||x.state==='overnight'; })
-          || (krCodes.length>0 && live.open===true);   // 한미 반도체가 한국 장중 값을 보일 땐 미국이 쉬어도 60초
+        isLive=live.us.some(function(x){ return x.state==='open'||x.state==='pre'||x.state==='post'||x.state==='overnight'; });
       }
       if(mkt&&mkt.forex&&typeof mkt.forex.price==='number') fx=mkt.forex.price;
       if(mkt&&mkt.vix&&typeof mkt.vix.price==='number') vix=mkt.vix;
       if(!fx&&!loaded){ cur='usd'; syncToggle(); }
       if(!loaded){ loaded=true; render(); }
       else patch();
-      if(window.__krus) window.__krus.render(krCodes.length?live:null);
       updateLiveBadge();
       setPoll(isLive ? POLL_LIVE : POLL_IDLE);
     });

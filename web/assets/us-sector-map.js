@@ -1,0 +1,156 @@
+// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 영역 지도(칸 크기 = 거래대금 몫, 칸 안 = 시총 상위 4종목, 색 = 지금 등락)
+// 2026-12-07 사용자 결정 B3안(docs/prototypes/2026-12-07-us-sector-flow-b3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
+(function(){
+  var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
+  var HDR=22;           // 영역 칸 머리 줄 높이(px)
+  var POLL_LIVE=60000, POLL_IDLE=300000;
+
+  function cls(v){ return (typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.005)?'z':(v>0?'up':'dn'); }
+  function pc(v,n){
+    if(typeof v!=='number'||!isFinite(v)) return '—';
+    n=n==null?2:n;
+    var r=v.toFixed(n); if(Number(r)===0) return (0).toFixed(n)+'%';
+    return (v>0?'+':'')+r+'%';
+  }
+  // 색 9단계 — 경계 ±0.25 · ±0.75 · ±1.5%. 오르내림에만 빨강·파랑을 쓴다.
+  function tone(v){
+    if(typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.05) return 't0';
+    var a=Math.abs(v), k=a<0.25?1:a<0.75?2:a<1.5?3:4;
+    return (v>0?'u':'d')+k;
+  }
+  function josa(w,a,b){
+    var c=w.charCodeAt(w.length-1);
+    return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?w+a:w+b;
+  }
+  // 한 줄 판정 — 숫자에서 고정 문구로만 고른다(LLM 없음).
+  function say(groups){
+    var g=groups.filter(function(x){ return typeof x.now==='number'&&isFinite(x.now); });
+    if(g.length<2) return '';
+    g.sort(function(a,b){ return b.now-a.now; });
+    var top=g[0], bot=g[g.length-1];
+    if(top.now>=0.05&&bot.now<=-0.05)
+      return josa(bot.name,'이','가')+' 가장 많이 내리고('+pc(bot.now)+') '+josa(top.name,'은','는')+' 가장 많이 올라요('+pc(top.now)+').';
+    if(top.now<0.05) return '모든 영역이 내리거나 제자리예요. '+josa(bot.name,'이','가')+' 가장 많이 밀려요('+pc(bot.now)+').';
+    return '모든 영역이 오르거나 제자리예요. '+josa(top.name,'이','가')+' 가장 많이 올라요('+pc(top.now)+').';
+  }
+  function dateLabel(ymd){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||''); if(!m) return '';
+    var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+    return (+m[2])+'/'+(+m[3])+'('+'일월화수목금토'[d.getUTCDay()]+') 종가 대비';
+  }
+  // 칸 나누기(squarified treemap) — items: [[값, 데이터]], 큰 값부터. 결과 [x,y,w,h,데이터]
+  function squarify(items,W,H){
+    var out=[], x=0, y=0, w=W, h=H; items=items.slice();
+    while(items.length){
+      var horiz=w>=h, side=horiz?h:w, total=0, i;
+      for(i=0;i<items.length;i++) total+=items[i][0];
+      var row=[], best=null;
+      for(i=0;i<items.length;i++){
+        var tr=row.concat([items[i]]), s=0, j; for(j=0;j<tr.length;j++) s+=tr[j][0];
+        var th=s/total*(horiz?w:h), worst=0;
+        for(j=0;j<tr.length;j++){ var l=tr[j][0]/s*side; worst=Math.max(worst, Math.max(l/th, th/l)); }
+        if(best!==null&&worst>best) break;
+        row=tr; best=worst;
+      }
+      var rs=0; row.forEach(function(it){ rs+=it[0]; });
+      var thick=rs/total*(horiz?w:h), off=0;
+      row.forEach(function(it){
+        var l=it[0]/rs*side;
+        out.push(horiz?[x,y+off,thick,l,it[1]]:[x+off,y,l,thick,it[1]]);
+        off+=l;
+      });
+      if(horiz){ x+=thick; w-=thick; } else { y+=thick; h-=thick; }
+      items=items.slice(row.length);
+    }
+    return out;
+  }
+  // 작은 영역을 '그 밖' 하나로 — 묶을 영역이 하나뿐이면 그대로 둔다
+  function groupsOf(groups){
+    var big=[], small=[];
+    groups.forEach(function(g){ (g.share>=SMALL?big:small).push(g); });
+    if(small.length<2) return groups.slice();
+    var s=0; small.forEach(function(g){ s+=g.share; });
+    small.sort(function(a,b){ return b.share-a.share; });
+    return big.concat([{key:'etc', name:'그 밖', share:s, etc:small}]);
+  }
+  function pos(x,y,w,h,W,H){
+    return 'left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+(w/W*100).toFixed(2)+'%;height:'+(h/H*100).toFixed(2)+'%';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mapHtml(groups,W,H){
+    var cells=squarify(groupsOf(groups).filter(function(g){ return g.share>0; })
+      .sort(function(a,b){ return b.share-a.share; }).map(function(g){ return [g.share,g]; }),W,H);
+    var mob=W<=560;
+    return cells.map(function(c){
+      var x=c[0], y=c[1], w=c[2], h=c[3], g=c[4], st=pos(x,y,w,h,W,H);
+      if(g.etc){
+        var rows=g.etc.map(function(e){ return '<div class="usm-er"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
+        return '<div class="usm-t usm-etc" style="'+st+'"><div class="usm-en">그 밖 '+g.etc.length+'개 영역</div>'+rows+'</div>';
+      }
+      // 칸 안은 시가총액 상위 4종목을 같은 크기로(B3안)
+      var ih=Math.max(h-HDR,1), top=(g.top||[]).slice(0,4);
+      var sub=squarify(top.map(function(t){ return [1,t]; }),w,ih);
+      // 납작한 칸에 4종목이 한 줄로 서면 칸이 너무 좁아 티커가 잘린다 → 2×2로 놓는다
+      if(top.length===4&&ih>=44&&sub.some(function(c){ return c[2]<40; }))
+        sub=top.map(function(t,i){ return [(i%2)*w/2, Math.floor(i/2)*ih/2, w/2, ih/2, t]; });
+      var inner=sub.map(function(s){
+        var t=s[4], small=s[2]<(mob?46:40)||s[3]<(mob?34:30), xs=s[2]<40;
+        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+'" title="'+esc(t.s)+' '+pc(t.now)+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+'</div>';
+      }).join('');
+      return '<div class="usm-t usm-g" style="'+st+'"><div class="usm-h"><span>'+esc(g.name)+'</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-in">'+inner+'</div></div>';
+    }).join('');
+  }
+  var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
+  function html(data,W){
+    if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
+    var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date);
+    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(dl?'<span>'+dl+'</span>':'')+'</div>'
+      +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 4종목이에요.</p>'
+      +(line?'<p class="usm-say">'+line+'</p>':'')
+      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+LEGEND
+      +'<p class="usm-ft">미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 영역 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
+  }
+
+  var last=null, lastW=0, pollId=null, curPoll=0;
+  function root(){
+    var el=document.getElementById('us-sector-map');
+    if(el) return el;
+    var box=document.getElementById('us-evening'); if(!box) return null;
+    el=document.createElement('div'); el.className='ue-sec usm'; el.id='us-sector-map'; el.hidden=true;
+    box.appendChild(el);
+    return el;
+  }
+  function render(){
+    var el=root(); if(!el) return;
+    var W=el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0;
+    if(!W){ if(last) setTimeout(render,1000); return; }   // 박스가 아직 숨어 있으면(시간대 판정 전) 잠시 뒤 다시
+    var h=html(last,W);
+    el.hidden=!h;
+    if(h){ el.innerHTML=h; lastW=W; }
+  }
+  function setPoll(ms){
+    if(pollId&&curPoll===ms) return;
+    if(pollId) clearInterval(pollId);
+    curPoll=ms; pollId=setInterval(load,ms);
+  }
+  function load(){
+    if(last&&document.hidden) return;
+    fetch('/api/stocks-live?sectors=1',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){
+        var s=j&&j.sectors;
+        if(s) last=s;
+        render();
+        var at=Date.parse((s&&s.latestAt)||'');
+        setPoll(isFinite(at)&&Date.now()-at<600e3?POLL_LIVE:POLL_IDLE);
+      });
+  }
+  var rt=null;
+  window.__usm={say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  if(typeof document!=='undefined'&&document.getElementById){
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
+    window.addEventListener('resize',function(){
+      clearTimeout(rt); rt=setTimeout(function(){ var el=document.getElementById('us-sector-map'); if(el&&last&&el.clientWidth!==lastW) render(); },150);
+    });
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
+  }
+})();

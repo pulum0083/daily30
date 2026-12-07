@@ -11,7 +11,7 @@ import { fetchClosedSession } from './_kr-regular-session.mjs';
 // 한국 낮(뉴욕 20:00~04:00) 미국 주간거래 실제 체결가 — 야후·네이버엔 없다(2026-11-16).
 import { overnightSessionStart, fetchOvernightTrades, withOvernight } from './_us-overnight.mjs';
 import { toNum } from './_naver-quote.mjs';
-import { fetchKrUsBand } from './_kr-us-band.mjs';
+import { fetchSectorFlow } from './_us-sector-flow.mjs';
 const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
 const HDR_M = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.stock.naver.com/' };
 
@@ -211,6 +211,14 @@ export function liveCacheControl({ codes, krLive, us }) {
   return live ? 's-maxage=20, stale-while-revalidate=20' : 's-maxage=300, stale-while-revalidate=60';
 }
 
+// 영역 지도 — 10분 안에 체결이 있으면 장이 열린 것으로 보고 30+20초, 아니면 5분(값이 안 바뀐다).
+// 한 번에 로빈후드 10번을 부르므로 박스 시세(20+20)보다 길게 잡는다. 60초 폴링보다 짧아 매번 새 값이 온다.
+export function sectorCacheControl(sectors, nowMs = Date.now()) {
+  const at = Date.parse(sectors?.latestAt || '');
+  const live = isFinite(at) && nowMs - at < 600e3;
+  return live ? 's-maxage=30, stale-while-revalidate=20' : 's-maxage=300, stale-while-revalidate=60';
+}
+
 export default async function handler(req, res) {
   // 최단 소비자는 60초 폴링(밤사이 미국·주도주). 엣지는 s-maxage가 지나도 stale-while-revalidate
   // 동안 옛 값을 먼저 주므로, 화면 값의 나이는 최대 s-maxage+swr이다. 예전 60+120이면 60초마다
@@ -222,16 +230,19 @@ export default async function handler(req, res) {
       .split(',').map(s => s.trim()).filter(c => /^\d{6}$/.test(c)).slice(0, 50);
     const usSyms = (req.query?.us || '').toString()
       .split(',').map(s => s.trim()).filter(s => /^[A-Za-z]{1,6}(\.[A-Za-z])?$/.test(s)).slice(0, 20);
+    // sectors=1 — 지금 미국 박스 '지금 돈은 어디로'(_us-sector-flow.mjs). 따로 부르는 요청이라 따로 캐시한다.
+    if (String(req.query?.sectors || '') === '1') {
+      const sectors = await fetchSectorFlow().catch(() => null);
+      res.setHeader('Cache-Control', sectorCacheControl(sectors));
+      return res.status(200).json({ sectors });
+    }
     const open = krMarketOpen();
-    // band=1 — 지금 미국 박스 '한미 반도체' 30분 띠(_kr-us-band.mjs). 실패하면 띠만 빠진다.
-    const wantBand = String(req.query?.band || '') === '1';
-    const [prices, us, band] = await Promise.all([
+    const [prices, us] = await Promise.all([
       Promise.all(codes.map(open ? fetchOne : (c) => closedWithAfter(c))).then(a => a.filter(Boolean)),
       Promise.all(usSyms.map(fetchOverseas)).then(a => a.filter(Boolean)).then(withOvernightAll),
-      wantBand ? fetchKrUsBand().catch(() => null) : null,
     ]);
     res.setHeader('Cache-Control', liveCacheControl({ codes: codes.length, krLive: open || afterHoursOpen(), us }));
-    return res.status(200).json(band ? { open, prices, us, band } : { open, prices, us });
+    return res.status(200).json({ open, prices, us });
   } catch (e) {
     return res.status(502).json({ error: String(e), prices: [], us: [] });
   }
