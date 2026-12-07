@@ -197,10 +197,10 @@
     var g=sel&&data.groups.filter(function(x){ return x.key===sel; })[0];
     var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
     return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
-      +'<p class="ue-sd">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 색과 숫자는 묶음 평균 등락, 칸 아래 띠는 소속 종목을 등락 순으로 칠한 거예요. 칸을 누르면 종목이 펼쳐져요.</p>'
+      +'<p class="ue-sd">칸 크기는 거래대금, 색은 등락. 누르면 종목이 보여요.</p>'
       +pills+(line?'<p class="usm-say">'+line+'</p>':'')
       +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+listHtml(g)+LEGEND
-      +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
+      +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 아래 띠는 소속 종목을 등락 순으로 칠한 거예요. 테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 테두리는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
   }
 
   var ftOpen=false;   // 맨 아래 설명은 기본 접힘(2026-12-07) — 펼쳐 두면 2분마다 다시 그려도 펼친 채로 둔다
