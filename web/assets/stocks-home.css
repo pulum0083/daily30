@@ -1123,3 +1123,21 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-etc.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
 /* 칸 내용이 넘쳐도 위(묶음 이름)는 잘리지 않게 — 가운데 정렬이 넘치면 위아래를 함께 잘랐다(2026-12-07) */
 .usm-g{justify-content:safe center}
+/* 누른 칸 옆 말풍선(2026-12-08 사용자 결정 B안) — 위치는 us-sector-map.js placePop. 나머지 칸은 흐리게 */
+.usm-stage{position:relative}
+.usm-map.dim .usm-t:not(.on){opacity:.4}
+.usm-map .usm-t{transition:opacity .15s}
+.usm-pop{position:absolute;z-index:8;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px 14px}
+.usm-pop:before{content:'';position:absolute;width:12px;height:12px;background:#fff;border-left:1px solid #E5E8EB;border-bottom:1px solid #E5E8EB}
+.usm-pop.at-r:before{left:-7px;top:var(--ay,24px);margin-top:-6px;transform:rotate(45deg)}
+.usm-pop.at-l:before{right:-7px;top:var(--ay,24px);margin-top:-6px;transform:rotate(-135deg)}
+.usm-pop.at-b:before{top:-7px;left:var(--ax,40px);margin-left:-6px;transform:rotate(135deg)}
+.usm-pop .usm-px{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;line-height:1;color:#94A3B8;cursor:pointer;padding:2px 4px}
+.usm-pop .usm-lst{margin:0;border:0;padding:0;background:none}
+.usm-pop .usm-lst .usm-pc{display:none}
+.usm-pop .usm-lst .usm-lh.usm-mo{display:flex;padding-right:22px}
+.usm-pop .usm-lst .usm-etf.usm-mo{display:flex}
+.usm-pop .usm-lgr{grid-template-columns:1fr 1fr;gap:1px 12px}
+.usm-pop .usm-li{min-width:0}
+@media (max-width:560px){.usm-pop .usm-lgr{grid-template-columns:1fr}}
+.usm-pop .usm-etf{background:#F8FAFC}

@@ -103,6 +103,8 @@ test('쏠린 묶음 — 단추로 위에 꺼내고, 작아도 \'그 밖\'으로 
 test('펼친 목록 — 고른 묶음 종목, 거래 배수, 나머지 종목 수', () => {
   const h = m.html({ date: '2026-12-04', groups: G }, 840, 'semi');
   assert.match(h, /<div class="usm-lst" data-g="semi">/);
+  assert.match(h, /<div class="usm-stage">[\s\S]*<div class="usm-pop" role="dialog"[^>]*><button type="button" class="usm-px"[\s\S]*usm-lst/);   // 지도 옆 말풍선 안
+  assert.match(h, /class="usm-map dim"/);                                   // 나머지 칸은 흐리게
   assert.match(h, /data-s="NVDA"><span><b>NVDA<\/b> 엔비디아<\/span>/);
   const l = m.listHtml({ key: 'sec', name: '보안', now: 3, n: 15, members: 15, list: [{ s: 'FFIV', now: 4.1, vr: 2.3 }] });
   assert.match(l, /🔥 2\.3배/);

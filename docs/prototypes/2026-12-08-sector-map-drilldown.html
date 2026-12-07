@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- 영역 지도에서 칸을 눌렀을 때 종목 정보를 더 가까이 보여주는 세 가지 안 시안(실데이터 2026-12-08 00:00 KST) -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영역 지도 — 칸을 누르면</title>
+<style>
+body{margin:0;background:#F4F5F7;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#13151A}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:20px;margin:0 0 6px}.lead{font-size:13.5px;color:#6B7280;margin:0 0 10px;line-height:1.6}
+.sw{display:inline-flex;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:6px}.sw button{border:0;background:#fff;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;color:#6B7280;cursor:pointer}.sw button.on{background:#0F172A;color:#fff}
+h2{font-size:15px;margin:30px 0 4px;display:flex;gap:8px;align-items:center}
+h2 .tag{font-size:11px;font-weight:800;background:#13151A;color:#fff;border-radius:999px;padding:2px 9px}
+.why{font-size:12.5px;color:#6B7280;margin:0 0 10px;line-height:1.6}
+.card{background:#fff;border:1px solid #E5E8EB;border-radius:12px;padding:14px 16px;margin:0 auto}
+.stage{position:relative}
+.map{position:relative;border-radius:8px;overflow:hidden;height:380px}
+.mob .map{height:400px}
+.t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;justify-content:safe center;padding:6px 8px;cursor:pointer;transition:opacity .2s}
+.t .n{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+.t.sm .n{font-size:11.5px}.t.sm .v{font-size:14px}
+.t.hot{box-shadow:inset 0 0 0 3px #F59E0B}.t.on{box-shadow:inset 0 0 0 2px #0F172A}
+.dim .t:not(.on){opacity:.35}
+.etc{background:#F2F4F6;color:#334155;padding:7px 8px;justify-content:flex-start;cursor:default}
+.etc .en{font-size:12px;font-weight:800;margin-bottom:4px}.etc .er{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;cursor:pointer}
+.t0{background:#F2F4F6;color:#334155}.u1{background:#FDECEC;color:#B42318}.u2{background:#F8B4B4;color:#7A1414}.u3{background:#E86464;color:#fff}.u4{background:#C92A2A;color:#fff}
+.d1{background:#EAF1FD;color:#1C4FA0}.d2{background:#B5CEF7;color:#173F80}.d3{background:#5D97F1;color:#fff}.d4{background:#1F5FC4;color:#fff}
+.up{color:#E03131}.dn{color:#2775ED}.z{color:#94A3B8}
+.dots{position:relative;height:16px;margin-top:6px;background:#fff;border-radius:4px}.dots .zl{position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:#94A3B8}
+.dots i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;opacity:.55}.dots i.u{background:#E03131}.dots i.d{background:#2775ED}.dots i.f{background:#94A3B8}
+.dots b{position:absolute;top:1px;bottom:1px;width:2px;margin-left:-1px;background:#0F172A}
+.hint{font-size:12px;color:#6B7280;margin-top:8px}
+/* A — 확대 */
+.dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;min-height:30px}
+.back{border:1px solid #CBD5E1;background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.dh .ttl{font-size:15px;font-weight:800}.dh .avg{font-size:15px;font-weight:800}.dh .mu{font-size:12px;color:#6B7280}
+.st .s{font-size:13px;font-weight:800}.st .k{font-size:11.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st .p{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.st.sm .p{font-size:13px}.st.sm .k{display:none}
+.more{font-size:11.5px;color:#6B7280;margin-top:6px}
+/* B — 말풍선 */
+.pop{position:absolute;z-index:5;width:340px;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px 14px}
+.pop:before{content:'';position:absolute;width:12px;height:12px;background:#fff;border-left:1px solid #E5E8EB;border-bottom:1px solid #E5E8EB;top:var(--ay,24px)}
+.pop.r:before{left:-7px;transform:rotate(45deg)}.pop.l:before{right:-7px;transform:rotate(-135deg)}
+.pop.sheet{position:absolute;left:0;right:0;width:auto;bottom:0;border-radius:14px 14px 0 0}.pop.sheet:before{display:none}
+.ph{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.ph b{font-size:14px}.ph .x{margin-left:auto;border:0;background:none;font-size:18px;color:#94A3B8;cursor:pointer;line-height:1}
+.pe{display:flex;gap:6px;align-items:baseline;font-size:12px;background:#F8FAFC;border-radius:6px;padding:5px 8px;margin-bottom:6px}.pe .kk{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 5px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;font-size:12.5px}.pl div{display:flex;justify-content:space-between;gap:6px;padding:2px 0;min-width:0}.pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.pl span b{color:#0F172A}
+/* C — 덮는 목록 */
+.ov{position:absolute;inset:0;z-index:3;background:rgba(255,255,255,.97);border-radius:8px;padding:10px 12px;overflow:auto;scrollbar-width:none;animation:grow .18s ease-out}
+@keyframes grow{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px 18px}
+.br{display:grid;grid-template-columns:118px 1fr 48px;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}
+.br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br .nm b{color:#0F172A}
+.br .tr{position:relative;height:8px;background:#F1F5F9;border-radius:4px}.br .tr i{position:absolute;top:0;bottom:0;border-radius:4px}.br .tr i.u{left:50%;background:#E86464}.br .tr i.d{right:50%;background:#5D97F1}
+.br .tr:after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#94A3B8}
+.br>b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:9px 12px;margin-top:26px;line-height:1.65}
+</style></head><body><div class="wrap">
+<h1>영역 지도 — 칸을 누르면 종목이 어디에 나오나</h1>
+<p class="lead">지금은 지도 아래에 목록이 나와서 누른 칸과 멀어요. 세 안 모두 실제로 눌러 볼 수 있어요(12/8 00:00 실제 값, 묶음마다 크게 움직인 12종목까지). 위 버튼으로 휴대폰 폭으로 바꿔 보세요.</p>
+<div class="sw"><button class="on" data-w="pc">PC</button><button data-w="mob">휴대폰</button></div>
+
+<h2><span class="tag">A안</span>칸 확대 — 지도가 그 묶음의 종목 지도로 바뀜</h2>
+<p class="why">누른 칸이 지도 자리를 다 차지하고, 그 안이 종목 칸으로 나뉘어요(칸 크기 = 평소 거래대금, 색 = 지금 등락). 같은 자리에서 한 단계 들어가는 느낌이라 가장 직관적이에요. '← 전체 지도'로 돌아와요.</p>
+<div class="card" id="A"></div>
+
+<h2><span class="tag">B안</span>칸 옆 말풍선</h2>
+<p class="why">누른 칸 바로 옆에 화살표 달린 카드가 떠요. 지도를 그대로 보면서 비교할 수 있어요. 휴대폰은 칸 옆에 자리가 없어 지도 아래쪽에서 올라오는 카드로 바뀌어요.</p>
+<div class="card" id="B"></div>
+
+<h2><span class="tag">C안</span>지도 위에 막대 목록 덮기</h2>
+<p class="why">누른 칸이 커지듯 지도 위를 덮고, 종목을 0 기준 가로 막대로 나열해요. 숫자를 비교하기 가장 쉬워요. ×를 누르면 지도로 돌아와요.</p>
+<div class="card" id="C"></div>
+
+<p class="note">제 추천은 <b>A안</b>이에요. 누른 칸이 그대로 커지며 그 안이 보이니 '들어간다'는 느낌이 분명하고, 종목도 지도와 같은 언어(크기·색)로 읽혀요. 휴대폰에서도 지도 자리를 그대로 쓰니 화면이 아래로 밀리지 않아요.</p>
+</div>
+<script>
+var G=[{"key":"semi","name":"반도체","share":42.4,"now":-5.83,"n":23,"hot":20,"band":[-1.2,-1.4,-1.8,-2.7,-2.8,-3,-3,-3.2,-3.5,-3.6,-4.4,-4.6,-5,-5.6,-5.8,-5.9,-6,-6.3,-6.5,-6.8,-7.6,-9,-11.5],"etf":{"s":"SOXX","name":"iShares 반도체 ETF","now":-4.95},"list":[{"s":"SNDK","now":-11.47,"ko":"샌디스크","v":13026},{"s":"MU","now":-9.04,"ko":"마이크론 테크놀로지","v":28069},{"s":"STX","now":-7.62,"ko":"씨게이트","v":2731},{"s":"NVDA","now":-6.82,"ko":"엔비디아","v":52436},{"s":"WDC","now":-6.49,"ko":"웨스턴 디지털","v":2471},{"s":"AMD","now":-6.34,"ko":"AMD(어드밴스드 마이크로 디바이시스)","v":20070},{"s":"LRCX","now":-6.04,"ko":"램 리서치","v":2806},{"s":"TER","now":-5.93,"ko":"테라다인","v":941},{"s":"INTC","now":-5.78,"ko":"인텔","v":7471},{"s":"MRVL","now":-5.63,"ko":"마벨 테크놀로지 그룹","v":5013},{"s":"KLAC","now":-5.02,"ko":"KLA","v":2117},{"s":"AMAT","now":-4.65,"ko":"어플라이드 머티어리얼즈","v":2887}]},{"key":"big","name":"빅테크","share":23.6,"now":0.36,"n":6,"hot":null,"band":[3.5,1.6,1.4,1.3,0.3,-12],"etf":{"s":"MAGS","name":"라운드힐 매그니피센트 7 ETF","now":-1.76},"list":[{"s":"META","now":3.52,"ko":"메타","v":9693},{"s":"MSFT","now":1.55,"ko":"마이크로소프트","v":12671},{"s":"GOOGL","now":1.38,"ko":"알파벳 Class A","v":10815},{"s":"AAPL","now":1.32,"ko":"애플","v":15235},{"s":"AMZN","now":0.32,"ko":"아마존닷컴","v":11960},{"s":"TSLA","now":-12.05,"ko":"테슬라","v":14078}]},{"key":"ai","name":"AI 인프라","share":5.1,"now":-4.87,"n":17,"hot":17,"band":[-2.3,-2.7,-2.9,-3.2,-3.7,-3.7,-3.8,-4.4,-4.5,-4.7,-5.5,-5.5,-5.6,-6.4,-6.4,-7.3,-7.5],"etf":{"s":"DTCR","name":"글로벌X 데이터센터·디지털 인프라 ETF","now":-0.66},"list":[{"s":"GEV","now":-7.53,"ko":"GE 버노바","v":3305},{"s":"DELL","now":-7.32,"ko":"델테크놀로지","v":3762},{"s":"VRT","now":-6.45,"ko":"버티브 홀딩스","v":1394},{"s":"LITE","now":-6.39,"ko":"루멘텀 홀딩스","v":2909},{"s":"JCI","now":-5.65,"ko":"존슨 컨트롤스 인터내셔널","v":726},{"s":"GLW","now":-5.54,"ko":"코닝","v":1072},{"s":"SMCI","now":-5.48,"ko":"슈퍼 마이크로 컴퓨터","v":1066},{"s":"COHR","now":-4.69,"ko":"코히런트","v":2569},{"s":"HPE","now":-4.53,"ko":"휴렛패커드 엔터프라이즈","v":924},{"s":"CIEN","now":-4.43,"ko":"시에나","v":851},{"s":"PWR","now":-3.78,"ko":"콴타 서비스","v":1108},{"s":"APH","now":-3.74,"ko":"암페놀","v":1231}]},{"key":"ind","name":"산업재","share":4.6,"now":-1.08,"n":78,"hot":null,"band":[4.2,4,3.6,2.3,2.2,1.8,1.8,0.9,0.9,0.7,0.6,0.4,0.3,0.2,0.1,0.1,0,-0.1,-0.2,-0.2,-0.3,-0.3,-0.3,-0.3,-0.4,-0.4,-0.4,-0.4,-0.5,-0.5,-0.5,-0.5,-0.6,-0.6,-0.6,-0.7,-0.7,-0.8,-0.9,-1,-1,-1,-1.1,-1.1,-1.2,-1.2,-1.3,-1.4,-1.5,-1.5,-1.5,-1.5,-1.6,-1.7,-1.7,-1.7,-1.8,-2.1,-2.1,-2.2,-2.2,-2.2,-2.4,-2.4,-2.5,-2.6,-2.7,-2.7,-2.8,-2.8,-3.1,-3.3,-3.4,-4,-4.2,-4.4,-5.3,-9.3],"etf":{"s":"XLI","name":"SPDR 산업재 섹터 ETF","now":-1.62},"list":[{"s":"BE","now":-9.34,"ko":"블룸 에너지","v":4143},{"s":"GNRC","now":-5.28,"ko":"제네락 홀딩스","v":278},{"s":"CARR","now":-4.39,"ko":"캐리어 글로벌","v":398},{"s":"FIX","now":-4.16,"ko":"컴포트 시스템즈 USA","v":774},{"s":"TT","now":-4,"ko":"트레인 테크놀로지","v":630},{"s":"TXT","now":-3.45,"ko":"텍스트론","v":202},{"s":"CAT","now":-3.31,"ko":"캐터필러","v":2184},{"s":"BA","now":-3.15,"ko":"보잉","v":1167},{"s":"DOV","now":-2.85,"ko":"도버","v":219},{"s":"ROK","now":-2.76,"ko":"로크웰 오토메이션","v":465},{"s":"UAL","now":-2.74,"ko":"유나이티드 에어라인스 홀딩스","v":509},{"s":"CMI","now":-2.71,"ko":"커민스","v":784}]},{"key":"health","name":"헬스케어","share":4,"now":0.32,"n":59,"hot":null,"band":[3.3,3,3,2.1,1.9,1.5,1.5,1.3,1.2,1.1,1.1,1,1,1,0.9,0.9,0.9,0.9,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.4,0.4,0.4,0.4,0.3,0.3,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0,0,0,-0.1,-0.1,-0.1,-0.2,-0.2,-0.4,-0.4,-0.4,-0.4,-0.4,-0.6,-1,-1.3,-4.2],"etf":{"s":"XLV","name":"SPDR 헬스케어 섹터 ETF","now":0.34},"list":[{"s":"DXCM","now":3.27,"ko":"덱스컴","v":331},{"s":"ABT","now":2.96,"ko":"애보트 래보라토리","v":794},{"s":"VEEV","now":2.95,"ko":"비바 시스템즈","v":434},{"s":"HSIC","now":2.06,"ko":"헨리 셰인","v":138},{"s":"ZTS","now":1.9,"ko":"조에티스","v":394},{"s":"PODD","now":1.53,"ko":"인슐릿","v":201},{"s":"DGX","now":1.53,"ko":"퀘스트 다이아그노스틱스","v":263},{"s":"WST","now":1.3,"ko":"웨스트 파마슈티컬 서비시즈","v":264},{"s":"LH","now":1.18,"ko":"랩코프 홀딩스","v":251},{"s":"DHR","now":1.11,"ko":"다나허","v":759},{"s":"MCK","now":1.06,"ko":"매케슨","v":764},{"s":"COR","now":1.04,"ko":"센코라","v":484}]},{"key":"fin","name":"금융","share":4,"now":0.48,"n":75,"hot":null,"band":[3.1,2.9,2.8,2.6,2.4,2.3,2.2,2.2,2.1,2,2,1.8,1.7,1.7,1.7,1.7,1.7,1.7,1.6,1.6,1.6,1.5,1.5,1.4,1.4,1.4,1.4,1.3,1.3,1.3,1.3,1.2,1.2,1.2,1.1,1,0.8,0.7,0.6,0.4,0.4,0.4,0.3,0.3,0.2,0.2,0.2,0.1,0,0,0,0,-0.1,-0.3,-0.3,-0.4,-0.4,-0.5,-0.5,-0.5,-0.6,-0.6,-0.6,-0.7,-0.7,-0.7,-0.8,-0.9,-0.9,-1,-1.4,-1.4,-1.5,-1.6,-1.6],"etf":{"s":"XLF","name":"SPDR 금융 섹터 ETF","now":0.45},"list":[{"s":"COIN","now":3.12,"ko":"코인베이스 글로벌","v":899},{"s":"ALL","now":2.87,"ko":"올스테이트","v":440},{"s":"XYZ","now":2.77,"ko":"블록","v":516},{"s":"CBOE","now":2.55,"ko":"Cboe 글로벌 마켓","v":405},{"s":"PGR","now":2.4,"ko":"프로그레시브","v":572},{"s":"ERIE","now":2.27,"ko":"이리 인뎀니티","v":45},{"s":"BRO","now":2.17,"ko":"브라운 & 브라운","v":171},{"s":"SPGI","now":2.17,"ko":"S&P 글로벌","v":635},{"s":"MCO","now":2.11,"ko":"무디스","v":377},{"s":"PYPL","now":2.03,"ko":"페이팔 홀딩스","v":544},{"s":"AJG","now":2,"ko":"아서 J 갤러거 앤 코","v":440},{"s":"FDS","now":1.8,"ko":"팩트셋 리서치 시스템즈","v":156}]},{"key":"sw","name":"소프트웨어","share":3.1,"now":0.37,"n":19,"hot":null,"band":[4.6,3.3,3.2,3,2.7,2.5,1.7,1.4,1.2,1.1,0.7,0.3,0.1,0.1,-0.4,-1.4,-2.2,-3,-3.4],"etf":{"s":"IGV","name":"iShares 소프트웨어 ETF","now":0.05},"list":[{"s":"APP","now":4.63,"ko":"앱러빈","v":2189},{"s":"ADBE","now":3.34,"ko":"어도비","v":852},{"s":"CRM","now":3.23,"ko":"세일즈포스","v":1580},{"s":"INTU","now":3.04,"ko":"인튜이트","v":986},{"s":"IT","now":2.72,"ko":"가트너","v":178},{"s":"ADSK","now":2.49,"ko":"오토데스크","v":493},{"s":"WDAY","now":1.67,"ko":"워크데이","v":404},{"s":"ROP","now":1.41,"ko":"로퍼 테크놀로지스","v":408},{"s":"TYL","now":1.21,"ko":"타일러 테크놀로지스","v":266},{"s":"TRMB","now":1.12,"ko":"트림블","v":150},{"s":"NOW","now":0.67,"ko":"서비스나우","v":1426},{"s":"FICO","now":0.32,"ko":"페어 아이작","v":386}]},{"key":"disc","name":"경기소비재","share":2.6,"now":0.47,"n":45,"hot":null,"band":[5.2,3,2.6,2.2,1.9,1.5,1.5,1.5,1.4,1.3,1.2,1.2,1.1,1,0.9,0.7,0.7,0.7,0.6,0.5,0.5,0.3,0.3,0.3,0.2,0.2,0.1,0,0,-0.2,-0.2,-0.2,-0.3,-0.4,-0.5,-0.5,-1,-1.4,-1.5,-1.9,-1.9,-2.3,-2.3,-3.8,-6.8],"etf":{"s":"XLY","name":"SPDR 경기소비재 섹터 ETF","now":-1.9},"list":[{"s":"DASH","now":5.24,"ko":"도어대시","v":966},{"s":"DPZ","now":2.95,"ko":"도미노피자","v":229},{"s":"ABNB","now":2.56,"ko":"에어비앤비","v":982},{"s":"LVS","now":2.2,"ko":"라스베이거스 샌즈","v":236},{"s":"EXPE","now":1.9,"ko":"익스피디아그룹","v":482},{"s":"CVNA","now":1.5,"ko":"카바나","v":607},{"s":"GRMN","now":1.49,"ko":"가민","v":203},{"s":"HAS","now":1.47,"ko":"해즈브로","v":245},{"s":"BKNG","now":1.35,"ko":"부킹 홀딩스","v":990},{"s":"SBUX","now":1.29,"ko":"스타벅스","v":861},{"s":"MCD","now":1.24,"ko":"맥도날드","v":1422},{"s":"CMG","now":1.2,"ko":"치폴레 멕시칸 그릴","v":540}]},{"key":"sec","name":"보안","share":2.5,"now":-1.58,"n":7,"hot":null,"band":[1.2,0.2,0,-0.1,-1,-4.1,-4.6],"etf":{"s":"CIBR","name":"퍼스트트러스트 사이버보안 ETF","now":-0.88},"list":[{"s":"CRWD","now":-4.62,"ko":"크라우드 스트라이크 홀딩스","v":3463},{"s":"OKTA","now":-4.11,"ko":"옥타","v":912},{"s":"AKAM","now":-0.96,"ko":"아카마이 테크놀로지","v":842},{"s":"PANW","now":-0.11,"ko":"팔로 알토 네트웍스","v":4256},{"s":"GEN","now":-0.05,"ko":"젠 디지털","v":302},{"s":"FTNT","now":0.2,"ko":"포티넷","v":1007},{"s":"FFIV","now":1.22,"ko":"F5","v":384}]},{"key":"stap","name":"필수소비재","share":2.1,"now":0.54,"n":32,"hot":null,"band":[2.9,2.2,1.6,1.6,1.5,1.1,1.1,1.1,1,1,0.9,0.9,0.9,0.8,0.8,0.8,0.8,0.7,0.7,0.7,0.7,0.6,0.5,0.5,0.5,0.5,0.4,0.3,0.1,-0.1,-0.4,-0.6],"etf":{"s":"XLP","name":"SPDR 필수소비재 섹터 ETF","now":0.7},"list":[{"s":"KHC","now":2.92,"ko":"크래프트 하인즈 컴퍼니","v":408},{"s":"HSY","now":2.19,"ko":"허쉬","v":396},{"s":"MKC","now":1.61,"ko":"맥코믹 앤 컴퍼니 무의결권주","v":256},{"s":"TSN","now":1.59,"ko":"타이슨 푸드","v":284},{"s":"KR","now":1.52,"ko":"크로거","v":442},{"s":"MO","now":1.13,"ko":"알트리아그룹","v":579},{"s":"CASY","now":1.11,"ko":"케이시스 제너럴 스토어스","v":285},{"s":"KDP","now":1.05,"ko":"큐리그 닥터 페퍼","v":755},{"s":"MNST","now":1,"ko":"몬스터 베버리지","v":519},{"s":"DLTR","now":0.97,"ko":"달러 트리","v":394},{"s":"KO","now":0.9,"ko":"코카콜라","v":1974},{"s":"STZ","now":0.87,"ko":"컨스텔레이션 브랜즈","v":294}]},{"key":"comm","name":"커뮤니케이션","share":1.5,"now":1.8,"n":18,"hot":8,"band":[3.3,3.1,3,2.8,2.5,2.5,2.1,2.1,2,2,1.9,1.7,1.6,1.4,1.4,1.2,0.8,0.8],"etf":{"s":"XLC","name":"SPDR 커뮤니케이션 섹터 ETF","now":2.29},"list":[{"s":"RDDT","now":3.3,"ko":"레딧","v":455},{"s":"FOXA","now":3.06,"ko":"폭스 Class A","v":614},{"s":"ECHO","now":2.98,"ko":"에코스타","v":371},{"s":"FOX","now":2.76,"ko":"폭스 Class B","v":67},{"s":"CHTR","now":2.53,"ko":"차터 커뮤니케이션","v":523},{"s":"TMUS","now":2.46,"ko":"T-모바일 US","v":828},{"s":"CMCSA","now":2.07,"ko":"컴캐스트","v":648},{"s":"OMC","now":2.05,"ko":"옴니콤 그룹","v":246},{"s":"TKO","now":1.99,"ko":"TKO 그룹 홀딩스","v":257},{"s":"SKYD","now":1.95,"ko":"스카이댄스","v":94},{"s":"T","now":1.94,"ko":"AT&T","v":979},{"s":"DIS","now":1.68,"ko":"월트 디즈니","v":1552}]},{"key":"tech","name":"IT 하드웨어·서비스","share":1.4,"now":0.81,"n":17,"hot":null,"band":[2.9,2.8,1.7,1.3,1,0.8,0.8,0.8,-0.4,-1.5,-1.9,-2,-3.1,-3.3,-4,-5.5,-6],"etf":{"s":"XLK","name":"SPDR 기술 섹터 ETF","now":-2.19},"list":[{"s":"CSCO","now":2.91,"ko":"시스코 시스템즈","v":2614},{"s":"HPQ","now":2.76,"ko":"HP","v":464},{"s":"IBM","now":1.69,"ko":"IBM","v":1363},{"s":"VRSN","now":1.33,"ko":"베리사인","v":353},{"s":"GDDY","now":1.03,"ko":"고대디","v":148},{"s":"CDW","now":0.82,"ko":"CDW","v":258},{"s":"ACN","now":0.79,"ko":"액센추어","v":1192},{"s":"CTSH","now":0.76,"ko":"코그니전트 테크놀로지 솔루션","v":338},{"s":"ZBRA","now":-0.39,"ko":"지브라 테크놀로지스","v":196},{"s":"TDY","now":-1.5,"ko":"텔레다인 테크놀로지스","v":225},{"s":"MSI","now":-1.9,"ko":"모토로라 솔루션스","v":710},{"s":"NTAP","now":-1.96,"ko":"넷앱","v":379}]},{"key":"energy","name":"에너지","share":1.2,"now":1,"n":21,"hot":null,"band":[1.9,1.7,1.6,1.5,1.5,1.4,1.3,1.2,1.2,1.2,1.1,0.8,0.7,0.4,0.3,0.2,0.2,-0.1,-0.3,-0.6,-0.8],"etf":{"s":"XLE","name":"SPDR 에너지 섹터 ETF","now":0.99},"list":[{"s":"TPL","now":1.9,"ko":"텍사스 퍼시픽 랜드","v":170},{"s":"DVN","now":1.66,"ko":"데번 에너지","v":569},{"s":"OKE","now":1.6,"ko":"원오케이","v":275},{"s":"COP","now":1.47,"ko":"코노코필립스","v":944},{"s":"EOG","now":1.46,"ko":"EOG 리소시스","v":587},{"s":"XOM","now":1.44,"ko":"엑슨모빌 홀딩스","v":2353},{"s":"CVX","now":1.26,"ko":"셰브론","v":1773},{"s":"FANG","now":1.2,"ko":"다이아몬드백 에너지","v":385},{"s":"APA","now":1.15,"ko":"APA","v":242},{"s":"TRGP","now":1.15,"ko":"타르가 리소스","v":463},{"s":"OXY","now":1.08,"ko":"옥시덴털 페트롤리움","v":577},{"s":"KMI","now":0.77,"ko":"킨더 모건","v":435}]},{"key":"mat","name":"소재","share":0.7,"now":-0.84,"n":24,"hot":null,"band":[0.5,-0.2,-0.2,-0.2,-0.3,-0.4,-0.4,-0.5,-0.5,-0.6,-0.7,-0.7,-0.8,-1,-1.1,-1.1,-1.1,-1.4,-1.4,-1.6,-1.7,-2.1,-3.5,-7.8],"etf":{"s":"XLB","name":"SPDR 소재 섹터 ETF","now":-0.73},"list":[{"s":"IP","now":-7.85,"ko":"인터내셔널 페이퍼","v":215},{"s":"MOS","now":-3.53,"ko":"모자이크","v":181},{"s":"ALB","now":-2.09,"ko":"앨버말","v":187},{"s":"CRH","now":-1.68,"ko":"CRH","v":459},{"s":"FCX","now":-1.57,"ko":"프리포트 맥모란","v":930},{"s":"VMC","now":-1.45,"ko":"벌칸 머티리얼스","v":312},{"s":"STLD","now":-1.41,"ko":"스틸 다이내믹스","v":228},{"s":"PKG","now":-1.14,"ko":"패키징 코퍼레이션 오브 아메리카","v":172},{"s":"BALL","now":-1.1,"ko":"볼","v":125},{"s":"NUE","now":-1.08,"ko":"뉴코","v":411},{"s":"MLM","now":-0.97,"ko":"마틴 마리에타 머터리얼스","v":458},{"s":"SW","now":-0.84,"ko":"스머핏 웨스트락","v":194}]},{"key":"util","name":"유틸리티","share":0.7,"now":0.05,"n":27,"hot":null,"band":[1.3,1,0.8,0.5,0.5,0.4,0.4,0.4,0.3,0.2,0.1,0.1,0.1,0,0,-0.1,-0.1,-0.2,-0.2,-0.2,-0.2,-0.2,-0.3,-0.4,-0.8,-0.9,-1.1],"etf":{"s":"XLU","name":"SPDR 유틸리티 섹터 ETF","now":-0.26},"list":[{"s":"NI","now":1.25,"ko":"나이소스","v":241},{"s":"CNP","now":0.97,"ko":"센터포인트 에너지","v":315},{"s":"AWK","now":0.78,"ko":"아메리칸 워터 웍스","v":330},{"s":"ES","now":0.53,"ko":"에버소스 에너지","v":222},{"s":"ATO","now":0.45,"ko":"애트모스 에너지","v":205},{"s":"SO","now":0.4,"ko":"서던","v":782},{"s":"EXC","now":0.39,"ko":"엑셀론","v":367},{"s":"CMS","now":0.36,"ko":"CMS 에너지","v":242},{"s":"DUK","now":0.34,"ko":"듀크 에너지","v":677},{"s":"WEC","now":0.21,"ko":"WEC 에너지 그룹","v":367},{"s":"ED","now":0.1,"ko":"콘솔리데이티드 에디슨","v":386},{"s":"PEG","now":0.09,"ko":"퍼블릭 서비스 엔터프라이즈","v":224}]},{"key":"re","name":"부동산","share":0.4,"now":0.74,"n":30,"hot":null,"band":[2.5,1.8,1.8,1.6,1.2,0.9,0.9,0.8,0.8,0.8,0.8,0.8,0.6,0.6,0.5,0.5,0.4,0.4,0.4,0.4,0.3,0.3,0.2,-0.1,-0.1,-0.2,-0.4,-0.6,-0.6,-2.1],"etf":{"s":"XLRE","name":"SPDR 부동산 섹터 ETF","now":0.73},"list":[{"s":"CSGP","now":2.51,"ko":"코스타 그룹","v":168},{"s":"AMT","now":1.84,"ko":"아메리칸 타워","v":456},{"s":"SBAC","now":1.78,"ko":"SBA 커뮤니케이션스","v":164},{"s":"CCI","now":1.58,"ko":"크라운 캐슬","v":295},{"s":"WELL","now":1.19,"ko":"웰타워","v":771},{"s":"VTR","now":0.87,"ko":"벤타스","v":293},{"s":"PLD","now":0.86,"ko":"프로로지스","v":469},{"s":"PSA","now":0.84,"ko":"퍼블릭 스토리지","v":318},{"s":"HST","now":0.83,"ko":"호스트 호텔스 & 리조트","v":199},{"s":"CBRE","now":0.79,"ko":"CBRE 그룹","v":280},{"s":"WY","now":0.79,"ko":"와이어하우저","v":197},{"s":"VMRK","now":0.78,"ko":"비브마크 레지덴셜","v":380}]}];
+var MOB=false;
+function tone(v){var a=Math.abs(v);if(a<0.25)return 't0';var k=a<0.75?1:a<1.5?2:a<3?3:4;return(v>0?'u':'d')+k;}
+function pc(v,d){return(v>0?'+':'')+v.toFixed(d==null?2:d)+'%';}
+function cl(v){return Math.abs(v)<0.005?'z':v>0?'up':'dn';}
+function squarify(items,W,H){var out=[],x=0,y=0,w=W,h=H;items=items.slice();while(items.length){var hz=w>=h,side=hz?h:w,tot=0,i;for(i=0;i<items.length;i++)tot+=items[i][0];var row=[],best=null;for(i=0;i<items.length;i++){var tr=row.concat([items[i]]),s=0,j;for(j=0;j<tr.length;j++)s+=tr[j][0];var th=s/tot*(hz?w:h),wo=0;for(j=0;j<tr.length;j++){var l=tr[j][0]/s*side;wo=Math.max(wo,Math.max(l/th,th/l));}if(best!==null&&wo>best)break;row=tr;best=wo;}var rs=0;row.forEach(function(it){rs+=it[0];});var tk=rs/tot*(hz?w:h),off=0;row.forEach(function(it){var l=it[0]/rs*side;out.push(hz?[x,y+off,tk,l,it[1]]:[x+off,y,l,tk,it[1]]);off+=l;});if(hz){x+=tk;w-=tk;}else{y+=tk;h-=tk;}items=items.slice(row.length);}return out;}
+function pos(c,W,H){return 'left:'+(c[0]/W*100)+'%;top:'+(c[1]/H*100)+'%;width:'+(c[2]/W*100)+'%;height:'+(c[3]/H*100)+'%';}
+function dx(v){return((Math.max(-6,Math.min(6,v))+6)/12*100).toFixed(1);}
+function dots(g){return '<div class="dots"><span class="zl"></span>'+g.band.map(function(v){return '<i class="'+(Math.abs(v)<.25?'f':v>0?'u':'d')+'" style="left:'+dx(v)+'%"></i>';}).join('')+'<b style="left:'+dx(g.now)+'%"></b></div>';}
+function find(k){return G.filter(function(g){return g.key===k;})[0];}
+function mapHtml(W,H,sel){
+  var lim=MOB?5:3,big=[],small=[];G.forEach(function(g){(g.share>=lim||g.hot?big:small).push(g);});
+  var items=big.map(function(g){return[g.hot?Math.max(g.share,7):g.share,g];});
+  var etc=null;if(small.length>1&&!MOB){var s=0;small.forEach(function(g){s+=g.share;});etc={etc:small};items.push([s,etc]);}
+  items.sort(function(a,b){return b[0]-a[0];});
+  return squarify(items,W,H).map(function(c){var g=c[4];
+    if(g.etc)return '<div class="t etc" style="'+pos(c,W,H)+'"><div class="en">거래 적은 영역</div>'+g.etc.map(function(e){return '<div class="er" data-g="'+e.key+'"><span>'+e.name+'</span><b class="'+cl(e.now)+'">'+pc(e.now)+'</b></div>';}).join('')+'</div>';
+    var sm=c[2]<84||c[3]<62;
+    return '<div class="t '+tone(g.now)+(g.hot?' hot':'')+(sm?' sm':'')+(sel===g.key?' on':'')+'" data-g="'+g.key+'" style="'+pos(c,W,H)+'"><div class="n">'+g.name+'</div><div class="v">'+pc(g.now)+'</div>'+(c[2]>=96&&c[3]>=86?dots(g):'')+'</div>';
+  }).join('')+(MOB?'':'');
+}
+function etcStrip(){if(!MOB)return '';var s=G.filter(function(g){return g.share<5&&!g.hot;});return '<div style="background:#F2F4F6;border-radius:8px;padding:8px 12px;margin-top:6px;font-size:12px"><b style="font-size:12px">거래 적은 영역</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:4px">'+s.map(function(e){return '<div class="er" data-g="'+e.key+'" style="display:flex;justify-content:space-between;padding:3px 0;cursor:pointer"><span>'+e.name+'</span><b class="'+cl(e.now)+'">'+pc(e.now)+'</b></div>';}).join('')+'</div></div>';}
+function W(){return MOB?343:806;} function H(){return MOB?400:380;}
+function etfLine(g){return g.etf?'<span class="mu">대표 ETF <b>'+g.etf.s+'</b> <b class="'+cl(g.etf.now)+'">'+pc(g.etf.now)+'</b></span>':'';}
+function moreN(g){var r=(g.n||0)-g.list.length;return r>0?'<div class="more">크게 움직인 '+g.list.length+'종목만 보여요 · 외 '+r+'종목</div>':'';}
+/* A */
+function renderA(sel){
+  var el=document.getElementById('A');
+  if(!sel){el.innerHTML='<div class="map" style="height:'+H()+'px">'+mapHtml(W(),H())+'</div>'+etcStrip()+'<p class="hint">칸을 눌러 보세요.</p>';return;}
+  var g=find(sel), L=g.list.filter(function(x){return x.v>0;});
+  var cells=squarify(L.map(function(x){return[Math.max(x.v,1),x];}).sort(function(a,b){return b[0]-a[0];}),W(),H());
+  el.innerHTML='<div class="dh"><button class="back" data-back>← 전체 지도</button><span class="ttl">'+g.name+'</span><span class="avg '+cl(g.now)+'">평균 '+pc(g.now)+'</span>'+etfLine(g)+'</div>'
+   +'<div class="map" style="height:'+H()+'px">'+cells.map(function(c){var x=c[4],sm=c[2]<84||c[3]<62;return '<div class="t st '+tone(x.now)+(sm?' sm':'')+'" style="'+pos(c,W(),H())+';cursor:default"><div class="s">'+x.s+'</div><div class="k">'+(x.ko||'')+'</div><div class="p">'+pc(x.now,1)+'</div></div>';}).join('')+'</div>'+moreN(g);
+}
+/* B */
+function renderB(sel,anchor){
+  var el=document.getElementById('B');
+  el.innerHTML='<div class="stage"><div class="map'+(sel?' dim':'')+'" style="height:'+H()+'px">'+mapHtml(W(),H(),sel)+'</div>'+etcStrip()+'</div><p class="hint">칸을 눌러 보세요.</p>';
+  if(!sel)return;
+  var g=find(sel), st=el.querySelector('.stage'), p=document.createElement('div');
+  p.className='pop';
+  p.innerHTML='<div class="ph"><b>'+g.name+' '+(g.n||'')+'종목</b><b class="'+cl(g.now)+'">평균 '+pc(g.now)+'</b><button class="x" data-back>×</button></div>'
+    +(g.etf?'<div class="pe"><span class="kk">대표 ETF</span><b>'+g.etf.s+'</b><b class="'+cl(g.etf.now)+'">'+pc(g.etf.now)+'</b></div>':'')
+    +'<div class="pl">'+g.list.slice(0,MOB?12:10).map(function(x){return '<div><span><b>'+x.s+'</b> '+(x.ko||'')+'</span><b class="'+cl(x.now)+'">'+pc(x.now,1)+'</b></div>';}).join('')+'</div>'+moreN(g);
+  st.appendChild(p);
+  if(MOB){p.classList.add('sheet');return;}
+  var t=st.querySelector('.t[data-g="'+sel+'"]')||st.querySelector('.er[data-g="'+sel+'"]'), r=t.getBoundingClientRect(), s=st.getBoundingClientRect();
+  var right=r.right-s.left+10, left=r.left-s.left-10-340, top=Math.max(0,Math.min(r.top-s.top, s.height-p.offsetHeight));
+  if(right+340<=s.width){p.style.left=right+'px';p.classList.add('r');}else{p.style.left=Math.max(0,left)+'px';p.classList.add('l');}
+  p.style.top=top+'px'; p.style.setProperty('--ay',Math.max(12,Math.min(p.offsetHeight-24,(r.top-s.top)+Math.min(r.height,80)/2-top-6))+'px');
+}
+/* C */
+function renderC(sel){
+  var el=document.getElementById('C');
+  var base='<div class="stage"><div class="map" style="height:'+H()+'px">'+mapHtml(W(),H(),sel)+'</div>'+etcStrip()+'</div><p class="hint">칸을 눌러 보세요.</p>';
+  el.innerHTML=base; if(!sel)return;
+  var g=find(sel), m=el.querySelector('.map');
+  var mx=Math.max.apply(null,g.list.map(function(x){return Math.abs(x.now);}).concat([1]));
+  var o=document.createElement('div'); o.className='ov';
+  o.innerHTML='<div class="dh"><button class="back" data-back>× 지도로</button><span class="ttl">'+g.name+'</span><span class="avg '+cl(g.now)+'">평균 '+pc(g.now)+'</span>'+etfLine(g)+'</div>'
+   +'<div class="bars">'+g.list.map(function(x){var w=Math.abs(x.now)/mx*50;return '<div class="br"><span class="nm"><b>'+x.s+'</b> '+(x.ko||'')+'</span><span class="tr"><i class="'+(x.now>=0?'u':'d')+'" style="width:'+w.toFixed(1)+'%"></i></span><b class="'+cl(x.now)+'">'+pc(x.now,1)+'</b></div>';}).join('')+'</div>'+moreN(g);
+  m.appendChild(o);
+}
+var R={A:renderA,B:renderB,C:renderC};
+function all(){['A','B','C'].forEach(function(k){R[k](null);});document.querySelectorAll('.card').forEach(function(c){c.style.maxWidth=MOB?'375px':'';c.classList.toggle('mob',MOB);});}
+['A','B','C'].forEach(function(k){document.getElementById(k).addEventListener('click',function(e){
+  if(e.target.closest('[data-back]')){R[k](null);return;}
+  var t=e.target.closest('[data-g]'); if(t){R[k](t.getAttribute('data-g'));}
+});});
+document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sw button').forEach(function(x){x.classList.toggle('on',x===b);});MOB=b.dataset.w==='mob';all();};});
+all();
+</script></body></html>
