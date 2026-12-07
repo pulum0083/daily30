@@ -1011,6 +1011,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 
 /* 지금 돈은 어디로 — S&P 500 영역 지도(2026-12-07 B3안, us-sector-map.js). 칸 크기 = 거래대금 몫, 색 = 지금 등락 9단계 */
 #us-evening #ue-cap+.usm{margin-top:14px;padding-top:14px}
+.usm-ses{font-weight:700;color:#334155}.usm-ses i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#E03131;margin-right:4px;vertical-align:1px}   /* 지금 체결 시간대 — 배지와 같은 빨간 점 */
 .usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
 .usm-map{position:relative;border-radius:8px;overflow:hidden}
 .usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}

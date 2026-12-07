@@ -62,3 +62,14 @@ test('보이는 시간 — 한국 08:00 ~ 다음 날 01:00', () => {
   assert.equal(m.shownAt(kst(8)), true);
   assert.equal(m.shownAt(kst(23)), true);
 });
+
+test('시간대 표시 — 가장 최근 체결의 뉴욕 시각, 10분 넘게 체결이 없으면 빈칸', () => {
+  const now = Date.parse('2026-12-07T05:52:00Z');
+  assert.equal(m.sessionName('2026-12-07T05:51:58Z', now), '주간거래');            // 00:51 ET
+  assert.equal(m.sessionName('2026-12-07T05:30:00Z', now), '');                    // 22분 전
+  const at = (iso) => [iso, Date.parse(iso) + 1000];
+  assert.equal(m.sessionName(...at('2026-12-07T10:00:00Z')), '프리장');            // 05:00 ET
+  assert.equal(m.sessionName(...at('2026-12-07T15:00:00Z')), '정규장');            // 10:00 ET
+  assert.equal(m.sessionName(...at('2026-12-07T22:00:00Z')), '애프터장');          // 17:00 ET
+  assert.equal(m.sessionName(...at('2026-12-08T01:30:00Z')), '주간거래');          // 20:30 ET
+});

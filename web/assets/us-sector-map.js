@@ -38,6 +38,17 @@
     var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
     return (+m[2])+'/'+(+m[3])+'('+'일월화수목금토'[d.getUTCDay()]+') 종가 대비';
   }
+  // 지금 어느 시간대 체결인지 — 가장 최근 체결(latestAt)의 뉴욕 시각으로 정한다. 10분 안 체결이 없으면 빈 문자열(장이 쉬는 중).
+  function sessionName(latestAt,nowMs){
+    var at=Date.parse(latestAt||'');
+    if(!isFinite(at)||nowMs-at>600e3) return '';
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(at));
+    var hm=Number(p.find(function(x){return x.type==='hour';}).value)*60+Number(p.find(function(x){return x.type==='minute';}).value);
+    if(hm<240||hm>=1200) return '주간거래';
+    if(hm<570) return '프리장';
+    if(hm<960) return '정규장';
+    return '애프터장';
+  }
   // 칸 나누기(squarified treemap) — items: [[값, 데이터]], 큰 값부터. 결과 [x,y,w,h,데이터]
   function squarify(items,W,H){
     var out=[], x=0, y=0, w=W, h=H; items=items.slice();
@@ -103,8 +114,9 @@
   var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
   function html(data,W){
     if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
-    var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date);
-    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(dl?'<span>'+dl+'</span>':'')+'</div>'
+    var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now());
+    var lab=(ses?'<b class="usm-ses"><i></i>'+ses+'</b>'+(dl?' · ':''):'')+dl;
+    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span>'+lab+'</span>':'')+'</div>'
       +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 4종목이에요.</p>'
       +(line?'<p class="usm-say">'+line+'</p>':'')
       +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+LEGEND
@@ -155,7 +167,7 @@
       });
   }
   var rt=null;
-  window.__usm={shownAt:shownAt, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  window.__usm={shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
   if(typeof document!=='undefined'&&document.getElementById){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
     window.addEventListener('resize',function(){
