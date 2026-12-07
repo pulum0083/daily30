@@ -10,7 +10,9 @@
 //   · 반도체는 GICS '기술' 안에서 업종이 Semiconductors인 종목을 떼어 낸다. 메모리 회사 SNDK는 업종이 달라도 반도체로 둔다(SEMI_EXTRA).
 //   · 칸 안 4종목 = 시가총액 상위 3 + 나머지 중 거래가 평소(30일 평균)의 1.5배 이상이고 더 들어온 거래대금이 가장 큰 1종목(
 //     없으면 시총 4위). 그날 돈이 몰린 종목을 한 칸 보여 준다(2026-12-07 사용자 결정 3안). 배수는 vr로 내려 화면이 '거래 N배'로 적는다.
-import { SP500_MEMBERS } from './_sp500-sectors.mjs';
+//   · 칸 안 종목마다 툴팁 정보(t)를 붙인다 — 이름(한글 네이버·영문), 지금 체결가·시각, 직전 종가·날짜, 최근 정규장 거래량·30일 평균,
+//     52주 최고·최저와 날짜(2026-12-07 사용자 결정, docs/prototypes/2026-12-07-sector-map-tooltip.html). 전부 받아 둔 값이라 조회가 늘지 않는다.
+import { SP500_MEMBERS, SP500_NAMES } from './_sp500-sectors.mjs';
 
 const RH = 'https://api.robinhood.com/marketdata';
 const SEMI_EXTRA = new Set(['SNDK']);   // GICS·업종 분류로는 반도체가 아니지만 메모리 회사라 반도체 칸에 둔다(2026-12-07 사용자 결정)
@@ -33,7 +35,7 @@ export function nyMs(ymd, h) {
   return guess - (asUtc - guess);
 }
 
-// 시세 하나 → { pct, at } | null. 직전 종가일 16:00 ET 뒤 체결만 쓴다(정규장·연장시간대 중 나중 것).
+// 시세 하나 → { pct, at, price } | null. 직전 종가일 16:00 ET 뒤 체결만 쓴다(정규장·연장시간대 중 나중 것).
 export function quoteNow(q) {
   if (!q) return null;
   const pc = parseFloat(q.adjusted_previous_close || q.previous_close);
@@ -48,7 +50,7 @@ export function quoteNow(q) {
   const [price, at] = cands.sort((a, b) => b[1] - a[1])[0];
   const pct = (price / pc - 1) * 100;
   if (Math.abs(pct) > 25) return null;   // 데이터 문제로 본다(§79)
-  return { pct, at };
+  return { pct, at, price };
 }
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -57,17 +59,33 @@ const r2 = (v) => Math.round(v * 100) / 100;
 // 배수만으로 고르면 원래 거래가 적은 작은 종목(FFIV·HRL)이 매번 뽑혀 '돈이 몰린 곳'과 어긋났다. 없으면 시총 4위.
 export function pickTop(st) {
   const byCap = [...st].sort((x, y) => y.cap - x.cap);
-  const out = byCap.slice(0, 3).map(({ s, now }) => ({ s, now }));
+  const pub = (x, vr) => Object.assign({ s: x.s, now: x.now }, vr ? { vr: Math.round(x.vr * 10) / 10 } : {}, x.t ? { t: x.t } : {});
+  const out = byCap.slice(0, 3).map((x) => pub(x));
   const rest = byCap.slice(3);
   const surge = rest.filter((x) => x.vr >= SURGE_MIN).sort((x, y) => (y.extra || 0) - (x.extra || 0))[0];
-  if (surge) out.push({ s: surge.s, now: surge.now, vr: Math.round(surge.vr * 10) / 10 });
-  else if (rest[0]) out.push({ s: rest[0].s, now: rest[0].now });
+  if (surge) out.push(pub(surge, true));
+  else if (rest[0]) out.push(pub(rest[0]));
   return out;
 }
 const r1 = (v) => Math.round(v * 10) / 10;
 
+// 툴팁 정보 — 값이 없는 칸은 빼고(화면이 그 줄을 건너뛴다), 숫자는 받은 그대로 쓴다.
+export function tipOf(sym, q, f, now, names = {}) {
+  const num = (v) => { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : null; };
+  const nm = names[sym] || [];
+  const t = {
+    ko: nm[0] || null, en: nm[1] || null,
+    px: now ? r2(now.price) : null, at: now ? new Date(now.at).toISOString() : null,
+    cl: num(q.adjusted_previous_close || q.previous_close), cd: q.previous_close_date || null,
+    vol: num(f.volume) && Math.round(num(f.volume)), avg: num(f.average_volume_30_days) && Math.round(num(f.average_volume_30_days)), md: f.market_date || null,
+    hi: num(f.high_52_weeks), hid: f.high_52_weeks_date || null, lo: num(f.low_52_weeks), lod: f.low_52_weeks_date || null,
+  };
+  for (const k of Object.keys(t)) if (t[k] == null) delete t[k];
+  return t;
+}
+
 // members: [[sym, key]], quotes: {SYM: quote}, funds: {SYM: fundamentals}
-export function buildSectorFlow(members, quotes, funds) {
+export function buildSectorFlow(members, quotes, funds, names = {}) {
   const acc = {};
   const dates = {};
   let latest = 0;
@@ -84,7 +102,7 @@ export function buildSectorFlow(members, quotes, funds) {
     if (avg > 0) a.adv += avg * pc;
     const now = quoteNow(q);
     if (now) { a.cw += cap; a.cwp += cap * now.pct; a.n += 1; latest = Math.max(latest, now.at); }
-    a.st.push({ s: sym, cap, now: now ? r2(now.pct) : null, vr: vol > 0 && avg > 0 ? vol / avg : null, extra: vol > 0 && avg > 0 ? (vol - avg) * pc : 0 });
+    a.st.push({ s: sym, cap, t: tipOf(sym, q, f, now, names), now: now ? r2(now.pct) : null, vr: vol > 0 && avg > 0 ? vol / avg : null, extra: vol > 0 && avg > 0 ? (vol - avg) * pc : 0 });
   }
   const tot = Object.values(acc).reduce((s, a) => s + a.dv, 0);
   const tota = Object.values(acc).reduce((s, a) => s + a.adv, 0);
@@ -141,5 +159,5 @@ export async function fetchSectorFlow(fetchFn = fetch, nowMs = Date.now()) {
     fundMemo = { at: nowMs, data: funds };
   }
   if (Object.keys(quotes).length < 400) throw new Error('quotes too few');
-  return buildSectorFlow(SP500_MEMBERS, quotes, fundMemo.data);
+  return buildSectorFlow(SP500_MEMBERS, quotes, fundMemo.data, SP500_NAMES);
 }

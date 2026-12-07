@@ -1,0 +1,299 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시안 — 영역 지도 종목 툴팁</title><style>
+:root{--inset:#F2F4F6;--muted:#5B6472}
+body{margin:0;background:#F5F6F8;font-family:Pretendard,-apple-system,sans-serif;color:#191F28}
+.wrap{max-width:880px;margin:20px auto;padding:0 14px}.note{font-size:13px;color:#5B6472;line-height:1.6;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{border:1px solid #E5E8EB;background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}.tabs button.on{background:#191F28;color:#fff;border-color:#191F28}
+.card{background:#fff;border:1px solid #E5E8EB;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px}
+#us-evening.mo{max-width:375px;margin:0 auto}
+@keyframes blink{50%{opacity:.25}}
+.up{color:#E03131}.dn{color:#2775ED}.z{color:#94A3B8}
+.usm-s[data-s]{cursor:pointer}.usm-s.on{outline:2px solid #0F172A;outline-offset:-2px;z-index:2}
+/* 툴팁 */
+.usm-tip{position:absolute;z-index:20;width:252px;background:#fff;border:1px solid #E5E8EB;border-radius:10px;box-shadow:0 6px 20px rgba(15,23,42,.14);padding:10px 12px;pointer-events:none;font-size:12.5px;line-height:1.45;color:#191F28}
+.usm-tip .nm{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}.usm-tip .nm b{font-size:14px;font-weight:800}.usm-tip .nm span{font-size:13px;font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usm-tip .en{font-size:11px;color:#94A3B8;margin:-4px 0 6px}
+.usm-tip .px{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.usm-tip .px b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}.usm-tip .px .pct{font-weight:800;font-variant-numeric:tabular-nums}.usm-tip .px .when{font-size:11.5px;color:#5B6472}
+.usm-tip .row{margin-top:6px;color:#334155}.usm-tip .row em{font-style:normal;font-weight:800;color:#9A3412}
+.usm-tip .lbl{font-size:11px;color:#94A3B8}
+.usm-tip .rng{margin-top:7px}.usm-tip .rng .t{display:flex;justify-content:space-between;color:#334155}
+.usm-tip .bar{position:relative;height:5px;background:#E5E8EB;border-radius:3px;margin:5px 0 3px}.usm-tip .bar i{position:absolute;top:-3px;width:3px;height:11px;margin-left:-1.5px;background:#0F172A;border-radius:2px}
+.usm-tip .ends{display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums}
+/* 휴대폰 — 칸을 누르면 지도 아래 카드 */
+.usm-tip.sheet{position:static;width:auto;box-shadow:none;margin-top:10px;pointer-events:auto;background:#F8FAFC}
+.usm-tip.sheet .x{float:right;border:0;background:none;font-size:16px;color:#94A3B8;cursor:pointer;margin:-4px -4px 0 0}
+.upd-badge{display:inline-flex;align-items:center;gap:3px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;vertical-align:middle;}
+.upd-badge .dot{width:4px;height:4px;border-radius:50%;background:#EF4444;animation:blink 1.2s ease-in-out infinite;}
+/* 실시간(장중) 상태 — 섹터 배지(.sbx-live.on)와 동일한 빨강/핑크 컬러로 통일 */
+.upd-badge.is-live{background:var(--inset);color:var(--muted);}   /* 갱신 배지는 회색 + 빨간 점만(2026-10-29) — 연빨강 바탕이 '오름'으로 읽혔다 */
+/* 마감(종가 기준) 상태 — 예전엔 stocks-home.js가 인라인으로 #94A3B8을 박아 2.26:1까지 떨어졌다. 색은 여기서만 정한다. */
+.upd-badge.closed .dot{background:var(--muted);animation:none;}
+#us-evening .ue-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+#us-evening .ue-st h4{margin:0;font-size:14px;font-weight:800;color:#0F172A;}
+#us-evening .ue-st span{font-size:12px;color:var(--muted);white-space:nowrap;}
+#us-evening .ue-st b.up{color:#E03131;} #us-evening .ue-st b.dn{color:#2775ED;}
+#us-evening .ue-sd{font-size:11.5px;color:var(--muted);margin:3px 0 8px;}
+#us-evening #ue-cap+.usm{margin-top:14px;padding-top:14px}
+#us-evening .ue-st span.usm-lab{display:inline-flex;align-items:center;gap:6px}   /* 지금 체결 시간대 태그(.upd-badge 그대로) + 기준 날짜 */
+.usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
+.usm-map{position:relative;border-radius:8px;overflow:hidden}
+.usm-t{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:7px;overflow:hidden}
+.usm-g{background:#fff;padding:0}
+.usm-h{display:flex;justify-content:space-between;align-items:center;gap:4px;height:20px;padding:0 4px;font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
+.usm-h span{overflow:hidden;text-overflow:ellipsis}
+.usm-h .up{color:#E03131}.usm-h .dn{color:#2775ED}.usm-h .z{color:#94A3B8}
+.usm-in{position:absolute;left:0;right:0;top:22px;bottom:0}
+.usm-s{position:absolute;box-sizing:border-box;border:1.5px solid #fff;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.usm-s b{font-size:13px;font-weight:800;white-space:nowrap}.usm-s span{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.usm-s.sm b{font-size:11px}
+.usm-s.usm-surge::after{content:"🔥 " attr(data-vr);position:absolute;top:3px;right:3px;background:#F59E0B;color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:1px 4px;line-height:1.3;white-space:nowrap}   /* 거래 급증 칸 — 주황 배지(2026-12-07 B안). 오르내림 색과 헷갈리지 않게 주황. 클래스 이름은 .sg와 겹치지 않게 usm-surge */
+.usm-s.usm-surge.usm-tight::after{content:"🔥";background:none;padding:0;top:1px;right:1px}
+.usm-s.xs b{font-size:9.5px;letter-spacing:-.3px}   /* 폭 40px 안 되는 칸 — GOOGL·COST 같은 티커가 잘리지 않게 */
+.usm-etc{background:#F2F4F6;padding:7px 8px}
+.usm-en{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;white-space:nowrap}
+.usm-er{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:1px 0}
+.usm-er span{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usm-er b{font-variant-numeric:tabular-nums}
+.usm-er .up{color:#E03131}.usm-er .dn{color:#2775ED}.usm-er .z{color:#94A3B8}
+.usm .t0{background:#F2F4F6;color:#334155}
+.usm .u1{background:#FDECEC;color:#B42318}.usm .u2{background:#F8B4B4;color:#7A1414}.usm .u3{background:#E86464;color:#fff}.usm .u4{background:#C92A2A;color:#fff}
+.usm .d1{background:#EAF1FD;color:#1C4FA0}.usm .d2{background:#B5CEF7;color:#173F80}.usm .d3{background:#5D97F1;color:#fff}.usm .d4{background:#1F5FC4;color:#fff}
+.usm-sl{margin-top:10px;padding-top:8px;border-top:1px solid #F1F5F9}   /* 휴대폰 전용 — 거래가 몰린 종목 한 줄(E안) */
+.usm-sl p{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#0F172A}
+.usm-sv{display:inline-flex;align-items:center;gap:4px;margin:0 6px 6px 0;font-size:12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:999px;padding:3px 9px;color:#9A3412;white-space:nowrap}
+.usm-sv b{color:#0F172A}.usm-sv .up{color:#E03131}.usm-sv .dn{color:#2775ED}.usm-sv .z{color:#94A3B8}
+.usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
+.usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
+.usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}
+.usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+@media (max-width:560px){.usm-s:not(.xs) b{font-size:11.5px}.usm-s span{font-size:11px}.usm-er{font-size:11px}}
+
+</style></head><body><div class="wrap">
+<p class="note"><b>영역 지도 종목 툴팁 시안</b> — 숫자는 2026-12-07 10:06 UTC 실제 데이터(로빈후드 시세·종목 정보, 한글명 네이버). PC는 칸에 마우스를 올리면, 휴대폰은 칸을 누르면 같은 내용이 지도 아래에 떠요.</p>
+<div class="tabs"><button class="on" data-w="pc">PC</button><button data-w="mo">휴대폰</button></div>
+<div class="card" id="us-evening"><div class="ue-sec usm" id="us-sector-map"></div></div>
+</div><script>
+var SNAP={"sectors": {"date": "2026-12-04", "latestAt": "2026-12-07T10:06:19.595Z", "groups": [{"key": "semi", "name": "반도체", "share": 31, "ushare": 29.6, "ratio": 0.92, "now": -2.74, "n": 19, "top": [{"s": "NVDA", "now": -3.77}, {"s": "AVGO", "now": -1.2}, {"s": "MU", "now": -3.4}, {"s": "AMD", "now": -2.47}]}, {"key": "tech", "name": "기술", "share": 18.5, "ushare": 17.6, "ratio": 0.92, "now": 0.26, "n": 57, "top": [{"s": "AAPL", "now": 0.23}, {"s": "MSFT", "now": 0.6}, {"s": "CSCO", "now": -0.24}, {"s": "ORCL", "now": -0.53, "vr": 1.8}]}, {"key": "disc", "name": "경기소비재", "share": 9.2, "ushare": 9.4, "ratio": 0.85, "now": -0.16, "n": 47, "top": [{"s": "AMZN", "now": -0.17}, {"s": "TSLA", "now": -0.5}, {"s": "HD", "now": 0.02}, {"s": "ULTA", "now": 0.02, "vr": 2.2}]}, {"key": "health", "name": "헬스케어", "share": 8, "ushare": 8, "ratio": 0.88, "now": 0.28, "n": 59, "top": [{"s": "LLY", "now": 0.68}, {"s": "JNJ", "now": 0.63}, {"s": "ABBV", "now": -0.16}, {"s": "VEEV", "now": -0.12, "vr": 1.8}]}, {"key": "ind", "name": "산업재", "share": 7.8, "ushare": 8.9, "ratio": 0.76, "now": -0.39, "n": 83, "top": [{"s": "GE", "now": -0.45}, {"s": "RTX", "now": -0.12}, {"s": "CAT", "now": -1.44}, {"s": "GEV", "now": -3.49}]}, {"key": "fin", "name": "금융", "share": 7.4, "ushare": 7.4, "ratio": 0.88, "now": 0.03, "n": 75, "top": [{"s": "JPM", "now": 0.11}, {"s": "V", "now": 0.08}, {"s": "MA", "now": -0.13}, {"s": "COIN", "now": 1.5, "vr": 1.6}]}, {"key": "comm", "name": "커뮤니케이션", "share": 6.3, "ushare": 6.6, "ratio": 0.83, "now": 0.47, "n": 21, "top": [{"s": "GOOGL", "now": 0.92}, {"s": "META", "now": -0.03}, {"s": "NFLX", "now": 0.24}, {"s": "DIS", "now": -0.08}]}, {"key": "stap", "name": "필수소비재", "share": 4.3, "ushare": 4.3, "ratio": 0.87, "now": 0.36, "n": 32, "top": [{"s": "WMT", "now": 0.76}, {"s": "COST", "now": 0.09}, {"s": "KO", "now": 0.48}, {"s": "HRL", "now": 0, "vr": 1.5}]}, {"key": "energy", "name": "에너지", "share": 2.3, "ushare": 2.7, "ratio": 0.75, "now": 0.54, "n": 21, "top": [{"s": "XOM", "now": 0.54}, {"s": "CVX", "now": 1.16}, {"s": "COP", "now": 0.34}, {"s": "MPC", "now": 0.72}]}, {"key": "util", "name": "유틸리티", "share": 2.2, "ushare": 2.3, "ratio": 0.84, "now": -0.26, "n": 30, "top": [{"s": "NEE", "now": -0.05}, {"s": "SO", "now": 0.31}, {"s": "DUK", "now": 0.19}, {"s": "NRG", "now": -1.87, "vr": 1.8}]}, {"key": "mat", "name": "소재", "share": 1.6, "ushare": 1.7, "ratio": 0.84, "now": -0.04, "n": 24, "top": [{"s": "LIN", "now": -0.11}, {"s": "NEM", "now": 0.41}, {"s": "ECL", "now": 0.98}, {"s": "LYB", "now": 0.22, "vr": 1.5}]}, {"key": "re", "name": "부동산", "share": 1.4, "ushare": 1.5, "ratio": 0.76, "now": -0.14, "n": 30, "top": [{"s": "WELL", "now": 0.35}, {"s": "PLD", "now": -1.84}, {"s": "EQIX", "now": -0.98}, {"s": "AMT", "now": 0}]}]}, "info": {"AAPL": {"ko": "애플", "en": "Apple Inc.", "q": {"last_trade_price": "345.690000", "venue_last_trade_time": "2026-12-04T20:59:59.997115979Z", "last_non_reg_trade_price": "346.650000", "venue_last_non_reg_trade_time": "2026-12-07T10:05:32.422342035Z", "previous_close": "345.870000", "adjusted_previous_close": "345.870000", "previous_close_date": "2026-12-04"}, "f": {"volume": "34402105.000000", "average_volume_30_days": "44048779.957300", "high_52_weeks": "360.830000", "high_52_weeks_date": "2026-11-13", "low_52_weeks": "243.420000", "low_52_weeks_date": "2026-01-20", "market_date": "2026-12-04"}}, "ABBV": {"ko": "애브비", "en": "AbbVie", "q": {"last_trade_price": "289.310000", "venue_last_trade_time": "2026-12-04T20:59:59.995644748Z", "last_non_reg_trade_price": "289.100000", "venue_last_non_reg_trade_time": "2026-12-07T09:00:20.021994559Z", "previous_close": "289.550000", "adjusted_previous_close": "289.550000", "previous_close_date": "2026-12-04"}, "f": {"volume": "6295875.000000", "average_volume_30_days": "5614331.433230", "high_52_weeks": "302.980000", "high_52_weeks_date": "2026-11-25", "low_52_weeks": "190.750000", "low_52_weeks_date": "2026-04-29", "market_date": "2026-12-04"}}, "AMD": {"ko": "AMD(어드밴스드 마이크로 디바이시스)", "en": "Advanced Micro Devices", "q": {"last_trade_price": "450.630000", "venue_last_trade_time": "2026-12-04T20:59:59.990393201Z", "last_non_reg_trade_price": "440.000000", "venue_last_non_reg_trade_time": "2026-12-07T10:05:03.232813864Z", "previous_close": "451.140000", "adjusted_previous_close": "451.140000", "previous_close_date": "2026-12-04"}, "f": {"volume": "34688853.000000", "average_volume_30_days": "44486463.885100", "high_52_weeks": "658.520000", "high_52_weeks_date": "2026-10-06", "low_52_weeks": "188.220000", "low_52_weeks_date": "2026-03-03", "market_date": "2026-12-04"}}, "AMT": {"ko": "아메리칸 타워", "en": "American Tower", "q": {"last_trade_price": "187.780000", "venue_last_trade_time": "2026-12-04T20:59:59.961715123Z", "last_non_reg_trade_price": "187.780000", "venue_last_non_reg_trade_time": "2026-12-07T05:37:39.044Z", "previous_close": "187.780000", "adjusted_previous_close": "187.780000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2438608.000000", "average_volume_30_days": "2428049.758890", "high_52_weeks": "202.500000", "high_52_weeks_date": "2026-10-23", "low_52_weeks": "160.060000", "low_52_weeks_date": "2026-07-06", "market_date": "2026-12-04"}}, "AMZN": {"ko": "아마존닷컴", "en": "Amazon", "q": {"last_trade_price": "254.370000", "venue_last_trade_time": "2026-12-04T20:59:59.996788876Z", "last_non_reg_trade_price": "254.407400", "venue_last_non_reg_trade_time": "2026-12-07T10:07:04.729582499Z", "previous_close": "254.520000", "adjusted_previous_close": "254.520000", "previous_close_date": "2026-12-04"}, "f": {"volume": "37754793.000000", "average_volume_30_days": "46990988.696400", "high_52_weeks": "287.200000", "high_52_weeks_date": "2026-08-03", "low_52_weeks": "196.000000", "low_52_weeks_date": "2026-02-17", "market_date": "2026-12-04"}}, "AVGO": {"ko": "브로드컴", "en": "Broadcom", "q": {"last_trade_price": "316.910000", "venue_last_trade_time": "2026-12-04T20:59:59.996447706Z", "last_non_reg_trade_price": "313.290000", "venue_last_non_reg_trade_time": "2026-12-07T10:07:02.619640829Z", "previous_close": "317.180000", "adjusted_previous_close": "317.180000", "previous_close_date": "2026-12-04"}, "f": {"volume": "28288561.000000", "average_volume_30_days": "32114543.928400", "high_52_weeks": "495.000000", "high_52_weeks_date": "2026-06-03", "low_52_weeks": "278.000000", "low_52_weeks_date": "2026-11-25", "market_date": "2026-12-04"}}, "CAT": {"ko": "캐터필러", "en": "Caterpillar Inc.", "q": {"last_trade_price": "586.540000", "venue_last_trade_time": "2026-12-04T20:59:58.348937907Z", "last_non_reg_trade_price": "578.000000", "venue_last_non_reg_trade_time": "2026-12-07T08:59:20.436869526Z", "previous_close": "586.440000", "adjusted_previous_close": "586.440000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2996714.000000", "average_volume_30_days": "3723987.437160", "high_52_weeks": "1073.460000", "high_52_weeks_date": "2026-06-30", "low_52_weeks": "508.110000", "low_52_weeks_date": "2026-11-20", "market_date": "2026-12-04"}}, "COIN": {"ko": "코인베이스 글로벌", "en": "Coinbase", "q": {"last_trade_price": "91.310000", "venue_last_trade_time": "2026-12-04T20:59:59.989273894Z", "last_non_reg_trade_price": "92.620000", "venue_last_non_reg_trade_time": "2026-12-07T10:06:47.394707652Z", "previous_close": "91.320000", "adjusted_previous_close": "91.320000", "previous_close_date": "2026-12-04"}, "f": {"volume": "16198345.000000", "average_volume_30_days": "9840010.614550", "high_52_weeks": "284.740000", "high_52_weeks_date": "2025-12-09", "low_52_weeks": "90.670000", "low_52_weeks_date": "2026-12-04", "market_date": "2026-12-04"}}, "COP": {"ko": "코노코필립스", "en": "ConocoPhillips", "q": {"last_trade_price": "137.320000", "venue_last_trade_time": "2026-12-04T20:59:58.721358102Z", "last_non_reg_trade_price": "137.800000", "venue_last_non_reg_trade_time": "2026-12-07T08:43:31.149Z", "previous_close": "137.330000", "adjusted_previous_close": "137.330000", "previous_close_date": "2026-12-04"}, "f": {"volume": "4392959.000000", "average_volume_30_days": "6875018.642900", "high_52_weeks": "154.280000", "high_52_weeks_date": "2026-10-30", "low_52_weeks": "90.750000", "low_52_weeks_date": "2025-12-26", "market_date": "2026-12-04"}}, "COST": {"ko": "코스트코 홀세일", "en": "Costco", "q": {"last_trade_price": "1105.140000", "venue_last_trade_time": "2026-12-04T20:59:59.988986393Z", "last_non_reg_trade_price": "1106.080000", "venue_last_non_reg_trade_time": "2026-12-07T08:50:28.108350499Z", "previous_close": "1105.040000", "adjusted_previous_close": "1105.040000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2377045.000000", "average_volume_30_days": "2667050.325630", "high_52_weeks": "1123.669900", "high_52_weeks_date": "2026-11-17", "low_52_weeks": "844.060000", "low_52_weeks_date": "2025-12-16", "market_date": "2026-12-04"}}, "CSCO": {"ko": "시스코 시스템즈", "en": "Cisco", "q": {"last_trade_price": "109.480000", "venue_last_trade_time": "2026-12-04T20:59:59.995516952Z", "last_non_reg_trade_price": "109.200000", "venue_last_non_reg_trade_time": "2026-12-07T10:01:55.943475691Z", "previous_close": "109.460000", "adjusted_previous_close": "109.460000", "previous_close_date": "2026-12-04"}, "f": {"volume": "23099625.000000", "average_volume_30_days": "23884148.877200", "high_52_weeks": "130.365600", "high_52_weeks_date": "2026-06-04", "low_52_weeks": "72.800000", "low_52_weeks_date": "2026-01-12", "market_date": "2026-12-04"}}, "CVX": {"ko": "셰브론", "en": "Chevron Corporation", "q": {"last_trade_price": "212.180000", "venue_last_trade_time": "2026-12-04T20:59:59.861777531Z", "last_non_reg_trade_price": "214.780000", "venue_last_non_reg_trade_time": "2026-12-07T08:59:07.416383155Z", "previous_close": "212.310000", "adjusted_previous_close": "212.310000", "previous_close_date": "2026-12-04"}, "f": {"volume": "5330962.000000", "average_volume_30_days": "8349979.245990", "high_52_weeks": "236.480000", "high_52_weeks_date": "2026-10-30", "low_52_weeks": "146.490000", "low_52_weeks_date": "2025-12-16", "market_date": "2026-12-04"}}, "DIS": {"ko": "월트 디즈니", "en": "Walt Disney Company (The)", "q": {"last_trade_price": "130.020000", "venue_last_trade_time": "2026-12-04T20:59:58.736201599Z", "last_non_reg_trade_price": "129.920000", "venue_last_non_reg_trade_time": "2026-12-07T09:59:55.616951821Z", "previous_close": "130.030000", "adjusted_previous_close": "130.030000", "previous_close_date": "2026-12-04"}, "f": {"volume": "9801482.000000", "average_volume_30_days": "11938878.558100", "high_52_weeks": "131.640000", "high_52_weeks_date": "2026-12-02", "low_52_weeks": "92.185000", "low_52_weeks_date": "2026-03-27", "market_date": "2026-12-04"}}, "DUK": {"ko": "듀크 에너지", "en": "Duke Energy", "q": {"last_trade_price": "132.150000", "venue_last_trade_time": "2026-12-04T20:59:55.074373258Z", "last_non_reg_trade_price": "132.420000", "venue_last_non_reg_trade_time": "2026-12-07T02:05:14.583931295Z", "previous_close": "132.170000", "adjusted_previous_close": "132.170000", "previous_close_date": "2026-12-04"}, "f": {"volume": "3624689.000000", "average_volume_30_days": "5124485.635060", "high_52_weeks": "134.490000", "high_52_weeks_date": "2026-03-17", "low_52_weeks": "112.400000", "low_52_weeks_date": "2026-09-29", "market_date": "2026-12-04"}}, "ECL": {"ko": "이콜랩", "en": "Ecolab", "q": {"last_trade_price": "313.325000", "venue_last_trade_time": "2026-12-04T20:59:58.074898838Z", "last_non_reg_trade_price": "316.390000", "venue_last_non_reg_trade_time": "2026-12-07T08:04:59.618Z", "previous_close": "313.330000", "adjusted_previous_close": "313.330000", "previous_close_date": "2026-12-04"}, "f": {"volume": "1002899.000000", "average_volume_30_days": "1529388.258310", "high_52_weeks": "318.930000", "high_52_weeks_date": "2026-11-05", "low_52_weeks": "243.150000", "low_52_weeks_date": "2026-05-19", "market_date": "2026-12-04"}}, "EQIX": {"ko": "이퀴닉스", "en": "Equinix", "q": {"last_trade_price": "1014.290000", "venue_last_trade_time": "2026-12-04T20:59:59.996487386Z", "last_non_reg_trade_price": "1004.590000", "venue_last_non_reg_trade_time": "2026-12-07T01:58:02.002Z", "previous_close": "1014.520000", "adjusted_previous_close": "1014.520000", "previous_close_date": "2026-12-04"}, "f": {"volume": "348077.000000", "average_volume_30_days": "755202.317840", "high_52_weeks": "1128.680000", "high_52_weeks_date": "2026-04-24", "low_52_weeks": "724.710000", "low_52_weeks_date": "2025-12-05", "market_date": "2026-12-04"}}, "GE": {"ko": "GE 에어로스페이스", "en": "GE Aerospace", "q": {"last_trade_price": "336.760000", "venue_last_trade_time": "2026-12-04T20:59:58.310284426Z", "last_non_reg_trade_price": "335.320000", "venue_last_non_reg_trade_time": "2026-12-07T07:56:25.842Z", "previous_close": "336.820000", "adjusted_previous_close": "336.820000", "previous_close_date": "2026-12-04"}, "f": {"volume": "3517506.000000", "average_volume_30_days": "4103741.497170", "high_52_weeks": "388.840000", "high_52_weeks_date": "2026-08-06", "low_52_weeks": "268.910000", "low_52_weeks_date": "2026-04-22", "market_date": "2026-12-04"}}, "GEV": {"ko": "GE 버노바", "en": "GE Vernova", "q": {"last_trade_price": "785.000000", "venue_last_trade_time": "2026-12-04T20:59:59.999837649Z", "last_non_reg_trade_price": "757.800000", "venue_last_non_reg_trade_time": "2026-12-07T10:04:32.124017783Z", "previous_close": "785.170000", "adjusted_previous_close": "785.170000", "previous_close_date": "2026-12-04"}, "f": {"volume": "3377658.000000", "average_volume_30_days": "4209845.562380", "high_52_weeks": "1195.940000", "high_52_weeks_date": "2026-07-06", "low_52_weeks": "607.400000", "low_52_weeks_date": "2025-12-08", "market_date": "2026-12-04"}}, "GOOGL": {"ko": "알파벳 Class A", "en": "Alphabet Inc. (Class A)", "q": {"last_trade_price": "285.290000", "venue_last_trade_time": "2026-12-04T20:59:59.996474489Z", "last_non_reg_trade_price": "287.800000", "venue_last_non_reg_trade_time": "2026-12-07T10:06:11.246250069Z", "previous_close": "285.390000", "adjusted_previous_close": "285.170000", "previous_close_date": "2026-12-04"}, "f": {"volume": "28816696.000000", "average_volume_30_days": "37923869.346800", "high_52_weeks": "408.610000", "high_52_weeks_date": "2026-05-18", "low_52_weeks": "262.730000", "low_52_weeks_date": "2026-11-25", "market_date": "2026-12-04"}}, "HD": {"ko": "홈디포", "en": "Home Depot (The)", "q": {"last_trade_price": "356.790000", "venue_last_trade_time": "2026-12-04T20:59:59.505773467Z", "last_non_reg_trade_price": "356.850000", "venue_last_non_reg_trade_time": "2026-12-07T10:00:19.97693825Z", "previous_close": "356.790000", "adjusted_previous_close": "356.790000", "previous_close_date": "2026-12-04"}, "f": {"volume": "3466064.000000", "average_volume_30_days": "5182903.818490", "high_52_weeks": "397.630000", "high_52_weeks_date": "2026-02-12", "low_52_weeks": "277.150000", "low_52_weeks_date": "2026-10-01", "market_date": "2026-12-04"}}, "HRL": {"ko": "호멜 푸즈", "en": "Hormel Foods", "q": {"last_trade_price": "20.300000", "venue_last_trade_time": "2026-12-04T20:59:58.213253533Z", "last_non_reg_trade_price": "20.300000", "venue_last_non_reg_trade_time": "2026-12-07T09:50:16.832536036Z", "previous_close": "20.300000", "adjusted_previous_close": "20.300000", "previous_close_date": "2026-12-04"}, "f": {"volume": "9663553.000000", "average_volume_30_days": "6373950.742070", "high_52_weeks": "26.600000", "high_52_weeks_date": "2026-06-26", "low_52_weeks": "18.695000", "low_52_weeks_date": "2026-12-03", "market_date": "2026-12-04"}}, "JNJ": {"ko": "존슨앤드존슨", "en": "Johnson & Johnson", "q": {"last_trade_price": "268.310000", "venue_last_trade_time": "2026-12-04T20:59:59.938919687Z", "last_non_reg_trade_price": "269.990000", "venue_last_non_reg_trade_time": "2026-12-07T09:49:27.724934043Z", "previous_close": "268.290000", "adjusted_previous_close": "268.290000", "previous_close_date": "2026-12-04"}, "f": {"volume": "7337133.000000", "average_volume_30_days": "8331731.388000", "high_52_weeks": "290.249500", "high_52_weeks_date": "2026-11-16", "low_52_weeks": "199.905000", "low_52_weeks_date": "2025-12-09", "market_date": "2026-12-04"}}, "JPM": {"ko": "제이피모간체이스", "en": "JPMorgan Chase", "q": {"last_trade_price": "317.700000", "venue_last_trade_time": "2026-12-04T20:59:59.432438105Z", "last_non_reg_trade_price": "318.190000", "venue_last_non_reg_trade_time": "2026-12-07T09:41:44.840417621Z", "previous_close": "317.850000", "adjusted_previous_close": "317.850000", "previous_close_date": "2026-12-04"}, "f": {"volume": "6402088.000000", "average_volume_30_days": "7026606.637420", "high_52_weeks": "366.500000", "high_52_weeks_date": "2026-08-13", "low_52_weeks": "279.100000", "low_52_weeks_date": "2026-03-12", "market_date": "2026-12-04"}}, "KO": {"ko": "코카콜라", "en": "Coca-Cola Company (The)", "q": {"last_trade_price": "95.700000", "venue_last_trade_time": "2026-12-04T20:59:59.939467707Z", "last_non_reg_trade_price": "96.180000", "venue_last_non_reg_trade_time": "2026-12-07T10:05:10.785449589Z", "previous_close": "95.720000", "adjusted_previous_close": "95.720000", "previous_close_date": "2026-12-04"}, "f": {"volume": "21301399.000000", "average_volume_30_days": "20618410.973600", "high_52_weeks": "100.560000", "high_52_weeks_date": "2026-11-16", "low_52_weeks": "67.274000", "low_52_weeks_date": "2026-01-07", "market_date": "2026-12-04"}}, "LIN": {"ko": "린드", "en": "Linde plc", "q": {"last_trade_price": "528.885000", "venue_last_trade_time": "2026-12-04T20:59:59.904075755Z", "last_non_reg_trade_price": "528.340000", "venue_last_non_reg_trade_time": "2026-12-07T10:05:32.487437438Z", "previous_close": "528.920000", "adjusted_previous_close": "528.920000", "previous_close_date": "2026-12-04"}, "f": {"volume": "1772464.000000", "average_volume_30_days": "2218332.367310", "high_52_weeks": "548.200000", "high_52_weeks_date": "2026-07-07", "low_52_weeks": "387.780000", "low_52_weeks_date": "2025-12-08", "market_date": "2026-12-04"}}, "LLY": {"ko": "일라이 릴리", "en": "Lilly (Eli)", "q": {"last_trade_price": "1423.360000", "venue_last_trade_time": "2026-12-04T20:59:58.800769515Z", "last_non_reg_trade_price": "1433.840000", "venue_last_non_reg_trade_time": "2026-12-07T10:06:56.455815068Z", "previous_close": "1424.070000", "adjusted_previous_close": "1424.070000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2976243.000000", "average_volume_30_days": "3162439.751370", "high_52_weeks": "1475.250000", "high_52_weeks_date": "2026-11-16", "low_52_weeks": "850.510000", "low_52_weeks_date": "2026-04-29", "market_date": "2026-12-04"}}, "LYB": {"ko": "라이온델바젤 인더스트리스", "en": "LyondellBasell", "q": {"last_trade_price": "55.380000", "venue_last_trade_time": "2026-12-04T20:59:58.005700385Z", "last_non_reg_trade_price": "55.500000", "venue_last_non_reg_trade_time": "2026-12-07T01:55:10.141284085Z", "previous_close": "55.380000", "adjusted_previous_close": "55.380000", "previous_close_date": "2026-12-04"}, "f": {"volume": "6990213.000000", "average_volume_30_days": "4553351.276820", "high_52_weeks": "83.940000", "high_52_weeks_date": "2026-03-31", "low_52_weeks": "42.010100", "low_52_weeks_date": "2025-12-16", "market_date": "2026-12-04"}}, "MA": {"ko": "마스터카드", "en": "Mastercard", "q": {"last_trade_price": "668.050000", "venue_last_trade_time": "2026-12-04T20:59:59.937020433Z", "last_non_reg_trade_price": "667.220000", "venue_last_non_reg_trade_time": "2026-12-07T08:42:50.361Z", "previous_close": "668.060000", "adjusted_previous_close": "668.060000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2337597.000000", "average_volume_30_days": "2928107.014920", "high_52_weeks": "681.990000", "high_52_weeks_date": "2026-11-05", "low_52_weeks": "464.520000", "low_52_weeks_date": "2026-06-03", "market_date": "2026-12-04"}}, "META": {"ko": "메타", "en": "Meta Platforms", "q": {"last_trade_price": "625.620000", "venue_last_trade_time": "2026-12-04T20:59:59.941259301Z", "last_non_reg_trade_price": "625.500000", "venue_last_non_reg_trade_time": "2026-12-07T10:02:12.177604863Z", "previous_close": "625.700000", "adjusted_previous_close": "625.700000", "previous_close_date": "2026-12-04"}, "f": {"volume": "13634061.000000", "average_volume_30_days": "15491259.424500", "high_52_weeks": "779.819200", "high_52_weeks_date": "2026-09-24", "low_52_weeks": "520.260000", "low_52_weeks_date": "2026-03-27", "market_date": "2026-12-04"}}, "MPC": {"ko": "매러선 페트롤리엄", "en": "Marathon Petroleum", "q": {"last_trade_price": "376.160000", "venue_last_trade_time": "2026-12-04T20:59:59.577080616Z", "last_non_reg_trade_price": "378.910000", "venue_last_non_reg_trade_time": "2026-12-07T08:03:53.75800993Z", "previous_close": "376.210000", "adjusted_previous_close": "376.210000", "previous_close_date": "2026-12-04"}, "f": {"volume": "1625358.000000", "average_volume_30_days": "2340953.226880", "high_52_weeks": "493.980000", "high_52_weeks_date": "2026-10-19", "low_52_weeks": "161.930000", "low_52_weeks_date": "2025-12-31", "market_date": "2026-12-04"}}, "MSFT": {"ko": "마이크로소프트", "en": "Microsoft", "q": {"last_trade_price": "450.020000", "venue_last_trade_time": "2026-12-04T20:59:59.920962248Z", "last_non_reg_trade_price": "452.980000", "venue_last_non_reg_trade_time": "2026-12-07T10:06:44.164316649Z", "previous_close": "450.000000", "adjusted_previous_close": "450.000000", "previous_close_date": "2026-12-04"}, "f": {"volume": "28213237.000000", "average_volume_30_days": "28158753.314000", "high_52_weeks": "559.150000", "high_52_weeks_date": "2026-11-04", "low_52_weeks": "349.200000", "low_52_weeks_date": "2026-06-25", "market_date": "2026-12-04"}}, "MU": {"ko": "마이크론 테크놀로지", "en": "Micron Technology", "q": {"last_trade_price": "727.106500", "venue_last_trade_time": "2026-12-04T20:59:59.993047411Z", "last_non_reg_trade_price": "701.200000", "venue_last_non_reg_trade_time": "2026-12-07T10:07:08.360782975Z", "previous_close": "727.080000", "adjusted_previous_close": "727.080000", "previous_close_date": "2026-12-04"}, "f": {"volume": "36435987.000000", "average_volume_30_days": "38604761.361500", "high_52_weeks": "1255.000000", "high_52_weeks_date": "2026-06-25", "low_52_weeks": "221.690000", "low_52_weeks_date": "2025-12-17", "market_date": "2026-12-04"}}, "NEE": {"ko": "넥스트에라 에너지", "en": "NextEra Energy", "q": {"last_trade_price": "87.420000", "venue_last_trade_time": "2026-12-04T20:59:59.698766846Z", "last_non_reg_trade_price": "87.400300", "venue_last_non_reg_trade_time": "2026-12-07T09:04:17.843113151Z", "previous_close": "87.440000", "adjusted_previous_close": "87.440000", "previous_close_date": "2026-12-04"}, "f": {"volume": "8166720.000000", "average_volume_30_days": "11225359.514700", "high_52_weeks": "98.750000", "high_52_weeks_date": "2026-05-01", "low_52_weeks": "74.410000", "low_52_weeks_date": "2026-10-01", "market_date": "2026-12-04"}}, "NEM": {"ko": "뉴몬트", "en": "Newmont", "q": {"last_trade_price": "114.430000", "venue_last_trade_time": "2026-12-04T20:59:58.25464847Z", "last_non_reg_trade_price": "114.900000", "venue_last_non_reg_trade_time": "2026-12-07T09:50:44.951189353Z", "previous_close": "114.430000", "adjusted_previous_close": "114.430000", "previous_close_date": "2026-12-04"}, "f": {"volume": "7970636.000000", "average_volume_30_days": "7883203.740690", "high_52_weeks": "135.290000", "high_52_weeks_date": "2026-08-25", "low_52_weeks": "88.750000", "low_52_weeks_date": "2026-07-17", "market_date": "2026-12-04"}}, "NFLX": {"ko": "넷플릭스", "en": "Netflix", "q": {"last_trade_price": "57.980000", "venue_last_trade_time": "2026-12-04T20:59:59.997942367Z", "last_non_reg_trade_price": "58.190000", "venue_last_non_reg_trade_time": "2026-12-07T10:07:01.332500975Z", "previous_close": "57.980000", "adjusted_previous_close": "57.980000", "previous_close_date": "2026-12-04"}, "f": {"volume": "40148565.000000", "average_volume_30_days": "37707867.941500", "high_52_weeks": "108.945000", "high_52_weeks_date": "2026-04-16", "low_52_weeks": "56.560000", "low_52_weeks_date": "2026-11-20", "market_date": "2026-12-04"}}, "NRG": {"ko": "NRG 에너지", "en": "NRG Energy", "q": {"last_trade_price": "99.620000", "venue_last_trade_time": "2026-12-04T20:59:59.989361238Z", "last_non_reg_trade_price": "97.530000", "venue_last_non_reg_trade_time": "2026-12-07T04:39:11.955Z", "previous_close": "99.390000", "adjusted_previous_close": "99.390000", "previous_close_date": "2026-12-04"}, "f": {"volume": "6971872.000000", "average_volume_30_days": "3973496.503200", "high_52_weeks": "189.960000", "high_52_weeks_date": "2026-02-25", "low_52_weeks": "79.650000", "low_52_weeks_date": "2026-11-05", "market_date": "2026-12-04"}}, "NVDA": {"ko": "엔비디아", "en": "Nvidia", "q": {"last_trade_price": "138.630000", "venue_last_trade_time": "2026-12-04T20:59:59.998577596Z", "last_non_reg_trade_price": "133.700000", "venue_last_non_reg_trade_time": "2026-12-07T10:07:04.441423288Z", "previous_close": "138.810000", "adjusted_previous_close": "138.810000", "previous_close_date": "2026-12-04"}, "f": {"volume": "345830655.000000", "average_volume_30_days": "377752660.141000", "high_52_weeks": "243.370000", "high_52_weeks_date": "2026-10-06", "low_52_weeks": "124.500000", "low_52_weeks_date": "2026-11-20", "market_date": "2026-12-04"}}, "ORCL": {"ko": "오라클", "en": "Oracle Corporation", "q": {"last_trade_price": "97.460000", "venue_last_trade_time": "2026-12-04T20:59:59.96637324Z", "last_non_reg_trade_price": "97.070000", "venue_last_non_reg_trade_time": "2026-12-07T10:06:26.934688527Z", "previous_close": "97.520000", "adjusted_previous_close": "97.520000", "previous_close_date": "2026-12-04"}, "f": {"volume": "56803968.000000", "average_volume_30_days": "31559404.502600", "high_52_weeks": "250.250000", "high_52_weeks_date": "2026-06-01", "low_52_weeks": "96.660000", "low_52_weeks_date": "2026-12-04", "market_date": "2026-12-04"}}, "PLD": {"ko": "프로로지스", "en": "Prologis", "q": {"last_trade_price": "128.355000", "venue_last_trade_time": "2026-12-04T20:59:54.59435993Z", "last_non_reg_trade_price": "126.010000", "venue_last_non_reg_trade_time": "2026-12-07T01:00:13.127Z", "previous_close": "128.370000", "adjusted_previous_close": "128.370000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2742553.000000", "average_volume_30_days": "3651586.294490", "high_52_weeks": "153.350000", "high_52_weeks_date": "2026-07-17", "low_52_weeks": "122.180000", "low_52_weeks_date": "2026-11-20", "market_date": "2026-12-04"}}, "RTX": {"ko": "RTX", "en": "RTX Corporation", "q": {"last_trade_price": "206.260000", "venue_last_trade_time": "2026-12-04T20:59:59.439687239Z", "last_non_reg_trade_price": "206.010000", "venue_last_non_reg_trade_time": "2026-12-07T09:40:57.009573582Z", "previous_close": "206.260000", "adjusted_previous_close": "206.260000", "previous_close_date": "2026-12-04"}, "f": {"volume": "3476177.000000", "average_volume_30_days": "4350100.702470", "high_52_weeks": "226.884000", "high_52_weeks_date": "2026-08-10", "low_52_weeks": "168.940000", "low_52_weeks_date": "2025-12-05", "market_date": "2026-12-04"}}, "SO": {"ko": "서던", "en": "Southern Company", "q": {"last_trade_price": "95.820000", "venue_last_trade_time": "2026-12-04T20:59:59.067852907Z", "last_non_reg_trade_price": "96.120000", "venue_last_non_reg_trade_time": "2026-12-07T02:00:18.684Z", "previous_close": "95.820000", "adjusted_previous_close": "95.820000", "previous_close_date": "2026-12-04"}, "f": {"volume": "4905944.000000", "average_volume_30_days": "8159571.290970", "high_52_weeks": "99.580000", "high_52_weeks_date": "2026-03-17", "low_52_weeks": "81.690000", "low_52_weeks_date": "2026-09-29", "market_date": "2026-12-04"}}, "TSLA": {"ko": "테슬라", "en": "Tesla, Inc.", "q": {"last_trade_price": "410.500000", "venue_last_trade_time": "2026-12-04T20:59:59.997122703Z", "last_non_reg_trade_price": "408.490000", "venue_last_non_reg_trade_time": "2026-12-07T10:06:48.28793813Z", "previous_close": "410.650000", "adjusted_previous_close": "410.650000", "previous_close_date": "2026-12-04"}, "f": {"volume": "31365755.000000", "average_volume_30_days": "34283443.272700", "high_52_weeks": "498.830000", "high_52_weeks_date": "2025-12-22", "low_52_weeks": "297.380000", "low_52_weeks_date": "2026-07-29", "market_date": "2026-12-04"}}, "ULTA": {"ko": "울타 뷰티", "en": "Ulta Beauty", "q": {"last_trade_price": "673.240000", "venue_last_trade_time": "2026-12-04T20:59:59.952651673Z", "last_non_reg_trade_price": "674.010000", "venue_last_non_reg_trade_time": "2026-12-07T08:59:28.004Z", "previous_close": "673.890000", "adjusted_previous_close": "673.890000", "previous_close_date": "2026-12-04"}, "f": {"volume": "1123071.000000", "average_volume_30_days": "510282.424811", "high_52_weeks": "714.969900", "high_52_weeks_date": "2026-02-18", "low_52_weeks": "443.600000", "low_52_weeks_date": "2026-06-30", "market_date": "2026-12-04"}}, "V": {"ko": "비자", "en": "Visa Inc.", "q": {"last_trade_price": "430.865000", "venue_last_trade_time": "2026-12-04T20:59:59.858607283Z", "last_non_reg_trade_price": "431.300000", "venue_last_non_reg_trade_time": "2026-12-07T09:19:43.916053783Z", "previous_close": "430.970000", "adjusted_previous_close": "430.970000", "previous_close_date": "2026-12-04"}, "f": {"volume": "4901744.000000", "average_volume_30_days": "7140139.033770", "high_52_weeks": "442.225400", "high_52_weeks_date": "2026-11-05", "low_52_weeks": "293.890000", "low_52_weeks_date": "2026-04-01", "market_date": "2026-12-04"}}, "VEEV": {"ko": "비바 시스템즈", "en": "Veeva Systems", "q": {"last_trade_price": "274.630000", "venue_last_trade_time": "2026-12-04T20:59:58.376683782Z", "last_non_reg_trade_price": "274.410000", "venue_last_non_reg_trade_time": "2026-12-07T08:41:22.663Z", "previous_close": "274.730000", "adjusted_previous_close": "274.730000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2824075.000000", "average_volume_30_days": "1578535.516530", "high_52_weeks": "325.990000", "high_52_weeks_date": "2026-10-22", "low_52_weeks": "148.050000", "low_52_weeks_date": "2026-04-10", "market_date": "2026-12-04"}}, "WELL": {"ko": "웰타워", "en": "Welltower", "q": {"last_trade_price": "254.190000", "venue_last_trade_time": "2026-12-04T20:59:59.818977408Z", "last_non_reg_trade_price": "254.990000", "venue_last_non_reg_trade_time": "2026-12-07T08:37:00.178895399Z", "previous_close": "254.110000", "adjusted_previous_close": "254.110000", "previous_close_date": "2026-12-04"}, "f": {"volume": "2209175.000000", "average_volume_30_days": "3036003.073900", "high_52_weeks": "255.200000", "high_52_weeks_date": "2026-07-28", "low_52_weeks": "181.470000", "low_52_weeks_date": "2026-02-03", "market_date": "2026-12-04"}}, "WMT": {"ko": "월마트", "en": "Walmart", "q": {"last_trade_price": "126.730000", "venue_last_trade_time": "2026-12-04T20:59:59.90365335Z", "last_non_reg_trade_price": "127.721000", "venue_last_non_reg_trade_time": "2026-12-07T10:05:55.559995721Z", "previous_close": "126.760000", "adjusted_previous_close": "126.760000", "previous_close_date": "2026-12-04"}, "f": {"volume": "20195260.000000", "average_volume_30_days": "25061700.351500", "high_52_weeks": "135.155000", "high_52_weeks_date": "2026-05-19", "low_52_weeks": "102.150000", "low_52_weeks_date": "2026-08-21", "market_date": "2026-12-04"}}, "XOM": {"ko": "엑슨모빌 홀딩스", "en": "ExxonMobil", "q": {"last_trade_price": "162.270000", "venue_last_trade_time": "2026-12-04T20:59:59.715512784Z", "last_non_reg_trade_price": "163.180000", "venue_last_non_reg_trade_time": "2026-12-07T10:05:57.916223763Z", "previous_close": "162.300000", "adjusted_previous_close": "162.300000", "previous_close_date": "2026-12-04"}, "f": {"volume": "11133530.000000", "average_volume_30_days": "14497174.620100", "high_52_weeks": "188.500000", "high_52_weeks_date": "2026-10-30", "low_52_weeks": "114.610000", "low_52_weeks_date": "2025-12-16", "market_date": "2026-12-04"}}}};
+(function(){
+  var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
+  var HDR=22;           // 영역 칸 머리 줄 높이(px)
+  var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
+
+  function cls(v){ return (typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.005)?'z':(v>0?'up':'dn'); }
+  function pc(v,n){
+    if(typeof v!=='number'||!isFinite(v)) return '—';
+    n=n==null?2:n;
+    var r=v.toFixed(n); if(Number(r)===0) return (0).toFixed(n)+'%';
+    return (v>0?'+':'')+r+'%';
+  }
+  // 색 9단계 — 경계 ±0.25 · ±0.75 · ±1.5%. 오르내림에만 빨강·파랑을 쓴다.
+  function tone(v){
+    if(typeof v!=='number'||!isFinite(v)||Math.abs(v)<0.05) return 't0';
+    var a=Math.abs(v), k=a<0.25?1:a<0.75?2:a<1.5?3:4;
+    return (v>0?'u':'d')+k;
+  }
+  function josa(w,a,b){
+    var c=w.charCodeAt(w.length-1);
+    return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?w+a:w+b;
+  }
+  // 한 줄 판정 — 숫자에서 고정 문구로만 고른다(LLM 없음).
+  function say(groups){
+    var g=groups.filter(function(x){ return typeof x.now==='number'&&isFinite(x.now); });
+    if(g.length<2) return '';
+    g.sort(function(a,b){ return b.now-a.now; });
+    var top=g[0], bot=g[g.length-1];
+    if(top.now>=0.05&&bot.now<=-0.05)
+      return josa(bot.name,'이','가')+' 가장 많이 내리고('+pc(bot.now)+') '+josa(top.name,'은','는')+' 가장 많이 올라요('+pc(top.now)+').';
+    if(top.now<0.05) return '모든 영역이 내리거나 제자리예요. '+josa(bot.name,'이','가')+' 가장 많이 밀려요('+pc(bot.now)+').';
+    return '모든 영역이 오르거나 제자리예요. '+josa(top.name,'이','가')+' 가장 많이 올라요('+pc(top.now)+').';
+  }
+  function dateLabel(ymd){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||''); if(!m) return '';
+    var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+    return (+m[2])+'/'+(+m[3])+'('+'일월화수목금토'[d.getUTCDay()]+') 종가 대비';
+  }
+  // 지금 어느 시간대 체결인지 — 가장 최근 체결(latestAt)의 뉴욕 시각으로 정한다. 10분 안 체결이 없으면 빈 문자열(장이 쉬는 중).
+  function sessionName(latestAt,nowMs){
+    var at=Date.parse(latestAt||'');
+    if(!isFinite(at)||nowMs-at>600e3) return '';
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(at));
+    var hm=Number(p.find(function(x){return x.type==='hour';}).value)*60+Number(p.find(function(x){return x.type==='minute';}).value);
+    if(hm<240||hm>=1200) return '주간거래';
+    if(hm<570) return '프리장';
+    if(hm<960) return '정규장';
+    return '애프터장';
+  }
+  // 칸 나누기(squarified treemap) — items: [[값, 데이터]], 큰 값부터. 결과 [x,y,w,h,데이터]
+  function squarify(items,W,H){
+    var out=[], x=0, y=0, w=W, h=H; items=items.slice();
+    while(items.length){
+      var horiz=w>=h, side=horiz?h:w, total=0, i;
+      for(i=0;i<items.length;i++) total+=items[i][0];
+      var row=[], best=null;
+      for(i=0;i<items.length;i++){
+        var tr=row.concat([items[i]]), s=0, j; for(j=0;j<tr.length;j++) s+=tr[j][0];
+        var th=s/total*(horiz?w:h), worst=0;
+        for(j=0;j<tr.length;j++){ var l=tr[j][0]/s*side; worst=Math.max(worst, Math.max(l/th, th/l)); }
+        if(best!==null&&worst>best) break;
+        row=tr; best=worst;
+      }
+      var rs=0; row.forEach(function(it){ rs+=it[0]; });
+      var thick=rs/total*(horiz?w:h), off=0;
+      row.forEach(function(it){
+        var l=it[0]/rs*side;
+        out.push(horiz?[x,y+off,thick,l,it[1]]:[x+off,y,l,thick,it[1]]);
+        off+=l;
+      });
+      if(horiz){ x+=thick; w-=thick; } else { y+=thick; h-=thick; }
+      items=items.slice(row.length);
+    }
+    return out;
+  }
+  // 작은 영역을 '그 밖' 하나로 — 묶을 영역이 하나뿐이면 그대로 둔다
+  function groupsOf(groups){
+    var big=[], small=[];
+    groups.forEach(function(g){ (g.share>=SMALL?big:small).push(g); });
+    if(small.length<2) return groups.slice();
+    var s=0; small.forEach(function(g){ s+=g.share; });
+    small.sort(function(a,b){ return b.share-a.share; });
+    return big.concat([{key:'etc', name:'그 밖', share:s, etc:small}]);
+  }
+  function pos(x,y,w,h,W,H){
+    return 'left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+(w/W*100).toFixed(2)+'%;height:'+(h/H*100).toFixed(2)+'%';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mapHtml(groups,W,H){
+    var cells=squarify(groupsOf(groups).filter(function(g){ return g.share>0; })
+      .sort(function(a,b){ return b.share-a.share; }).map(function(g){ return [g.share,g]; }),W,H);
+    var mob=W<=560;
+    return cells.map(function(c){
+      var x=c[0], y=c[1], w=c[2], h=c[3], g=c[4], st=pos(x,y,w,h,W,H);
+      if(g.etc){
+        var rows=g.etc.map(function(e){ return '<div class="usm-er"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join('');
+        return '<div class="usm-t usm-etc" style="'+st+'"><div class="usm-en">그 밖 '+g.etc.length+'개 영역</div>'+rows+'</div>';
+      }
+      // 칸 안 4종목(시총 상위 3 + 거래 급증 1)을 같은 크기로(B3안)
+      var ih=Math.max(h-HDR,1), top=(g.top||[]).slice(0,4);
+      var sub=squarify(top.map(function(t){ return [1,t]; }),w,ih);
+      // 납작한 칸에 4종목이 한 줄로 서면 칸이 너무 좁아 티커가 잘린다 → 2×2로 놓는다
+      if(top.length===4&&ih>=44&&sub.some(function(c){ return c[2]<40; }))
+        sub=top.map(function(t,i){ return [(i%2)*w/2, Math.floor(i/2)*ih/2, w/2, ih/2, t]; });
+      var inner=sub.map(function(s){
+        var t=s[4], small=s[2]<(mob?46:40)||s[3]<(mob?34:30), xs=s[2]<40;
+        // 넷째 칸이 '거래 급증' 종목이면(vr) 오른쪽 위에 주황 배지 '🔥 1.8배'(작은 칸은 🔥만, CSS) — 2026-12-07 B안
+        var vr=(typeof t.vr==='number')?t.vr.toFixed(1)+'배':'', tight=small||s[2]<72||s[3]<70;   // 가운데 두 줄(약 32px)과 위쪽 배지가 겹치지 않으려면 높이 70px 이상 — 아니면 🔥만
+        return '<div class="usm-s '+tone(t.now)+(small?' sm':'')+(xs?' xs':'')+(vr?' usm-surge'+(tight?' usm-tight':''):'')+'"'+(vr?' data-vr="'+vr+'"':'')+' data-s="'+esc(t.s)+'" style="'+pos(s[0],s[1],s[2],s[3],w,ih)+'"><b>'+esc(t.s)+'</b>'+(small?'':'<span>'+pc(t.now,1)+'</span>')+'</div>';
+      }).join('');
+      return '<div class="usm-t usm-g" style="'+st+'"><div class="usm-h"><span>'+esc(g.name)+'</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div><div class="usm-in">'+inner+'</div></div>';
+    }).join('');
+  }
+  // 휴대폰(560px 이하)은 칸이 좁아 배지에 🔥만 남는다 — 지도 아래에 거래가 몰린 종목을 배수와 함께 한 줄로 모은다(2026-12-07 시안 E안)
+  function surgeList(groups){
+    var items=[];
+    groups.forEach(function(g){ (g.top||[]).forEach(function(t){ if(typeof t.vr==='number') items.push({g:g.name, t:t}); }); });
+    items.sort(function(a,b){ return b.t.vr-a.t.vr; });   // 배수 큰 순으로 4개만(2026-12-07 — 7줄이면 너무 길었다)
+    items=items.slice(0,4).map(function(x){ return '<span class="usm-sv">'+esc(x.g)+' <b>'+esc(x.t.s)+'</b> <span class="'+cls(x.t.now)+'">'+pc(x.t.now,1)+'</span> · 거래 '+x.t.vr.toFixed(1)+'배</span>'; });
+    return items.length?'<div class="usm-sl"><p>🔥 평소보다 거래가 몰린 종목</p>'+items.join('')+'</div>':'';
+  }
+  var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
+  function html(data,W){
+    if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
+    var H=W<=560?460:400, line=say(data.groups), dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now());
+    var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
+    return '<div class="ue-st"><h4>지금 돈은 어디로</h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
+      +'<p class="ue-sd">S&amp;P 500을 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 안은 시가총액 상위 3종목과, 평소보다 거래가 가장 많이 늘어난 1종목이에요.</p>'
+      +(line?'<p class="usm-say">'+line+'</p>':'')
+      +'<div class="usm-map" style="height:'+H+'px">'+mapHtml(data.groups,W,H)+'</div>'+(W<=560?surgeList(data.groups):'')+LEGEND
+      +'<p class="usm-ft">미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 영역 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p>';
+  }
+
+
+  function nyParts(ms){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms));
+    return Number(p.find(function(x){return x.type==='hour';}).value)*60+Number(p.find(function(x){return x.type==='minute';}).value);
+  }
+  function sesOf(ms){ var hm=nyParts(ms); return hm<240||hm>=1200?'주간거래':hm<570?'프리장':hm<960?'정규장':'애프터장'; }
+  function kst(ms){ var d=new Date(ms+9*3600e3); return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'); }
+  function md(ymd){ var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(ymd||''); return m?(+m[1])+'/'+(+m[2]):''; }
+  function usd(v){ return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function shares(v){
+    if(v>=1e8) return (v/1e8).toFixed(1).replace(/\.0$/,'')+'억 주';
+    if(v>=1e4) return Math.round(v/1e4).toLocaleString('ko-KR')+'만 주';
+    return Math.round(v).toLocaleString('ko-KR')+'주';
+  }
+  // 지금 가격 — 서버 quoteNow와 같은 규칙(직전 종가일 16:00 ET 뒤 체결만)
+  function nowOf(q){
+    var pc0=parseFloat(q.adjusted_previous_close||q.previous_close), day=q.previous_close_date;
+    if(!(pc0>0)) return null;
+    var y=day.split('-').map(Number), g=Date.UTC(y[0],y[1]-1,y[2],16), off=g-Date.UTC.apply(null,(function(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(g));var f=function(t){return Number(p.find(function(x){return x.type===t;}).value);};return [f('year'),f('month')-1,f('day'),f('hour'),f('minute'),f('second')];})()), after=g+off;
+    var c=[[parseFloat(q.last_trade_price),Date.parse(q.venue_last_trade_time||'')],[parseFloat(q.last_non_reg_trade_price),Date.parse(q.venue_last_non_reg_trade_time||'')]]
+      .filter(function(x){ return x[0]>0&&isFinite(x[1])&&x[1]>after; }).sort(function(a,b){ return b[1]-a[1]; });
+    if(!c.length) return {close:pc0, day:day};
+    var pct=(c[0][0]/pc0-1)*100; if(Math.abs(pct)>25) return {close:pc0, day:day};
+    return {price:c[0][0], pct:pct, at:c[0][1], close:pc0, day:day};
+  }
+  function where(p,lo,hi){
+    if(p<lo) return '52주 최저보다 아래';
+    if(p>hi) return '52주 최고보다 위';
+    if(p<=lo*1.03) return '52주 최저 근처';
+    if(p>=hi*0.97) return '52주 최고 근처';
+    var r=(p-lo)/(hi-lo);
+    return r<1/3?'52주 범위 아래쪽':r<2/3?'52주 범위 중간':'52주 범위 위쪽';
+  }
+  function tipHtml(s, sheet){
+    var I=SNAP.info[s]; if(!I||!I.q) return '';
+    var n=nowOf(I.q), f=I.f||{}, out=[];
+    out.push((sheet?'<button class="x" aria-label="닫기">×</button>':'')+'<div class="nm"><b>'+esc(s)+'</b><span>'+esc(I.ko||I.en||'')+'</span></div>'+(I.ko&&I.en?'<div class="en">'+esc(I.en)+'</div>':''));
+    if(n&&n.price) out.push('<div class="px"><b>'+usd(n.price)+'</b><span class="pct '+cls(n.pct)+'">'+pc(n.pct)+'</span><span class="when">· '+sesOf(n.at)+' '+kst(n.at)+'</span></div>');
+    else if(n) out.push('<div class="px"><b>'+usd(n.close)+'</b><span class="when">'+md(n.day)+' 종가 · 그 뒤 체결 없음</span></div>');
+    var vol=parseFloat(f.volume), avg=parseFloat(f.average_volume_30_days);
+    if(vol>0){
+      var vr=avg>0?vol/avg:null;
+      out.push('<div class="row"><span class="lbl">'+md(f.market_date)+' 정규장 거래</span> '+shares(vol)+(vr?' · '+(vr>=1.5?'<em>평소의 '+vr.toFixed(1)+'배</em>':'평소의 '+vr.toFixed(1)+'배'):'')+'</div>');
+    }
+    var hi=parseFloat(f.high_52_weeks), lo=parseFloat(f.low_52_weeks), p=n&&(n.price||n.close);
+    if(hi>lo&&p>0){
+      var x=Math.max(0,Math.min(100,(p-lo)/(hi-lo)*100));
+      out.push('<div class="rng"><div class="t"><span>'+where(p,lo,hi)+'</span><span class="lbl">최고보다 '+pc((p/hi-1)*100,1)+'</span></div><div class="bar"><i style="left:'+x.toFixed(1)+'%"></i></div><div class="ends"><span>최저 '+usd(lo)+' ('+md(f.low_52_weeks_date)+')</span><span>최고 '+usd(hi)+' ('+md(f.high_52_weeks_date)+')</span></div></div>');
+    }
+    return out.join('');
+  }
+  var el=document.getElementById('us-sector-map'), box=document.getElementById('us-evening'), tip=null, pinned=null;
+  function W(){ return el.clientWidth; }
+  var lastW=0;
+  function draw(){ lastW=W(); el.innerHTML=html(SNAP.sectors,lastW); tip=null; pinned=null; bind(); }
+  function mobile(){ return W()<=560; }
+  function bind(){
+    var map=el.querySelector('.usm-map'); if(!map) return;
+    map.addEventListener('mousemove',function(e){
+      if(mobile()) return;
+      var t=e.target.closest('.usm-s[data-s]');
+      if(!t){ hide(); return; }
+      if(!tip){ tip=document.createElement('div'); tip.className='usm-tip'; map.appendChild(tip); }
+      if(tip.dataset.s!==t.dataset.s){ tip.innerHTML=tipHtml(t.dataset.s); tip.dataset.s=t.dataset.s; }
+      var r=map.getBoundingClientRect(), x=e.clientX-r.left+14, y=e.clientY-r.top+14;
+      if(x+tip.offsetWidth>r.width) x=e.clientX-r.left-tip.offsetWidth-14;
+      if(y+tip.offsetHeight>r.height) y=Math.max(0,e.clientY-r.top-tip.offsetHeight-14);
+      tip.style.left=Math.max(0,x)+'px'; tip.style.top=y+'px';
+    });
+    map.addEventListener('mouseleave',hide);
+    map.addEventListener('click',function(e){
+      if(!mobile()) return;
+      var t=e.target.closest('.usm-s[data-s]'); if(!t) return;
+      var old=el.querySelector('.usm-tip.sheet'), on=el.querySelector('.usm-s.on');
+      if(on) on.classList.remove('on');
+      if(old&&old.dataset.s===t.dataset.s){ old.remove(); return; }
+      if(old) old.remove();
+      var c=document.createElement('div'); c.className='usm-tip sheet'; c.dataset.s=t.dataset.s; c.innerHTML=tipHtml(t.dataset.s,true);
+      t.classList.add('on');
+      c.querySelector('.x').onclick=function(){ c.remove(); t.classList.remove('on'); };
+      map.insertAdjacentElement('afterend',c);
+    });
+  }
+  function hide(){ if(tip){ tip.remove(); tip=null; } }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.onclick=function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on',x===b); });
+    box.classList.toggle('mo',b.dataset.w==='mo'); draw();
+  }; });
+  window.addEventListener('resize',function(){ if(W()!==lastW) draw(); });
+  draw();
+})();
+</script></body></html>

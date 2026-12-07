@@ -92,3 +92,37 @@ test('거래 급증 줄 — 배수 큰 순으로 4개만', () => {
   const names = [...m.surgeList(g).matchAll(/<b>(T\d)<\/b>/g)].map((x) => x[1]);
   assert.deepEqual(names, ['T1', 'T5', 'T0', 'T2']);
 });
+
+test('종목 툴팁 — 이름·지금 체결가·거래 배수·52주 위치, 없는 값은 그 줄을 뺀다', () => {
+  sb.Intl = Intl;
+  const it = { s: 'ORCL', now: -0.46, vr: 1.8, t: {
+    ko: '오라클', en: 'Oracle Corporation', px: 97.07, at: '2026-12-07T10:06:00Z', cl: 97.52, cd: '2026-12-04',
+    vol: 56803968, avg: 31559405, md: '2026-12-04', hi: 250.25, hid: '2026-06-01', lo: 96.66, lod: '2026-12-04' } };
+  const NOW = Date.parse('2026-12-07T10:10:00Z');
+  const h = m.tipHtml(it, false, NOW);
+  assert.match(h, /<b>ORCL<\/b><span>오라클<\/span>/);
+  assert.match(h, /Oracle Corporation/);
+  assert.match(h, /\$97\.07.*-0\.46%.*프리장 19:06/);   // 05:06 ET = 프리장, 한국 19:06
+  assert.match(h, /12\/4 정규장 거래<\/span> 5,680만 주 · <em>평소의 1\.8배<\/em>/);
+  assert.match(h, /52주 최저 근처.*최고보다 -61\.2%/);
+  assert.match(h, /최저 \$96\.66 \(12\/4\).*최고 \$250\.25 \(6\/1\)/);
+  assert.doesNotMatch(h, /class="ut-x"/);
+  assert.match(m.tipHtml(it, true, NOW), /class="ut-x"/);
+  // 지난해 날짜엔 연도를 붙인다
+  assert.match(m.tipHtml({ ...it, t: { ...it.t, lod: '2025-12-17' } }, false, NOW), /최저 \$96\.66 \(2025\/12\/17\)/);   // 휴대폰 카드엔 닫기 단추
+  // 종가 뒤 체결이 없으면 직전 종가, 한글명이 없으면 영문명, 거래·52주가 없으면 그 줄이 없다
+  const h2 = m.tipHtml({ s: 'AES', now: null, t: { en: 'AES Corporation', cl: 12.3, cd: '2026-12-04' } }, false, NOW);
+  assert.match(h2, /<span>AES Corporation<\/span>/);
+  assert.match(h2, /\$12\.30.*12\/4 종가 · 그 뒤 체결 없음/);
+  assert.doesNotMatch(h2, /정규장 거래|52주/);
+  assert.equal(m.shares(3.5e8), '3.5억 주');
+  assert.equal(m.where(260, 96, 250), '52주 최고보다 위');
+  assert.equal(m.where(140, 100, 250), '52주 범위 아래쪽');
+  assert.equal(m.where(150, 100, 250), '52주 범위 중간');
+});
+
+test('지도 칸에 title 대신 data-s — 툴팁이 같은 정보를 보여준다', () => {
+  const h = m.html({ date: '2026-12-04', groups: G }, 840);
+  assert.match(h, /data-s="NVDA"/);
+  assert.doesNotMatch(h, /usm-s[^>]*title=/);
+});

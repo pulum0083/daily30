@@ -1042,5 +1042,19 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
 .usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}
 .usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+.usm-s[data-s]{cursor:pointer}.usm-s.on{outline:2px solid #0F172A;outline-offset:-2px;z-index:2}
+/* 종목 툴팁(2026-12-07, docs/prototypes/2026-12-07-sector-map-tooltip.html) — PC는 커서 옆, 휴대폰은 지도 아래 카드(.sheet) */
+.usm-tip{position:absolute;z-index:20;width:284px;background:#fff;border:1px solid #E5E8EB;border-radius:10px;box-shadow:0 6px 20px rgba(15,23,42,.14);padding:10px 12px;pointer-events:none;font-size:12.5px;line-height:1.45;color:#191F28;text-align:left}
+.usm-tip .ut-nm{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;min-width:0}.usm-tip .ut-nm b{font-size:14px;font-weight:800}.usm-tip .ut-nm span{font-size:13px;font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usm-tip .ut-en{font-size:11px;color:#94A3B8;margin:-4px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usm-tip .ut-px{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.usm-tip .ut-px b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}.usm-tip .ut-px .ut-pct{font-weight:800;font-variant-numeric:tabular-nums}.usm-tip .ut-px .ut-when{font-size:11.5px;color:var(--muted)}
+.usm-tip .up{color:#E03131}.usm-tip .dn{color:#2775ED}.usm-tip .z{color:#94A3B8}
+.usm-tip .ut-row{margin-top:6px;color:#334155}.usm-tip .ut-row em{font-style:normal;font-weight:800;color:#9A3412}   /* 평소의 1.5배 이상 — 🔥 배지와 같은 주황 계열 */
+.usm-tip .ut-lbl{font-size:11px;color:#94A3B8}
+.usm-tip .ut-rng{margin-top:7px}.usm-tip .ut-rt{display:flex;justify-content:space-between;color:#334155}
+.usm-tip .ut-bar{position:relative;height:5px;background:#E5E8EB;border-radius:3px;margin:5px 0 3px}.usm-tip .ut-bar i{position:absolute;top:-3px;width:3px;height:11px;margin-left:-1.5px;background:#0F172A;border-radius:2px}
+.usm-tip .ut-ends{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums}
+.usm-tip.sheet{position:static;width:auto;box-shadow:none;margin-top:10px;pointer-events:auto;background:#F8FAFC}
+.usm-tip.sheet .ut-x{float:right;border:0;background:none;font-size:16px;line-height:1;color:#94A3B8;cursor:pointer;margin:-2px -4px 0 0;padding:2px 4px}
 @media (max-width:560px){.usm-s:not(.xs) b{font-size:11.5px}.usm-s span{font-size:11px}.usm-er{font-size:11px}}
 #us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */

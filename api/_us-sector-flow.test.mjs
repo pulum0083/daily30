@@ -1,7 +1,7 @@
 // _us-sector-flow.mjs '지금 돈은 어디로' — 지금 등락 기준·영역 집계·반도체 분리 회귀 테스트(네트워크 없음)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { quoteNow, buildSectorFlow, nyMs, sectorWindowOpen, pickTop } from './_us-sector-flow.mjs';
+import { quoteNow, buildSectorFlow, nyMs, sectorWindowOpen, pickTop, tipOf } from './_us-sector-flow.mjs';
 import { sectorCacheControl } from './stocks-live.mjs';
 
 // 2026-12-07 13:15 KST 실측 모양(NVDA) — 직전 정규장 마지막 체결은 종가 경매 전 가격이라 쓰지 않는다
@@ -40,7 +40,9 @@ test('영역 집계 — 거래대금 몫·시총 가중 등락·칸 안 종목, 
   assert.equal(by.semi.now, -2);
   assert.equal(by.energy.now, 2);             // 종가 뒤 체결이 없는 CVX는 가중에서 빠진다
   assert.equal(by.energy.n, 1);
-  assert.deepEqual(by.energy.top, [{ s: 'XOM', now: 2 }, { s: 'CVX', now: null }]);   // 시총 순
+  assert.deepEqual(by.energy.top.map(({ s, now }) => ({ s, now })), [{ s: 'XOM', now: 2 }, { s: 'CVX', now: null }]);   // 시총 순
+  assert.equal(by.energy.top[0].t.px, 102);   // 툴팁 정보가 칸 종목에 붙는다
+  assert.equal(by.energy.top[1].t.px, undefined);   // 종가 뒤 체결이 없으면 지금 가격을 비운다
   assert.equal(r.groups[0].key, 'semi');      // 거래대금 몫 큰 순
 });
 
@@ -79,4 +81,16 @@ test('SNDK는 업종과 상관없이 반도체 칸', () => {
   const f = { market_cap: '10', volume: '1', average_volume_30_days: '1', industry: 'Electronic Computers' };
   const r = buildSectorFlow([['SNDK', 'tech'], ['AAPL', 'tech']], { SNDK: q, AAPL: q }, { SNDK: f, AAPL: f });
   assert.deepEqual(r.groups.map((g) => g.key).sort(), ['semi', 'tech']);
+});
+
+test('툴팁 정보 — 이름·지금 체결가·직전 종가·거래량·52주 범위, 없는 값은 뺀다', () => {
+  const f = { volume: '56803968', average_volume_30_days: '31559404.5', market_date: '2026-12-04', high_52_weeks: '250.25', high_52_weeks_date: '2026-06-01', low_52_weeks: '96.66', low_52_weeks_date: '2026-12-04' };
+  const t = tipOf('NVDA', NVDA, f, quoteNow(NVDA), { NVDA: ['엔비디아', 'Nvidia'] });
+  assert.deepEqual(t, {
+    ko: '엔비디아', en: 'Nvidia', px: 136.63, at: '2026-12-07T04:15:04.718Z', cl: 138.81, cd: '2026-12-04',
+    vol: 56803968, avg: 31559405, md: '2026-12-04', hi: 250.25, hid: '2026-06-01', lo: 96.66, lod: '2026-12-04',
+  });
+  // 한글명·지금 체결·52주가 없으면 그 키가 없다
+  const t2 = tipOf('ZZZ', NVDA, { volume: '1' }, null, {});
+  assert.deepEqual(Object.keys(t2).sort(), ['cd', 'cl', 'vol']);
 });
