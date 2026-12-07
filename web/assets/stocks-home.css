@@ -1034,6 +1034,10 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm .t0{background:#F2F4F6;color:#334155}
 .usm .u1{background:#FDECEC;color:#B42318}.usm .u2{background:#F8B4B4;color:#7A1414}.usm .u3{background:#E86464;color:#fff}.usm .u4{background:#C92A2A;color:#fff}
 .usm .d1{background:#EAF1FD;color:#1C4FA0}.usm .d2{background:#B5CEF7;color:#173F80}.usm .d3{background:#5D97F1;color:#fff}.usm .d4{background:#1F5FC4;color:#fff}
+.usm-sl{margin-top:10px;padding-top:8px;border-top:1px solid #F1F5F9}   /* 휴대폰 전용 — 거래가 몰린 종목 한 줄(E안) */
+.usm-sl p{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#0F172A}
+.usm-sv{display:inline-flex;align-items:center;gap:4px;margin:0 6px 6px 0;font-size:12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:999px;padding:3px 9px;color:#9A3412;white-space:nowrap}
+.usm-sv b{color:#0F172A}.usm-sv .up{color:#E03131}.usm-sv .dn{color:#2775ED}.usm-sv .z{color:#94A3B8}
 .usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
 .usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
 .usm-lg i{width:16px;height:9px;border-radius:2px;display:inline-block}

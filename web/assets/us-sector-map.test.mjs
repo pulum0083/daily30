@@ -73,3 +73,15 @@ test('시간대 표시 — 가장 최근 체결의 뉴욕 시각, 10분 넘게 �
   assert.equal(m.sessionName(...at('2026-12-07T22:00:00Z')), '애프터장');          // 17:00 ET
   assert.equal(m.sessionName(...at('2026-12-08T01:30:00Z')), '주간거래');          // 20:30 ET
 });
+
+test('휴대폰 전용 거래 급증 줄 — 배수가 있는 종목만, 넓은 화면엔 없다', () => {
+  const g = [{ key: 'tech', name: '기술', share: 30, now: -0.3, top: [{ s: 'AAPL', now: -0.3 }, { s: 'ORCL', now: -0.9, vr: 1.8 }] },
+    ...G.slice(0, 4)];
+  const sl = m.surgeList(g);
+  assert.match(sl, /평소보다 거래가 몰린 종목/);
+  assert.match(sl, /기술 <b>ORCL<\/b> <span class="dn">-0.9%<\/span> · 거래 1.8배/);
+  assert.doesNotMatch(sl, /AAPL/);
+  assert.equal(m.surgeList(G), '');
+  assert.match(m.html({ date: '2026-12-04', groups: g }, 313), /usm-sl/);
+  assert.doesNotMatch(m.html({ date: '2026-12-04', groups: g }, 790), /usm-sl/);
+});
