@@ -1082,3 +1082,15 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-lh .up,.usm-etf .up{color:#E03131}.usm-lh .dn,.usm-etf .dn{color:#2775ED}.usm-lh .z,.usm-etf .z{color:#94A3B8}
 .usm-lst .usm-mo{display:none}
 @media (max-width:560px){.usm-lst .usm-pc{display:none}.usm-lst .usm-lh.usm-mo,.usm-lst .usm-etf.usm-mo{display:flex}}
+
+/* 지금 미국 박스 간격(2026-12-07 사용자 지적 — 섹션끼리 붙어 보였다). 섹션 사이 20+18px·진한 구분선, 설명 아래 12px */
+#us-evening .ue-h{margin-bottom:10px}
+#us-evening .ue-sec,#us-evening .ue-sec+.ue-sec,#us-evening #ue-cap+.usm{border-top:1px solid #E5E8EB;margin-top:20px;padding-top:18px}
+#us-evening .ue-sd{margin:4px 0 12px;line-height:1.55;word-break:keep-all}
+#us-evening .ue-g{margin-top:12px}
+#us-evening .ue-gt{margin-bottom:4px}
+#us-evening #ue-cap{margin-top:12px!important;line-height:1.5}
+#us-evening .usm-hot2{gap:8px;margin:0 0 14px}
+#us-evening .usm-lst{margin-top:12px}
+#us-evening .usm-lg{margin-top:14px}
+#us-evening .usm-ft{margin-top:10px}
