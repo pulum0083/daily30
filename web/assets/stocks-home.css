@@ -1116,3 +1116,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-dots .o.l{left:2px}.usm-dots .o.r{right:2px}
 .usm-ax{display:flex;justify-content:space-between;font-size:9.5px;opacity:.8;margin-top:2px;font-variant-numeric:tabular-nums}
 #us-evening .ue-st h4{display:inline-flex;align-items:center}
+/* '거래 적은 영역' 칸(PC) — 넘치면 칸 안에서 스크롤(스크롤바 숨김), 아래 더 있으면 끝을 흐리게·제목은 위에 붙여 둔다(2026-12-07) */
+.usm-etc{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.usm-etc::-webkit-scrollbar{display:none}
+.usm-etc .usm-en{position:sticky;top:-7px;margin:-7px -8px 4px;padding:7px 8px 4px;background:#F2F4F6;z-index:1}
+.usm-etc.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}

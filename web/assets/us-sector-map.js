@@ -268,6 +268,12 @@
     box.appendChild(el);
     return el;
   }
+  // '거래 적은 영역' 칸(PC) — 영역이 많아 칸을 넘치면 스크롤바 없이 칸 안에서 스크롤하고, 아래 더 있으면 끝을 흐리게 한다(2026-12-07)
+  function etcFade(el){
+    var c=el.querySelector('.usm-etc'); if(!c) return;
+    function upd(){ c.classList.toggle('more', c.scrollTop+c.clientHeight<c.scrollHeight-2); }
+    upd(); c.addEventListener('scroll',upd,{passive:true});
+  }
   function render(){
     var el=root(); if(!el) return;
     var W=el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0;
@@ -277,7 +283,8 @@
     el.hidden=!h;
     if(h){
       el.innerHTML=h; lastW=W; bindTip(el);
-      if(typeof window.__bindHelpQ==='function') window.__bindHelpQ(el);   // 제목 옆 ?(다시 그릴 때마다 새로 붙인다)
+      if(typeof window.__bindHelpQ==='function') window.__bindHelpQ(el);
+      etcFade(el);   // 제목 옆 ?(다시 그릴 때마다 새로 붙인다)
       if(sel){ el.querySelectorAll('.usm-g[data-g="'+sel+'"], .usm-er[data-g="'+sel+'"]').forEach(function(on){ on.classList.add('on'); }); }
       if(openS&&W<=560) openSheet(el,openS); else openS=null;
     }
@@ -309,7 +316,7 @@
       });
   }
   var rt=null;
-  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, hotPills:hotPills, listHtml:listHtml, etfCmp:etfCmp, band:band, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, etcWide:etcWide, mapHtml:mapHtml, html:html, dateLabel:dateLabel};
+  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, hotPills:hotPills, listHtml:listHtml, etfCmp:etfCmp, band:band, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, etcWide:etcWide, mapHtml:mapHtml, etcFade:etcFade, html:html, dateLabel:dateLabel};
   if(typeof document!=='undefined'&&document.getElementById){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
     window.addEventListener('resize',function(){
