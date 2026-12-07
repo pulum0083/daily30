@@ -1069,8 +1069,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 
 /* 펼친 목록 맨 위 대표 ETF 한 줄(2026-12-07 사용자 결정 A안) */
 .usm-etf{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
-.usm-etf .k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none}
-.usm-etf .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-etf .nm b{color:#0F172A}
-.usm-etf .v{font-weight:800;font-variant-numeric:tabular-nums}.usm-etf .cmp{font-size:11px;color:var(--muted);white-space:nowrap}
+.usm-etf .ue-k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none}
+.usm-etf .ue-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-etf .ue-nm b{display:inline;color:#0F172A}
+.usm-etf .ue-v{font-weight:800;font-variant-numeric:tabular-nums}.usm-etf .ue-cmp{font-size:11px;color:var(--muted);white-space:nowrap}
 .usm-etf .up{color:#E03131}.usm-etf .dn{color:#2775ED}.usm-etf .z{color:#94A3B8}
-@media (max-width:560px){.usm-etf .cmp{display:none}}
+@media (max-width:560px){.usm-etf .ue-cmp{display:none}}

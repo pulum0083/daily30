@@ -126,7 +126,7 @@
   function etfHtml(g){
     var e=g.etf; if(!e||typeof e.now!=='number') return '';
     var c=etfCmp(e.now,g.now);
-    return '<div class="usm-etf"><span class="k">대표 ETF</span><span class="nm"><b>'+esc(e.s)+'</b> '+esc(e.name||'')+'</span>'+(c?'<span class="cmp">'+c+'</span>':'')+'<b class="v '+cls(e.now)+'">'+pc(e.now)+'</b></div>';
+    return '<div class="usm-etf"><span class="ue-k">대표 ETF</span><span class="ue-nm"><b>'+esc(e.s)+'</b> '+esc(e.name||'')+'</span>'+(c?'<span class="ue-cmp">'+c+'</span>':'')+'<b class="ue-v '+cls(e.now)+'">'+pc(e.now)+'</b></div>';
   }
   function listHtml(g){
     if(!g||!(g.list||[]).length) return '';
