@@ -1,0 +1,21 @@
+{# 미국 브리핑 '정규장 전 흐름 · 실측'(2026-12-07, 미국 23시간 거래 — 시안 docs/prototypes/2026-12-04-us-premarket-flow.html A안).
+   숫자는 scripts/us_premarket_flow.py 결과 그대로다. 오버나이트 칸 + 프리마켓 칸 = 합계(맨 위 '지금 프리마켓' 띠와 같은 값). #}
+{% macro pp(v, sum=False) -%}<b class="{{ 'up' if v > 0 else ('dn' if v < 0 else '') }}">{{ '+' if v > 0 else ('−' if v < 0 else '') }}{{ '%.2f'|format(v|abs) }}%</b>{%- endmacro %}
+<div class="open-section pf-sec">
+  <div class="open-section__title">🌙 정규장 전 흐름 <span class="ic-tag fact" style="margin-left:6px">실측</span></div>
+  <div class="pm-strip pf">
+    <div class="pf-h"><span class="pm-asof">{{ pmf.asof }} KST 기준 · 직전 정규장 종가 대비</span></div>
+    {% if pmf.sum %}<p class="pf-sum-line">{{ pmf.sum }}</p>{% endif %}
+    {% if pmf.tl %}
+    <div class="pf-tl">{% for s in pmf.tl.segs %}<span class="pf-seg {{ s.k }}" style="width:{{ s.w }}%"><i>{{ s.name }}</i></span>{% endfor %}</div>
+    <div class="pf-tl-ax">{% for a in pmf.tl.ax %}<span style="left:{{ a.x }}%">{{ a.t }}</span>{% endfor %}<span style="right:0">지금 {{ pmf.asof }}</span></div>
+    {% endif %}
+    <div class="pf-body">
+      <div class="pf-r pf-hd"><span class="pf-n"></span><span class="pf-c">오버나이트<small>{{ pmf.cut }}까지</small></span><span class="pf-c">프리마켓<small>{{ pmf.cut }}~지금</small></span><span class="pf-c pf-sum">합계</span></div>
+      {% for g in pmf.groups %}<div class="pf-g">{{ g.g }}</div>
+      {% for r in g.rows %}<div class="pf-r"><span class="pf-n"><span class="pf-t">{{ r.t }}</span>{% if r.k %}<span class="pf-k">{{ r.k }}</span>{% endif %}</span><span class="pf-c">{{ pp(r.ovn) }}</span><span class="pf-c">{{ pp(r.pre) }}</span><span class="pf-c pf-sum">{{ pp(r.tot) }}</span></div>
+      {% endfor %}{% endfor %}
+    </div>
+    <p class="pf-foot">미국 주식은 23시간 거래돼요. 오버나이트 칸은 직전 정규장 종가부터 한국 시간 {{ pmf.cut }}까지(애프터장 포함), 프리마켓 칸은 그 뒤부터 지금까지예요. 두 칸을 더하면 합계예요. 지수 선물은 원래 거의 하루 종일 거래돼요.</p>
+  </div>
+</div>

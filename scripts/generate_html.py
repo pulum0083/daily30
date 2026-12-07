@@ -60,7 +60,7 @@ from sections_kospi import (  # noqa: F401
 from sections_us import (  # noqa: F401
     _PM_FUTURES, _PM_STOCKS, _pct_of, build_premarket_strip, save_us_index_position, NASDAQ_BACKTEST_PATH,
     _NQ_BADGE, build_struct_signal, build_nasdaq_check, _read_nasdaq_overheat, read_sp500_ma200,
-    build_sp500_ma200, BREAKOUT_BACKTEST_PATH, read_breakout_watch, _cap_label, build_breakout_watch,
+    build_sp500_ma200, BREAKOUT_BACKTEST_PATH, read_breakout_watch, _cap_label, build_breakout_watch, build_premarket_flow,
     build_issues, build_us_tone,
 )
 from standalone_pages import (  # noqa: F401
@@ -168,6 +168,7 @@ def render_briefing(internal_type: str, target_date: str, market_data: dict, for
         ctx["todays_view"] = analysis.get("todays_view")
         ctx.update(build_nasdaq_check(analysis, target_date))   # 나스닥 체크(§65) — 이슈 아래
         ctx.update(build_sp500_ma200(analysis, target_date))    # S&P 500 200일선 체크(§81) — 나스닥 체크 아래
+        ctx.update(build_premarket_flow(analysis, target_date)) # 정규장 전 흐름(2026-12-07) — 돌파 관찰 목록 바로 위
         ctx.update(build_breakout_watch(analysis, target_date)) # 돌파 관찰 목록(§88) — 200일선 체크 아래
         ctx.update(build_premarket_strip(analysis, market_data, target_date, gen_time))   # 프리마켓 실측 띠 — 맨 위
         save_us_index_position(analysis, market_data, target_date)

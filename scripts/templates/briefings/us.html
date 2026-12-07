@@ -30,6 +30,8 @@
             {% if nq %}{% include "sections/nasdaq_check.html" %}{% endif %}
             {% if spx %}{% include "sections/sp500_ma200.html" %}{% endif %}
             {# 돌파 관찰 목록(§88) — 200일선 체크 아래. 과거 성적 파일이 없거나 세 묶음이 모두 비면 생략. 텔레그램에는 없다. #}
+            {# 정규장 전 흐름(2026-12-07, 미국 23시간 거래) — 돌파 관찰 목록 바로 위(사용자 결정 2026-12-04 A안). 줄이 4개 미만이면 생략. #}
+            {% if pmf %}{% include "sections/us_premarket_flow.html" %}{% endif %}
             {% if bw %}{% include "sections/breakout_watch.html" %}{% endif %}
             <div class="divider"></div>
             {% if analyst_quotes %}{% include "sections/analyst_quotes.html" %}{% endif %}

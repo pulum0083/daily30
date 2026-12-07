@@ -369,6 +369,14 @@ jobs:
         timeout-minutes: 5
         run: python3 scripts/sp500_ma200.py
 
+      # 정규장 전 흐름(2026-12-07, 미국 23시간 거래) — data/us_premarket_flow.json. fetch_data 결과(latest_us.json)를 읽으므로 그 뒤에 돈다.
+      # 실패하거나 18:00 KST 경계 체결가가 있는 종목이 4개 미만이면 섹션만 빠진다. 텔레그램에는 넣지 않는다.
+      - name: 🌙 정규장 전 흐름 (오버나이트·프리마켓, 실패해도 발행 계속)
+        if: steps.holiday.outputs.open == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/us_premarket_flow.py
+
       # 돌파 관찰 목록(§88) — data/breakout_watch.json. 실패하면 섹션만 빠진다. 텔레그램에는 넣지 않는다.
       - name: 🔭 돌파 관찰 목록 (S&P 500, 실패해도 발행 계속)
         if: steps.holiday.outputs.open == 'true'

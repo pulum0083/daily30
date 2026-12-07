@@ -1594,6 +1594,36 @@ html.dark .arch-item__dek{color:var(--muted);}
 .pm-strip{border:1px solid var(--hairline);border-radius:var(--r-lg);padding:11px 14px;background:var(--canvas);margin-top:4px}
 .pm-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pm-asof{font-size:11px;color:var(--muted)}
+/* 정규장 전 흐름(2026-12-07, 미국 23시간 거래) — 시안 2026-12-04 A안 */
+.pf-sec{margin-top:4px}
+.pf-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pf-sum-line{margin:9px 0 0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all}
+.pf-tl{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:12px;font-size:10.5px;font-weight:700}
+.pf-seg{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.pf-seg i{font-style:normal}
+.pf-seg.aft{background:#EEF2F7;color:#64748B}
+.pf-seg.rest{background:repeating-linear-gradient(45deg,#F1F5F9 0 4px,#fff 4px 8px);color:#94A3B8}
+.pf-seg.rest i{display:none}
+.pf-seg.ovn{background:#E2E8F0;color:#334155}
+.pf-seg.pre{background:#334155;color:#fff}
+.pf-tl-ax{position:relative;height:16px;font-size:10.5px;color:var(--muted);margin-top:3px}
+.pf-tl-ax span{position:absolute;top:0;white-space:nowrap}
+.pf-tl-ax span:nth-child(2),.pf-tl-ax span:nth-child(3){transform:translateX(-50%)}
+.pf-body{margin-top:8px}
+.pf-g{font-size:11.5px;font-weight:800;color:var(--ink);margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--hairline)}
+.pf-r{display:grid;align-items:center;font-variant-numeric:tabular-nums;font-size:13px;grid-template-columns:1fr 74px 74px 70px;padding:6px 0;border-bottom:1px solid #F1F5F9}
+.pf-hd{border-bottom:none;padding:2px 0 0;font-size:11px;color:var(--muted);font-weight:700}
+.pf-hd small{display:block;font-size:10px;font-weight:500}
+.pf-c{text-align:right}
+.pf-c b{font-weight:600}
+.pf-sum b{font-weight:800}
+.pf-n{min-width:0;display:flex;align-items:baseline;gap:5px;overflow:hidden;white-space:nowrap}
+.pf-t{font-weight:700;color:var(--ink)}
+.pf-k{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.pf b.up{color:var(--up)}
+.pf b.dn{color:var(--dn)}
+.pf-foot{font-size:11.5px;line-height:1.6;color:var(--muted);margin:12px 0 0;word-break:keep-all}
+@media(max-width:560px){.pf-r{grid-template-columns:1fr 62px 62px 62px;font-size:12.5px}.pf-k{display:none}}
 .pm-row{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
 .pm-row+.pm-row{padding-top:7px;border-top:1px dashed var(--hairline)}
 .pm-i{white-space:nowrap}

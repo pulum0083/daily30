@@ -285,6 +285,50 @@ def _bw_market(mk):
     return {"up": bool(mk["up"])}
 
 
+def _flow_timeline(target_date: str, asof: str) -> list:
+    """정규장 전 흐름 시간 띠 — 직전 정규장 마감(16:00 ET)부터 지금까지의 세션 칸(한국 시각). 미국 시간대로 계산해 서머타임을 따라간다.
+    월요일(한국)엔 앞의 애프터장·휴식 자리가 주말이라 '쉼'으로 둔다."""
+    from datetime import date as _d, datetime as _dt, time as _t, timedelta as _td
+    from zoneinfo import ZoneInfo
+    et, kst = ZoneInfo("America/New_York"), ZoneInfo("Asia/Seoul")
+    try:
+        d = _d.fromisoformat(target_date)
+        hh, mm = (int(x) for x in asof.split(":"))
+    except (ValueError, AttributeError):
+        return None
+    prev = d - _td(days=1)
+    pts = [_dt.combine(prev, _t(16, 0), et), _dt.combine(prev, _t(20, 0), et), _dt.combine(prev, _t(21, 0), et),
+           _dt.combine(d, _t(4, 0), et)]
+    now = _dt.combine(d, _t(hh, mm), kst)
+    if now <= pts[3]:
+        return None
+    edges = pts + [now]
+    kinds = (["rest", "rest"] if d.weekday() == 0 else ["aft", "rest"]) + ["ovn", "pre"]
+    names = {"aft": "애프터장", "rest": "쉼", "ovn": "오버나이트", "pre": "프리마켓"}
+    span = (edges[-1] - edges[0]).total_seconds()
+    segs = [{"k": k, "name": names[k], "w": round((edges[i + 1] - edges[i]).total_seconds() / span * 100, 2)}
+            for i, k in enumerate(kinds)]
+    ax = [{"t": e.astimezone(kst).strftime("%H:%M"), "x": round((e - edges[0]).total_seconds() / span * 100, 2)}
+          for e in (edges[0], edges[2], edges[3])]
+    return {"segs": segs, "ax": ax}
+
+
+def build_premarket_flow(analysis: dict, target_date: str = "") -> dict:
+    """'정규장 전 흐름 · 실측'(2026-12-07, 미국 23시간 거래) — 오버나이트(경계 시각까지)·프리마켓·합계 세 칸.
+    숫자는 scripts/us_premarket_flow.py가 만든 파일 그대로, 스냅샷 1순위·날짜가 같을 때만(§45). 줄이 4개 미만이면 섹션을 뺀다."""
+    data = read_snapshot_payload(analysis, "us_premarket_flow", DATA_DIR, target_date)
+    rows = (data or {}).get("rows") or []
+    if len(rows) < 4:
+        return {}
+    groups = []
+    for r in rows:
+        if not groups or groups[-1]["g"] != r["g"]:
+            groups.append({"g": r["g"], "rows": []})
+        groups[-1]["rows"].append(r)
+    return {"pmf": {"asof": data.get("asof", ""), "cut": data.get("cut", "18:00"), "sum": data.get("sum", ""),
+                    "groups": groups, "tl": _flow_timeline(target_date, data.get("asof", ""))}}
+
+
 def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
     """미국 브리핑 '돌파 관찰 목록' 섹션(2026-11-16 사용자 결정, 시안 2026-11-16-breakout-watch-clear.html, §88).
 
