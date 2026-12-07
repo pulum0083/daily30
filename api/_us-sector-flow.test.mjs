@@ -1,7 +1,7 @@
 // _us-sector-flow.mjs '지금 돈은 어디로' — 지금 등락 기준·영역 집계·반도체 분리 회귀 테스트(네트워크 없음)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { quoteNow, buildSectorFlow, nyMs } from './_us-sector-flow.mjs';
+import { quoteNow, buildSectorFlow, nyMs, sectorWindowOpen } from './_us-sector-flow.mjs';
 import { sectorCacheControl } from './stocks-live.mjs';
 
 // 2026-12-07 13:15 KST 실측 모양(NVDA) — 직전 정규장 마지막 체결은 종가 경매 전 가격이라 쓰지 않는다
@@ -49,4 +49,13 @@ test('캐시 — 10분 안 체결이 있으면 60+60초, 아니면 5분', () => 
   assert.equal(sectorCacheControl({ latestAt: '2026-12-07T04:15:00Z' }, now), 's-maxage=60, stale-while-revalidate=60');
   assert.equal(sectorCacheControl({ latestAt: '2026-12-05T01:00:00Z' }, now), 's-maxage=300, stale-while-revalidate=60');
   assert.equal(sectorCacheControl(null, now), 's-maxage=300, stale-while-revalidate=60');
+});
+
+test('수집 시간 — 한국 08:00 ~ 다음 날 01:00, 01:00~08:00엔 하지 않는다', () => {
+  const kst = (h, m) => Date.parse(`2026-12-08T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00+09:00`);
+  assert.equal(sectorWindowOpen(kst(0, 59)), true);
+  assert.equal(sectorWindowOpen(kst(1, 0)), false);
+  assert.equal(sectorWindowOpen(kst(7, 59)), false);
+  assert.equal(sectorWindowOpen(kst(8, 0)), true);
+  assert.equal(sectorWindowOpen(kst(23, 40)), true);
 });

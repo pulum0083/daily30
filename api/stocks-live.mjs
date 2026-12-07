@@ -11,7 +11,7 @@ import { fetchClosedSession } from './_kr-regular-session.mjs';
 // 한국 낮(뉴욕 20:00~04:00) 미국 주간거래 실제 체결가 — 야후·네이버엔 없다(2026-11-16).
 import { overnightSessionStart, fetchOvernightTrades, withOvernight } from './_us-overnight.mjs';
 import { toNum } from './_naver-quote.mjs';
-import { fetchSectorFlow } from './_us-sector-flow.mjs';
+import { fetchSectorFlow, sectorWindowOpen } from './_us-sector-flow.mjs';
 const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
 const HDR_M = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.stock.naver.com/' };
 
@@ -233,6 +233,10 @@ export default async function handler(req, res) {
       .split(',').map(s => s.trim()).filter(s => /^[A-Za-z]{1,6}(\.[A-Za-z])?$/.test(s)).slice(0, 20);
     // sectors=1 — 지금 미국 박스 '지금 돈은 어디로'(_us-sector-flow.mjs). 따로 부르는 요청이라 따로 캐시한다.
     if (String(req.query?.sectors || '') === '1') {
+      if (!sectorWindowOpen()) {   // 01:00~08:00 KST — 로빈후드를 부르지 않는다
+        res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=60');
+        return res.status(200).json({ sectors: null });
+      }
       const sectors = await fetchSectorFlow().catch(() => null);
       res.setHeader('Cache-Control', sectorCacheControl(sectors));
       return res.status(200).json({ sectors });

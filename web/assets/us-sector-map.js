@@ -133,10 +133,20 @@
     if(pollId) clearInterval(pollId);
     curPoll=ms; pollId=setInterval(load,ms);
   }
+  // 보이는 시간 — 한국 시각 08:00 ~ 다음 날 01:00(미국 정규장 시작 뒤 1시간 반까지). 01:00~08:00엔 영역을 빼고 부르지도 않는다(2026-12-07 사용자 결정).
+  function shownAt(ms){ var h=new Date(ms+9*3600e3).getUTCHours(); return h>=8||h<1; }
+  function off(){
+    var el=document.getElementById('us-sector-map');
+    if(el){ el.hidden=true; el.innerHTML=''; }
+    last=null; lastW=0;
+    setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 08:00이 되면 다시 부른다
+  }
   function load(){
+    if(!shownAt(Date.now())){ off(); return; }
     if(last&&document.hidden) return;
     fetch('/api/stocks-live?sectors=1',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
       .then(function(j){
+        if(!shownAt(Date.now())){ off(); return; }
         var s=j&&j.sectors;
         if(s) last=s;
         render();
@@ -145,11 +155,11 @@
       });
   }
   var rt=null;
-  window.__usm={say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
+  window.__usm={shownAt:shownAt, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, html:html, dateLabel:dateLabel};
   if(typeof document!=='undefined'&&document.getElementById){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
     window.addEventListener('resize',function(){
-      clearTimeout(rt); rt=setTimeout(function(){ var el=document.getElementById('us-sector-map'); if(el&&last&&el.clientWidth!==lastW) render(); },150);
+      clearTimeout(rt); rt=setTimeout(function(){ var el=document.getElementById('us-sector-map'); if(el&&last&&el.clientWidth!==lastW&&shownAt(Date.now())) render(); },150);
     });
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
   }

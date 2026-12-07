@@ -53,3 +53,12 @@ test('화면 — 날짜 라벨·지도·범례, 영역이 적으면 그리지 �
   assert.equal(m.html({ date: '2026-12-04', groups: G.slice(0, 3) }, 840), '');
   assert.equal(m.html(null, 840), '');
 });
+
+test('보이는 시간 — 한국 08:00 ~ 다음 날 01:00', () => {
+  const kst = (h) => Date.parse(`2026-12-08T${String(h).padStart(2, '0')}:00:00+09:00`);
+  assert.equal(m.shownAt(kst(0)), true);
+  assert.equal(m.shownAt(kst(1)), false);
+  assert.equal(m.shownAt(kst(7)), false);
+  assert.equal(m.shownAt(kst(8)), true);
+  assert.equal(m.shownAt(kst(23)), true);
+});

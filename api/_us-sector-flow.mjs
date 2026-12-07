@@ -86,6 +86,12 @@ export function buildSectorFlow(members, quotes, funds) {
   return { date, latestAt: latest ? new Date(latest).toISOString() : null, groups };
 }
 
+// 보이는 시간 — 한국 시각 08:00 ~ 다음 날 01:00. 01:00~08:00엔 수집하지 않는다(2026-12-07 사용자 결정, 화면 us-sector-map.js와 같은 규칙).
+export function sectorWindowOpen(nowMs = Date.now()) {
+  const h = new Date(nowMs + 9 * 3600e3).getUTCHours();
+  return h >= 8 || h < 1;
+}
+
 async function rhGet(path, fetchFn) {
   const r = await fetchFn(`${RH}/${path}`, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(6000) });
   if (!r.ok) throw new Error(`robinhood ${r.status}`);
