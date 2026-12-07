@@ -156,4 +156,7 @@
     var s = slotNow();
     if (s !== last) { last = s; if (typeof window.__ueLoad === 'function') window.__ueLoad(); }
   }).observe(home, { attributes: true, attributeFilter: ['class'] });
+  // 지금 미국 박스(stocks-home.js)가 이 파일보다 먼저 첫 요청을 보내 한국 코드가 빠져 있었다 — 시간대가 이미 정해져 있으면 한 번 더 부른다
+  // (그대로 두면 첫 화면에서 다음 60초 갱신까지 이 섹션이 비었다, 2026-12-07 라이브 확인).
+  if (last && typeof window.__ueLoad === 'function') window.__ueLoad();
 })();
