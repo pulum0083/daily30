@@ -1139,5 +1139,5 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-pop .usm-lst .usm-etf.usm-mo{display:flex}
 .usm-pop .usm-lgr{grid-template-columns:1fr 1fr;gap:1px 12px}
 .usm-pop .usm-li{min-width:0}
-@media (max-width:560px){.usm-pop .usm-lgr{grid-template-columns:1fr}}
+@media (max-width:560px){.usm-pop .usm-lgr{grid-template-columns:1fr 1fr;gap:1px 10px;font-size:12px}.usm-pop{padding:12px}}   /* 휴대폰도 2열(2026-12-08 사용자 요청) — 이름은 넘치면 말줄임 */
 .usm-pop .usm-etf{background:#F8FAFC}
