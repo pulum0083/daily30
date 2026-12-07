@@ -137,12 +137,13 @@ test('0.0%로 보이는 값은 회색 — 색은 보이는 자릿수로 정한�
 test('펼친 목록 맨 위 대표 ETF 한 줄 — 묶음 평균과의 차이', () => {
   const g = { key: 'semi', name: '반도체', now: -4.45, n: 23, members: 23, list: [{ s: 'NVDA', now: -5.4 }], etf: { s: 'SOXX', name: 'iShares 반도체 ETF', now: -4.25 } };
   const h = m.listHtml(g);
-  assert.match(h, /usm-etf[\s\S]*SOXX[\s\S]*iShares 반도체 ETF/);
-  assert.match(h, /묶음 평균보다 0\.2%p 덜 빠짐/);
+  assert.match(h, /usm-lh usm-pc[\s\S]*평균[\s\S]*-4\.45%[\s\S]*대표 ETF[\s\S]*SOXX[\s\S]*-4\.25%/);   // PC 한 줄
+  assert.match(h, /usm-etf usm-mo[\s\S]*SOXX<\/b> iShares 반도체 ETF/);   // 폰 ETF 줄
+  assert.match(h, /평균보다 0\.2%p 덜 빠짐/);
   assert.ok(h.indexOf('usm-etf') < h.indexOf('usm-lgr'));   // 종목 칸보다 위
-  assert.equal(m.etfCmp(1.2, 0.8), '묶음 평균보다 0.4%p 더 오름');
-  assert.equal(m.etfCmp(0.5, 0.8), '묶음 평균보다 0.3%p 덜 오름');
-  assert.equal(m.etfCmp(-5, -4.4), '묶음 평균보다 0.6%p 더 빠짐');
-  assert.equal(m.etfCmp(0.81, 0.8), '묶음 평균과 같음');
+  assert.equal(m.etfCmp(1.2, 0.8), '평균보다 0.4%p 더 오름');
+  assert.equal(m.etfCmp(0.5, 0.8), '평균보다 0.3%p 덜 오름');
+  assert.equal(m.etfCmp(-5, -4.4), '평균보다 0.6%p 더 빠짐');
+  assert.equal(m.etfCmp(0.81, 0.8), '평균과 같음');
   assert.doesNotMatch(m.listHtml({ ...g, etf: undefined }), /usm-etf/);   // ETF 값이 없으면 줄째 빠진다
 });

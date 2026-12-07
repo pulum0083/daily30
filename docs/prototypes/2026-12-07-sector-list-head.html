@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- 영역 지도 펼친 목록 머리 — 평균·ETF 등락을 이름 옆으로 붙이는 두 안 시안 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>펼친 목록 머리 — 숫자 위치 시안</title>
+<style>
+body{margin:0;background:#F4F5F7;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#13151A}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:20px;margin:0 0 6px}.lead{font-size:13.5px;color:#6B7280;margin:0 0 18px;line-height:1.6}
+h2{font-size:15px;margin:28px 0 4px;display:flex;gap:8px;align-items:center}
+h2 .tag{font-size:11px;font-weight:800;background:#13151A;color:#fff;border-radius:999px;padding:2px 9px}
+h2 .tag.now{background:#94A3B8}
+.why{font-size:12.5px;color:#6B7280;margin:0 0 10px;line-height:1.6}
+.lst{border:1px solid #E5E8EB;border-radius:10px;padding:10px 12px;background:#F8FAFC}
+.lgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 14px;font-size:12.5px}
+.li{display:flex;justify-content:space-between;gap:6px;padding:2px 3px}
+.li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.li span b{color:#0F172A}.li>b{font-variant-numeric:tabular-nums}
+.dn{color:#2775ED}.up{color:#E03131}.mu{color:#6B7280;font-weight:500}
+.k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px}
+/* 지금 */
+.lh0{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.e0{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
+.e0 .nm{flex:1}.e0 .cmp{font-size:11px;color:#6B7280}.e0 .v{font-weight:800}
+/* A — 숫자를 이름 바로 옆에 */
+.lhA{display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.lhA .v{font-size:15px}
+.eA{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
+.eA .v{font-weight:800;font-size:13.5px}.eA .cmp{font-size:11.5px;color:#6B7280}
+/* B — 머리 한 줄로 합치기 */
+.lhB{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid #E5E8EB;font-size:13.5px}
+.lhB .t{font-weight:800}.lhB .v{font-weight:800;font-size:15px}
+.lhB .sep{width:1px;height:12px;background:#CBD5E1;align-self:center}
+.lhB .cmp{font-size:11.5px;color:#6B7280}
+</style></head><body><div class="wrap">
+<h1>펼친 목록 머리 — 숫자를 이름 옆으로</h1>
+<p class="lead">지금은 평균(−4.58%)과 ETF(−3.60%)가 오른쪽 끝에 있어, 이름에서 눈이 한참 건너가야 하고 아래 4열 종목 숫자와 같은 줄에 서서 섞여 보여요. 두 안 모두 숫자를 이름 바로 옆으로 옮겨요.</p>
+
+<h2><span class="tag now">지금</span></h2>
+<div class="lst"><div class="lh0"><span>반도체 23종목</span><b class="dn">-4.58%</b></div>
+<div class="e0"><span class="k">대표 ETF</span><span class="nm"><b>SOXX</b> iShares 반도체 ETF</span><span class="cmp">묶음 평균보다 1.0%p 덜 빠짐</span><b class="v dn">-3.60%</b></div><div class="lgr g"></div></div>
+
+<h2><span class="tag">A안</span>숫자만 이름 옆으로</h2>
+<p class="why">줄 구성은 그대로 두고 숫자만 왼쪽으로 붙여요. 평균은 '평균'이라는 말을 붙여 23종목 각각의 숫자와 구분해요.</p>
+<div class="lst"><div class="lhA"><span>반도체 23종목</span><span class="mu">평균</span><b class="v dn">-4.58%</b></div>
+<div class="eA"><span class="k">대표 ETF</span><span><b>SOXX</b> iShares 반도체 ETF</span><b class="v dn">-3.60%</b><span class="cmp">평균보다 1.0%p 덜 빠짐</span></div><div class="lgr g"></div></div>
+
+<h2><span class="tag">B안</span>머리 한 줄로 합치기</h2>
+<p class="why">평균과 ETF를 한 줄에 나란히 두고 아래 선으로 종목과 나눠요. 두 숫자를 바로 비교할 수 있고 상자가 하나 줄어요. 폰에선 ETF 부분이 다음 줄로 내려가요.</p>
+<div class="lst"><div class="lhB"><span class="t">반도체 23종목</span><span class="mu">평균</span><b class="v dn">-4.58%</b><span class="sep"></span><span class="k">대표 ETF</span><span><b>SOXX</b></span><b class="v dn">-3.60%</b><span class="cmp">평균보다 1.0%p 덜 빠짐</span></div><div class="lgr g"></div></div>
+</div>
+<script>
+var L=[['SNDK','샌디스크',-7.6],['MU','마이크론 테크놀로지',-5.9],['AMD','AMD',-5.7],['NVDA','엔비디아',-5.7],['STX','씨게이트',-5.2],['WDC','웨스턴 디지털',-5.1],['MRVL','마벨 테크놀로지',-4.7],['INTC','인텔',-4.0]];
+var h=L.map(function(x){return '<div class="li"><span><b>'+x[0]+'</b> '+x[1]+'</span><b class="dn">'+x[2].toFixed(1)+'%</b></div>';}).join('');
+document.querySelectorAll('.g').forEach(function(e){e.innerHTML=h;});
+</script></body></html>

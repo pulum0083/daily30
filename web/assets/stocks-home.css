@@ -1067,10 +1067,18 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 @media (max-width:560px){.usm-er{font-size:11px;padding:2px 0}}
 #us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */
 
-/* 펼친 목록 맨 위 대표 ETF 한 줄(2026-12-07 사용자 결정 A안) */
-.usm-etf{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
-.usm-etf .ue-k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none}
-.usm-etf .ue-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-etf .ue-nm b{display:inline;color:#0F172A}
-.usm-etf .ue-v{font-weight:800;font-variant-numeric:tabular-nums}.usm-etf .ue-cmp{font-size:11px;color:var(--muted);white-space:nowrap}
-.usm-etf .up{color:#E03131}.usm-etf .dn{color:#2775ED}.usm-etf .z{color:#94A3B8}
-@media (max-width:560px){.usm-etf .ue-cmp{display:none}}
+/* 펼친 목록 머리 — 평균·대표 ETF 숫자를 이름 옆에(2026-12-07 사용자 결정: PC = 한 줄 B, 폰 = A) */
+.usm-lst .usm-lh.usm-pc,.usm-lst .usm-lh.usm-mo{justify-content:flex-start;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.usm-lh.usm-pc{padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid #E5E8EB}
+.usm-lh .ue-t{font-weight:800}.usm-lh .ue-mu{font-size:12px;font-weight:500;color:var(--muted)}
+.usm-lh .ue-v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.usm-lh .ue-sep{width:1px;height:12px;background:#CBD5E1;align-self:center;margin:0 2px}
+.usm-lh .ue-s{font-size:13.5px;font-weight:800;color:#0F172A}
+.usm-lh .ue-cmp,.usm-etf .ue-cmp{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.usm-lst .ue-k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none;align-self:center}
+.usm-etf{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
+.usm-etf .ue-nm{color:#334155}.usm-etf .ue-nm b{display:inline;color:#0F172A}
+.usm-etf .ue-v{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.usm-lh .up,.usm-etf .up{color:#E03131}.usm-lh .dn,.usm-etf .dn{color:#2775ED}.usm-lh .z,.usm-etf .z{color:#94A3B8}
+.usm-lst .usm-mo{display:none}
+@media (max-width:560px){.usm-lst .usm-pc{display:none}.usm-lst .usm-lh.usm-mo,.usm-lst .usm-etf.usm-mo{display:flex}}

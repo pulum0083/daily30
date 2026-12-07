@@ -115,23 +115,28 @@
     return '<div class="usm-hot2"><p>지금 쏠린 묶음</p>'+hs.map(function(g){ return '<button type="button" class="usm-pill" data-g="'+esc(g.key)+'">'+esc(g.name)+' <b class="'+cls(g.now)+'">'+pc(g.now)+'</b><small>'+g.hot+'/'+g.n+'종목 '+(g.now>0?'+2%↑':'−2%↓')+'</small></button>'; }).join('')+'</div>';
   }
   // 펼친 종목 목록 — 서버가 묶음 방향으로 크게 움직인 순 12개를 준다. 종목 줄에 마우스를 올리면(휴대폰은 누르면) 툴팁
-  // 대표 ETF 한 줄 — 묶음 평균과의 차이를 함께 적는다(묶음 평균은 시가총액 가중이라 ETF와 다를 수 있다)
+  // 머리 — 평균·대표 ETF 숫자를 이름 바로 옆에 둔다(2026-12-07 사용자 결정: PC는 한 줄로 합친 B, 폰은 이름 옆에 붙인 A).
+  // 묶음 평균은 시가총액 가중이라 ETF와 다를 수 있어 차이를 함께 적는다.
   function etfCmp(etf,avg){
     if(typeof avg!=='number') return '';
     var d=Math.round((etf-avg)*10)/10;
-    if(d===0) return '묶음 평균과 같음';
+    if(d===0) return '평균과 같음';
     var a=Math.abs(d).toFixed(1)+'%p ';
-    return '묶음 평균보다 '+a+(avg<0?(d>0?'덜 빠짐':'더 빠짐'):(d>0?'더 오름':'덜 오름'));
+    return '평균보다 '+a+(avg<0?(d>0?'덜 빠짐':'더 빠짐'):(d>0?'더 오름':'덜 오름'));
   }
-  function etfHtml(g){
-    var e=g.etf; if(!e||typeof e.now!=='number') return '';
-    var c=etfCmp(e.now,g.now);
-    return '<div class="usm-etf"><span class="ue-k">대표 ETF</span><span class="ue-nm"><b>'+esc(e.s)+'</b> '+esc(e.name||'')+'</span>'+(c?'<span class="ue-cmp">'+c+'</span>':'')+'<b class="ue-v '+cls(e.now)+'">'+pc(e.now)+'</b></div>';
+  function headHtml(g){
+    var e=g.etf&&typeof g.etf.now==='number'?g.etf:null, c=e?etfCmp(e.now,g.now):'';
+    var nm=esc(g.name)+' '+(g.members||g.n)+'종목', avg='<span class="ue-mu">평균</span><b class="ue-v '+cls(g.now)+'">'+pc(g.now)+'</b>';
+    var pcB='<div class="usm-lh usm-pc"><span class="ue-t">'+nm+'</span>'+avg
+      +(e?'<span class="ue-sep"></span><span class="ue-k">대표 ETF</span><span class="ue-s" title="'+esc(e.name||'')+'"><b>'+esc(e.s)+'</b></span><b class="ue-v '+cls(e.now)+'">'+pc(e.now)+'</b>'+(c?'<span class="ue-cmp">'+c+'</span>':''):'')+'</div>';
+    var moA='<div class="usm-lh usm-mo"><span class="ue-t">'+nm+'</span>'+avg+'</div>'
+      +(e?'<div class="usm-etf usm-mo"><span class="ue-k">대표 ETF</span><span class="ue-nm"><b>'+esc(e.s)+'</b> '+esc(e.name||'')+'</span><b class="ue-v '+cls(e.now)+'">'+pc(e.now)+'</b>'+(c?'<span class="ue-cmp">'+c+'</span>':'')+'</div>':'');
+    return pcB+moA;
   }
   function listHtml(g){
     if(!g||!(g.list||[]).length) return '';
     var more=(g.n||0)-g.list.length;
-    return '<div class="usm-lst" data-g="'+esc(g.key)+'"><div class="usm-lh"><span>'+esc(g.name)+' '+(g.members||g.n)+'종목</span><b class="'+cls(g.now)+'">'+pc(g.now)+'</b></div>'+etfHtml(g)+'<div class="usm-lgr">'
+    return '<div class="usm-lst" data-g="'+esc(g.key)+'">'+headHtml(g)+'<div class="usm-lgr">'
       +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+x.vr.toFixed(1)+'배</em>':'')+'</span><b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
       +(more>0?'<div class="usm-li more"><span>외 '+more+'종목</span></div>':'')+'</div></div>';
   }
