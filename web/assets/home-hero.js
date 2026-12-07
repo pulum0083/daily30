@@ -389,9 +389,14 @@
       esc(m5.label) + ' 명단', v, desc, '<span class="lt-g mc">' + cols + '</span>');
   }
 
+  var HELP_LT = '<a class="help-q" href="/glossary/#longterm" data-tip-title="장기 신호란?" data-tip="몇 달~몇 년 단위로 움직이는 미국 지수 지표를 한 줄씩 모았어요. 줄마다 기준일(직전 미국장 종가)을 적고, 누르면 긴 그래프가 있는 상세 페이지로 가요.<br><br>평일 07:30에 직전 미국장 종가로 갱신돼요. 매매 신호가 아니라 지금 시장이 과거와 비교해 어디쯤인지 보는 참고 자료예요.">?</a>';
+  var HELP_EARN = '<a class="help-q" href="/glossary/#earnings" data-tip-title="실적 발표란?" data-tip="한국 반도체주에 영향을 주는 미국 회사의 실적 발표 일정이에요. 날짜는 한국 시간(발표가 나오는 새벽)으로 적어요.<br><br>작은 막대는 지난 발표 다음 날 그 회사 주가 등락이에요. 누르면 지난 분기 숫자·시장 예상·한국 반응을 모은 페이지로 가요.">?</a>';
+  function bindHelp(el) { if (el && typeof window.__bindHelpQ === 'function') window.__bindHelpQ(el); }
+
   function structHtml(nq, nb, m5, today, mt, tr) {
     var rows = ndxRow(nb, today) + nasdaqRow(nq, today) + midtermRow(mt, today) + trumpRow(tr, today) + ma5Row(m5, today);
-    return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📐</span>장기 신호</span><span class="block__s">07:30 갱신</span></div>' +
+    // 제목 줄 = 아이콘·이름·?, 오른쪽엔 배지 하나(2026-12-07 가안 — 종목 홈 블록 제목 줄 통일)
+    return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📐</span>장기 신호' + HELP_LT + '</span><span class="upd-badge closed"><span class="dot"></span>07:30 갱신</span></div>' +
       rows + '<div class="lt-f"><span>매주 토요일 한 주 정리</span><a href="/weekly/">주간 장기 리포트 ›</a></div>' : '';
   }
 
@@ -419,7 +424,7 @@
   function earnHtml(data, today) {
     var rows = ((data && data.rows) || []).slice().sort(function (a, b) { return a.kr_day < b.kr_day ? -1 : 1; })
       .map(function (r) { return earnRow(r, today); }).join('');
-    return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📅</span>실적 발표</span><span class="block__s">한국 시간</span></div>' + rows : '';
+    return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📅</span>실적 발표' + HELP_EARN + '</span><span class="block__s">한국 시간</span></div>' + rows : '';
   }
   var earnEl = document.getElementById('earn-sig');
   function loadEarn(today) {
@@ -428,6 +433,7 @@
       var html = earnHtml(d, today);
       earnEl.innerHTML = html;
       earnEl.hidden = !html;
+      bindHelp(earnEl);
     });
   }
 
@@ -442,6 +448,7 @@
       var html = structHtml(pickNasdaq(r[3], r[0] && r[0].nasdaq_overheat), r[2], r[1], today, r[4], r[5]);
       structEl.innerHTML = html;
       structEl.hidden = !html;
+      bindHelp(structEl);
     });
   }
 

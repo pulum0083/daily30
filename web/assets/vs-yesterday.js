@@ -1,6 +1,8 @@
 // '어제랑 비교해서' 장중 대결판 — /api/intraday?vs=intraday 응답을 #vs-root에 그린다(설계 §4.2, 시안 v4)
 (function () {
   var root = document.getElementById('vs-root');
+  var instOpen = false;   // 누가 사는가 카드의 기관 세부 펼침 상태(다시 그려도 유지)
+  if (root && root.addEventListener) root.addEventListener('toggle', function (e) { if (e.target && e.target.classList && e.target.classList.contains('vsx-instd')) instOpen = e.target.open; }, true);
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function f2(n) { return n == null ? '—' : (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2); }
@@ -323,9 +325,18 @@
       if (turned.length) instHtml += '<p class="vs-sub">' + esc(rel) + josa(rel, '과', '와') + ' 반대로 움직인 곳 · ' + turned.join('·') + '</p>';
     }
     var subLabel = (slot === 'close' || slot === 'night') ? '<span>정규장 확정 15:40</span>' : '';
+    // 기관 세부는 기본으로 접는다(2026-12-07 사용자 결정 다안) — 한 줄 요약(합계 + 가장 많이 산·판 곳)만 보이고 누르면 펼친다.
+    // 카드는 60초마다 다시 그려지므로 펼친 상태는 instOpen에 기억한다.
+    var instSum = '';
+    if (inst.length) {
+      var top = nb ? inst[0] : inst[inst.length - 1];
+      instSum = (it != null ? '합계 <b class="' + cls(it) + '">' + eok(it) + '</b> · ' : '') + esc(top.key) + ' <b class="' + cls(top.t) + '">' + eok(top.t) + '</b>' +
+        josa(top.key, '이', '가') + ' 가장 많이 ' + (nb ? '샀어요' : '팔았어요');
+    }
     return '<div class="vs-card"><div class="vs-card-h"><p><span class="ic">👥</span>누가 사는가</p>' + subLabel + '</div>' +
       '<p class="vs-sub vsx-desc">코스피 전체 누적 순매수 · 왼쪽은 판 쪽, 오른쪽은 산 쪽이에요</p>' + bars + note +
-      (instHtml ? '<p class="vs-lbl vsx-sec">기관 안에서는</p>' + instHtml : '') + '</div>';
+      (instHtml ? '<details class="vsx-instd"' + (instOpen ? ' open' : '') + '><summary><span class="vs-lbl">기관 안에서는</span><span class="vsx-isum">' + instSum +
+        '</span><span class="vsx-itg" data-n="' + inst.length + '"></span></summary>' + instHtml + '</details>' : '') + '</div>';
   }
 
   // 결론 근거 4줄(가격·강도·주도권·누가) — 승인 시안(docs/prototypes/2026-09-16-vs-home-design.html heroCard) 그대로다.

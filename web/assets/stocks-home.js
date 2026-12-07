@@ -105,7 +105,7 @@
     var src, foot;
     if(open){
       var tm=ST.vs&&ST.vs.time?ST.vs.time:'', rel=ST.vs&&ST.vs.prev?ST.vs.prev.rel:'어제';
-      src='<span class="upd-badge is-live"><span class="dot"></span>실시간</span>';
+      src='<span class="upd-badge is-live"><span class="dot"></span>실시간 · 60초</span>';
       foot='이름 아래는 '+rel+' 같은 시각 등락이에요'+(tm?'(확정 1분봉이라 몇 분 늦어요)':'')+'.';
     } else if(ph==='after'&&!pre){
       src='<span class="ldl-pill aft">애프터장</span>';
@@ -342,7 +342,7 @@
     if(isLive && label){
       b.classList.remove('closed');
       // 꼬리(· 60초 갱신)는 폰에서 숨긴다 — 머리 줄에 원화/달러 토글까지 한 줄로 넣기 위해(2026-10-28)
-      b.innerHTML='<span class="dot"></span>LIVE · '+label+'<span class="ue-live-tail"> · 60초 갱신</span>';
+      b.innerHTML='<span class="dot"></span>'+label+' · 60초';
     }else{
       b.classList.add('closed');
       var dt='';
@@ -356,7 +356,7 @@
           if(mo&&da) dt=mo.value+'.'+da.value+' ';
         }
       }
-      b.innerHTML='<span class="dot"></span>장 마감 · '+dt.trim()+'<span class="ue-live-tail"> 종가 기준</span>';
+      b.innerHTML='<span class="dot"></span>'+(dt.trim()?dt.trim()+' 종가':'장 마감');
     }
   }
   /* 폴링 후 행 가격을 in-place 갱신 — 카운트업 + 방향색 플래시(상단 대표주 위젯과 동일 효과) */
@@ -707,7 +707,7 @@ function tipHTML(el){
     return `<div class="tt" style="color:#006EFF">⚪ 기술신호 ${n}점</div><div class="bd"><b>전 종목</b>에 매기는 규칙 기반 점수(0~100)예요. <b>20일선·200일선 위치 + 골든크로스 + 최근 5일 모멘텀</b>을 합산해요. AI 예측이 아닌 <b>기술적 참고 신호</b>예요. 58점↑은 상승 우위.</div>`;
   if(el.classList.contains('aid'))
     return `<div class="tt" style="color:#E03131">🔴 기술신호 ${n}점 · 약세</div><div class="bd">이동평균선 아래 등 <b>약세 신호가 우세</b>한 구간이에요. 42점↓은 약세로 분류돼요. 규칙 기반 참고 신호예요.</div>`;
-  return `<div class="tt" style="color:#6B7280">— 신호 없음</div><div class="bd">상장·거래일이 <b>200일 미만</b>이거나 데이터가 부족해 점수를 산출하지 못했어요.</div>`;
+  return `<div class="tt" style="color:var(--muted)">— 신호 없음</div><div class="bd">상장·거래일이 <b>200일 미만</b>이거나 데이터가 부족해 점수를 산출하지 못했어요.</div>`;
 }
 function showTip(e){
   tip.innerHTML=tipHTML(e.currentTarget);tip.style.display='block';moveTip(e);
@@ -737,15 +737,21 @@ document.querySelectorAll('.aip,.ais,.aid,.ax,.badge-info-btn,.vol-surge-badge')
     bg.classList.add('open');
   }
   function closeHelpModal(){ if(bg) bg.classList.remove('open'); }
-  document.querySelectorAll('.help-q').forEach(el=>{
-    if(canHover){
-      el.addEventListener('mouseenter',showTip);
-      el.addEventListener('mousemove',moveTip);
-      el.addEventListener('mouseleave',hideTip);
-    }else{
-      el.addEventListener('click',e=>{ e.preventDefault(); openHelpModal(el); });
-    }
-  });
+  // 나중에 그려지는 블록(장기 신호·실적 발표)의 ?도 같은 방식으로 붙인다 — home-hero.js가 그린 뒤 부른다(2026-12-07)
+  function bindHelpQ(root){
+    (root||document).querySelectorAll('.help-q').forEach(el=>{
+      if(el.dataset.hq) return; el.dataset.hq='1';
+      if(canHover){
+        el.addEventListener('mouseenter',showTip);
+        el.addEventListener('mousemove',moveTip);
+        el.addEventListener('mouseleave',hideTip);
+      }else{
+        el.addEventListener('click',e=>{ e.preventDefault(); openHelpModal(el); });
+      }
+    });
+  }
+  window.__bindHelpQ=bindHelpQ;
+  bindHelpQ(document);
   if(bg){
     bg.addEventListener('click',e=>{ if(e.target===bg) closeHelpModal(); });
     document.getElementById('help-modal-close')?.addEventListener('click',closeHelpModal);
@@ -828,8 +834,8 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
   // 섹터 상세는 /stocks/sector/{key}/ 정적 페이지가 계속 담당한다.
   // SECTOR_LABELS는 전역(goStock 위)에 있다 — 특이 신호·섹터 막대·goStock이 같이 쓴다.
   /* ── 오늘의 특이 신호 · 신호별 랭킹 · ETF 4카드 — /api/signals 실측 배선 ── */
-  function phaseLabel(phase){ return phase==='intraday' ? '<span class="dot"></span>장중 실시간 · 2분 간격' : '장 마감 기준'; }
-  function setBadge(id, phase){ var b=document.getElementById(id); if(!b) return; b.className=phase==='intraday'?'upd-badge is-live':'close-pill'; b.innerHTML=phaseLabel(phase); }
+  function phaseLabel(phase){ return phase==='intraday' ? '<span class="dot"></span>실시간 · 2분' : '<span class="dot"></span>장 마감 기준'; }
+  function setBadge(id, phase){ var b=document.getElementById(id); if(!b) return; b.className=phase==='intraday'?'upd-badge is-live':'upd-badge closed'; b.innerHTML=phaseLabel(phase); }
   function badgeHtml(b){ var flow=/^(외국인|기관)/.test(b); return '<span class="bdg'+(flow?' flow':'')+'">'+b+'</span>'; }
   function asOfPrefix(asOf){ return (asOf && !asOf.isToday && asOf.label) ? asOf.label : '오늘의'; }
   // 신호 1건 → D안 마크업(i===0이면 히어로, 나머지는 컴팩트 행). 홈·더보기 화면 공용.
@@ -991,7 +997,7 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
   (function(){
     var b=document.getElementById('kospi-live-badge'); if(!b) return;
     var open=(typeof hubMarketOpen==='function')?hubMarketOpen():false;
-    if(open){ b.classList.remove('closed'); b.innerHTML='<span class="dot"></span>LIVE · 60초 갱신'; }
+    if(open){ b.classList.remove('closed'); b.innerHTML='<span class="dot"></span>실시간 · 60초'; }
     // 색은 CSS(.upd-badge.closed)에 맡긴다 — 인라인으로 박으면 토큰(--muted) 교정이 반영되지 않는다.
     else{ b.classList.add('closed'); b.innerHTML='<span class="dot"></span>장 마감 · 종가 기준'; }
   })();

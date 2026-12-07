@@ -42,3 +42,15 @@ test('30분 칸 — 같음·반대·보합·쉼·아직', () => {
   assert.equal(c[5].st, 'todo');                                       // 아직 안 온 칸
   assert.equal(c.length, 13);
 });
+
+test('화면 — 쌍은 두 줄(엔비디아 빼고), 판정 칩은 같음·반대, 설명은 읽는 법으로 접는다(2026-12-07 나안)', () => {
+  const live = { prices: [{ code: '005930', price: 1, changePct: 0.26 }, { code: '000660', price: 1, changePct: -0.4 }],
+    us: [{ sym: 'MU.O', changePct: -1.72, state: 'overnight' }, { sym: 'SNDK.O', changePct: -1.81, state: 'overnight' }, { sym: 'NVDA.O', changePct: -1.45, state: 'overnight' }] };
+  const m = k.build(live, 'intraday', '20261207');
+  assert.equal(m.pairs.length, 2);
+  const h = k.html(m, 'intraday', k.bandCells([[0, 0], [30, 1]], [[0, 0], [30, 1]], 30));
+  assert.ok(!h.includes('NVDA'));
+  assert.ok(h.includes('<span class="w diff">반대</span>') && h.includes('<span class="w same">같음</span>'));
+  assert.ok(h.includes('<details class="kus-rd"><summary>읽는 법</summary>'));
+  assert.ok(h.includes('<span>9시</span>') && h.includes('<span>10</span>'));
+});

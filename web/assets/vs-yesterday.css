@@ -40,7 +40,7 @@
 .vs-ytick{position:absolute;left:0;width:28px;text-align:right;font-size:10.5px;color:#94A3B8;transform:translateY(-50%);font-variant-numeric:tabular-nums;pointer-events:none}
 .vs-end{position:absolute;right:0;width:70px;transform:translateY(-50%);font-size:10px;color:#94A3B8;line-height:1.25;pointer-events:none}
 .vs-end b{display:block;font-size:12px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums}
-.vs-end b.up{color:var(--up)} .vs-end b.dn{color:var(--dn)} .vs-end b.y{color:#6B7280}
+.vs-end b.up{color:var(--up)} .vs-end b.dn{color:var(--dn)} .vs-end b.y{color:var(--muted)}
 .vs-rest-l{position:absolute;top:2px;margin-left:6px;font-size:10.5px;color:#94A3B8;pointer-events:none}
 .vs-axis span{position:absolute;top:0;white-space:nowrap}
 .vs-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
@@ -71,7 +71,7 @@
 .vsx-why li:first-child{border-top:0}
 .vsx-why .k{font-size:11px;font-weight:700;color:#0F172A}
 .vsx-rk{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
-  border-radius:5px;background:#F1F5F9;font-size:10px;font-weight:800;color:var(--muted);
+  border-radius:5px;background:#F1F5F9;font-size:11px;font-weight:800;color:var(--muted);
   margin-right:7px;vertical-align:1px}
 .vsx-rk.top{background:#334155;color:#fff}
 /* 첫 응답 전 자리 — 실제 결론·곡선 카드의 부분(제목·세 칸·범례·곡선·차이 막대) 모양을 그대로 잡는다.
@@ -104,7 +104,7 @@
 .vs-kpi{background:#F7F9FC;border:1px solid var(--inset);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;min-width:0}
 .vs-kpi .l{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vs-kpi b{font-size:19px;font-weight:800;color:#0F172A;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.vs-kpi b.up{color:var(--up)} .vs-kpi b.dn{color:var(--dn)} .vs-kpi b.y{color:#6B7280}
+.vs-kpi b.up{color:var(--up)} .vs-kpi b.dn{color:var(--dn)} .vs-kpi b.y{color:var(--muted)}
 .vs-kpi .s{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vs-card .vsx-desc{margin:-6px 0 10px}
 /* 강도 C — 판정 뱃지 + 큰 숫자 두 개 */
@@ -122,7 +122,7 @@
 .vsx-lead.has-lab{margin-top:56px}
 .vsx-lr{display:grid;grid-template-columns:112px minmax(0,1fr) 64px;align-items:center;gap:8px;height:34px}
 .vsx-lr .nm{display:flex;align-items:center;font-size:13px;font-weight:700;color:#0F172A;white-space:nowrap;min-width:0}
-.vsx-lr .nm small{font-size:10.5px;font-weight:800;margin-left:7px}
+.vsx-lr .nm small{font-size:11px;font-weight:800;margin-left:7px}
 .vsx-lr .nm small.up{color:var(--up)} .vsx-lr .nm small.dn{color:var(--dn)} .vsx-lr .nm small.n{color:var(--muted);font-weight:600} .vsx-lr .nm small.eq{color:#94A3B8}
 .vsx-lr .nm a.vsx-sl{color:inherit;text-decoration:none} .vsx-lr .nm a.vsx-sl:hover{color:#2775ED}   /* 주도주 뉴스 제목과 같은 hover(2026-11-05) */
 .vsx-lr .vsx-rk{width:20px;height:20px;border-radius:6px;font-size:11px;margin-right:8px;flex:0 0 auto}
@@ -138,7 +138,7 @@
 .vsx-vlab{position:absolute;font-size:11px;font-weight:800;line-height:1;transform:translateX(-50%);white-space:nowrap;
   background:#fff;border:1.5px solid;border-radius:999px;padding:3px 7px;font-variant-numeric:tabular-nums}
 .vsx-vlab.l{transform:translateX(-12px)} .vsx-vlab.r{transform:translateX(calc(-100% + 12px))}
-.vsx-vlab.k{top:-26px;color:#0F172A;border-color:#0F172A} .vsx-vlab.q{top:-50px;color:#475569;border-color:#64748B}
+.vsx-vlab.k{top:-26px;color:#0F172A;border-color:#0F172A} .vsx-vlab.q{top:-50px;color:#334155;border-color:#64748B}
 /* 수급 — 판 쪽 vs 산 쪽 한 줄 막대(오늘 · 어제 이 시각) */
 .vsx-bal{margin:6px 0 2px}
 .vsx-bal+.vsx-bal{margin-top:18px;padding-top:14px;border-top:1px dashed var(--hair)}
@@ -175,3 +175,14 @@
   .help-modal .vsh-col p:last-child{margin-bottom:0}
   .help-modal .vsh-cols{margin-bottom:14px}
 }
+/* 누가 사는가 — 기관 세부 접기(2026-12-07 다안). 요약 한 줄만 보이고 '6곳 보기'를 누르면 펼친다 */
+.vsx-instd{margin-top:16px;padding-top:12px;border-top:1px solid #F1F5F9}
+.vsx-instd summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.vsx-instd summary::-webkit-details-marker{display:none}
+.vsx-instd summary .vs-lbl{margin:0}
+.vsx-instd .vsx-isum{font-size:12px;color:var(--muted);flex:1 1 auto;min-width:0}
+.vsx-instd .vsx-isum b.up{color:var(--up)} .vsx-instd .vsx-isum b.dn{color:var(--dn)}
+.vsx-instd .vsx-itg{font-size:12px;font-weight:700;color:var(--primary);white-space:nowrap;margin-left:auto}
+.vsx-instd .vsx-itg::after{content:attr(data-n) '곳 보기 ▾'}
+.vsx-instd[open] .vsx-itg::after{content:'접기 ▴'}
+.vsx-instd[open] summary{margin-bottom:6px}

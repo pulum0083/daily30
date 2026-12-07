@@ -5,7 +5,7 @@
   'use strict';
   var KR = [{ code: '005930', nm: '삼성전자' }, { code: '000660', nm: 'SK하이닉스' }];
   var US = [{ sym: 'MU.O', tk: 'MU', nm: '마이크론' }, { sym: 'SNDK.O', tk: 'SNDK', nm: '샌디스크' }, { sym: 'NVDA.O', tk: 'NVDA', nm: '엔비디아' }];
-  var PAIRS = [['005930', 'MU.O'], ['000660', 'SNDK.O'], ['000660', 'NVDA.O']];
+  var PAIRS = [['005930', 'MU.O'], ['000660', 'SNDK.O']];   // 엔비디아는 바로 아래 AI 인프라 주식에 있어 뺐다(2026-12-07 나안)
   var FLAT = 0.1;                 // 이 안쪽 움직임은 '보합'(%p)
   var US_LIVE = { open: 1, pre: 1, post: 1, overnight: 1 };
 
@@ -44,7 +44,7 @@
     if (a == null || b == null) return '';
     var x = dir(a), y = dir(b);
     if (!x || !y) return '한쪽 보합';
-    return x === y ? '같은 방향' : '반대 방향';
+    return x === y ? '같음' : '반대';
   }
 
   // 30분 칸 — kr·us: 30분 경계 점 [[분(09:00=0), 등락%], ...](/api/stocks-live?band=1, _kr-us-band.mjs). 09:00~15:30 13칸.
@@ -64,7 +64,7 @@
     }
     return out;
   }
-  var CELL = { same: '같음', diff: '반대', flat: '보합', rest: '쉼', na: '·', todo: '' };
+  var CELL = { same: '같음', diff: '반대', flat: '보합', rest: '쉼', na: '—', todo: '' };
 
   function kstNow() { return new Date(Date.now() + 9 * 3600000); }
   function todayKst() { return kstNow().toISOString().slice(0, 10).replace(/-/g, ''); }
@@ -88,24 +88,26 @@
       '</div><div class="s">' + s + '</div></div>';
   }
   function html(m, slot, band) {
-    var h = '<div class="ue-st"><h4>한미 반도체</h4></div><p class="ue-sd">삼성전자·SK하이닉스와 마이크론·샌디스크가 지금 같은 방향인지 봐요.</p>';
+    // 2026-12-07 나안 — 판정 문장은 소제목보다 작게(13.5px), 무엇을 비교하는지는 소제목 오른쪽, 설명은 '읽는 법'으로 접는다.
+    var h = '<div class="ue-st"><h4>한미 반도체</h4><span>삼성전자·SK하이닉스 vs MU·SNDK</span></div>';
     if (m.say) h += '<p class="kus-say">' + m.say + '</p>';
-    h += '<div class="kus-big">' + bigCell('한국 메모리', m.kr, slot === 'close' ? '삼성전자·SK하이닉스 · 오늘 종가' : '삼성전자·SK하이닉스 · 전일 종가 대비') +
-      '<div class="kus-vs">vs</div>' + bigCell('미국 메모리', m.us, 'MU·SNDK · 직전 정규장 종가 대비') + '</div>';
+    h += '<div class="kus-big">' + bigCell('한국 메모리', m.kr, slot === 'close' ? '오늘 종가' : '전일 종가 대비') +
+      '<div class="kus-vs">vs</div>' + bigCell('미국 메모리', m.us, '직전 정규장 종가 대비') + '</div>';
     if (band && band.length) {
-      h += '<p class="kus-sh">30분마다 같은 방향으로 움직였나</p><div class="kus-strip">' +
+      h += '<p class="kus-sh">30분마다 같은 방향이었나</p><div class="kus-strip">' +
         band.map(function (c) { return '<div class="' + c.st + '">' + CELL[c.st] + '</div>'; }).join('') + '</div><div class="kus-sx">' +
-        band.map(function (c, i) { return '<span>' + (i % 2 === 0 ? c.t : '') + '</span>'; }).join('') + '</div>';
+        band.map(function (c, i) { return '<span>' + (i % 2 === 0 ? (i ? c.t.split(':')[0] : '9시') : '') + '</span>'; }).join('') + '</div>';
     }
     if (m.pairs.length) {
       h += '<div class="kus-pairs">' + m.pairs.map(function (p) {
-        return '<div class="kus-pair"><span>' + p.a + ' <b class="' + cls(p.av) + '">' + pct(p.av) + '</b></span><span>' + p.b + ' <b class="' + cls(p.bv) + '">' + pct(p.bv) + '</b></span><span class="w">' + p.w + '</span></div>';
+        var wc = p.w === '같음' ? ' same' : p.w === '반대' ? ' diff' : '';
+        return '<div class="kus-pair"><span>' + p.a + ' <b class="' + cls(p.av) + '">' + pct(p.av) + '</b></span><span>' + p.b + ' <b class="' + cls(p.bv) + '">' + pct(p.bv) + '</b></span><span class="w' + wc + '">' + p.w + '</span></div>';
       }).join('') + '</div>';
     }
-    h += '<p class="kus-foot">' + (slot === 'close'
+    h += '<details class="kus-rd"' + (rdOpen ? ' open' : '') + '><summary>읽는 법</summary><p>' + (slot === 'close'
       ? '한국은 15:30 정규장 종가로 멈췄고, 미국은 지금 거래 중인 가격이에요(한국 시간 11:00~18:00 오버나이트, 18:00부터 프리마켓).'
       : '미국은 한국 시간 11:00부터 오버나이트로 거래돼요(10:00~11:00은 쉬는 시간). 미국 등락은 직전 정규장 종가 대비예요.') +
-      (band && band.length ? ' 30분 칸은 그 30분 동안 두 쪽이 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 보합이에요.' : '') + '</p>';
+      (band && band.length ? ' 30분 칸은 그 30분 동안 두 쪽이 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 보합이에요. \'—\'은 그 30분에 체결이 없었던 칸이에요.' : '') + '</p></details>';
     return h;
   }
 
@@ -116,8 +118,14 @@
     return home.classList.contains('slot-intraday') ? 'intraday' : home.classList.contains('slot-close') ? 'close' : null;
   }
   // 지금 미국 박스 그리드는 갱신 때마다 통째로 다시 그려진다 — 노드를 붙잡아 두고 코스피 선행 ETF 섹션 바로 뒤에 다시 끼운다(사용자 결정 2026-12-07).
-  var rootEl = null;
-  function getRoot() { if (!rootEl && typeof document !== 'undefined') rootEl = document.getElementById('kr-us-semis'); return rootEl; }
+  var rootEl = null, rdOpen = false;   // '읽는 법' 펼침 상태 — 60초마다 다시 그려도 유지
+  function getRoot() {
+    if (!rootEl && typeof document !== 'undefined') {
+      rootEl = document.getElementById('kr-us-semis');
+      if (rootEl && rootEl.addEventListener) rootEl.addEventListener('toggle', function (e) { if (e.target && e.target.tagName === 'DETAILS') rdOpen = e.target.open; }, true);
+    }
+    return rootEl;
+  }
   function place() {
     var root = getRoot(), first = root && document.querySelector('#ue-grid > .ue-sec');
     if (first && first.nextSibling !== root) first.parentNode.insertBefore(root, first.nextSibling);

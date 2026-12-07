@@ -264,6 +264,10 @@ test('수급 카드 — 판 쪽·산 쪽 막대를 오늘·어제 이 시각 두
     assert.ok(html.includes(s), `빠짐: ${s} — ` + html);
   }
   assert.ok(!html.includes('기타법인'), '판 쪽·산 쪽 합의 10% 미만인 기타법인은 이름을 적지 않는다');
+  // 기관 세부는 기본으로 접고 요약 한 줄(합계 + 가장 많이 산 곳)만 보인다(2026-12-07 다안)
+  assert.ok(html.includes('<details class="vsx-instd">'), '기관 세부가 접혀 있지 않음');
+  assert.ok(html.includes('금융투자 <b class="up">+6,744억</b>가 가장 많이 샀어요'), html);
+  assert.ok(html.includes('data-n="3"'));
 });
 
 test('수급 카드 — 기관이 크게 팔고 한 곳만 조금 산 날, 그 한 곳을 100%로 그리지 않는다(2026-10-29)', () => {

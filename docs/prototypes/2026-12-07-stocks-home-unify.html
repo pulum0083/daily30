@@ -1,0 +1,359 @@
+<!-- 종목 홈(/stocks/) 디자인 통일·가독성 점검 시안 — 지금 vs 바꾼 뒤(가·나·다·라), 숫자는 2026-12-07 12:33 화면 그대로 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 종목 홈 통일 점검 (2026-12-07)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--canvas:#FFF;--soft:#F9FAFB;--inset:#EEF1F5;--hair:#E5E7EB;--ink:#0F172A;--ink2:#334155;--muted:#5B6472;--faint:#94A3B8;
+  --primary:#006EFF;--up:#E03131;--dn:#2775ED;--barUp:#E86464;--barDn:#5D97F1;--s1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:#E9EDF2;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.up{color:var(--up)}.dn{color:var(--dn)}.num{font-variant-numeric:tabular-nums}
+.top{background:#16181A;color:#fff;padding:18px 24px}
+.top h1{margin:0;font-size:18px}.top p{margin:6px 0 0;font-size:13px;color:#B8C0CC;line-height:1.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 24px 0}
+.tabs button,.wsw button{font:inherit;border:1px solid #CBD2DC;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:#334155;cursor:pointer}
+.tabs button.on,.wsw button.on{background:#0F172A;border-color:#0F172A;color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px}
+.wsw{display:flex;gap:6px}
+.note{font-size:13px;color:#334155;line-height:1.7;margin:0;max-width:880px}
+.note b{color:#0F172A}
+.pane{display:none;padding:0 24px 40px}.pane.on{display:block}
+.cmp{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.col{flex:none}
+.col>h3{margin:0 0 8px;font-size:13px;font-weight:800;color:#5B6472}
+.col.after>h3{color:#006EFF}
+.frame{background:var(--soft);border-radius:14px;padding:14px;width:var(--w,375px);box-shadow:0 0 0 1px #D5DBE3}
+body.pc .frame{--w:760px}
+ul.chg{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:#334155;line-height:1.7;max-width:var(--w,375px)}
+body.pc ul.chg{--w:760px}
+
+/* ───── 지금(라이브 그대로) ───── */
+.o-block{background:var(--soft);border:1px solid var(--hair);border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:var(--s1)}
+.o-block .h{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#fff;border-bottom:1px solid var(--hair)}
+.o-t{font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.o-t::before,.n-t::before{content:'';width:3px;height:13px;background:var(--primary);border-radius:2px}
+.o-card{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:15px 16px;margin-bottom:16px;box-shadow:var(--s1)}
+.q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#EEF1F5;color:#5B6472;font-size:10px;font-weight:800}
+.o-pill{display:inline-flex;align-items:center;gap:3px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 6px;font-size:10.5px;font-weight:700}
+.o-pill i,.n-badge i{width:4px;height:4px;border-radius:50%;background:#EF4444;display:inline-block}
+.o-sub{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--hair);background:#fff;font-size:11px}
+.o-sub a{color:#2563EB;font-weight:800;font-size:11.5px}
+.o-desc{font-size:12px;color:#475569;padding:10px 16px;margin:0}
+.sig{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--hair);background:#fff}
+.sig b{font-size:13px}.sig small{font-size:10.5px;color:#6B7280}.sig .tg{display:inline-block;font-size:10px;font-weight:700;background:#E6F4EA;color:#0A6B54;border-radius:4px;padding:2px 6px;margin-top:4px}
+.sig .r{font-size:13px;font-weight:800}
+.ld{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#F8FAFC;border-radius:8px;margin-top:6px}
+.ld b{font-size:14px}.ld small{display:block;font-size:11px;color:#64748B;margin-top:2px}
+.ld .p{text-align:right}.ld .p b{font-size:17px}.ld .p span{display:block;font-size:12px;font-weight:700}
+.us-h{display:flex;justify-content:space-between;align-items:center}
+.cur{display:inline-flex;border:1px solid var(--hair);border-radius:8px;overflow:hidden;font-size:11.5px;font-weight:700}
+.cur span{padding:4px 9px}.cur span.on{background:#0F172A;color:#fff}
+
+/* ───── 바꾼 뒤 공통 ───── */
+.n-card{background:#fff;border:1px solid var(--hair);border-radius:12px;margin-bottom:12px;box-shadow:var(--s1);overflow:hidden}
+.n-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px 0}
+.n-t{font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:7px}
+.n-t .ic{font-size:15px}
+.n-badge{display:inline-flex;align-items:center;gap:4px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.n-badge.off i{background:var(--faint)}
+.n-sd{font-size:12px;color:var(--muted);margin:4px 16px 10px;line-height:1.5}
+.n-body{padding:0 16px 14px}
+.n-link{font-size:12px;font-weight:800;color:#2563EB;text-decoration:none}
+.n-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+.n-row b{font-size:13.5px}.n-row small{font-size:11px;color:var(--muted)}
+.n-row .tg{display:inline-block;font-size:11px;font-weight:700;background:#E6F4EA;color:#0A6B54;border-radius:4px;padding:2px 6px;margin-top:4px}
+.n-row .r{font-size:14px;font-weight:800}
+.n-ld{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+.n-ld b{font-size:14px}.n-ld small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.n-ld .p{text-align:right}.n-ld .p b{font-size:17px}.n-ld .p span{display:block;font-size:12px;font-weight:700}
+.n-sec{border-top:1px solid var(--hair);margin-top:12px;padding-top:12px}
+.n-sec h4{margin:0;font-size:14px;font-weight:800}
+.n-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.n-st span{font-size:12px;color:var(--muted)}
+
+/* 한미 반도체 */
+.ks-say{font-size:15px;font-weight:700;margin:0 0 10px}
+.ks-say.n{font-size:13.5px;font-weight:700;color:var(--ink2);margin:6px 0 10px}
+.ks-big{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.ks-c{background:var(--soft);border-radius:10px;padding:11px 12px}
+.ks-c .k{font-size:12px;font-weight:700;color:var(--muted)}.ks-c .v{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-top:2px}.ks-c .s{font-size:11px;color:var(--muted);margin-top:2px}
+.ks-c .v.sm{font-size:21px}
+.ks-vs{font-size:12px;font-weight:800;color:var(--muted)}
+.ks-sh{font-size:12.5px;font-weight:700;margin:12px 0 6px}
+.strip{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.strip div{height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;background:var(--soft);color:var(--muted)}
+.strip .same{background:#DCFCE7;color:#15803D}.strip .diff{background:#FEF3C7;color:#B45309}
+.strip.n .todo{background:transparent;border-bottom:1px dashed #D5DBE3;border-radius:0}
+.strip.n .na{background:transparent;color:var(--faint)}
+.strip.n .rest{background:#F1F5F9;color:var(--muted)}
+.sx{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin-top:3px}
+.sx span{text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}
+.sx.n span{font-size:11px}
+.pairs{margin-top:12px;border-top:1px solid var(--hair)}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:12.5px}
+.pair:last-child{border-bottom:0}
+.pair .w{font-size:11px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pair .w.diff{background:#FEF3C7;color:#B45309}.pair .w.same{background:#DCFCE7;color:#15803D}
+.foot{font-size:11px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+details.rd{margin-top:10px}
+details.rd summary{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
+details.rd summary::after{content:' ▾'}
+details.rd[open] summary::after{content:' ▴'}
+details.rd p{font-size:12px;color:var(--ink2);line-height:1.6;margin:6px 0 0}
+.etf3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.etf3 div{background:var(--soft);border-radius:9px;padding:9px 10px}
+.etf3 b{font-size:13px}.etf3 small{display:block;font-size:11px;color:var(--muted)}.etf3 .v{font-size:17px;font-weight:800}
+
+/* 누가 사는가 */
+.flow{position:relative;height:22px;background:#F8FAFC;border-radius:4px;margin:4px 0}
+.flow i{position:absolute;top:3px;bottom:3px}
+.flow .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#0F172A}
+.flab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2)}
+.flab b{font-weight:800}
+.fcap{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-top:10px}
+.inst{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
+.inst h5{margin:0;font-size:13px;font-weight:800}
+.inst p{margin:2px 0 6px;font-size:12px;color:var(--muted)}
+.ir{display:grid;grid-template-columns:64px 1fr 62px;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}
+.ir .b{position:relative;height:10px}
+.ir .b i{position:absolute;top:0;bottom:0;border-radius:2px}
+.ir .v{text-align:right;font-weight:800}
+details.inst summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.inst summary h5::after{content:''}
+details.inst summary .tg{font-size:12px;font-weight:700;color:#2563EB}
+details.inst[open] summary .tg::after{content:' 접기'}
+details.inst:not([open]) summary .tg::after{content:' 6곳 보기 ▾'}
+
+/* 장기 신호 */
+.lt-r{display:grid;grid-template-columns:1fr 104px 14px;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair);background:#fff}
+.lt-k{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.lt-k em{font-style:normal;font-weight:500;font-size:11px;white-space:nowrap}
+.lt-v{display:flex;align-items:center;gap:7px;margin-top:1px;font-size:17px;font-weight:900;letter-spacing:-.3px}
+.lt-v small{font-size:12px;font-weight:700;color:var(--muted)}
+.lt-d{display:block;font-size:12px;color:#334155;margin-top:2px;line-height:1.45}
+.lt-go{color:#94A3B8;font-size:16px;font-weight:700}
+.lt-g{height:34px}.lt-g svg{width:100%;height:100%;display:block;overflow:visible}
+.nlt .lt-r{grid-template-columns:1fr 84px 12px;gap:10px}
+.nlt .lt-k{display:block;font-size:12px;color:var(--ink2)}
+.nlt .lt-dt{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+.ok{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:1px 7px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#334155;margin:0 0 12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:16px;height:16px;border-radius:4px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>종목 홈 통일·가독성 시안 — 지금 vs 바꾼 뒤</h1>
+  <p>숫자는 2026-12-07(월) 12:33 라이브 화면 그대로예요. 왼쪽은 지금 모습, 오른쪽(파란 제목)은 고친 뒤 모습이에요. 탭마다 한 가지 묶음이에요.</p>
+</div>
+<div class="tabs" id="tabs">
+  <button data-t="ga" class="on">가 · 카드·제목·배지 통일</button>
+  <button data-t="na">나 · 한미 반도체 다듬기</button>
+  <button data-t="da">다 · 누가 사는가 접기</button>
+  <button data-t="ra">라 · 모바일 장기 신호</button>
+</div>
+<div class="bar">
+  <p class="note" id="note"></p>
+  <div class="wsw"><button data-w="m" class="on">휴대폰 375</button><button data-w="pc">PC 760</button></div>
+</div>
+
+<!-- ═════════ 가 ═════════ -->
+<section class="pane on" id="ga">
+ <div class="legend">
+  <span><i class="sw" style="background:#fff;border:1px solid #E5E7EB"></i>카드는 흰 바탕 한 종류 · 모서리 12 · 아래 간격 12</span>
+  <span><i class="sw" style="background:#EEF1F5"></i>배지는 제목 줄 오른쪽 한 자리</span>
+  <span>글자 회색 3단계(#334155 · #5B6472 · #94A3B8) · 가장 작은 글자 11px</span>
+ </div>
+ <div class="cmp">
+  <div class="col"><h3>지금</h3><div class="frame">
+   <div class="o-block">
+    <div class="h"><span class="o-t">⚡오늘의 특이 신호 <span class="q">?</span></span></div>
+    <div class="o-sub"><span class="o-pill"><i></i>장중 실시간 · 2분 간격</span><a>특이 신호 전체 보기 →</a></div>
+    <p class="o-desc">역행·거래량·신고가·수급이 교차한 종목을 규칙으로 선별해요.</p>
+    <div class="sig"><div><b>HD한국조선해양</b> <small>009540 · 조선</small><br><span class="tg">기관 4일 연속 순매수 (전일 기준)</span></div><span class="r up">+4.5%</span></div>
+    <div class="sig"><div><b>효성중공업</b> <small>298040 · 전력기기</small><br><span class="tg">외국인 5일 연속 순매수 (전일 기준)</span></div><span class="r up">+3.4%</span></div>
+   </div>
+   <div class="o-card">
+    <div class="us-h"><span class="o-t">📈 코스피 주도주 <span class="q">?</span> <span class="o-pill"><i></i>실시간</span></span><span style="font-size:11px;color:#5B6472">12/4(금) 종가 대비</span></div>
+    <div class="ld"><div><b>삼성전자</b><small>지난 금요일 12:33엔 <span class="dn">−2.69%</span></small></div><div class="p"><b class="num">189,050</b><span class="up">▲ 250 (+0.13%)</span></div></div>
+    <div class="ld"><div><b>현대차</b><small>지난 금요일 12:33엔 <span class="dn">−1.61%</span></small></div><div class="p"><b class="num">270,000</b><span class="up">▲ 500 (+0.19%)</span></div></div>
+   </div>
+   <div class="o-card">
+    <div class="us-h"><span class="o-t">🇺🇸 지금 미국 <span class="q">?</span> <span class="o-pill"><i></i>LIVE · 주간거래 · 60초 갱신</span></span><span class="cur"><span class="on">원화</span><span>달러</span></span></div>
+    <div style="font-size:12px;color:#5B6472;margin-top:6px">나스닥 QQQ <b class="dn">−0.38%</b> · VIX <b>21.67</b> <b class="up">+17.39%</b></div>
+   </div>
+   <div class="o-block">
+    <div class="h"><span class="o-t">📐장기 신호</span><span style="font-size:11px;color:#5B6472">07:30 갱신</span></div>
+    <div class="lt-r"><span><span class="lt-k">나스닥 체크 · 60개월선 대비 월봉 고점<em>12/4(금) 종가</em></span><span class="lt-v">+41.0% <span class="ok">✓ 정상</span></span><span class="lt-d">주의 기준 60%보다 아래예요</span></span><span></span><span class="lt-go">›</span></div>
+   </div>
+  </div>
+  <ul class="chg"><li>회색 바탕+머리 띠 카드(특이 신호·장기 신호)와 흰 카드(주도주·지금 미국)가 섞여 있어요.</li><li>배지가 제목 옆·아래 줄·오른쪽으로 자리가 다르고 말이 여섯 가지예요.</li><li>'⚡오늘의'는 붙고 '📈 코스피'는 띄어요. 장기 신호엔 ?가 없어요.</li></ul>
+  </div>
+
+  <div class="col after"><h3>바꾼 뒤</h3><div class="frame">
+   <div class="n-card">
+    <div class="n-h"><span class="n-t"><span class="ic">⚡</span>오늘의 특이 신호 <span class="q">?</span></span><span class="n-badge"><i></i>실시간 · 2분</span></div>
+    <p class="n-sd">역행·거래량·신고가·수급이 겹친 종목을 규칙으로 골라요. <a class="n-link">전체 보기 →</a></p>
+    <div class="n-body">
+     <div class="n-row"><div><b>HD한국조선해양</b> <small>009540 · 조선</small><br><span class="tg">기관 4일 연속 순매수 (전일 기준)</span></div><span class="r up">+4.5%</span></div>
+     <div class="n-row"><div><b>효성중공업</b> <small>298040 · 전력기기</small><br><span class="tg">외국인 5일 연속 순매수 (전일 기준)</span></div><span class="r up">+3.4%</span></div>
+    </div>
+   </div>
+   <div class="n-card">
+    <div class="n-h"><span class="n-t"><span class="ic">📈</span>코스피 주도주 <span class="q">?</span></span><span class="n-badge"><i></i>실시간 · 60초</span></div>
+    <p class="n-sd">12/4(금) 종가 대비 · 이름 아래는 지난 금요일 같은 시각</p>
+    <div class="n-body">
+     <div class="n-ld"><div><b>삼성전자</b><small>12:33엔 <span class="dn">−2.69%</span></small></div><div class="p"><b class="num">189,050</b><span class="up">▲ 250 (+0.13%)</span></div></div>
+     <div class="n-ld"><div><b>현대차</b><small>12:33엔 <span class="dn">−1.61%</span></small></div><div class="p"><b class="num">270,000</b><span class="up">▲ 500 (+0.19%)</span></div></div>
+    </div>
+   </div>
+   <div class="n-card">
+    <div class="n-h"><span class="n-t"><span class="ic">🇺🇸</span>지금 미국 <span class="q">?</span></span><span class="n-badge"><i></i>주간거래 · 60초</span></div>
+    <p class="n-sd" style="display:flex;justify-content:space-between;align-items:center">나스닥 QQQ <b class="dn">−0.38%</b> · VIX 21.67 <b class="up">+17.39%</b><span class="cur" style="margin-left:auto"><span class="on">원화</span><span>달러</span></span></p>
+   </div>
+   <div class="n-card">
+    <div class="n-h" style="padding-bottom:10px"><span class="n-t"><span class="ic">📐</span>장기 신호 <span class="q">?</span></span><span class="n-badge off"><i></i>07:30 갱신</span></div>
+    <div class="lt-r"><span><span class="lt-k">나스닥 체크 · 60개월선 대비 월봉 고점<em>12/4(금) 종가</em></span><span class="lt-v">+41.0% <span class="ok">✓ 정상</span></span><span class="lt-d">주의 기준 60%보다 아래예요</span></span><span></span><span class="lt-go">›</span></div>
+   </div>
+  </div>
+  <ul class="chg"><li>모든 블록이 같은 흰 카드예요. 제목 줄 = 파란 막대 + 아이콘 + 이름 + ?, 오른쪽엔 배지 하나.</li><li>배지는 '● 실시간 · N초'(장 열림) 또는 '● 07:30 갱신'(회색 점) 두 가지뿐이에요.</li><li>'전체 보기'·'종가 대비' 같은 보조 설명은 제목 아래 한 줄로 모아요.</li></ul>
+  </div>
+ </div>
+</section>
+
+<!-- ═════════ 나 ═════════ -->
+<section class="pane" id="na">
+ <div class="cmp">
+  <div class="col"><h3>지금</h3><div class="frame"><div class="o-card">
+   <div class="n-st"><h4 style="margin:0;font-size:14px">코스피 선행 ETF</h4><span style="font-size:12px;color:#5B6472">3개 중 <b class="up">0 상승</b></span></div>
+   <div class="etf3"><div><b>EWY</b><small>한국 ETF</small><span class="v dn">−0.69%</span></div><div><b>DRAM</b><small>메모리·HBM</small><span class="v dn">−2.20%</span></div><div><b>SOXX</b><small>반도체 ETF</small><span class="v dn">−1.24%</span></div></div>
+   <div style="border-top:1px solid #F1F5F9;margin-top:14px;padding-top:12px">
+    <h4 style="margin:0;font-size:14px">한미 반도체</h4>
+    <p style="font-size:11.5px;color:#5B6472;margin:3px 0 8px">삼성전자·SK하이닉스와 마이크론·샌디스크가 지금 같은 방향인지 봐요.</p>
+    <p class="ks-say">한국 메모리는 보합, 미국 메모리는 내리고 있어요</p>
+    <div class="ks-big"><div class="ks-c"><div class="k">한국 메모리</div><div class="v dn">−0.07%</div><div class="s">삼성전자·SK하이닉스 · 전일 종가 대비</div></div><div class="ks-vs">vs</div><div class="ks-c"><div class="k">미국 메모리</div><div class="v dn">−1.77%</div><div class="s">MU·SNDK · 직전 정규장 종가 대비</div></div></div>
+    <p class="ks-sh">30분마다 같은 방향으로 움직였나</p>
+    <div class="strip"><div class="na">·</div><div class="na">·</div><div>쉼</div><div class="same">같음</div><div class="same">같음</div><div class="diff">반대</div><div class="same">같음</div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="sx"><span>9:00</span><span></span><span>10:00</span><span></span><span>11:00</span><span></span><span>12:00</span><span></span><span>13:00</span><span></span><span>14:00</span><span></span><span>15:00</span></div>
+    <div class="pairs">
+     <div class="pair"><span>삼성전자 <b class="up">+0.26%</b></span><span>MU <b class="dn">−1.72%</b></span><span class="w">반대 방향</span></div>
+     <div class="pair"><span>SK하이닉스 <b class="dn">−0.40%</b></span><span>SNDK <b class="dn">−1.81%</b></span><span class="w">같은 방향</span></div>
+     <div class="pair"><span>SK하이닉스 <b class="dn">−0.40%</b></span><span>NVDA <b class="dn">−1.45%</b></span><span class="w">같은 방향</span></div>
+    </div>
+    <p class="foot">미국은 한국 시간 11:00부터 오버나이트로 거래돼요(10:00~11:00은 쉬는 시간). 미국 등락은 직전 정규장 종가 대비예요. 30분 칸은 그 30분 동안 두 쪽이 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 보합이에요.</p>
+   </div>
+   <div style="border-top:1px solid #F1F5F9;margin-top:14px;padding-top:12px"><h4 style="margin:0;font-size:14px">AI 인프라 주식</h4><p style="font-size:12px;color:#5B6472;margin:6px 0 0">메모리 · SK하이닉스 −1.76% · 마이크론 −1.72% · 샌디스크 −1.81% …<br>AI 칩 · 엔비디아 −1.45% · AMD −1.72% · 브로드컴 −0.83%</p></div>
+  </div></div>
+  <ul class="chg"><li>제목(14px)보다 판정 문장(15px)이 커서 무엇이 제목인지 흐려요.</li><li>SK하이닉스가 두 줄, NVDA·MU·SNDK는 바로 아래 AI 인프라에 또 나와요.</li><li>오후 칸 6개가 빈 상자로, 장 초반 두 칸이 '·'로 남아 있어요.</li><li>설명 두 줄이 늘 펼쳐져 있어요.</li></ul>
+  </div>
+
+  <div class="col after"><h3>바꾼 뒤</h3><div class="frame"><div class="n-card"><div class="n-body" style="padding-top:14px">
+   <div class="n-st"><h4 style="margin:0;font-size:14px">코스피 선행 ETF</h4><span>3개 중 <b class="up">0 상승</b></span></div>
+   <div class="etf3"><div><b>EWY</b><small>한국 ETF</small><span class="v dn">−0.69%</span></div><div><b>DRAM</b><small>메모리·HBM</small><span class="v dn">−2.20%</span></div><div><b>SOXX</b><small>반도체 ETF</small><span class="v dn">−1.24%</span></div></div>
+   <div class="n-sec">
+    <div class="n-st"><h4>한미 반도체</h4><span>삼성전자·SK하이닉스 vs MU·SNDK</span></div>
+    <p class="ks-say n">한국 메모리는 보합, 미국 메모리는 내리고 있어요</p>
+    <div class="ks-big"><div class="ks-c"><div class="k">한국 메모리</div><div class="v sm dn">−0.07%</div><div class="s">전일 종가 대비</div></div><div class="ks-vs">vs</div><div class="ks-c"><div class="k">미국 메모리</div><div class="v sm dn">−1.77%</div><div class="s">직전 정규장 종가 대비</div></div></div>
+    <p class="ks-sh">30분마다 같은 방향이었나</p>
+    <div class="strip n"><div class="na">—</div><div class="na">—</div><div class="rest">쉼</div><div class="same">같음</div><div class="same">같음</div><div class="diff">반대</div><div class="same">같음</div><div class="todo"></div><div class="todo"></div><div class="todo"></div><div class="todo"></div><div class="todo"></div><div class="todo"></div></div>
+    <div class="sx n"><span>9시</span><span></span><span>10</span><span></span><span>11</span><span></span><span>12</span><span></span><span>13</span><span></span><span>14</span><span></span><span>15</span></div>
+    <div class="pairs">
+     <div class="pair"><span>삼성전자 <b class="up">+0.26%</b></span><span>MU <b class="dn">−1.72%</b></span><span class="w diff">반대</span></div>
+     <div class="pair"><span>SK하이닉스 <b class="dn">−0.40%</b></span><span>SNDK <b class="dn">−1.81%</b></span><span class="w same">같음</span></div>
+    </div>
+    <details class="rd"><summary>읽는 법</summary><p>미국은 한국 시간 11:00부터 오버나이트로 거래돼요(10:00~11:00은 쉬는 시간). 미국 등락은 직전 정규장 종가 대비예요. 30분 칸은 그 30분 동안 두 쪽이 같은 방향이었는지예요. 둘 중 하나라도 0.1%p 안으로 움직였으면 보합이에요. '—'은 그 30분에 미국 체결이 없었던 칸이에요.</p></details>
+   </div>
+   <div class="n-sec"><h4>AI 인프라 주식</h4><p style="font-size:12px;color:#5B6472;margin:6px 0 0">메모리 · SK하이닉스 −1.76% · 마이크론 −1.72% · 샌디스크 −1.81% …<br>AI 칩 · 엔비디아 −1.45% · AMD −1.72% · 브로드컴 −0.83%</p></div>
+  </div></div></div>
+  <ul class="chg"><li>판정 문장을 13.5px 진한 회색으로 낮추고, 소제목 오른쪽에 무엇을 비교하는지 적어요.</li><li>쌍은 삼성전자–MU, SK하이닉스–SNDK 두 줄. 엔비디아는 아래 AI 인프라에서 봐요. 판정 칩에 초록·노랑을 띠와 같은 뜻으로 써요.</li><li>아직 오지 않은 칸은 점선 밑줄만, 체결 없던 칸은 '—'로 흐리게.</li><li>설명은 '읽는 법'으로 접어요. 섹션 높이가 약 90px 줄어요.</li></ul>
+  </div>
+ </div>
+</section>
+
+<!-- ═════════ 다 ═════════ -->
+<section class="pane" id="da">
+ <div class="cmp">
+  <div class="col"><h3>지금</h3><div class="frame"><div class="o-card">
+   <span class="o-t">👥 누가 사는가</span>
+   <p style="font-size:12px;color:#5B6472;margin:4px 0 0">코스피 전체 누적 순매수 · 왼쪽은 판 쪽, 오른쪽은 산 쪽이에요</p>
+   <div id="flowA"></div>
+   <div class="inst"><h5>기관 안에서는</h5><p>기관 합계 <b class="up">+834억</b> · 산 곳 4 · 판 곳 2</p><div id="instA"></div><p style="margin-top:8px">지난 금요일과 반대로 움직인 곳 · 보험·연기금·투신</p></div>
+  </div></div>
+  <ul class="chg"><li>기관 세부 6줄이 늘 펼쳐져 있어 카드가 길어요. 대결판 전체가 PC에서 1,646px(페이지의 28%)예요.</li></ul>
+  </div>
+  <div class="col after"><h3>바꾼 뒤</h3><div class="frame"><div class="n-card">
+   <div class="n-h"><span class="n-t"><span class="ic">👥</span>누가 사는가 <span class="q">?</span></span><span class="n-badge"><i></i>확정 1분봉</span></div>
+   <p class="n-sd">코스피 전체 누적 순매수 · 왼쪽은 판 쪽, 오른쪽은 산 쪽이에요</p>
+   <div class="n-body"><div id="flowB"></div>
+    <details class="inst"><summary><h5>기관 안에서는 <span style="font-weight:600;color:#5B6472;font-size:12px">합계 <b class="up">+834억</b> · 금융투자 <b class="up">+1,210억</b>이 가장 많이 샀어요</span></h5><span class="tg"></span></summary>
+     <div id="instB" style="margin-top:8px"></div><p style="margin-top:8px">지난 금요일과 반대로 움직인 곳 · 보험·연기금·투신</p></details>
+   </div>
+  </div></div>
+  <ul class="chg"><li>기관 세부는 한 줄 요약(합계 + 가장 많이 산 곳)만 보이고, '6곳 보기'를 누르면 펼쳐져요. 카드가 약 170px 짧아져요.</li><li>숫자·계산은 그대로예요. 펼친 모양도 지금과 같아요.</li></ul>
+  </div>
+ </div>
+</section>
+
+<!-- ═════════ 라 ═════════ -->
+<section class="pane" id="ra">
+ <div class="cmp">
+  <div class="col"><h3>지금 (휴대폰)</h3><div class="frame" style="--w:375px"><div class="o-block">
+   <div class="h"><span class="o-t">📐장기 신호</span><span style="font-size:11px;color:#5B6472">07:30 갱신</span></div>
+   <div id="ltA"></div>
+  </div></div>
+  <ul class="chg" style="--w:375px"><li>이름 오른쪽에 날짜가 붙고 그래프가 104px라, '나스닥 100 · 고점에서 20% 빠지면 그다음은?'이 세 줄로 꺾여요.</li></ul>
+  </div>
+  <div class="col after"><h3>바꾼 뒤 (휴대폰)</h3><div class="frame" style="--w:375px"><div class="n-card nlt">
+   <div class="n-h" style="padding-bottom:10px"><span class="n-t"><span class="ic">📐</span>장기 신호 <span class="q">?</span></span><span class="n-badge off"><i></i>07:30 갱신</span></div>
+   <div id="ltB"></div>
+  </div></div>
+  <ul class="chg" style="--w:375px"><li>날짜를 이름 아래 작은 줄로 내리고 그래프를 84px로 줄여 이름이 한두 줄에 들어가요.</li><li>PC(720px 이상)는 지금처럼 날짜가 오른쪽에 있어도 한 줄이라 그대로 둬요.</li></ul>
+  </div>
+ </div>
+</section>
+
+<script>
+// 탭·폭 전환 + 반복 블록을 그린다(숫자는 12/7 12:33 화면 그대로)
+var NOTES={
+ ga:'<b>가</b> — 숫자는 그대로 두고 카드 모양·제목 줄·배지·글자 회색만 하나로 맞춰요. 모든 블록에 같은 규칙이 붙어요(대결판 세 카드·실적 발표·최근 브리핑 포함).',
+ na:'<b>나</b> — 지금 미국 박스 안 한미 반도체만 다듬어요. 순서는 이미 바꾼 대로(코스피 선행 ETF → 한미 반도체 → AI 인프라)예요.',
+ da:'<b>다</b> — 장중 대결판의 \'누가 사는가\' 카드에서 기관 세부 6줄을 기본으로 접어요. 대결판 위쪽 곡선·세 칸은 그대로예요.',
+ ra:'<b>라</b> — 휴대폰에서만 장기 신호 줄의 날짜 자리와 그래프 폭을 바꿔요.'};
+var tabs=document.querySelectorAll('#tabs button'), note=document.getElementById('note');
+function show(t){tabs.forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===t)});note.innerHTML=NOTES[t]}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});show('ga');
+document.querySelectorAll('.wsw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.wsw button').forEach(function(x){x.classList.toggle('on',x===b)});document.body.classList.toggle('pc',b.dataset.w==='pc')}});
+
+function fmt(v){return (v>0?'+':'−')+Math.abs(v).toLocaleString()+'억'}
+function flowBar(lab,sell,buy){ // sell/buy: [[이름,값]] 가운데에서 바깥으로
+  var max=15000, h='<div class="fcap"><span>← 판 쪽</span><span style="color:#0F172A">'+lab+'</span><span>산 쪽 →</span></div><div class="flow"><span class="mid"></span>';
+  var x=50; sell.forEach(function(s,i){var w=Math.abs(s[1])/max*50;x-=w;h+='<i style="left:'+x+'%;width:'+w+'%;background:'+(i?'#8FB6F5':'#5D97F1')+'"></i>'});
+  x=50; buy.forEach(function(s,i){var w=s[1]/max*50;h+='<i style="left:'+x+'%;width:'+w+'%;background:'+(i?'#EE9A9A':'#E86464')+'"></i>';x+=w});
+  h+='</div><div class="flab"><span>'+sell.map(function(s){return s[0]+' <b class="dn">'+fmt(s[1])+'</b>'}).join(' · ')+'</span><span>'+buy.map(function(s){return s[0]+' <b class="up">'+fmt(s[1])+'</b>'}).join(' · ')+'</span></div>';
+  return h}
+var F=flowBar('오늘',[['개인',-139],['외국인',-5669]],[['기관',834],['기타법인',4974]])+'<div style="border-top:1px dashed #E5E7EB;margin-top:10px"></div>'+flowBar('지난 금요일 이 시각',[['개인',-8182],['외국인',-1965]],[['기관',4579],['기타법인',5568]])+'<p style="font-size:12px;color:#5B6472;margin:6px 0 0">두 막대의 구도가 같고, 오늘 막대가 지난 금요일의 약 0.5배로 짧아요.</p>';
+document.getElementById('flowA').innerHTML=F;document.getElementById('flowB').innerHTML=F;
+var INST=[['금융투자',1210],['보험',45],['기타금융',38],['은행',23],['연기금',-216],['투신',-265]];
+var I=INST.map(function(r){var w=Math.abs(r[1])/1210*50;return '<div class="ir"><b style="font-weight:700">'+r[0]+'</b><span class="b"><i style="'+(r[1]>0?'left:50%':'right:50%')+';width:'+w+'%;background:'+(r[1]>0?'#E86464':'#5D97F1')+'"></i></span><span class="v '+(r[1]>0?'up':'dn')+'">'+fmt(r[1])+'</span></div>'}).join('');
+document.getElementById('instA').innerHTML=I;document.getElementById('instB').innerHTML=I;
+
+var LT=[
+ {k:'나스닥 100 · 고점에서 20% 빠지면 그다음은?',d:'12/4(금) 종가',v:'−13.9%',x:'10/6 고점 뒤 42거래일 · 이번 하락 최저 −19.8%(11/20)',g:'nb'},
+ {k:'나스닥 체크 · 60개월선 대비 월봉 고점',d:'12/4(금) 종가',v:'+41.0% <span class="ok">✓ 정상</span>',x:'주의 기준 60%보다 아래예요',g:'gg'},
+ {k:'트럼프 1기 중간선거 뒤와 닮았을까?',d:'12/4(금) 종가',v:'+6.6% <small>2018년 같은 날 +1.0%</small>',x:'중간선거 뒤 12개월, 1950년 이후 19번 모두 올랐어요',g:'mt'},
+ {k:'트럼프 1기 vs 2기 S&P500 비교',d:'12/4(금) 종가',v:'+21.7% <small>1기 같은 날 +19.3%</small>',x:'취임 뒤 683일 · 1기는 4년 끝에 +67.8%로 마쳤어요',g:'tb'}];
+function graph(g){
+ if(g==='nb')return '<svg viewBox="0 0 100 34" preserveAspectRatio="none"><rect x="0" y="26" width="100" height="8" fill="#E86464" opacity=".12"/><path d="M0 4 L12 8 L22 7 L34 12 L46 14 L58 22 L66 28 L74 20 L86 24 L100 18 L100 0 L0 0Z" fill="#2775ED" opacity=".14"/><path d="M0 4 L12 8 L22 7 L34 12 L46 14 L58 22 L66 28 L74 20 L86 24 L100 18" fill="none" stroke="#2775ED" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+ if(g==='gg')return '<div style="padding-top:10px"><div style="position:relative;height:6px;background:#F1F5F9;border-radius:3px"><i style="position:absolute;left:60%;width:10%;top:0;bottom:0;background:#FDECC8"></i><i style="position:absolute;left:70%;right:0;top:0;bottom:0;background:#FBD5D5"></i><u style="position:absolute;left:41%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#16A34A;border:2px solid #fff"></u></div><div style="font-size:10px;color:#5B6472;margin-top:3px;display:flex;justify-content:space-between"><span>0</span><span style="margin-right:30%">60</span></div></div>';
+ if(g==='mt')return '<svg viewBox="0 0 100 34" preserveAspectRatio="none"><path d="M0 22 L15 20 L30 14 L45 10 L55 18 L70 16 L85 10 L100 6" fill="none" stroke="#E8909A" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M0 24 L12 20 L24 14 L36 12 L46 12" fill="none" stroke="#334155" stroke-width="1.4" vector-effect="non-scaling-stroke"/><circle cx="46" cy="12" r="3" fill="#2775ED"/></svg>';
+ return '<svg viewBox="0 0 100 34" preserveAspectRatio="none"><rect x="4" y="22" width="9" height="12" fill="#E8909A"/><rect x="14" y="26" width="9" height="8" fill="#0F172A"/><rect x="30" y="24" width="9" height="10" fill="#E8909A"/><rect x="40" y="22" width="9" height="12" fill="#64748B"/><rect x="58" y="14" width="9" height="20" fill="#E8909A"/><rect x="84" y="2" width="9" height="32" fill="#E8909A"/></svg>'}
+document.getElementById('ltA').innerHTML=LT.map(function(r){return '<div class="lt-r"><span><span class="lt-k">'+r.k+'<em>'+r.d+'</em></span><span class="lt-v">'+r.v+'</span><span class="lt-d">'+r.x+'</span></span><span class="lt-g">'+graph(r.g)+'</span><span class="lt-go">›</span></div>'}).join('');
+document.getElementById('ltB').innerHTML=LT.map(function(r){return '<div class="lt-r"><span><span class="lt-k">'+r.k+'<span class="lt-dt">'+r.d+'</span></span><span class="lt-v">'+r.v+'</span><span class="lt-d">'+r.x+'</span></span><span class="lt-g">'+graph(r.g)+'</span><span class="lt-go">›</span></div>'}).join('');
+</script>
+</body>
+</html>
