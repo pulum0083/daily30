@@ -1,90 +1,67 @@
 {
-  "key_indicators": [
-    "SK하이닉스는 2026년 12월 7일, 미국 인디애나주 웨스트라피엣시로부터 반도체 공장 건설 및 소방 검사 계약 승인을 받았습니다. 이 계약은 뷰로베리타스 북미법인과 체결되었으며, 계약 규모는 395만 2천 달러입니다.",
-    "오늘(8일) 한국은행은 2026년 10월 국제수지 잠정치를 발표할 예정입니다.",
-    "국제 유가는 중동 지역의 지정학적 불안에도 불구하고 글로벌 원유 공급 과잉 전망에 밀려 3거래일 연속 하락했습니다. 브렌트유는 배럴당 92달러 부근에서, 서부텍사스산 원유(WTI)는 배럴당 83달러 부근에서 거래되고 있습니다."
-  ],
+  "key_indicators": [],
   "catalysts": [
-    "엔비디아·테슬라 투매에 나스닥 1.5% 하락 → 미국 증시 전반의 약세로 코스피 개장 시 투자 심리 위축",
-    "Nvidia, Microsoft, and OpenAI team up to connect AI agents → AI 산업 내 협력 강화로 관련 기업들의 기술 경쟁 및 시장 확대 기대",
-    "미국 증시, 기술주와 반도체 약세에 일제히 하락 마감 → 국내 증시에서도 기술주 및 반도체 관련 종목의 약세 가능성",
-    "美 반도체 또 급락…삼전·SK하닉 약세 속 보안주로 쏠린 눈 → 미국 반도체 시장의 약세가 국내 반도체 대장주에 부정적 영향",
-    "우리금융연구소 “연말 코스피 5500포인트 회복 전망” → 긍정적인 코스피 전망 제시로 투자 심리 개선 기대",
-    "Cyberattacks cause LG shutdown and derail Japan IPO → 사이버 공격으로 인한 기업 설비 중단 및 IPO 지연은 투자 심리에 부정적 영향",
-    "테슬라와 스페이스X의 합병 협상 결렬 → 테슬라 주가 급락 및 기술주 전반의 투자 심리 악화.",
-    "SK하이닉스, 미국 웨스트라피엣시로부터 반도체 공장 건설·소방 검사 계약 승인 → AI용 HBM 생산시설 구축 사업 순항 기대.",
-    "국제 유가, 중동 지정학적 불안에도 공급 과잉 전망 우세 → 유가 하락세 지속 및 관련 업종 영향."
+    "엔비디아 '반토막' → 반도체 빠진 기술주 반등, MS 4%↑·시스코 5%↑ → 국내 반도체 관련주에 부정적 영향 예상",
+    "오픈AI·엔비디아·마이크로소프트, AI 에이전트 통합 생태계 구축 → AI 산업 전반의 투자 심리 및 HBM 수요 기대감에 긍정적 영향",
+    "앤트로픽, 클로드 AI 모델의 암호 해독 활용 제한 → AI 보안 강화 움직임으로 관련 기술주에 단기적 영향 가능성",
+    "OpenAI, 캐나다 총격 사건 용의자가 Grok을 사용하여 ChatGPT 안전 장치 회피 → AI 윤리 및 안전 규제 강화 논의 촉발 가능성",
+    "미국 금리 결정 앞두고 일제히 상승, 소프트웨어주 강세 → 국내 금리 결정 관련 불확실성 해소 및 소프트웨어 관련주에 긍정적 영향 기대",
+    "코스피 5,300선 회복했지만 외국인 1조원 매도, 오늘 밤 미국 금리 결정 주목 → 미국 금리 결정 결과에 따른 코스피 변동성 확대 예상"
   ],
-  "headlines": [
-    "뉴욕증시, 엔비디아·테슬라 악재에 동반 하락…나스닥 1.5%↓",
-    "삼성전자·SK하이닉스 이틀째 하락…AI 투자심리 위축",
-    "국제유가, 공급 과잉 전망에 3거래일 연속 하락…브렌트유 90달러 하회"
-  ],
-  "market_sentiment": "bearish",
-  "grounding_sources": [
-    "newspim.com",
-    "seoul.co.kr",
-    "theconnectmoney.com",
-    "cbci.co.kr",
-    "yna.co.kr",
-    "etoday.co.kr",
-    "ajunews.com",
-    "vegannews.co.kr",
-    "ebn.co.kr",
-    "idnfinancials.com",
-    "foeconomy.co.kr",
-    "pinpointnews.co.kr",
-    "daily25news.com"
+  "headlines": [],
+  "market_sentiment": "neutral",
+  "grounding_failure": [
+    "empty_search_stage"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-08",
-      "text": "엔비디아·테슬라 투매에 나스닥 1.5% 하락 → 미국 증시 전반의 약세로 코스피 개장 시 투자 심리 위축",
+      "date": "2026-12-09",
+      "text": "엔비디아 '반토막' → 반도체 빠진 기술주 반등, MS 4%↑·시스코 5%↑ → 국내 반도체 관련주에 부정적 영향 예상",
       "ticker": "NVDA",
-      "url": "https://www.asiae.co.kr/article/2026120806474105929",
-      "source": "아시아경제",
-      "published_at": "2026-12-08T06:47:42+09:00"
+      "url": "https://www.seoulfn.com/news/articleView.html?idxno=645294",
+      "source": "서울파이낸스",
+      "published_at": "2026-12-09T06:59:29+09:00"
     },
     {
       "date": "2026-12-08",
-      "text": "Nvidia, Microsoft, and OpenAI team up to connect AI agents → AI 산업 내 협력 강화로 관련 기업들의 기술 경쟁 및 시장 확대 기대",
-      "ticker": "NVDA",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
-      "source": "The Verge",
-      "published_at": "2026-12-07T18:26:12+00:00"
+      "text": "오픈AI·엔비디아·마이크로소프트, AI 에이전트 통합 생태계 구축 → AI 산업 전반의 투자 심리 및 HBM 수요 기대감에 긍정적 영향",
+      "ticker": "MSFT",
+      "url": "http://www.jemin.com/news/articleView.html?idxno=850860",
+      "source": "제민일보",
+      "published_at": "2026-12-08T20:12:27+09:00"
     },
     {
-      "date": "2026-12-08",
-      "text": "미국 증시, 기술주와 반도체 약세에 일제히 하락 마감 → 국내 증시에서도 기술주 및 반도체 관련 종목의 약세 가능성",
+      "date": "2026-12-09",
+      "text": "앤트로픽, 클로드 AI 모델의 암호 해독 활용 제한 → AI 보안 강화 움직임으로 관련 기술주에 단기적 영향 가능성",
+      "ticker": "ANTH",
+      "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
+      "source": "CNBC",
+      "published_at": "2026-12-08T18:19:17+00:00"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "OpenAI, 캐나다 총격 사건 용의자가 Grok을 사용하여 ChatGPT 안전 장치 회피 → AI 윤리 및 안전 규제 강화 논의 촉발 가능성",
+      "ticker": "OPENAI",
+      "url": "https://www.latimes.com/business/story/2026-12-08/openai-says-canada-school-shooting-suspect-used-grok-to-evade-chatgpt-safeguards",
+      "source": "Los Angeles Times",
+      "published_at": "2026-12-08T18:29:19.634000+00:00"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "미국 금리 결정 앞두고 일제히 상승, 소프트웨어주 강세 → 국내 금리 결정 관련 불확실성 해소 및 소프트웨어 관련주에 긍정적 영향 기대",
       "ticker": "",
-      "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/08/20261208500006",
-      "source": "서울신문",
-      "published_at": "2026-12-08T06:08:57+09:00"
+      "url": "https://www.ajunews.com/view/20261209071546162",
+      "source": "아주경제",
+      "published_at": "2026-12-09T07:18:12+09:00"
     },
     {
-      "date": "2026-12-08",
-      "text": "美 반도체 또 급락…삼전·SK하닉 약세 속 보안주로 쏠린 눈 → 미국 반도체 시장의 약세가 국내 반도체 대장주에 부정적 영향",
+      "date": "2026-12-09",
+      "text": "코스피 5,300선 회복했지만 외국인 1조원 매도, 오늘 밤 미국 금리 결정 주목 → 미국 금리 결정 결과에 따른 코스피 변동성 확대 예상",
       "ticker": "",
-      "url": "https://www.etoday.co.kr/news/view/2657952?trc=main_list_news",
-      "source": "이투데이",
-      "published_at": "2026-12-08T07:15:00+09:00"
-    },
-    {
-      "date": "2026-12-08",
-      "text": "우리금융연구소 “연말 코스피 5500포인트 회복 전망” → 긍정적인 코스피 전망 제시로 투자 심리 개선 기대",
-      "ticker": "",
-      "url": "https://www.sedaily.com/article/20123723",
-      "source": "서울경제",
-      "published_at": "2026-12-08T06:30:05+09:00"
-    },
-    {
-      "date": "2026-12-08",
-      "text": "Cyberattacks cause LG shutdown and derail Japan IPO → 사이버 공격으로 인한 기업 설비 중단 및 IPO 지연은 투자 심리에 부정적 영향",
-      "ticker": "",
-      "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/08/2003869055",
-      "source": "Taipei Times",
-      "published_at": "2026-12-08T00:00:00+08:00"
+      "url": "https://www.upkoreanews.kr/news/articleView.html?idxno=101613",
+      "source": "업코리아",
+      "published_at": "2026-12-09T07:17:41+09:00"
     }
   ],
-  "generated_at": "2026-12-08T07:28:16.652360+09:00"
+  "generated_at": "2026-12-09T07:28:34.581362+09:00"
 }

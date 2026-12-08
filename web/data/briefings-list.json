@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-09": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-09/kospi/",
+        "headline": "미국 금리 결정을 하루 앞두고 위험자산 선호가 살아났어요.",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-08": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "어제 +6.63% 잔치 끝나자 기관이 4,473억 던졌다, 코스피 -1.24%",
         "title": "5,937.66",
         "price": "5,937.66",
-        "time": "",
-        "chg": -1.24
+        "time": ""
       },
       "us": {
         "state": "ready",
@@ -889,36 +907,6 @@
         "pill_text": "▼",
         "title": "하락 우위",
         "time": "21:17"
-      }
-    },
-    "2026-10-28": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-28/kospi/",
-        "headline": "한국 반도체 수출 숫자가 오늘 가장 강력한 펀더멘털 근거예요.",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-28/close/",
-        "headline": "SK하이닉스 어닝서프라이즈, 코스피 하루 만에 +6.63%",
-        "title": "6,012.44",
-        "price": "6,012.44",
-        "time": ""
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-28/us/",
-        "headline": "앤트로픽 상장 D-데이, 메모리가 먼저 웃었다",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:16"
       }
     }
   }
