@@ -250,8 +250,11 @@
     if(!at) return false;   // 양옆 다 자리가 없으면 줄 아래로
     c.className='usm-tip side at-'+at; st.appendChild(c);
     c.style.left=(at==='r'?pr.right-sr.left+SIDE_GAP:pr.left-sr.left-SIDE_GAP-SIDE_W)+'px';
-    var top=Math.max(pr.top-sr.top,rr.top-sr.top+rr.height/2-40);
-    c.style.top=top+'px'; c.style.setProperty('--ay',(rr.top-sr.top+rr.height/2-top)+'px');
+    // 누른 줄 높이에 두되, 카드 아래가 종목 창·화면 아래를 넘으면 위로 끌어올린다(아래 줄을 눌러도 페이지가 내려가지 않게). 화살표만 그 줄을 가리킨다.
+    var ry=rr.top-sr.top+rr.height/2, ch=c.offsetHeight;
+    var lo=Math.max(pr.top,12)-sr.top, hi=Math.min(pr.bottom,window.innerHeight-12)-sr.top-ch;
+    var top=Math.max(lo,Math.min(ry-40,hi));
+    c.style.top=top+'px'; c.style.setProperty('--ay',Math.max(18,Math.min(ch-18,ry-top))+'px');
     return true;
   }
   function openSheet(el,s){
@@ -261,9 +264,10 @@
     if(!it||!lst||!row){ openS=null; return; }
     openS=s; row.classList.add('on');
     var c=document.createElement('div'); c.className='usm-tip sheet'; c.innerHTML=tipHtml(it,true);
-    if(!(lastW>560&&placeSide(el,c,row))) row.insertAdjacentElement('afterend',c);
+    var side=lastW>560&&placeSide(el,c,row);
+    if(!side) row.insertAdjacentElement('afterend',c);
     var b=c.getBoundingClientRect();
-    if(b.bottom>window.innerHeight&&c.scrollIntoView) c.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if(!side&&b.bottom>window.innerHeight&&c.scrollIntoView) c.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
   function bindTip(el){
     if(el.__tipBound) return; el.__tipBound=true;
