@@ -1,6 +1,6 @@
 // '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 테마·영역 지도(칸 크기 = 거래대금 몫, 색·숫자 = 묶음 평균 등락, 점 = 소속 종목 등락)
 // 2026-12-07 사용자 결정 4안(docs/prototypes/2026-12-07-sector-map-themes-v3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
-// 위 '지금 쏠린 묶음' 단추와 칸을 누르면 그 묶음 종목이 지도 아래 펼쳐진다. 종목 줄 툴팁 — PC는 마우스, 휴대폰은 눌러서(…-tooltip.html).
+// 위 '지금 쏠린 묶음' 단추와 칸을 누르면 그 묶음 종목이 지도 아래 펼쳐진다. 종목 줄을 누르면 그 줄 아래에 상세 카드(PC·휴대폰 같음).
 (function(){
   var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
   var SMALL_MOB=5;      // 휴대폰은 지도가 좁아 5% 미만까지 아래 띠로 옮긴다(2026-12-07)
@@ -131,7 +131,7 @@
     if(!hs.length) return '';
     return '<div class="usm-hot2"><p>지금 쏠린 묶음</p>'+hs.map(function(g){ return '<button type="button" class="usm-pill" data-g="'+esc(g.key)+'">'+esc(g.name)+' <b class="'+cls(g.now)+'">'+pc(g.now)+'</b><small>'+g.hot+'/'+g.n+'종목 '+(g.now>0?'+2%↑':'−2%↓')+'</small></button>'; }).join('')+'</div>';
   }
-  // 펼친 종목 목록 — 서버가 묶음 방향으로 크게 움직인 순 12개를 준다. 종목 줄에 마우스를 올리면(휴대폰은 누르면) 툴팁
+  // 펼친 종목 목록 — 서버가 묶음 방향으로 크게 움직인 순 12개를 준다. 종목 줄을 누르면 그 줄 아래 상세 카드
   // 머리 — 평균·대표 ETF 숫자를 이름 바로 옆에 둔다(2026-12-07 사용자 결정: PC는 한 줄로 합친 B, 폰은 이름 옆에 붙인 A).
   // 묶음 평균은 시가총액 가중이라 ETF와 다를 수 있어 차이를 함께 적는다.
   function etfCmp(etf,avg){
@@ -238,8 +238,7 @@
     (last&&last.groups||[]).forEach(function(g){ (g.list||[]).forEach(function(t){ if(t.s===s) r=t; }); });
     return r;
   }
-  function hideTip(){ var t=document.querySelector('#us-sector-map .usm-tip:not(.sheet)'); if(t) t.remove(); }
-  // 휴대폰 카드 — 누른 종목 줄 바로 아래(2026-12-08 — 목록 맨 아래에 뜨면 긴 목록에서 열린 줄 몰랐다). 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
+  // 종목 상세 카드 — 누른 종목 줄 바로 아래(2026-12-08 — 목록 맨 아래에 뜨면 긴 목록에서 열린 줄 몰랐다). PC도 클릭(같은 날 — 마우스 오버 툴팁은 창을 가리고 옆 줄로 어긋났다). 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
   function openSheet(el,s){
     var old=el.querySelector('.usm-tip.sheet'); if(old) old.remove();
     el.querySelectorAll('.usm-li.on').forEach(function(x){ x.classList.remove('on'); });
@@ -260,19 +259,6 @@
       closePop();
     });
     document.addEventListener('keydown',function(e){ if(sel&&e.key==='Escape') closePop(); });
-    el.addEventListener('mousemove',function(e){
-      var row=e.target.closest&&e.target.closest('.usm-li[data-s]');
-      if(lastW<=560||!row){ hideTip(); return; }
-      var tip=el.querySelector('.usm-tip:not(.sheet)');
-      if(!tip){ tip=document.createElement('div'); tip.className='usm-tip'; el.appendChild(tip); }
-      var s=row.getAttribute('data-s');
-      if(tip.getAttribute('data-s')!==s){ tip.innerHTML=tipHtml(item(s)||{s:s}); tip.setAttribute('data-s',s); }
-      var r=el.getBoundingClientRect(), x=e.clientX-r.left+14, y=e.clientY-r.top+14;
-      if(x+tip.offsetWidth>r.width) x=e.clientX-r.left-tip.offsetWidth-14;
-      if(y+tip.offsetHeight>r.height) y=Math.max(0,e.clientY-r.top-tip.offsetHeight-14);
-      tip.style.left=Math.max(0,x)+'px'; tip.style.top=y+'px';
-    });
-    el.addEventListener('mouseleave',hideTip);
     el.addEventListener('toggle',function(e){ if(e.target.classList&&e.target.classList.contains('usm-ftd')) ftOpen=e.target.open; },true);
     el.addEventListener('click',function(e){
       if(e.target.closest('.usm-tip.sheet .ut-x')){ openSheet(el,null); return; }
@@ -283,7 +269,6 @@
         var k=gEl.getAttribute('data-g'); sel=sel===k?null:k; openS=null; render();
         return;
       }
-      if(lastW>560) return;
       var row=e.target.closest('.usm-li[data-s]'); if(!row) return;
       var s=row.getAttribute('data-s');
       openSheet(el,openS===s?null:s);
@@ -340,7 +325,7 @@
       etcFade(el);   // 제목 옆 ?(다시 그릴 때마다 새로 붙인다)
       if(sel){ el.querySelectorAll('.usm-g[data-g="'+sel+'"], .usm-er[data-g="'+sel+'"]').forEach(function(on){ on.classList.add('on'); }); }
       placePop(el);
-      if(openS&&W<=560) openSheet(el,openS); else openS=null;
+      if(openS) openSheet(el,openS);
     }
   }
   function setPoll(ms){
