@@ -228,13 +228,24 @@
     var el=document.getElementById('lw-news'); if(!el) return;
     var list=mixNews(d&&d.stocks, 7);
     if(!list.length){ el.innerHTML='<div class="lw-empty">수집된 뉴스가 없어요.</div>'; return; }
-    el.innerHTML=list.map(function(n){
+    // 먼저 종목마다 최신 1건(3개)만 보이고, 나머지는 '더 보기'로 펼친다(2026-12-08 사용자 결정 — 첫 화면 길이).
+    var got={}, top=[], more=[];
+    list.forEach(function(n){ if(!got[n.code]){ got[n.code]=1; top.push(n); } else more.push(n); });
+    function item(n){
       var href=safeUrl(n.url), th=safeUrl(n.thumb);
       return (href?'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">':'<a>')+
         '<div class="bd"><div class="nh"><span class="chip">'+esc(NAMES[n.code])+'</span>'+esc(n.title)+'</div>'+
         '<div class="mt">'+esc(newsTime(n.published))+(n.source?' · '+esc(n.source):'')+'</div></div>'+
         (th?'<img src="'+esc(th)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</a>';
-    }).join('');
+    }
+    el.innerHTML=top.map(item).join('')+(more.length?'<div class="lw-more-list" hidden>'+more.map(item).join('')+'</div>'+
+      '<button type="button" class="lw-more" data-ga="뉴스 더 보기" data-n="'+more.length+'">뉴스 '+more.length+'개 더 보기 ›</button>':'');
+    var btn=el.querySelector('.lw-more');
+    if(btn) btn.addEventListener('click', function(){
+      var box=el.querySelector('.lw-more-list'), open=box.hidden;
+      box.hidden=!open; btn.textContent=open?'접기 ‹':'뉴스 '+btn.getAttribute('data-n')+'개 더 보기 ›';
+      btn.setAttribute('data-ga', open?'뉴스 접기':'뉴스 더 보기');
+    });
   }
   window.addEventListener('load', function(){ json('/data/stock-news.json').then(renderNews); });
 
