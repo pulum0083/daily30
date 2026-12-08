@@ -238,16 +238,32 @@
     (last&&last.groups||[]).forEach(function(g){ (g.list||[]).forEach(function(t){ if(t.s===s) r=t; }); });
     return r;
   }
-  // 종목 상세 카드 — 누른 종목 줄 바로 아래(2026-12-08 — 목록 맨 아래에 뜨면 긴 목록에서 열린 줄 몰랐다). PC도 클릭(같은 날 — 마우스 오버 툴팁은 창을 가리고 옆 줄로 어긋났다). 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
+  // 종목 상세 카드 — 휴대폰은 누른 종목 줄 바로 아래(2026-12-08 — 목록 맨 아래에 뜨면 긴 목록에서 열린 줄 몰랐다).
+  // PC는 종목 창 오른쪽(자리가 없으면 왼쪽)에 누른 줄 높이로 띄우고 화살표가 그 줄을 가리킨다(같은 날 S1안,
+  // docs/prototypes/2026-12-08-sector-map-side-card.html — 마우스 오버 툴팁은 창을 가리고 옆 줄로 어긋났다).
+  // 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
+  var SIDE_W=300, SIDE_GAP=12;
+  function placeSide(el,c,row){
+    var st=el.querySelector('.usm-stage'), p=el.querySelector('.usm-pop'); if(!st||!p) return false;
+    var sr=st.getBoundingClientRect(), pr=p.getBoundingClientRect(), rr=row.getBoundingClientRect();
+    var at=pr.right+SIDE_GAP+SIDE_W<=window.innerWidth-12?'r':pr.left-SIDE_GAP-SIDE_W>=12?'l':'';
+    if(!at) return false;   // 양옆 다 자리가 없으면 줄 아래로
+    c.className='usm-tip side at-'+at; st.appendChild(c);
+    c.style.left=(at==='r'?pr.right-sr.left+SIDE_GAP:pr.left-sr.left-SIDE_GAP-SIDE_W)+'px';
+    var top=Math.max(pr.top-sr.top,rr.top-sr.top+rr.height/2-40);
+    c.style.top=top+'px'; c.style.setProperty('--ay',(rr.top-sr.top+rr.height/2-top)+'px');
+    return true;
+  }
   function openSheet(el,s){
-    var old=el.querySelector('.usm-tip.sheet'); if(old) old.remove();
+    var old=el.querySelector('.usm-tip.sheet, .usm-tip.side'); if(old) old.remove();
     el.querySelectorAll('.usm-li.on').forEach(function(x){ x.classList.remove('on'); });
     var it=item(s), lst=el.querySelector('.usm-lst'), row=el.querySelector('.usm-li[data-s="'+s+'"]');
     if(!it||!lst||!row){ openS=null; return; }
     openS=s; row.classList.add('on');
     var c=document.createElement('div'); c.className='usm-tip sheet'; c.innerHTML=tipHtml(it,true);
-    row.insertAdjacentElement('afterend',c);
-    if(c.getBoundingClientRect().bottom>window.innerHeight&&c.scrollIntoView) c.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if(!(lastW>560&&placeSide(el,c,row))) row.insertAdjacentElement('afterend',c);
+    var b=c.getBoundingClientRect();
+    if(b.bottom>window.innerHeight&&c.scrollIntoView) c.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
   function bindTip(el){
     if(el.__tipBound) return; el.__tipBound=true;
@@ -261,7 +277,7 @@
     document.addEventListener('keydown',function(e){ if(sel&&e.key==='Escape') closePop(); });
     el.addEventListener('toggle',function(e){ if(e.target.classList&&e.target.classList.contains('usm-ftd')) ftOpen=e.target.open; },true);
     el.addEventListener('click',function(e){
-      if(e.target.closest('.usm-tip.sheet .ut-x')){ openSheet(el,null); return; }
+      if(e.target.closest('.usm-tip .ut-x')){ openSheet(el,null); return; }
       if(e.target.closest('.usm-px')){ closePop(); return; }
       // 칸·쏠림 단추·'그 밖' 줄 — 그 묶음 종목을 펼친다(같은 것을 다시 누르면 닫는다)
       var gEl=e.target.closest('.usm-g[data-g], .usm-pill[data-g], .usm-er[data-g]');

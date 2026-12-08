@@ -1,0 +1,1636 @@
+<!doctype html>
+<!-- 영역 지도 종목 상세 — PC에서 종목 창 옆(오른쪽)에 여는 두 가지 안(실데이터 2026-12-08 12:30 KST). 휴대폰은 지금처럼 줄 아래 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영역 지도 — PC 종목 상세 오른쪽 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>/* 종목 시그널 허브(/stocks/) 스타일 — 2026-07-21 index.html 인라인 <style> 4블록에서 추출.
+   문서 등장 순서대로 이어붙였다(cascade 동일). 편집은 이 파일에서 한다. */
+/* --muted는 흰 배경(4.83:1)뿐 아니라 --inset 위(4.27:1)에도 얹히므로, 옅은 배경 기준으로 WCAG AA(4.5:1)를
+   통과하도록 한 단계 어둡게 잡는다(#5B6472 → 흰 배경 5.98:1 / --inset 위 5.28:1). 보조 텍스트는 반드시 이
+   토큰을 쓴다 — 예전엔 #94A3B8(slate-400)을 직접 박은 곳이 많아 2.56:1까지 떨어졌다(2026-07-26 정리). */
+:root{--canvas:#FFF;--soft:#F9FAFB;--inset:#EEF1F5;--hair:#E5E7EB;--ink:#13151A;--muted:#5B6472;
+  --primary:#006EFF;--primary-bg:#E8F4FF;--up:#E03131;--up-bg:#FFE8E8;--dn:#2775ED;--dn-bg:#DBE8FE;--gold:#B7791F;--gold-bg:#FEF3C7;
+  --s1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--gnb:#16181A;}
+*{box-sizing:border-box;}html,body{margin:0;}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:var(--soft);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;}
+.num{font-variant-numeric:tabular-nums;}.up{color:var(--up);}.dn{color:var(--dn);}a{cursor:pointer;}
+
+.gnb{position:sticky;top:0;z-index:10;background:var(--gnb);height:52px;display:flex;align-items:center;}
+.gnb__in{max-width:1120px;margin:0 auto;width:100%;padding:0 28px;display:flex;align-items:center;gap:22px;}
+.gnb__logo{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;flex-shrink:0;}
+.gnb__logo-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#E03131,#FF6A6A);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.gnb__logo-mark svg{width:17px;height:17px;}
+.gnb__title{font-size:16px;font-weight:700;color:#fff;letter-spacing:-0.01em;}
+.gnb__title span{color:#5AA2FF;}
+.gnb__subs{display:flex;align-items:center;}
+.gnb a{color:#C9CCD1;font-size:13px;font-weight:600;text-decoration:none;}
+.gnb .right{margin-left:auto;display:flex;align-items:center;gap:4px;}
+.gnb__subs .gnb__sub{font-size:13px;font-weight:700;color:#8A9099;padding:5px 4px;text-decoration:none;transition:color .12s;}.gnb__sub:hover{color:#C9CCD1;}
+.gnb__sub.is-active,.gnb__sub.on{color:#22C55E;}.gnb__sub.is-active:hover,.gnb__sub.on:hover{color:#4ADE80;}
+.gnb__divider{width:1px;height:16px;background:#2E3035;margin:0 4px;flex-shrink:0;}
+.gnb .sbtn{display:flex;align-items:center;gap:6px;background:#26282B;border-radius:8px;padding:6px 11px;color:#9CA0A6;font-size:12px;cursor:pointer;margin-left:8px;}.gnb .sbtn svg{width:13px;height:13px;}
+
+.wrap{max-width:1120px;margin:0 auto;padding:24px 28px 64px;}
+.screen{display:none;}.screen.on{display:block;animation:fade .18s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.crumb{font-size:12px;color:var(--muted);margin:0 0 16px;}.crumb a{color:var(--muted);text-decoration:none;padding:0 2px;}.crumb a:hover{color:var(--primary);}
+.back-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:24px;height:24px;border-radius:7px;background:var(--canvas);border:1px solid var(--hair);color:var(--muted);font-size:14px;cursor:pointer;margin-right:10px;transition:background .12s,color .12s;padding:0;line-height:1;}
+.back-btn:hover{background:var(--inset);color:var(--ink);}
+
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
+.hero h1{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:0;}.hero h1 .a{color:var(--primary);}
+.hero p{font-size:12px;color:var(--muted);margin:5px 0 0;}
+.hero-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.hero-search-m{display:none;width:32px;height:32px;border-radius:8px;background:var(--inset);border:1px solid var(--hair);color:var(--muted);align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.hero-search-m svg{width:15px;height:15px;}
+.search{display:flex;align-items:center;gap:9px;background:var(--canvas);border:1.5px solid var(--hair);border-radius:10px;padding:9px 13px;box-shadow:var(--s1);min-width:320px;cursor:text;}
+.search svg{width:15px;height:15px;color:var(--muted);}.search span{color:var(--muted);font-size:13px;}.search kbd{margin-left:auto;font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--hair);border-radius:5px;padding:2px 7px;}
+
+/* 지수 + 수급 카드(A안, 2026-10-28) — 머리(LIVE·장 시간) · 1줄 코스피 · 2줄 코스닥·환율 · 수급 세 칸.
+   예전엔 한 줄에 다 넣고 코스닥·환율을 칩으로 접어 두었는데, 폰에선 수급이 어중간하게 두 줄로 갈라지고
+   'LIVE · 60초 갱신'이 카드 밖과 안에 두 번 나왔다. PC(>900px)에선 수급이 오른쪽으로 붙는다. */
+.idx-card{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);margin-bottom:10px;display:flex;align-items:stretch;}
+.ix-top{flex:0 0 auto;padding:9px 14px 10px;min-width:0;}
+.ix-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.ix-hours{font-size:11px;color:var(--muted);white-space:nowrap;}
+.ix-r1{display:flex;align-items:center;gap:8px;margin-top:6px;white-space:nowrap;}
+.ix-r1 .l{font-size:12px;font-weight:700;color:var(--muted);}
+.ix-r1 .v{font-size:20px;font-weight:800;}
+.ix-r1 .vc{font-size:14px;font-weight:800;}
+.ix-r1 .ix-abs{font-size:12px;font-weight:700;}
+.ix-r1 .ix-abs.up{color:var(--up);} .ix-r1 .ix-abs.dn{color:var(--dn);}
+.ix-r1 .ksp{display:inline-flex;align-self:center;width:56px;height:18px;}.ix-r1 .ksp svg{width:56px;height:18px;display:block;overflow:visible;}.ix-r1 .ksp:empty{display:none;}
+.ix-r2{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:4px;font-size:12px;color:var(--muted);}
+.ix-sub{white-space:nowrap;}
+.ix-sub b{color:var(--ink);font-weight:700;margin:0 4px;}
+.ix-sub .vc{font-weight:600;}
+/* 수급 — 머리줄(라벨·기준) + 개인·기관·외국인 세 칸. 10일 추이 토글은 2026-10-29 뺐다. 금액은 조·억 단위로 적는다. */
+.supply{flex:1 1 auto;min-width:0;padding:9px 14px 10px;border-left:1px solid var(--hair);display:flex;flex-direction:column;justify-content:center;}
+.supply[hidden]{display:none;}
+.sup-h{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.sup-h .unit{font-weight:600;white-space:nowrap;}
+.sup-h .unit:not(:empty)::before{content:'· ';}
+.sup-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.sup-g .s{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.sup-g .s+.s{border-left:1px solid var(--hair);padding-left:12px;}
+.sup-g .s i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);}
+.sup-g .s b{font-size:15px;font-weight:800;white-space:nowrap;}
+/* PC — 왼쪽(지수)이 정보는 많은데 좁고 오른쪽(수급)은 비어 보였다(2026-10-28 사용자 지적).
+   두 칸을 비율로 나눠 왼쪽을 넓히고, 왼쪽 글자·줄 간격을 키운다. 폰(≤900px)은 위 기본값 그대로다. */
+@media(min-width:901px){
+  .idx-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+  .ix-top{padding:12px 20px 14px;}
+  .ix-r1{gap:10px;margin-top:8px;}
+  .ix-r1 .l{font-size:13px;}
+  .ix-r1 .v{font-size:24px;}
+  .ix-r1 .vc{font-size:15px;}
+  .ix-r1 .ix-abs{font-size:13px;}
+  .ix-r1 .ksp,.ix-r1 .ksp svg{width:72px;height:22px;}
+  .ix-r2{gap:4px 22px;margin-top:8px;font-size:12.5px;}
+  .supply{padding:12px 20px 14px;}
+  .sup-h{margin-bottom:10px;}
+  .sup-g .s+.s{padding-left:16px;}
+  .sup-g .s b{font-size:17px;}
+}
+/* ── AI 브리핑 스트립 ── */
+/* ── 더블샷 브리핑 커넥터 (브리핑 타임에 맞춰 실제 브리핑 연결) ── */
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#EF4444;margin-right:3px;vertical-align:middle;animation:blink 1.2s ease-in-out infinite;}
+/* 장중 — 이슈 피드가 主가 되는 모드. 카드가 숨고 피드가 상단 카드 자리를 차지한다. */
+/* 副 — 예측 브리핑 한 줄 */
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+/* 갱신 배지 */
+.upd-badge{display:inline-flex;align-items:center;gap:3px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;vertical-align:middle;}
+.upd-badge .dot{width:4px;height:4px;border-radius:50%;background:#EF4444;animation:blink 1.2s ease-in-out infinite;}
+/* 실시간(장중) 상태 — 섹터 배지(.sbx-live.on)와 동일한 빨강/핑크 컬러로 통일 */
+.upd-badge.is-live{background:var(--inset);color:var(--muted);}   /* 갱신 배지는 회색 + 빨간 점만(2026-10-29) — 연빨강 바탕이 '오름'으로 읽혔다 */
+/* 마감(종가 기준) 상태 — 예전엔 stocks-home.js가 인라인으로 #94A3B8을 박아 2.26:1까지 떨어졌다. 색은 여기서만 정한다. */
+.upd-badge.closed .dot{background:var(--muted);animation:none;}
+/* 신호 업데이트 시 깜빡임 효과 */
+@keyframes flashUpdate{0%{background:var(--primary-bg);}100%{background:var(--canvas);}}
+.sig-updated{animation:flashUpdate 0.6s ease-out;}
+/* 실시간 포커스 카드 (칩보드 상단) */
+.focus-card{background:var(--canvas);border:1.5px solid #FECACA;border-radius:14px;margin-bottom:14px;overflow:hidden;}
+.focus-card__h{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#FEF2F2;border-bottom:1px solid #FECACA;font-size:12px;font-weight:700;color:#991B1B;}
+.focus-stocks{display:grid;grid-template-columns:1fr 1fr;}
+.focus-stock{padding:12px 14px;border-right:1px solid var(--hair);}
+.focus-stock:last-child{border-right:none;}
+.focus-stock .fn{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;}
+.focus-stock .fp{font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.5px;}
+.focus-stock .fc{font-size:13px;font-weight:700;margin-top:1px;}
+.focus-stock .fs{font-size:11px;color:var(--muted);margin-top:5px;}
+/* Hyperliquid 장후 카드 */
+.hl-card{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:14px;margin-bottom:14px;overflow:hidden;}
+.hl-card__h{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#EDE9FE;border-bottom:1px solid #DDD6FE;font-size:12px;font-weight:700;color:#5B21B6;}
+.hl-badge{background:#7C3AED;color:#fff;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:800;letter-spacing:.02em;}
+.hl-note{font-size:11px;color:#7C3AED;font-weight:400;margin-left:auto;}
+.hl-stocks{display:grid;grid-template-columns:1fr 1fr;}
+.hl-stock{padding:12px 14px;border-right:1px solid #DDD6FE;}
+.hl-stock:last-child{border-right:none;}
+.hl-stock .hn{font-size:11px;color:#6D28D9;font-weight:600;margin-bottom:4px;}
+.hl-stock .hp{font-size:20px;font-weight:800;color:#1E1B4B;line-height:1.1;letter-spacing:-.5px;}
+.hl-stock .hc{font-size:13px;font-weight:700;}
+.hl-stock .hf{font-size:11px;color:#7C3AED;margin-top:5px;}
+/* 프로토타입 시간대 토글 */
+.proto-toggle{display:flex;gap:4px;flex-shrink:0;align-items:center;}
+.proto-toggle button{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid var(--hair);background:var(--canvas);color:var(--muted);cursor:pointer;}
+.proto-toggle button.on{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+.secwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.secwrap .t{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.etf-divider{border:none;border-top:2px dashed var(--hair);margin:18px 0 18px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chips a{font-size:12px;font-weight:600;color:var(--ink);background:var(--canvas);border:1px solid var(--hair);border-radius:999px;padding:6px 13px;text-decoration:none;box-shadow:var(--s1);}
+.chips a:hover{border-color:var(--primary);color:var(--primary);}
+.legend{display:flex;gap:16px;align-items:center;font-size:11px;color:var(--muted);margin:12px 2px;flex-wrap:wrap;}.legend .lg{display:inline-flex;align-items:center;gap:6px;}
+.badge-info-btn{font-size:11px;font-weight:600;color:var(--primary);background:var(--primary-bg);border:1px solid #BFDBFE;border-radius:999px;padding:2px 9px;cursor:help;margin-left:6px;white-space:nowrap;}
+.vol-surge-badge{display:inline-flex;align-items:center;background:#E8590C;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;white-space:nowrap;flex-shrink:0;}
+.hi-badge{display:inline-flex;align-items:center;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid #FDE68A;white-space:nowrap;flex-shrink:0;margin-left:4px;}
+
+/* HOT 카드 줄 (랭킹 바로가기) */
+.hotcards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px;}
+.hot{display:flex;align-items:center;gap:13px;background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);padding:13px 16px;text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s,box-shadow .12s;}
+.hot:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.08);}
+.hot__ic{width:42px;height:42px;border-radius:11px;background:var(--inset);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.hot__tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.hot__tx b{font-size:14px;font-weight:800;letter-spacing:-.3px;line-height:1.2;}
+.hot__tx small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hot__arr{margin-left:auto;font-size:15px;color:#C0C4CA;flex-shrink:0;}.hot:hover .hot__arr{color:var(--primary);}
+.hot--ai{background:var(--primary-bg);border-color:#BFDBFE;}.hot--ai .hot__ic{background:#fff;}.hot--ai .hot__tx b{color:var(--primary);}
+.hot--etf .hot__tx b{color:#334155;}
+@media(max-width:720px){.hotcards{grid-template-columns:1fr;}}
+
+.block{background:var(--soft);border:1px solid var(--hair);border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:var(--s1);}
+.block__h{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:var(--canvas);border-bottom:1px solid var(--hair);}
+/* 카드 머리 한 모양 — 파란 세로줄 + 아이콘 + 15px 굵게(2026-10-29 홈 디자인 통일). #usw-title·.ue-title·.vs-card-h p도 같은 모양 */
+.block__t{font-size:15px;font-weight:800;color:#0F172A;display:inline-flex;align-items:center;gap:8px;}.block__t .ic{font-size:15px;line-height:1;}.block__t::before,#usw-title::before,#us-evening .ue-title::before{content:'';flex:none;width:3px;height:13px;background:var(--primary);border-radius:2px;}
+#usw-title,#us-evening .ue-title{display:inline-flex;align-items:center;gap:8px;}
+.block__s{font-size:11px;color:var(--muted);}
+/* 표의 컬럼 헤더로 .block__h를 재사용하는 자리(.colhead) — 아래 데이터 행(.trow)과
+   컬럼이 맞아야 하므로 .trow의 gap:12px를 그대로 따라간다. 이게 없으면 좌우 여백과
+   고정 컬럼 폭이 같아도 gap만큼 밀려, 'vs평균' 머리글이 그 아래 값보다 12px 오른쪽에 선다. */
+.block__h.colhead{gap:12px;}
+/* 특이 신호 — 2행 헤더: 1행 타이틀+도움말, 2행 좌(배지)·우(정렬 탭) */
+.sig-subhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:6px;padding:8px 16px;background:var(--canvas);border-bottom:1px solid var(--hair);}
+.row{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--hair);background:var(--canvas);text-decoration:none;color:var(--ink);}
+.row:last-of-type{border-bottom:none;}.row:hover{background:var(--primary-bg);}
+.rk{width:16px;text-align:center;font-size:13px;font-weight:800;color:var(--muted);flex-shrink:0;}.rk.t{color:var(--primary);}
+.nm{width:148px;flex-shrink:0;}.nm b{font-size:13px;font-weight:700;display:block;line-height:1.3;}.nm small{font-size:11px;color:var(--muted);}
+.barwrap{flex:1;height:19px;background:var(--inset);border-radius:5px;overflow:hidden;position:relative;}
+.bar{height:100%;border-radius:5px;}.bar.up{background:linear-gradient(90deg,#FFD3D3,#E03131);}.bar.dn{background:linear-gradient(90deg,#CFE0FF,#2775ED);}.bar.vol{background:linear-gradient(90deg,#CFE0FF,#006EFF);}
+.barval{flex:none;min-width:66px;text-align:right;font-size:11px;font-weight:800;color:var(--ink);}.barval.up{color:var(--up);}.barval.dn{color:var(--dn);}
+/* ETF 랭킹의 'vs평균' 컬럼. 헤더(index.html)와 데이터 행(stocks-home.js)이 폭을 각자
+   인라인으로 들고 있으면 한쪽만 바뀌어도 컬럼이 어긋나므로 여기 한 곳에서만 정한다. */
+.vsavg{width:56px;}
+.ai{width:72px;text-align:right;flex-shrink:0;}
+.aip{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--primary);color:#fff;border:1.5px solid transparent;}
+.ais{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--canvas);border:1.5px solid #BFDBFE;color:var(--primary);}
+.aid{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--canvas);border:1.5px solid #FBD0D0;color:var(--up);}
+.ai .aip,.ai .ais,.ai .aid{display:inline-block;min-width:56px;text-align:center;box-sizing:border-box;}
+.ax{font-size:12px;color:#C0C4CA;}
+.more{display:block;text-align:center;padding:10px;font-size:12px;font-weight:700;color:var(--primary);background:var(--canvas);border-top:1px solid var(--hair);text-decoration:none;}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cols2 .block{margin-bottom:0;}
+.cols2 .nm{width:112px;}.cols2 .ai{width:62px;}.cols2 .nm small{font-size:11px;}
+.block__t.etf::before{background:#6B7280;}.block__t.etf{color:#334155;}
+
+/* detail 2-col */
+.grid{display:grid;grid-template-columns:1fr 360px;column-gap:20px;align-items:start;}
+.home-cols{display:grid;grid-template-columns:2fr 1fr;column-gap:20px;align-items:start;}
+.home-main,.home-side{min-width:0;}
+/* 홈은 PC에서도 1단 — '더 보기'를 뺀 뒤 왼쪽 칸이 비어 특이 신호가 1/3 칸에 갇혔다(§52). 특이 신호 전체 화면의 2단은 그대로. */
+#home .home-cols{grid-template-columns:minmax(0,1fr);}
+.home-full{grid-column:1/-1;}
+.sbx-block .sbx-hdr{background:var(--canvas);border-bottom:1px solid var(--hair);border-radius:10px 10px 0 0;}
+.sbx-block .sbx-hdr .block__h{border-bottom:none;}
+.home-side .barwrap{display:none;}
+.home-side .nm{flex:1;min-width:0;}
+/* 모바일: home-main/home-side를 display:contents로 풀어 3블록을 단일 그리드 아이템으로 만들고,
+   order로 특이 신호(맨 위)·밸류에이션(맨 아래) 순서를 PC와 독립적으로 제어한다. */
+@media(max-width:900px){.home-cols{grid-template-columns:minmax(0,1fr);row-gap:0;}.home-main,.home-side{display:contents;}.home-side .barwrap{display:block;}.sig-block{order:-1;}.val-block{order:1;}}
+/* ── 섹터 한눈에 머리 배지 ── */
+.sbx-live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;vertical-align:middle;}
+.sbx-live .sl-dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none;}
+.sbx-live.on{background:var(--inset);color:var(--muted);}
+.sbx-live.on .sl-dot{background:#EF4444;animation:slblink 1.2s ease-in-out infinite;}
+.sbx-live.off{background:var(--inset);color:var(--muted);}
+.sbx-live.off .sl-dot{background:#94A3B8;}
+@keyframes slblink{0%,100%{opacity:1}50%{opacity:.2}}
+.sbx-block{overflow:visible;}
+.sbx-block .block__h{border-radius:12px 12px 0 0;}
+/* 오늘의 특이 신호 */
+.sig{display:block;padding:13px 32px 13px 16px;border-bottom:1px solid #F1F5F9;cursor:pointer;text-decoration:none;background:var(--canvas);position:relative;}
+.sig-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#CBD5E1;opacity:0;transition:opacity .15s;}
+.sig:hover .sig-go{opacity:1;}
+.sig:last-of-type{border-bottom:none;}
+.sig-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.sig-nm{font-size:14px;font-weight:800;color:#0F172A;}
+.sig-nm small{font-size:11px;font-weight:600;color:var(--muted);}
+.sig-pct{font-size:14px;font-weight:800;white-space:nowrap;}
+.sig-badges{display:flex;gap:5px;margin:7px 0 6px;flex-wrap:wrap;}
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;background:#f2f4f6;color:#4e5968;}
+.bdg.flow{background:#E6F6F0;color:#0A6B54;} /* 외국인·기관 수급 신호만 색상 강조 */
+.sig-why{font-size:12px;line-height:1.45;color:#334155;}
+.sig-intro{padding:11px 16px 4px;font-size:13px;line-height:1.5;color:#334155;margin:0;background:var(--canvas);}
+/* 특이 신호 — 히어로(1순위) + 컴팩트 리스트 레이아웃 */
+.sig-hero{display:block;text-decoration:none;background:linear-gradient(180deg,#FFF,#FBFCFE);padding:16px 32px 16px 20px;border-bottom:1px solid #F1F5F9;position:relative;cursor:pointer;}
+.sig-flag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:#4E5968;background:#F2F4F6;border-radius:5px;padding:3px 9px;margin-bottom:10px;}
+.sig-htop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.sig-hnm{font-size:18px;font-weight:800;color:#0F172A;}.sig-hnm small{font-size:12px;font-weight:600;color:var(--muted);}
+.sig-hpct{font-size:20px;font-weight:800;white-space:nowrap;}
+.sig-hbadges{display:flex;gap:5px;margin:10px 0 8px;flex-wrap:wrap;}
+.sig-hwhy{font-size:13px;line-height:1.5;color:#334155;}
+.sig-row{display:flex;align-items:center;gap:10px;padding:11px 32px 11px 20px;text-decoration:none;border-bottom:1px solid #F1F5F9;cursor:pointer;background:var(--canvas);position:relative;}
+.sig-row:last-of-type{border-bottom:none;}
+.sig-rmain{flex:1;min-width:0;}
+.sig-rnm{font-size:13px;font-weight:800;color:#0F172A;}.sig-rnm small{font-size:11px;font-weight:600;color:var(--muted);}
+.sig-rbadges{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;}
+.sig-rpct{font-size:13px;font-weight:800;white-space:nowrap;}
+.sig-hero:hover .sig-go,.sig-row:hover .sig-go{opacity:1;}
+.sig-row:hover{background:var(--primary-bg);}
+.sig-hero:hover{background:var(--primary-bg);}
+/* 상세 페이지가 없는 신호 행 — 링크가 아니므로 클릭 어피던스를 주지 않는다(§36 존재-게이트) */
+.sig-hero.is-nolink,.sig-row.is-nolink{cursor:default;}
+.sig-hero.is-nolink:hover{background:linear-gradient(180deg,#FFF,#FBFCFE);}
+.sig-row.is-nolink:hover{background:var(--canvas);}
+/* 로딩 스켈레톤 — 특이신호·ETF 시황이 /api/signals 응답 전 빈칸으로 깜빡이는 레이아웃 시프트 방지 */
+@keyframes sklPulse{0%,100%{opacity:.5}50%{opacity:.85}}
+.skl{background:#EEF2F7;border-radius:6px;animation:sklPulse 1.1s ease-in-out infinite;}
+.skl-line{height:13px;display:block;}
+.skl-sig{padding:13px 16px;border-bottom:1px solid #F1F5F9;}.skl-sig:last-child{border-bottom:none;}
+/* 💰 밸류에이션 시그널 — 좁은 사이드바용 컴팩트 행 (종목 · PER비교 · 배지+문구) */
+/* 신호별 랭킹 (우측) */
+.srk-grp{border-bottom:1px solid #F1F5F9;background:var(--canvas);}
+.srk-grp:last-child{border-bottom:none;}
+.srk-hd{display:flex;align-items:center;gap:6px;padding:9px 16px 5px;}
+.srk-ic{font-size:13px;}
+.srk-lb{font-size:12px;font-weight:800;flex:1;}
+.srk-cnt{font-size:11px;font-weight:800;color:var(--muted);background:#F1F5F9;border-radius:999px;padding:1px 7px;min-width:18px;text-align:center;}
+.srk-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 16px 4px 35px;cursor:pointer;text-decoration:none;}
+.srk-row:hover{background:#F8FAFC;}
+.srk-row:last-child{padding-bottom:9px;}
+.srk-rk{font-size:11px;font-weight:800;color:var(--muted);min-width:13px;}
+.srk-row .srk-nm{flex:1;}
+.srk-nm{font-size:13px;font-weight:600;color:#0F172A;}
+.srk-pct{font-size:13px;font-weight:800;white-space:nowrap;}
+.etf-cap{font-size:12px;line-height:1.5;color:#334155;background:var(--canvas);}.etf-cap b{color:#0F172A;}
+/* ETF 사이드 카드 (베팅·거래량 톱5·섹터 로테이션) */
+.live-pill{font-size:11px;font-weight:800;color:#15803D;background:#ECFDF3;border-radius:999px;padding:2px 8px;}
+.close-pill{font-size:11px;font-weight:700;color:var(--muted);background:#F1F3F5;border-radius:999px;padding:2px 8px;}
+/* chips 2-col: 좌=밤사이(과거) 우=한국종목(현재) */
+.chip-layout{display:grid;grid-template-columns:336px 1fr;column-gap:16px;align-items:start;}
+.chip-sb-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding:0 2px 8px;display:flex;align-items:center;gap:6px;}
+.chip-sb-label::after{content:'';flex:1;height:1px;background:var(--hair);}
+.chip-arrow{display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--hair);padding:8px 0;}
+.hero2{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);margin-bottom:12px;overflow:hidden;}
+.hero2 .top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 0;}
+.hero2 .hn{font-size:20px;font-weight:800;display:flex;align-items:center;gap:9px;}
+.chip{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--primary-bg);color:var(--primary);cursor:pointer;}
+.hero2 .meta{font-size:12px;color:var(--muted);margin-top:5px;}
+.hero2 .px{font-size:20px;font-weight:800;text-align:right;}.hero2 .cg{font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--up-bg);color:var(--up);margin-top:5px;display:inline-block;}
+.sc{background:var(--soft);border:1px solid var(--hair);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+.sc__h{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:var(--canvas);border-bottom:1px solid var(--hair);}
+.sc__t{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;}.sc__t::before{content:'';width:3px;height:13px;background:var(--primary);border-radius:2px;}
+.sc__s{font-size:11px;color:var(--muted);}.scb{padding:14px 16px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}.two .sc{margin-bottom:0;}
+.pbadge{display:inline-flex;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--up-bg);color:var(--up);}
+.pg{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,rgba(39,117,237,.38),var(--inset) 50%,rgba(224,49,49,.38));margin-top:14px;}
+.pg .n{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--up);box-shadow:0 0 0 2px var(--canvas);transform:translateX(-50%);}
+.pgs{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;margin-top:9px;}
+.ro{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--hair);}
+.ro b{font-size:26px;font-weight:800;color:var(--up);line-height:1;}.ro u{font-size:13px;font-weight:700;color:var(--up);text-decoration:none;}.ro .cf{margin-left:auto;font-size:12px;color:var(--muted);}.ro .cf b{color:var(--primary);font-size:14px;}
+.scen{font-size:14px;color:var(--muted);line-height:1.85;margin:12px 0 0;}
+.tiles{display:flex;gap:10px;}.tile{flex:1;background:var(--canvas);border:1px solid var(--hair);border-radius:8px;padding:12px 8px;text-align:center;}.tile .l{font-size:11px;color:var(--muted);margin-bottom:4px;}.tile .v{font-size:15px;font-weight:800;}
+.ma{display:flex;align-items:center;gap:10px;margin-bottom:9px;}.ma .l{font-size:12px;font-weight:600;color:var(--muted);width:84px;}.ma .tr{position:relative;flex:1;height:6px;background:var(--inset);border-radius:999px;}.ma .z{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--hair);}.ma .f{position:absolute;top:0;height:100%;border-radius:999px;background:var(--up);left:50%;}.ma .p{font-size:12px;font-weight:700;width:48px;text-align:right;color:var(--up);}
+.sg{display:flex;justify-content:space-around;border-top:1px solid var(--hair);margin-top:14px;padding-top:14px;}.sg .c{display:flex;flex-direction:column;align-items:center;gap:3px;}.sg .v{font-size:14px;font-weight:800;}.sg .v.good{color:#15803D;}.sg .s{font-size:11px;color:var(--muted);}
+.panel{background:var(--canvas);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--s1);overflow:hidden;margin-bottom:16px;}
+.panel__h{padding:12px 16px;border-bottom:1px solid var(--hair);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;}.panel__h::before{content:'';width:3px;height:13px;background:var(--primary);border-radius:2px;}
+.suprow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair);}
+.supk{font-size:12px;color:var(--muted);margin-bottom:3px;}
+.supv{font-size:20px;font-weight:800;line-height:1.1;}.supv.up{color:var(--up);}.supv.dn{color:var(--dn);}
+.supt{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;}
+.suphr{font-size:11px;color:var(--muted);margin-top:5px;}
+.supR{flex-shrink:0;}
+.spark{display:flex;align-items:flex-end;gap:5px;height:38px;}
+.spark .sb{position:relative;width:14px;height:38px;}
+.spark .sb::before{content:'';position:absolute;left:0;right:0;top:19px;height:1px;background:var(--hair);}
+.spark .sb i{position:absolute;left:2px;right:2px;display:block;}
+.spark .sb i.up{bottom:19px;background:var(--up);border-radius:2px 2px 0 0;}
+.spark .sb i.dn{top:19px;background:var(--dn);border-radius:0 0 2px 2px;}
+.spx{display:flex;gap:5px;margin-top:4px;}.spx span{width:14px;text-align:center;font-size:11px;color:var(--muted);white-space:nowrap;}
+.srow{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);}.srow:last-child{border-bottom:none;}.srow:hover{background:var(--primary-bg);}
+.srow .n2{flex:1;font-size:13px;font-weight:600;}.srow .n2 small{color:var(--muted);font-weight:500;font-size:11px;margin-left:4px;}.srow .c{font-size:13px;font-weight:700;}
+.phase{font-size:11px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:5px;background:var(--gold-bg);color:var(--gold);}
+.note{font-size:11px;color:var(--gold);background:var(--gold-bg);padding:9px 16px;line-height:1.5;}
+
+/* sector header */
+.shead{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);padding:16px 18px;margin-bottom:12px;}
+.shead .top{display:flex;justify-content:space-between;align-items:flex-start;}
+.shead .st{font-size:20px;font-weight:800;display:flex;align-items:center;gap:9px;}.shead .ss{font-size:12px;color:var(--muted);margin-top:5px;}
+.shead .kpi{text-align:right;}.shead .kpi .l{font-size:11px;color:var(--muted);}.shead .kpi .v{font-size:18px;font-weight:800;}
+/* .senti / .gg / .gg__s ("섹터 AI 심리" 게이지) 는 2026-08-04 제거 — 이 화면 전용이라
+   마크업이 사라지면서 같이 죽었다. 복구가 필요하면 git 이력에서 꺼낼 것. */
+.lede{font-size:13px;color:var(--muted);line-height:1.85;background:var(--canvas);border:1px solid var(--hair);border-radius:12px;padding:16px 18px;margin-bottom:16px;}.lede b{color:var(--ink);}
+.dbox{background:var(--canvas);border:1px solid var(--hair);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05);padding:14px;margin-bottom:16px;}
+.dbox .shead,.dbox .lede,.dbox .block{box-shadow:none;}
+.dbox>:last-child{margin-bottom:0;}
+/* 섹터 시장폭 */
+.breadth{margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);}
+.breadth .l{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:8px;}
+.breadth .l b{color:var(--ink);}
+.breadth .bbar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--inset);}
+.breadth .bbar i{display:block;height:100%;}.breadth .bbar .bu{background:var(--up);}.breadth .bbar .bd{background:var(--dn);}.breadth .bbar .bn{background:var(--hair);}
+.breadth .bk{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--muted);font-weight:600;}
+.breadth .bk i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+.breadth .bk .iu{background:var(--up);}.breadth .bk .id{background:var(--dn);}.breadth .bk .in{background:var(--hair);}
+.disc{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 2px 0;}
+
+/* 화면 머리(phead) */
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px;flex-wrap:wrap;}
+.phead h1{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:0;display:flex;align-items:center;gap:9px;}.phead h1 .ic{font-size:18px;}
+.phead .psub{font-size:12px;color:var(--muted);margin-top:5px;}
+
+/* overlay */
+.ov{display:none;position:fixed;inset:0;z-index:50;background:rgba(19,21,26,.42);align-items:flex-start;justify-content:center;padding-top:80px;}.ov.on{display:flex;}
+.pal{width:460px;max-width:92vw;background:var(--canvas);border:1px solid var(--hair);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden;}
+.pal__in{display:flex;align-items:center;gap:10px;padding:14px 17px;border-bottom:1px solid var(--hair);}.pal__in svg{width:18px;height:18px;color:var(--muted);}.pal__in input{border:none;outline:none;font-size:16px;font-weight:600;font-family:inherit;flex:1;color:var(--ink);background:transparent;}
+.grp__t{font-size:11px;font-weight:700;color:var(--muted);padding:8px 17px 4px;}
+.res{display:flex;align-items:center;gap:10px;padding:9px 17px;cursor:pointer;text-decoration:none;color:var(--ink);}.res:hover,.res.sel{background:var(--primary-bg);}
+.res .ico{width:24px;height:24px;border-radius:6px;background:var(--inset);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--muted);}.res.sel .ico{background:var(--primary);color:#fff;}
+.res .n3{flex:1;font-size:13px;font-weight:700;}.res .n3 small{font-size:11px;color:var(--muted);margin-left:5px;font-weight:500;}
+.foot{display:flex;gap:14px;padding:9px 17px;border-top:1px solid var(--hair);font-size:11px;color:var(--muted);}.foot b{background:var(--soft);border:1px solid var(--hair);border-radius:4px;padding:1px 5px;color:var(--ink);}
+.aip,.ais,.aid,.ax,.vol-surge-badge{cursor:help;}
+#tip{position:fixed;z-index:100;display:none;max-width:268px;background:#fff;border:1px solid var(--hair);border-radius:11px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:12px 14px;pointer-events:none;}
+#tip .tt{font-size:13px;font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:6px;}
+#tip .bd{font-size:12px;color:var(--muted);line-height:1.65;}
+#tip .bd b{color:var(--ink);font-weight:700;}
+/* 물음표(help-q) 안내 — 모바일 전용 모달 (호버 불가 기기에선 툴팁이 "고스트 호버"로 붙어 불편해 탭 시 모달로 대체) */
+.help-modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200;align-items:center;justify-content:center;padding:20px;}
+.help-modal-bg.open{display:flex;}
+.help-modal{background:#fff;border-radius:16px;padding:20px 20px 18px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2);position:relative;max-height:80vh;overflow-y:auto;}
+.help-modal .close-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px;}
+.help-modal .tt{font-size:15px;font-weight:800;margin:0 26px 8px 0;display:flex;align-items:center;gap:6px;}
+.help-modal .bd{font-size:13px;color:var(--muted);line-height:1.7;}
+.help-modal .bd b{color:var(--ink);font-weight:700;}
+/* 보이는 크기는 16px 그대로 두고, ::after로 44×44 투명 히트영역만 넓힌다(터치 최소 타깃).
+   position:relative는 그 기준점 — 레이아웃(가로폭·정렬)에는 영향이 없다. */
+.help-q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#E5E7EB;color:var(--muted);font-size:11px;font-weight:800;line-height:1;cursor:help;flex-shrink:0;transition:background .12s,color .12s;text-decoration:none;}
+.help-q::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);}
+.help-q:hover{background:#2775ED;color:#fff;}
+
+/* 정렬 토글 */
+.stabs{display:inline-flex;background:var(--inset);border-radius:8px;padding:3px;gap:2px;margin-bottom:12px;}
+.stabs a{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;padding:5px 12px;border-radius:6px;cursor:pointer;}
+.stabs a.on{background:var(--canvas);color:#0284C7;box-shadow:var(--s1);}
+
+/* ── 배당 인컴 설계기 (ncai-design-system 토큰 정렬) ── */
+/* 시맨틱: success #00ae1a/#ecfeea · warning #eb8e02/#fff9e3 · error #f33942/#fff5f7 */
+/* 인컴 시뮬레이터 (보유 입력 → 계산) */
+.sim{background:var(--canvas);border:1px solid var(--hair);border-radius:16px;box-shadow:0 4px 12px rgba(15,23,42,.08);overflow:hidden;margin-bottom:16px;}
+.sim__h{padding:16px 20px;border-bottom:1px solid var(--hair);background:var(--soft);}
+.sim__h .q{font-size:15px;font-weight:600;color:var(--ink);}
+.sim__h .q small{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px;}
+.simrow{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--hair);}
+.simrow .snm{flex:1;font-size:14px;font-weight:500;min-width:0;}
+.simrow .snm .mk{font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;margin-left:6px;background:var(--inset);color:var(--muted);}
+.simrow .qty{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.simrow .qty input{width:88px;border:1px solid var(--hair);border-radius:6px;padding:6px 8px;font-size:13px;font-family:inherit;text-align:right;}
+.simrow .qty span{font-size:12px;color:var(--muted);}
+.simrow .sinc{width:104px;text-align:right;flex-shrink:0;}.simrow .sinc b{font-size:14px;font-weight:600;color:#4F46E5;}.simrow .sinc small{display:block;font-size:11px;color:var(--muted);}
+.simrow .sx{width:18px;text-align:center;color:#C0C4CA;cursor:pointer;font-size:16px;flex-shrink:0;}.simrow .sx:hover{color:var(--up);}
+.sim__add{display:flex;gap:8px;padding:14px 20px;background:var(--soft);border-bottom:1px solid var(--hair);align-items:flex-start;}
+.combo{position:relative;flex:1;min-width:0;}
+.combo input{width:100%;border:1px solid var(--hair);border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;}
+.combo input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,110,255,.12);}
+.combo__list{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:var(--canvas);border:1px solid var(--hair);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.12);max-height:264px;overflow-y:auto;}
+.combo__list.on{display:block;}
+.combo__hd{font-size:11px;font-weight:600;color:var(--muted);padding:8px 12px 4px;letter-spacing:.4px;}
+.combo__item{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;font-size:13px;}
+.combo__item:hover,.combo__item.sel{background:var(--primary-bg);}
+.combo__item .ci-nm{flex:1;font-weight:500;min-width:0;}
+.combo__item .ci-nm small{color:var(--muted);font-weight:400;margin-left:5px;font-size:11px;}
+.combo__item .ci-mk{font-size:11px;font-weight:600;padding:1px 5px;border-radius:5px;background:var(--inset);color:var(--muted);}
+.combo__item .ci-y{font-size:12px;font-weight:600;color:#4F46E5;}
+.combo__none{padding:12px;font-size:12px;color:var(--muted);text-align:center;}
+.qty{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.qty input{width:78px;border:1px solid var(--hair);border-radius:6px;padding:8px 9px;font-size:13px;font-family:inherit;text-align:right;}
+.qty span{font-size:13px;color:var(--muted);font-weight:500;}
+.sim__add a{font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;background:#4F46E5;color:#fff;cursor:pointer;white-space:nowrap;}
+.sim__target{display:flex;flex-direction:column;gap:10px;padding:14px 20px;font-size:14px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--hair);background:var(--canvas);}
+.sim__target-row{display:flex;align-items:center;gap:8px;}
+.sim__target input{width:84px;border:1px solid var(--hair);border-radius:6px;padding:7px 8px;font-size:14px;font-family:inherit;text-align:right;font-weight:600;}
+.sim__presets{display:flex;gap:6px;flex-wrap:wrap;}
+.sim__presets a{font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;border:1px solid var(--hair);background:var(--canvas);color:var(--muted);cursor:pointer;transition:all .15s;}
+.sim__presets a:hover{border-color:#4F46E5;color:#4F46E5;}
+.sim__presets a.on{background:#4F46E5;border-color:#4F46E5;color:#fff;}
+.sim__out{padding:18px 20px;}
+.sim-kpi{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.sim-kpi .k{flex:1;min-width:104px;background:var(--soft);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;}
+.sim-kpi .k .l{font-size:11px;color:var(--muted);margin-bottom:3px;}
+.sim-kpi .k .v{font-size:20px;font-weight:600;}
+/* 리포트 카드 */
+.sim-report-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;padding:0 2px 8px;}
+.sim-report{display:flex;flex-direction:column;gap:8px;}
+.rc{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;overflow:hidden;transition:box-shadow .15s;}
+.rc:hover{box-shadow:0 2px 8px rgba(0,0,0,.07);}
+.rc.open{border-color:#CBD5E1;}
+.rc-head{display:flex;align-items:center;gap:8px;padding:13px 16px;background:var(--soft);cursor:pointer;user-select:none;transition:background .12s;}
+.rc-head:hover{background:#ECEDEF;}
+.rc.open .rc-head{border-bottom:1px solid var(--hair);}
+.rc-head .rci{font-size:15px;line-height:1;}
+.rc-head .rct{font-size:13px;font-weight:700;color:var(--ink);}
+.rc-head .rcb{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;flex-shrink:0;}
+.rcb.red{background:#FEE2E2;color:#f33942;}
+.rcb.green{background:#D1FAE5;color:#059669;}
+.rcb.amber{background:#FEF3C7;color:#B7791F;}
+.rcb.blue{background:#DBEAFE;color:#2563EB;}
+.rc-chev{margin-left:8px;font-size:11px;color:var(--muted);transition:transform .2s;flex-shrink:0;}
+.rc.open .rc-chev{transform:rotate(180deg);}
+.rc-body{display:none;padding:14px 16px;font-size:13px;line-height:1.75;color:var(--ink);}
+.rc.open .rc-body{display:block;}
+.rc-body b{font-weight:600;}
+.rc-body .rc-flow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;margin-bottom:2px;}
+.rc-body .rc-from{color:var(--muted);}
+.rc-body .rc-arr{color:#00ae1a;font-weight:700;margin:0 4px;font-size:15px;}
+.rc-body .rc-to{color:#4F46E5;font-weight:700;}
+.rc-body .rc-dest{display:inline-flex;align-items:baseline;flex-shrink:0;}
+.rc-body .rc-num{font-variant-numeric:tabular-nums;}
+.rc-actions{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);}
+.rc-act{font-size:12px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;transition:opacity .12s;}
+.rc-act:hover{opacity:.8;}
+.rc-act.pri{background:#4F46E5;color:#fff;}
+.rc-act.sec{background:var(--soft);border:1px solid var(--hair);color:var(--ink);}
+.sim-out-row{display:flex;gap:20px;align-items:flex-start;margin-bottom:14px;}
+.donut-wrap{position:relative;flex-shrink:0;}
+.donut-arc{cursor:pointer;transition:opacity .15s;}
+.donut-arc:hover{opacity:.8;}
+.donut-tip{position:fixed;display:none;background:#1a1a1a;color:#fff;font-size:12px;line-height:1.5;padding:8px 12px;border-radius:8px;pointer-events:none;z-index:999;max-width:220px;white-space:nowrap;}
+.donut-tip b{font-weight:600;}
+.donut-legend{display:flex;flex-direction:column;gap:5px;margin-top:10px;}
+.dl-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.dl-item i{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.dl-item b{margin-left:auto;color:var(--ink);font-weight:600;}
+.hbdg{font-size:11px;font-weight:600;padding:3px 9px;border-radius:9999px;white-space:nowrap;}
+.hbdg.ok{background:#ecfeea;color:#00ae1a;}
+.hbdg.warn{background:#fff9e3;color:#eb8e02;}
+.hbdg.bad{background:#fff5f7;color:#f33942;}
+/* 사이드바 인컴 ETF 랭킹 행 */
+.irow{display:block;padding:12px 16px;border-bottom:1px solid var(--hair);background:var(--canvas);text-decoration:none;color:var(--ink);}
+.irow:last-child{border-bottom:none;}.irow:hover{background:#EEF2FF;}
+.irow .it{display:flex;align-items:center;gap:8px;}
+.irow .it .rk{flex-shrink:0;width:18px;font-size:13px;font-weight:700;color:#4F46E5;text-align:center;}
+.irow .it .rk.top{color:#fff;background:#4F46E5;border-radius:5px;line-height:18px;}
+.irow .it b{flex:1;font-size:14px;font-weight:600;min-width:0;line-height:1.3;}
+.irow .imeta{font-size:11px;color:var(--muted);margin-top:2px;}
+.irow .imx{display:flex;align-items:baseline;gap:8px;margin-top:6px;font-size:11px;color:var(--muted);}
+.irow .imx .yv{font-size:15px;font-weight:600;color:#4F46E5;}
+/* task2: 행 호버 시 좌측 화살표 (보일 듯 말 듯) */
+.irow .it .rk{position:relative;display:flex;align-items:center;justify-content:center;}
+.irow .rk-n,.irow .rk-p{transition:opacity .15s;}
+.irow .rk-p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;opacity:0;}
+.irow:hover .rk-n{opacity:0;}
+.irow:hover .rk-p{opacity:1;}
+/* task3: 건전성 뱃지 호버 툴팁 */
+.hbdg-w{position:relative;display:inline-flex;}
+.hbdg-w .hbdg-tip{position:absolute;bottom:calc(100%+8px);right:0;width:210px;background:#fff;border:1px solid var(--hair);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;color:var(--ink);box-shadow:0 4px 20px rgba(0,0,0,.12);opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:250;white-space:normal;text-align:left;}
+.hbdg-w:hover .hbdg-tip{opacity:1;transform:translateY(0);}
+/* 인컴 ETF 패널 설명 캡션 + 건전성 범례 */
+.ipanel-cap{padding:10px 16px 12px;border-bottom:1px solid var(--hair);font-size:12px;color:var(--muted);line-height:1.6;}
+.ipanel-cap b{color:var(--ink);font-weight:600;}
+.ipanel-cap-row{display:flex;align-items:flex-start;gap:8px;}
+.ipanel-qbtn{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:#E5E7EB;border:none;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;margin-top:1px;}
+.ipanel-qbtn:hover{background:#4F46E5;color:#fff;}
+/* 인컴 도움말 모달 */
+.income-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;display:none;align-items:center;justify-content:center;padding:20px;}
+.income-modal-bg.open{display:flex;}
+.income-modal{background:#fff;border-radius:16px;padding:28px 28px 24px;max-width:480px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.18);position:relative;max-height:90vh;overflow-y:auto;}
+.income-modal h3{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 16px;}
+.income-modal h4{font-size:13px;font-weight:700;color:var(--ink);margin:16px 0 6px;}
+.income-modal p{font-size:13px;line-height:1.75;color:#444;margin:0 0 6px;}
+.income-modal .close-btn{position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1;}
+.income-modal .prompt-box{background:#F8F9FA;border:1px solid var(--hair);border-radius:10px;padding:14px 16px;margin-top:8px;}
+.income-modal .prompt-text{font-size:12px;line-height:1.7;color:#333;font-family:inherit;}
+.income-modal .copy-btn{display:flex;align-items:center;gap:6px;margin-top:10px;background:#1a1a1a;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .15s;}
+.income-modal .copy-btn:hover{opacity:.8;}
+.income-modal .copy-ok{color:#00ae1a;font-size:12px;margin-left:8px;display:none;}
+.ipanel-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;}
+.ipanel-legend span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.ipanel-legend .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ipanel-legend .dot.ok{background:#00ae1a;}.ipanel-legend .dot.warn{background:#eb8e02;}.ipanel-legend .dot.bad{background:#f33942;}
+.honest{background:var(--canvas);border:1px solid var(--hair);border-left:3px solid #eb8e02;border-radius:10px;padding:13px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;}
+.honest .ic3{font-size:18px;flex-shrink:0;line-height:1.5;}
+.honest .tx3{font-size:13px;color:var(--ink);line-height:1.7;}.honest .tx3 b{font-weight:600;color:#c2410c;}
+/* 참고 데이터 레이어 — 출처 라벨 */
+.src{display:block;margin-top:7px;font-size:11px;color:var(--muted);font-weight:500;}
+/* 52주 범위 바 */
+.w52-bar{position:relative;height:8px;border-radius:5px;background:linear-gradient(90deg,var(--dn-bg),var(--inset) 50%,var(--up-bg));margin:6px 0 9px;}
+.w52-fill{position:absolute;left:0;top:0;height:100%;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(224,49,49,.18),rgba(224,49,49,.42));}
+.w52-now{position:absolute;top:-3px;width:3px;height:14px;border-radius:2px;background:var(--ink);transform:translateX(-50%);}
+.w52-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;}
+.w52-lbl .num{color:var(--ink);}
+/* 실적 분기추세 그룹 막대 */
+.qf{display:flex;gap:10px;align-items:flex-end;height:84px;padding:0 4px;}
+.qf .q{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;}
+.qf .qbars{display:flex;gap:3px;align-items:flex-end;height:64px;}
+.qf .qbars i{width:11px;border-radius:3px 3px 0 0;display:block;}
+.qf .qbars .rev{background:var(--inset);}
+.qf .qbars .op{background:var(--primary);}
+.qf .qx{font-size:11px;color:var(--muted);font-weight:600;}
+.qf-lg{display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--muted);margin-top:10px;}
+.qf-lg span{display:inline-flex;align-items:center;gap:5px;}
+.qf-lg i{width:9px;height:9px;border-radius:2px;display:inline-block;}
+/* 안내 푸터 */
+.ds-footer{margin:32px 2px 8px;padding-top:20px;border-top:1px solid var(--hair);}
+.ds-foot-list{font-size:12px;color:var(--muted);line-height:1.8;}
+.ds-foot-list .fl{margin-bottom:9px;}
+.ds-foot-list .fl:last-child{margin-bottom:0;}
+.ds-foot-list .fl b{color:var(--ink);font-weight:700;}
+/* gap을 세로 0으로 두고 링크 자체에 세로 padding을 줘 터치 높이를 확보한다(간격은 padding이 대신 만든다). */
+.ds-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:16px;padding-top:6px;border-top:1px solid var(--hair);}
+.ds-foot-links a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 2px;}
+.ds-foot-links a:hover{color:var(--primary);}
+.ds-foot-base{margin-top:12px;font-size:11px;color:var(--muted);text-align:center;}
+/* 참고 지표 그룹 카드 (커머디티 데이터 — 보조 톤) */
+.refsub{padding:15px 0;border-top:1px solid var(--hair);}
+.refsub:first-child{padding-top:2px;border-top:none;}
+.refsub__h{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.refsub__s{font-size:11px;font-weight:500;color:var(--muted);}
+.refrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.refrow .rp{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.refrow .rk{font-size:11px;color:var(--muted);}
+.refrow b{font-size:16px;font-weight:800;}
+.refnote{font-size:12px;color:var(--muted);line-height:1.65;margin:10px 0 0;}
+/* AI 픽 이력 · 적중률 통합 */
+.acc-top{display:flex;align-items:center;gap:16px;margin-bottom:12px;}
+.acc-big{font-weight:900;color:#15803D;line-height:1;white-space:nowrap;}.acc-big b{font-size:34px;}.acc-big u{font-size:16px;text-decoration:none;margin-left:1px;}
+.acc-meta{font-size:13px;}.acc-meta b{font-weight:800;}.acc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.acc-hist{font-size:13px;color:var(--muted);line-height:1.95;padding-top:12px;border-top:1px solid var(--hair);}
+
+/* ── 모바일 대응 (더블샷 900/600 브레이크포인트) ── */
+@media(max-width:900px){
+  .wrap{padding:16px 20px 56px;}
+  .gnb__in{padding:0 20px;gap:16px;}
+  .grid{grid-template-columns:minmax(0,1fr);row-gap:16px;}
+  .chip-layout{grid-template-columns:minmax(0,1fr);row-gap:12px;}
+  .cols2{grid-template-columns:minmax(0,1fr);}
+  .two{grid-template-columns:minmax(0,1fr);}
+  .hero{gap:14px;}
+  .hero .search{min-width:0;width:100%;}
+  /* 지수+수급이 한 줄에 안 들어가는 폭 — 수급을 아래로 내리고 구분선을 세로에서 가로로 바꾼다. */
+  .idx-card{flex-direction:column;}
+  .supply{border-left:none;border-top:1px solid var(--hair);}
+}
+@media(max-width:600px){
+  .wrap{padding:12px 14px 52px;}
+  .gnb__in{padding:0 14px;gap:12px;}
+  .gnb a{font-size:12px;}
+  .gnb .sbtn{padding:6px 9px;}
+  .hero-search-m{display:flex;}
+  .hero h1,.phead h1{font-size:18px;}
+  .hero .search{display:none;}
+  
+  /* 헤더 안내 텍스트: 모바일에선 다음 줄로 (데스크탑은 우측 정렬 유지) */
+  #us-linked-widget .usw-sub{flex-basis:100%;margin-left:0;margin-top:2px;}
+  /* 폰 — 원 단위 등락(▲375)은 빼서 코스피 줄이 한 줄에 들어가게 한다. */
+  .ix-r1 .ix-abs{display:none;}
+  .refrow{grid-template-columns:1fr;gap:0;}
+  .refrow .rp{flex-direction:row;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair);}
+  .refrow .rp:last-child{border-bottom:none;padding-bottom:0;}
+  .refrow .rk{font-size:12px;white-space:nowrap;}
+  .refrow b{font-size:15px;}
+  .row{gap:8px;}
+  /* 종목명이 좁아진 .nm 폭을 넘치면 옆 숫자 위에 겹쳐 그려지던 문제.
+     body가 word-break:keep-all이라 '코스닥150레버리지'처럼 띄어쓰기 없는 한국어는
+     통째로 한 덩어리가 되고, .nm은 flex로 줄어드는데 .nm b에 overflow 제어가 없어
+     텍스트만 박스 밖으로 새어나왔다(실측 84px 박스에 101px 텍스트 → 17px 넘침).
+     anywhere는 '넘칠 때만' 끊으므로, 들어맞는 이름의 keep-all 가독성은 그대로 둔다.
+     데스크톱은 .nm이 148px 고정이라 넘침이 없어(실측 0건) 모바일에만 건다.
+     line-clamp+overflow:hidden도 검토했으나 말줄임표 없이 글자가 반만 잘려
+     ('미국S&P50C') 더 나빠서 폐기했다. */
+  .block .nm b,.cols2 .nm b{overflow-wrap:anywhere;}
+  /* 'vs평균'은 '1.0×' 정도라 56px이 과하다. 좁은 화면에선 그 여유를 종목명에 넘겨
+     이름이 쪼개지는 횟수를 줄인다 — 실측 .nm 84→91px, 이 7px 덕에 '미국S&P500'이
+     한 줄에 들어가 숫자가 '미국S&P50'/'0'으로 갈리지 않는다. */
+  .vsavg{width:42px;}
+  .block .barwrap,.cols2 .barwrap{display:none;}
+  .block .nm,.cols2 .nm{width:auto;flex:1;min-width:0;}
+  .barval{min-width:0;}
+  .ai{width:60px;}
+  .ai{width:auto;}
+  /* 블록 헤더 — 타이틀이 길어 2줄이 되면 배지·탭을 아래 줄로 분리 */
+  .block__h{flex-wrap:wrap;row-gap:6px;}
+  .block__s{flex-basis:100%;justify-content:flex-end;}
+  /* 섹터별 대표 종목: 타이틀이 짧아 줄바꿈이 필요 없음 — 배지를 타이틀 옆에 그대로 유지 */
+  .sbx-block .block__h{flex-wrap:nowrap;}
+  .sbx-block .block__s{flex-basis:auto;}
+  /* 표의 컬럼 헤더(.colhead)는 .block__h를 머리글로 재사용한 자리다 — 블록 헤더가 아니다.
+     위 .block__s{flex-basis:100%} 규칙이 그대로 걸리면 'ETF'·'vs평균'·'등락률'이 각자
+     한 줄씩 차지해 헤더가 4줄로 무너지고 아래 데이터 행과 컬럼이 어긋난다(모바일 실사고).
+     컬럼 헤더는 데이터 행과 같은 가로 배치를 유지해야 하므로 줄바꿈하지 않는다. */
+  .block__h.colhead{flex-wrap:nowrap;}
+  .block__h.colhead .block__s{flex-basis:auto;}
+}
+#us-linked-widget{background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:var(--s1);padding:15px 16px;margin-bottom:12px;}#why-moved .lw-h{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:10px;color:#0F172A}#why-moved .lw-note{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+#us-evening .ue-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;row-gap:6px;}
+#us-evening .ue-h-lead{display:flex;align-items:center;gap:0;}   /* 제목과 ?는 .help-q 왼쪽 여백 6px만 — 코스피 주도주와 같게(2026-11-16) */
+/* 머리 줄 — 제목·? · LIVE 배지(바로 옆) · 원화/달러 토글(같은 줄 오른쪽 끝, margin-left:auto). 요약(#ue-breadth)은 지금 비워 둔다. */
+#us-evening #ue-breadth{display:none;font-size:12px;color:var(--muted);white-space:nowrap;}
+#us-evening #ue-breadth.has-data{display:inline-flex;align-items:center;}
+#us-evening #ue-live{white-space:nowrap;margin-left:auto;}   /* 배지는 제목 줄 오른쪽 끝(2026-12-07 가안) */
+#us-evening .ue-mrow{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+#us-evening .ue-mrow .ue-macro{flex:1 1 auto;min-width:0;margin:0}
+@media(max-width:640px){
+  /* 폰 폭(343px 안팎)에 한 줄로 들어가게 배지·토글을 조금 줄인다 */
+  #us-evening #ue-live{font-size:11px;padding:2px 6px;}
+  #us-evening #ue-toggle button{padding:4px 8px;font-size:11px;}
+}
+#us-evening #ue-live.closed{color:var(--muted);}
+#us-evening #ue-live.closed .dot{background:#94A3B8;animation:none;}
+#us-evening #ue-toggle{flex:0 0 auto;margin-left:auto;display:inline-flex;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;}
+#us-evening #ue-toggle button{border:none;border-radius:0;padding:5px 12px;font-size:12px;font-weight:700;background:transparent;color:var(--muted);cursor:pointer;}
+#us-evening #ue-toggle button.on{background:#0F172A;color:#fff;}
+/* §68 ④ — 맨 위 QQQ·VIX 한 줄, 그 아래 코스피 선행 ETF 3칸 + AI 인프라 3갈래(행마다 등락 막대) */
+#us-evening .ue-macro{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:-2px 0 2px;}
+#us-evening .ue-macro b{color:#0F172A;}
+#us-evening .ue-macro .cg{font-weight:700;}
+#us-evening .ue-sec{border-top:1px solid #F1F5F9;margin-top:10px;padding-top:10px;}
+#us-evening .ue-sec+.ue-sec{margin-top:16px;padding-top:14px;}   /* 선행 ETF 칸과 AI 인프라 주식 사이를 조금 더 띄운다(2026-10-29) */
+#us-evening .ue-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+#us-evening .ue-st h4{margin:0;font-size:14px;font-weight:800;color:#0F172A;}
+#us-evening .ue-st span{font-size:12px;color:var(--muted);white-space:nowrap;}
+#us-evening .ue-st b.up{color:#E03131;} #us-evening .ue-st b.dn{color:#2775ED;}
+#us-evening .ue-sd{font-size:11.5px;color:var(--muted);margin:3px 0 8px;}
+#us-evening .ue-leads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+#us-evening .ue-lead{background:#F7F9FC;border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:1px;min-width:0;text-decoration:none;color:inherit;}
+#us-evening a.ue-lead:hover{background:#EEF4FE;}
+#us-evening .ue-tk{font-size:13px;font-weight:800;letter-spacing:.2px;color:#0F172A;}
+#us-evening .ue-ln{font-size:11.5px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#us-evening .ue-lead .cg{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;}
+#us-evening .ue-lp{font-size:11.5px;color:#334155;font-variant-numeric:tabular-nums;}
+#us-evening .ue-ld{font-size:11px;color:var(--muted);margin-top:2px;}
+#us-evening .ue-g{margin-top:8px;}
+#us-evening .ue-gt{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:2px;}
+#us-evening .ue-row{display:grid;grid-template-columns:1fr auto 54px 58px;gap:8px;align-items:center;padding:6px 0;font-size:13px;text-decoration:none;color:#0F172A;}
+#us-evening a.ue-row:hover .ue-n{color:#2775ED;}
+#us-evening .ue-n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#us-evening .ue-n em{font-style:normal;color:var(--muted);font-size:11px;}
+#us-evening .ue-p{font-size:12.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+#us-evening .ue-bar{height:6px;background:#F1F5F9;border-radius:3px;overflow:hidden;}
+#us-evening .ue-bar i{display:block;height:100%;border-radius:3px;}
+#us-evening .ue-bar i.up{background:#E86464;} #us-evening .ue-bar i.dn{background:#5D97F1;}
+#us-evening .ue-row .cg{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}
+/* PC: AI 인프라 세 갈래를 가로로, 막대는 숨긴다(§68 ⑦) */
+@media(min-width:720px){
+  #us-evening .ue-ais{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  #us-evening .ue-row{grid-template-columns:1fr auto 52px;}
+  #us-evening .ue-row .ue-bar{display:none;}
+}
+#us-evening .ue-skel{height:13px;border-radius:5px;background:#EEF2F7;animation:uePulse 1.1s ease-in-out infinite;}
+@keyframes uePulse{0%,100%{opacity:.45}50%{opacity:.9}}
+
+.gnb__tg-btn{width:30px;height:30px;border-radius:8px;background:rgba(90,162,255,.14);color:#5AA2FF;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;}
+.gnb__tg-btn:hover{background:rgba(90,162,255,.24);color:#8CBFFF;}
+.gnb__tg-btn svg{width:15px;height:15px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* 탭에 없는 화면 진입 링크. '전체 보기' 링크는 기존 .more(stocks-home.css:258)를 그대로 쓴다 — 새로 만들지 않는다. */
+.xlink{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--hair,#E5E7EB);cursor:pointer;}
+.xlink:last-child{border-bottom:0;}
+.xlink .n{font-size:14px;font-weight:700;color:var(--ink,#13151A);}
+.xlink .d{font-size:13px;color:var(--muted,#5B6472);}
+.xlink .go{margin-left:auto;color:var(--muted,#5B6472);font-size:16px;}
+
+/* 섹터 선택 칩 — docs/prototypes/2026-08-03-stocks-subnav-fullsize.html에서 확정된 디자인 그대로.
+   서브탭 바(#ds-subnav, 언더라인+primary)와 시각적으로 겹치지 않도록 먹색 채움 방식을 쓴다. */
+.secsel{display:flex;align-items:center;gap:6px;margin:0 0 16px;padding-bottom:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+.secsel::-webkit-scrollbar{display:none;}
+.secsel__i{display:inline-flex;align-items:center;gap:4px;flex:none;height:32px;padding:0 10px;border-radius:999px;background:var(--canvas,#FFF);border:1px solid var(--hair,#E5E7EB);font-size:13px;font-weight:500;color:#334155;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .12s,background .12s;}
+.secsel__i:hover{border-color:#CBD5E1;background:var(--soft,#F9FAFB);}
+.secsel__i .ic{font-size:13px;line-height:1;}
+.secsel__i b{font-size:13px;font-weight:700;}
+.secsel__i.on{background:var(--ink,#13151A);border-color:var(--ink,#13151A);color:#fff;}
+.secsel__i.on b.up{color:#FF7B7B;}
+.secsel__i.on b.dn{color:#7FB0FF;}
+
+/* 실측 소스가 없어 준비 중으로 표시하는 블록 공용 스타일. */
+.empty-note{padding:24px 16px;text-align:center;font-size:12px;color:var(--muted,#5B6472);line-height:1.6;}
+
+#us-linked-widget [hidden]{display:none!important;}
+
+
+/* ── 시간대 카드(§68) — 아침 예측·마감·미국 카드. 글씨: 방향·확률 26px, 헤드라인 17px, 보조 13.5px, 버튼 13px ── */
+.home-hero{margin:0 0 12px}
+#home.hero-on #vs-root{display:none!important}
+.hh{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;padding:16px 16px 14px;box-shadow:var(--s1)}
+.hh.is-dn{background:linear-gradient(180deg,#EEF4FF,var(--canvas) 60%)}
+.hh.is-up{background:linear-gradient(180deg,#FFF1F1,var(--canvas) 60%)}
+.hh-k{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.hh-new{color:var(--primary)}
+.hh-m{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.hh-d,.hh-p{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.2;color:var(--ink)}
+.hh.is-dn .hh-d,.hh.is-dn .hh-p{color:#2775ED}
+.hh.is-up .hh-d,.hh.is-up .hh-p{color:#E03131}
+.hh-p{text-align:right;font-variant-numeric:tabular-nums}
+.hh-p small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.hh-h{font-size:17px;font-weight:700;line-height:1.45;margin:10px 0 0;letter-spacing:-.2px;color:var(--ink)}
+.hh-dek{font-size:13.5px;line-height:1.7;color:#4B5563;margin:6px 0 0}
+.hh-dek b{color:var(--ink)}
+.hh-cta{display:block;margin-top:12px;background:var(--ink);color:#fff;text-align:center;border-radius:10px;padding:10px;font-size:13px;font-weight:700;text-decoration:none}
+.hh-trust{margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center}
+.hh-trust b{color:var(--ink)}
+.hh-chip{display:inline-block;margin-top:10px;font-size:12px;border:1px solid var(--hair);border-radius:999px;padding:5px 11px;background:#F9FAFB;color:var(--ink)}
+.hh-chip.ok{color:#065F46;background:#ECFDF5;border-color:#A7F3D0}
+.hh-chip.miss{color:#4B5563}
+.hh-chip .up{color:#E03131}.hh-chip .dn{color:#2775ED}
+.hh-chip.nq-caution{color:#92400E;background:#FFFBEB;border-color:#FDE68A}
+.hh-chip.nq-warn{color:#991B1B;background:#FEF2F2;border-color:#FECACA}
+/* 모바일은 버튼이 가로 전체라 칩도 가운데에 둔다(2026-10-27). PC는 칩 옆에 버튼이 붙으므로 왼쪽 그대로 */
+@media (max-width:719px){.hh-chip{display:table;margin-left:auto;margin-right:auto}}
+@media (min-width:720px){.hh{padding:18px 22px 16px}.hh-trust{text-align:left}.hh-cta{display:inline-block;padding:9px 22px}.hh-chip+.hh-cta{margin-left:12px}}
+
+/* ── 홈 특이신호 상위 3(§68 ②) — 전체 보기는 머리줄 오른쪽, 상세 없는 종목은 섹터 페이지로 ── */
+.sig-subhead .sig-all{margin-left:auto;font-size:12px;font-weight:700;color:var(--primary);cursor:pointer;white-space:nowrap;text-decoration:none}
+.sig-row.is-sector,.sig-hero.is-sector{text-decoration:none;color:inherit}
+.sig-sec{flex:none;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;margin-left:6px}
+.sig-hero .sig-sec{position:absolute;right:14px;bottom:12px}
+
+/* ── 섹터 막대(§68 ③) ── */
+.sb-bars{display:flex;flex-direction:column}
+.sb{display:grid;grid-template-columns:64px 1fr 62px;align-items:center;gap:8px;padding:5px 0;font-size:13px;text-decoration:none;color:var(--ink)}
+.sb-n{transition:color .12s}
+.sb:hover .sb-n{color:#2563EB}   /* 누르면 섹터 페이지 — 링크라는 걸 알 수 있게(2026-10-28) */
+.sb b{text-align:right;font-size:12.5px}
+.sb b.up{color:#E03131}.sb b.dn{color:#2775ED}
+.sb-bar{position:relative;height:8px;background:#F3F4F6;border-radius:4px}
+.sb-bar i{position:absolute;top:0;height:100%;border-radius:4px}
+.sb-bar i.up{background:#E86464}.sb-bar i.dn{background:#5D97F1}   /* 막대 공통 톤(2026-10-29) — 글자 #E03131/#2775ED의 한 단계 연한 색 */
+.sb-bar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#D1D5DB}
+.sb-note{font-size:11px;color:var(--muted);margin:6px 0 0}
+
+/* 섹터 카드는 자식이 각자 여백을 가진다(머리줄 11px 16px) — 막대·안내·펼치기도 같은 좌우 여백 */
+.sbx-block .sb-bars{padding:6px 16px 0}
+.sbx-block .sb-note{padding:0 16px 12px}  /* 펼치기 줄이 빠져 카드 아래 여백을 직접 둔다(2026-10-27) */
+
+/* §68 ⑤ 장기 신호(2026-11-09 개정) — 줄마다 이름·큰 숫자·한 줄 설명·작은 그래프, 누르면 상세 페이지. 하루 종일 보인다 */
+:is(#struct-sig,#earn-sig)[hidden]{display:none}
+:is(#struct-sig,#earn-sig) .lt-r{display:grid;grid-template-columns:1fr 104px 14px;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair);text-decoration:none;color:inherit;background:#fff}
+:is(#struct-sig,#earn-sig) .lt-r:hover{background:#F8FAFF}
+:is(#struct-sig,#earn-sig) .lt-t{display:block;min-width:0}
+:is(#struct-sig,#earn-sig) .lt-k{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-k em{font-style:normal;font-weight:500;font-size:11px;white-space:nowrap}
+:is(#struct-sig,#earn-sig) .lt-v{display:flex;align-items:center;gap:7px;margin-top:1px;font-size:17px;font-weight:900;color:#0F172A;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+:is(#struct-sig,#earn-sig) .lt-v small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+:is(#struct-sig,#earn-sig) .lt-d{display:block;font-size:12px;color:#334155;margin-top:2px;line-height:1.45}
+:is(#struct-sig,#earn-sig) .lt-go{color:#94A3B8;font-size:16px;font-weight:700}
+:is(#struct-sig,#earn-sig) .lt-g{position:relative;display:block;height:34px}
+:is(#struct-sig,#earn-sig) .lt-g svg{display:block;width:100%;height:100%;overflow:visible}
+:is(#struct-sig,#earn-sig) .lt-g .l{fill:none;stroke:#334155;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g .a{fill:#0F172A;opacity:.06}
+:is(#struct-sig,#earn-sig) .lt-g line{stroke:#94A3B8;stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g>i{position:absolute;right:-3px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#2775ED}
+:is(#struct-sig,#earn-sig) .lt-g .p18{fill:none;stroke:#E8909A;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g.mt>i{right:auto;margin-left:-3.5px}  /* 중간선거 비교 — 점이 오른쪽 끝이 아니라 2026년 마지막 날 자리 */
+/* 나스닥 100 베어 마켓(2026-12-01) — 고점(위 0선)에서 이번 하락이 얼마나 깊이 내려왔는지 면으로. −20% 아래는 빨간 띠 */
+:is(#struct-sig,#earn-sig) .lt-g.nb .bz{fill:#E86464;opacity:.12}
+:is(#struct-sig,#earn-sig) .lt-g.nb line{stroke:#E86464;stroke-dasharray:2 2}
+:is(#struct-sig,#earn-sig) .lt-g.nb .a{fill:#2775ED;opacity:.16}
+:is(#struct-sig,#earn-sig) .lt-g.nb .l{fill:none;stroke:#2775ED;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(#struct-sig,#earn-sig) .lt-g.nb>i{right:auto;margin-left:-3.5px}
+:is(#struct-sig,#earn-sig) .lt-g.nb .bzl{position:absolute;right:0;transform:translateY(-120%);font-size:10px;font-weight:700;color:#C92A2A}
+/* 트럼프 1기 vs 2기(2026-11-21, C3안) — 막대 클래스는 p1·p2(.lt-g .a는 S&P 줄 면 채우기라 겹친다) — 1·2·3·4년 칸마다 1기 끝 값(분홍)·2기 끝 값(검정), 진행 중인 해의 2기 지금은 빗금 */
+:is(#struct-sig,#earn-sig) .lt-g.tb4{display:flex;gap:6px;height:34px;margin-bottom:12px}
+:is(#struct-sig,#earn-sig) .tb4 .c{position:relative;flex:1}
+:is(#struct-sig,#earn-sig) .tb4 .c i{position:absolute;width:42%;border-radius:2px 2px 0 0}
+:is(#struct-sig,#earn-sig) .tb4 .c i.p1{left:6%;background:#E8909A}
+:is(#struct-sig,#earn-sig) .tb4 .c i.p2{right:6%;background:#0F172A}
+:is(#struct-sig,#earn-sig) .tb4 .c i.p2.cur{background:repeating-linear-gradient(135deg,#0F172A 0 2px,#64748B 2px 4px)}
+:is(#struct-sig,#earn-sig) .tb4 small{position:absolute;left:-4px;right:-4px;bottom:-13px;text-align:center;font-size:10px;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-gg{display:flex;flex-direction:column;justify-content:center}
+:is(#struct-sig,#earn-sig) .lt-gg .t{position:relative;display:block;height:6px;background:#F1F5F9;border-radius:3px}
+:is(#struct-sig,#earn-sig) .lt-gg .t i{position:absolute;top:0;bottom:0}
+:is(#struct-sig,#earn-sig) .lt-gg .t i.z1{background:#FDECC8}
+:is(#struct-sig,#earn-sig) .lt-gg .t i.z2{background:#FBD5D5;border-radius:0 3px 3px 0}
+:is(#struct-sig,#earn-sig) .lt-gg .t u{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.15)}
+:is(#struct-sig,#earn-sig) .lt-gg u.ok{background:#16A34A} #struct-sig .lt-gg u.caution{background:#D97706} #struct-sig .lt-gg u.warn{background:#DC2626}
+:is(#struct-sig,#earn-sig) .lt-gg .s{position:relative;display:block;height:12px;margin-top:3px;font-size:10px;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-gg .s b{position:absolute;font-weight:500;transform:translateX(-50%)}
+:is(#struct-sig,#earn-sig) .lt-gg .s b:first-child{transform:none}
+:is(#struct-sig,#earn-sig) .lt-f{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--hair);background:#F8FAFC;font-size:12.5px;color:var(--muted)}
+:is(#struct-sig,#earn-sig) .lt-f a{color:#2563EB;font-weight:800;text-decoration:none}
+@media(min-width:720px){#struct-sig .lt-r{grid-template-columns:1fr 220px 14px;column-gap:28px}#struct-sig .lt-g{height:40px}}
+/* 월봉 5개월선 줄(2026-12-02 A안) — 최근 석 달 칸, 칸 하나가 종목 하나(이번 달 파랑). 이름은 휴대폰에서 짧게 */
+:is(#struct-sig,#earn-sig) .lt-k .k-s{display:none}
+@media(max-width:719px){#struct-sig .lt-k .k-l{display:none}#struct-sig .lt-k .k-s{display:inline}}
+/* 휴대폰에선 날짜를 이름 아래 작은 줄로 내리고 그래프 칸을 84px로 줄인다 — 이름이 세 줄로 꺾였다(2026-12-07 라안) */
+@media(max-width:719px){#struct-sig .lt-r{grid-template-columns:1fr 84px 12px;gap:10px}
+  #struct-sig .lt-k{display:block;color:#334155}#struct-sig .lt-k em{display:block;margin-top:1px;color:var(--muted)}}
+:is(#struct-sig,#earn-sig) .lt-g.mc{display:flex;gap:6px}
+:is(#struct-sig,#earn-sig) .mc .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
+:is(#struct-sig,#earn-sig) .mc .c i{display:block;width:70%;max-width:26px;height:7px;border-radius:2px;background:#CBD5E1}
+:is(#struct-sig,#earn-sig) .mc .c.now i{background:#2775ED}
+:is(#struct-sig,#earn-sig) .mc .c small{font-size:10px;color:var(--muted);line-height:1;white-space:nowrap}
+:is(#struct-sig,#earn-sig) .mc .c.now small{color:#2775ED;font-weight:700}
+:is(#struct-sig,#earn-sig) .pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+:is(#struct-sig,#earn-sig) .pill.ok{background:#ECFDF3;color:#15803D}
+:is(#struct-sig,#earn-sig) .pill.caution{background:#FFF7E6;color:#B45309}
+:is(#struct-sig,#earn-sig) .pill.warn{background:#FEF2F2;color:#E03131}
+:is(#struct-sig,#earn-sig) .pill.nb{background:#EFF4FE;color:#2775ED}
+/* §68 ⑥ 주말 카드 — 이번 주 정리 세 칸 */
+.hh-new.wk{color:var(--muted)}
+.hh-wk3{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--muted)}
+.hh-wk3>span{white-space:nowrap}
+.hh-wk3 i{font-style:normal;margin-right:5px}
+.hh-wk3 b{font-size:15px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums}
+.hh-wk3 b.up{color:#E03131} .hh-wk3 b.dn{color:#2775ED}
+/* 주말 카드 계단 그림 — 지난주 종가 → 하루씩 → 이번 주 종가(§68 ⑥). HTML 칸이라 PC에서도 높이·글자가 그대로다 */
+.hh-steps{margin:14px 0 2px}
+/* 그림 제목 — 다른 카드 헤드라인(17px)처럼 키우지 않고 위 숫자 줄·그림 글자와 같은 무게로 */
+.hh-h.st-h{font-size:13.5px;font-weight:600;color:#334155;margin-top:12px;font-variant-numeric:tabular-nums}
+.hh-h.st-h span{font-weight:800}
+.st-plot{position:relative;display:grid;height:104px;margin:18px 0 16px}
+.st-c{position:relative}
+.st-base{position:absolute;left:4%;right:4%;border-top:1px dashed #CBD5E1;z-index:0}
+.st-cn{position:absolute;left:-50%;right:50%;border-top:1px solid #CBD5E1;z-index:0}
+.st-b{position:absolute;left:50%;width:clamp(18px,36%,32px);transform:translateX(-50%);min-height:2px;border-radius:2px;z-index:1}
+.st-b.up{background:#E86464}.st-b.dn{background:#5D97F1}
+.st-lv{position:absolute;left:50%;width:clamp(24px,48%,40px);height:4px;border-radius:2px;background:#0F172A;transform:translate(-50%,-2px);z-index:2}
+.st-v,.st-p{position:absolute;left:-20%;right:-20%;text-align:center;font-size:11px;font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:3}
+.st-v{color:#0F172A;transform:translateY(-17px)}
+.st-p{color:var(--muted)}.st-p.up{color:#E03131}.st-p.dn{color:#2775ED}
+.st-p.a{transform:translateY(-15px)}.st-p.u{transform:translateY(4px)}
+.st-x{display:grid;text-align:center}
+.st-x span{font-size:10px;color:var(--muted);line-height:1.35;font-variant-numeric:tabular-nums}
+.st-x b{display:block;font-size:11px;font-weight:700}
+.st-x .on b{font-size:12px;color:#0F172A}
+.hh-cta.ghost{background:#fff;color:var(--ink);border:1px solid var(--hair)}
+.hh-cta+.hh-cta{margin-top:8px}
+@media (min-width:720px){.hh-cta.ghost+.hh-cta.ghost{margin:12px 0 0 8px}}
+/* 주말 카드 미국 지수 요일 계단(2026-11-09, 시안 A안) — 점선이 지난주 금요일 종가, 칸마다 그날 오르내린 만큼 이어 쌓는다. 네 지수가 같은 눈금 */
+.uwk{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.uwk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:800;color:#0F172A;margin-bottom:2px}
+.uwk-h span{font-size:11px;font-weight:500;color:var(--muted)}
+.uwk-r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F1F5F9}
+.uwk-n{font-size:13px;font-weight:800;color:#0F172A;line-height:1.35}
+.uwk-n small{display:block;font-size:11px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.uwk-t{display:block;margin:3px 0 2px;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.uwk-t.up{color:#E03131}.uwk-t.dn{color:#2775ED}
+.uwk-s{position:relative;height:112px;margin:16px 0;display:flex;gap:4px}
+.uwk-s::before{content:'';position:absolute;left:0;right:0;top:var(--z);border-top:1px dashed #94A3B8}
+.uwk-s>div{flex:1;position:relative}
+/* 막대는 코스피 계단(.st-b)처럼 칸 가운데 얇게 — 2026-11-15 사용자 결정 */
+.uwk-s i{position:absolute;left:50%;width:clamp(14px,30%,26px);transform:translateX(-50%);border-radius:2px;z-index:1}
+.uwk-s i.u{background:#E86464}.uwk-s i.d{background:#5D97F1}
+.uwk-s em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:10px;font-weight:700;white-space:nowrap}
+.uwk-s em.up{color:#E03131}.uwk-s em.dn{color:#2775ED}
+.uwk-s u{position:absolute;left:50%;right:calc(-50% - 4px);border-top:1px solid #CBD5E1;z-index:0}
+.uwk-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted)}
+.uwk-x{display:grid;grid-template-columns:96px 1fr;gap:10px;margin-top:3px}
+.uwk-x div{display:flex;gap:4px}
+.uwk-x div span{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+@media (max-width:560px){.uwk-r,.uwk-x{grid-template-columns:74px 1fr;gap:8px}.uwk-n{font-size:12.5px}.uwk-n small{display:none}.uwk-s em{font-size:10px}.uwk-t{font-size:15px}.uwk-h{flex-wrap:wrap}}
+/* §68 ⑦ 넓은 화면도 한 단 — 880px 가운데. 시간대별 블록 순서는 home-hero.js가 붙이는 #home.slot-* 로 정한다.
+   슬롯 클래스가 붙기 전(또는 목록을 못 받았을 때)은 DOM 순서 그대로 — 국면별 DOM 재배치(stocks-home.js)가 대신한다. */
+.wrap{max-width:880px}
+#home.on{display:flex;flex-direction:column}
+#home .home-cols,#home .home-full,#home .home-side{display:contents}
+/* 기본(슬롯 미정) — 예전 모바일 순서. 모든 블록에 id 선택자로 명시한다(.sig-block{order:-1} 같은 옛 규칙이 이기지 않게). */
+#home #home-hero{order:0} #home #vs-root{order:1} #home #us-evening{order:2}
+#home #us-linked-widget{order:4} #home #struct-sig{order:5} #home #sig-block{order:6} #home .sbx-block{order:7}
+#home.slot-intraday #sig-block{order:2} #home.slot-intraday #us-linked-widget{order:3} #home.slot-intraday .sbx-block{order:4}
+#home.slot-close .sbx-block{order:2} #home.slot-close #sig-block{order:3} #home.slot-close #us-linked-widget{order:4}
+#home.slot-intraday #us-evening{order:8}   /* 지금 미국 — 장중엔 섹터 아래(2026-11-16 하루 종일 노출) */
+#home.slot-intraday #struct-sig,#home.slot-close #struct-sig{order:9}   /* 장기 신호 — 장중·마감엔 맨 아래(2026-11-09) */
+/* 마감 슬롯에서 밤사이 미국이 보이면(평일 17:00~, ueGate가 #home에 ue-on을 붙인다)
+   밤사이 미국 → 지금 이시각 추정가 → 마감 브리핑 카드 순 — 사용자 결정 2026-10-27. */
+#home.slot-close.ue-on #us-evening{order:-2} #home.slot-close.ue-on #us-linked-widget{order:-1}
+/* 한미 반도체(2026-12-07) — 지금 미국 박스 안. 한국 장중·마감 뒤(미국 브리핑 전)에만 보인다(home-hero.js가 붙이는 slot 클래스). */
+#home.slot-morning #us-evening,#home.slot-evening #us-evening{order:2}
+#home.slot-morning #us-linked-widget,#home.slot-evening #us-linked-widget{order:4}
+#home.slot-morning #struct-sig,#home.slot-evening #struct-sig{order:5}
+#home.slot-morning .sbx-block,#home.slot-evening .sbx-block{order:6}
+#home.slot-morning #sig-block,#home.slot-evening #sig-block{order:7}
+#home.slot-weekend #struct-sig{order:2} #home.slot-weekend .sbx-block{order:3} #home.slot-weekend #us-linked-widget{order:4}
+#home.slot-weekend #us-evening{order:5} #home.slot-weekend #sig-block{order:7}
+/* PC 전용 — 섹터 막대 2열(1~4 왼쪽, 5~8 오른쪽) */
+@media(min-width:720px){
+  #home .sb-bars{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:28px}
+}
+/* 개발용 시간대 전환 막대(?slot= 미리보기 전용, home-hero.js) */
+#dev-slot-bar{position:sticky;top:58px;z-index:9;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px dashed #CBD5E1;border-radius:10px;background:#F8FAFC;font-size:12px}
+#dev-slot-bar span{color:var(--muted);margin-right:4px}
+#dev-slot-bar a{padding:5px 11px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#334155;text-decoration:none;font-weight:600}
+#dev-slot-bar a.on{background:#0F172A;border-color:#0F172A;color:#fff}
+
+/* 최근 브리핑(§70) — 크롤러가 읽는 정적 목록. 홈 맨 아래(모든 시간대). 제목이 주인공, 날짜·종류는 작은 회색(§4) */
+#home #earn-sig{order:98} #home #recent-briefings{order:99}   /* 실적 발표 — 모든 시간대에 최근 브리핑 바로 위(2026-12-06) */
+/* 장중엔 '어디가 이끄나'(대결판)가 섹터를 보여준다 — 계산 기준이 달라 한 화면에 섹터 숫자가 둘이 됐다(2026-10-29) */
+#home.slot-intraday .sbx-block{display:none}
+#recent-briefings .block__t{margin:0}
+#recent-briefings .rb-more{font-size:12px;font-weight:700;color:var(--primary);text-decoration:none;white-space:nowrap}
+#recent-briefings .rb-intro{font-size:12.5px;color:var(--muted);margin:0;padding:10px 16px 4px;line-height:1.6}
+#recent-briefings .rb-list{list-style:none;margin:0;padding:4px 0 6px}
+#recent-briefings .rb-item a{display:block;padding:11px 16px;text-decoration:none;color:inherit;border-top:1px solid #F1F5F9}
+#recent-briefings .rb-item:first-child a{border-top:none}
+#recent-briefings .rb-item a:hover .rb-h{color:var(--primary)}
+#recent-briefings .rb-meta{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3px}
+#recent-briefings .rb-h{font-size:15px;font-weight:700;line-height:1.45}
+#recent-briefings .rb-item.feat a{background:#F8FAFF}
+#recent-briefings .rb-item.feat .rb-h{font-size:16px}
+#recent-briefings .rb-item.feat a{border-left:3px solid var(--primary);padding-left:13px}   /* 가장 최근 발행 1편(2026-11-09) */
+#recent-briefings .rb-d{font-size:13px;color:#334155;line-height:1.6;margin-top:5px}
+#recent-briefings .rb-d b{font-weight:700}
+
+/* 텔레그램 구독 카드 — 홈 맨 아래(최근 브리핑 다음). 브리핑 사이드바 .subcard와 같은 모양, 넓은 화면에선 한 줄 */
+#home #tg-sub{order:100}
+.tg-sub{border:1px solid var(--hair);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:var(--s1);
+  background:linear-gradient(160deg,rgba(34,158,217,.10),transparent 60%),var(--card,#fff)}
+.tg-sub__ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2AABEE,#229ED9);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:18px;margin-bottom:11px;box-shadow:0 3px 8px rgba(34,158,217,.35)}
+.tg-sub__t{font-size:15px;font-weight:800;letter-spacing:-.01em;color:#0F172A}
+.tg-sub__d{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:5px}
+.tg-sub__btn{margin-top:13px;background:#229ED9;color:#fff;font-size:13px;font-weight:800;padding:10px 16px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.tg-sub__btn:hover{background:#1E8FC4}
+.tg-sub__meta{margin-top:9px;font-size:11px;color:var(--muted);text-align:center}
+@media (min-width:720px){
+  .tg-sub{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:14px;align-items:center}
+  .tg-sub__ic{margin-bottom:0}
+  .tg-sub__btn{margin-top:0;white-space:nowrap}
+  .tg-sub__meta{grid-column:3;margin-top:6px}
+}
+
+/* ── 코스피 주도주 (2026-12-02 D안 — 지금 가격이 메인, 이름 아래 어제 같은 시각, 시안 docs/prototypes/2026-12-02-leaders-readability.html) ── */
+.ldl-list{border:1px solid #EEF1F5;border-radius:10px;overflow:hidden}
+.ldl-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid #F1F5F9;background:#fff}
+.ldl-row:first-child{border-top:none}
+.ldl-nm{flex:none;white-space:nowrap}
+.ldl-nm>b{display:block;font-size:15px;font-weight:800;color:#0F172A}
+.ldl-yd{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-weight:600}   /* 보조 — 오르내림 색을 한 단계 연하게(막대 색) */
+.ldl-yd b{font-weight:700}
+.ldl-yd .up{color:#E86464}.ldl-yd .dn{color:#5D97F1}
+.ldl-r{min-width:0;text-align:right}
+.ldl-px{font-size:20px;font-weight:800;line-height:1.25;color:#0F172A}
+.ldl-px small{font-size:12.5px;font-weight:700;color:#334155;margin-left:2px}
+.ldl-chg{margin-top:2px;font-size:13.5px;font-weight:800}
+.ldl-list .up{color:#E03131}.ldl-list .dn{color:#2775ED}.ldl-list .zr{color:var(--muted)}
+.ldl-pill{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;vertical-align:middle}   /* 머리 줄 출처 — .upd-badge와 같은 모양 */
+.ldl-pill.aft{color:#15803D;background:#ECFDF3}
+.ldl-pill.est{color:#6D28D9;background:#EDE9FE}
+.ldl-pill.cls{color:var(--muted);background:var(--inset)}
+#ld-src{margin-left:6px;display:inline-flex}   /* 지금 미국·LIVE 지수 카드처럼 상태 배지는 제목 바로 옆 */
+.ldl-foot{font-size:11px;color:var(--muted);padding:7px 14px;background:#F7F9FC;border-top:1px solid #F1F5F9}
+@media(max-width:560px){
+  .ldl-row{padding:13px 12px}
+  .ldl-px{font-size:18px}
+  .ldl-chg{font-size:12.5px}
+}
+#why-moved{margin-top:28px;padding-top:22px;border-top:1px solid #E5E7EB}
+#why-moved .lw-news a{display:flex;gap:11px;text-decoration:none;color:inherit;padding:9px 0;border-top:1px solid #F1F5F9}
+#why-moved .lw-news a:first-child{border-top:none}
+#why-moved .lw-news .bd{flex:1 1 auto;min-width:0}
+#why-moved .lw-news .nh{font-size:14px;font-weight:700;line-height:1.45;color:#0F172A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#why-moved .lw-news a:hover .nh{color:#2775ED}
+#why-moved .lw-news .chip{display:inline-block;font-size:11px;font-weight:800;color:#334155;background:#EEF1F5;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#why-moved .lw-news .mt{font-size:11.5px;color:var(--muted);margin-top:4px}
+#why-moved .lw-news img{flex:0 0 64px;width:64px;height:48px;border-radius:8px;object-fit:cover;background:#F1F5F9;border:1px solid #E5E7EB}
+#why-moved .lw-empty{font-size:12px;color:var(--muted);padding:8px 2px}
+
+/* 실적 발표(2026-12-06) — 장기 신호와 같은 줄 형식. 큰 글씨 자리에 한 문장 타이틀, 작은 그래프는 지난 발표 다음 날 등락 막대 */
+#earn-sig .lt-tt{display:block;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px;color:#0F172A;word-break:keep-all}
+#earn-sig .lt-v{margin-top:3px}
+#earn-sig .lt-k em{color:#0F172A;font-weight:800}
+#earn-sig .lt-g.eb{display:flex;align-items:stretch;gap:2px;height:34px;margin-bottom:12px}
+#earn-sig .lt-g.eb::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid #E2E8F0}
+#earn-sig .lt-g.eb .c{position:relative;flex:1;display:block}
+#earn-sig .lt-g.eb .c i{position:absolute;left:12%;right:12%;display:block;min-height:1px}
+#earn-sig .lt-g.eb .c i.u{background:#E86464;border-radius:1px 1px 0 0}
+#earn-sig .lt-g.eb .c i.d{background:#5D97F1;border-radius:0 0 1px 1px}
+#earn-sig .lt-g.eb small{position:absolute;left:0;right:0;bottom:-14px;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* 종목 홈 카드 통일(2026-12-07 가안, 시안 docs/prototypes/2026-12-07-stocks-home-unify.html)
+   — 회색 바탕+머리 띠 카드(.block)를 흰 카드(주도주·지금 미국·대결판)와 같은 모양으로. 제목 줄 아래 구분선도 뺀다. */
+#home .block{background:var(--canvas)}
+#home .block__h{padding:14px 16px 8px;border-bottom:0}
+#home .block__h>.upd-badge{margin-left:auto}
+#home .sig-intro{padding:2px 16px 10px;font-size:12px;color:var(--muted)}
+#home .sig-intro .sig-all{font-weight:700;color:var(--primary);cursor:pointer;white-space:nowrap;text-decoration:none}
+#recent-briefings .rb-intro{padding-top:0}
+
+/* 지금 돈은 어디로 — S&P 500 영역 지도(2026-12-07 B3안, us-sector-map.js). 칸 크기 = 거래대금 몫, 색 = 지금 등락 9단계 */
+#us-evening #ue-cap+.usm{margin-top:14px;padding-top:14px}
+#us-evening .ue-st span.usm-lab{display:inline-flex;align-items:center;gap:6px}   /* 지금 체결 시간대 태그(.upd-badge 그대로) + 기준 날짜 */
+.usm-say{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 10px;word-break:keep-all}
+.usm-map{position:relative;border-radius:14px;overflow:hidden}
+.usm-t{position:absolute;box-sizing:border-box;border:2.5px solid #fff;border-radius:13px;overflow:hidden;container-type:inline-size}   /* A안 색 + D안 칸(2026-12-08) — 칸 사이를 띄우고 둥글게. 숫자 크기는 칸 폭에 맞춘다(cqi) */
+.usm-etc{background:#F9FAFB;padding:7px 8px;box-shadow:inset 0 0 0 1.5px #E5E8EB}
+.usm-en{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;white-space:nowrap}
+.usm-en small{font-weight:600;color:#94A3B8;font-size:10.5px;margin-left:3px}
+.usm-er{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:3px 0}
+.usm-er span{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usm-er b{font-variant-numeric:tabular-nums}
+.usm-er .up{color:#E03131}.usm-er .dn{color:#2775ED}.usm-er .z{color:#94A3B8}
+.usm .t0{background:#F4F5F7;color:#4E5968}   /* A안 파스텔(2026-12-08 사용자 결정, docs/prototypes/2026-12-08-sector-map-styles.html) — 색은 옅게, 숫자만 진하게 */
+.usm .u1{background:#FFF4F4;color:#D63031}.usm .u2{background:#FFE5E5;color:#C92A2A}.usm .u3{background:#FFD0D0;color:#B71C1C}.usm .u4{background:#FFB3B3;color:#9B1111}
+.usm .d1{background:#F1F6FF;color:#1E5BD6}.usm .d2{background:#E1ECFF;color:#1A4FBF}.usm .d3{background:#CADDFF;color:#173F9C}.usm .d4{background:#AFCBFF;color:#102F7A}
+/* D안 테두리 카드(2026-12-08 사용자 결정, docs/prototypes/2026-12-08-sector-map-boxes.html) — 칸마다 같은 계열의 진한 가는 테두리 */
+.usm .t0{--k:#CBD2DA}.usm .u1{--k:#F7B5B5}.usm .u2{--k:#EF8A8A}.usm .u3{--k:#E35858}.usm .u4{--k:#C92A2A}
+.usm .d1{--k:#B3CCF8}.usm .d2{--k:#86ACF2}.usm .d3{--k:#5088EA}.usm .d4{--k:#1F5FC4}
+.usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
+.usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
+.usm-lg i{width:18px;height:10px;border-radius:3px;display:inline-block}
+.usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+/* 4안(2026-12-07, docs/prototypes/2026-12-07-sector-map-themes-v3.html) — 칸 = 묶음 이름·평균 + 종목 띠, 누르면 종목 목록 */
+#us-sector-map{position:relative}
+.usm-g{display:flex;flex-direction:column;justify-content:center;padding:8px 11px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--k,transparent)}
+.usm-n{font-size:clamp(11px,13cqi,13px);font-weight:700;color:#333D4B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usm-v{font-size:clamp(12px,27cqi,22px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.2}
+.usm-band{display:flex;gap:1px;height:10px;margin-top:6px;border-radius:3px;overflow:hidden;background:#fff;padding:1px;box-sizing:border-box}
+.usm-band i{flex:1;min-width:2px}.usm .usm-band .t0{background:#E5E8EB}
+.usm-bk{font-size:11px;font-weight:600;color:#6B7684;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usm-g.sm{padding:6px 7px}   /* 좁은 칸은 안쪽 여백을 줄여 숫자가 잘리지 않게 */
+.usm-g.usm-hot:after{content:'쏠림';position:absolute;top:7px;right:7px;font-size:10.5px;font-weight:800;color:#fff;background:#F59E0B;border-radius:999px;padding:2px 7px;line-height:1.3}   /* 쏠린 묶음 — 오른쪽 위 주황 딱지(A안). 좁은 칸은 점만 */
+.usm-g.usm-hot.sm:after{content:'';width:8px;height:8px;padding:0}
+.usm-g.on{box-shadow:inset 0 0 0 2.5px #191F28}         /* 고른 칸 — 2px(2026-12-07 사용자 결정, 3px은 두꺼웠다) */
+.usm-er[data-g]{cursor:pointer;border-radius:3px}.usm-er[data-g]:hover{background:#E5E8EB}
+.usm-hot2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}.usm-hot2 p{margin:0 4px 0 0;font-size:12.5px;font-weight:700;color:#4E5968}
+.usm-pill{border:1px solid #E5E8EB;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.06);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;color:#334155;cursor:pointer;white-space:nowrap}
+.usm-pill b{font-weight:800}.usm-pill small{font-size:11px;color:#8B95A1;margin-left:2px}
+.usm-pill:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#F59E0B;margin-right:6px;vertical-align:middle}
+.usm-pill .up,.usm-lst .up{color:#E03131}.usm-pill .dn,.usm-lst .dn{color:#2775ED}.usm-pill .z,.usm-lst .z{color:#94A3B8}
+.usm-lst{margin-top:10px;border:1px solid #E5E8EB;border-radius:10px;padding:10px 12px;background:#F8FAFC}
+.usm-lh{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px;color:#0F172A}
+.usm-lgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 14px;font-size:12.5px}
+.usm-li{display:flex;justify-content:space-between;gap:6px;padding:2px 3px;border-radius:4px}.usm-li[data-s]{cursor:pointer}.usm-li[data-s]:hover,.usm-li.on{background:#EEF2F6}
+.usm-li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-li span b{color:#0F172A}.usm-li>b{font-variant-numeric:tabular-nums}
+.usm-li em{font-style:normal;font-size:11px;font-weight:800;color:#9A3412}.usm-li.more span{color:var(--muted)}
+/* 종목 툴팁(2026-12-07, docs/prototypes/2026-12-07-sector-map-tooltip.html) — PC는 커서 옆, 휴대폰은 지도 아래 카드(.sheet) */
+.usm-tip{position:absolute;z-index:20;width:300px;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.12);padding:14px 16px;pointer-events:none;font-size:13px;line-height:1.4;color:#191F28;text-align:left}   /* 다듬은 T2+T3안(2026-12-08, docs/prototypes/2026-12-08-sector-map-stock-card.html) */
+.usm-tip .ut-nm{display:flex;align-items:baseline;gap:7px;min-width:0}.usm-tip .ut-nm b{font-size:16px;font-weight:800}.usm-tip .ut-nm span{font-size:14px;font-weight:700;color:#333D4B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usm-tip .ut-en{font-size:11.5px;color:#8B95A1;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usm-tip .ut-px{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.usm-tip .ut-px b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.usm-tip .ut-pill{font-size:13px;font-weight:800;border-radius:6px;padding:3px 7px;font-variant-numeric:tabular-nums}.usm-tip .ut-pill.up{background:#FFF0F0}.usm-tip .ut-pill.dn{background:#EEF4FF}.usm-tip .ut-pill.z{background:#F2F4F6}
+.usm-tip .ut-when{font-size:11.5px;color:#8B95A1;margin-top:3px}
+.usm-tip .up{color:#E03131}.usm-tip .dn{color:#2775ED}.usm-tip .z{color:#94A3B8}
+.usm-tip .ut-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.usm-tip .ut-tl{background:#F7F8FA;border-radius:10px;padding:8px 9px;min-width:0}
+.usm-tip .ut-tl span{display:block;font-size:11px;color:#8B95A1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usm-tip .ut-tl b{display:block;font-size:16px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.usm-tip .ut-tl small{display:block;font-size:10.5px;color:#8B95A1;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.usm-tip .ut-tl.ut-hot{background:#FFF4E5}.usm-tip .ut-tl.ut-hot b{color:#C2410C}   /* 평소의 1.5배 이상 — 🔥 배지와 같은 주황 계열 */
+.usm-tip .ut-rng{margin-top:14px}.usm-tip .ut-rt{display:flex;justify-content:space-between;align-items:baseline}.usm-tip .ut-rt span{font-size:12px;color:#4E5968;font-weight:600}.usm-tip .ut-rt b{font-size:13.5px;font-weight:800}
+.usm-tip .ut-bar{position:relative;height:6px;background:#EEF1F4;border-radius:5px;margin:9px 0 6px}.usm-tip .ut-bar i{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:2.5px solid #191F28;box-sizing:border-box;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+.usm-tip .ut-ends{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px;color:#8B95A1;font-variant-numeric:tabular-nums}
+.usm-tip.sheet{position:static;width:auto;box-shadow:none;margin-top:10px;pointer-events:auto;background:#F8FAFC}
+.usm-lgr>.usm-tip.sheet{margin:4px 0 8px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08)}   /* 종목 줄 바로 아래에 열린 카드 */
+.usm-pop .usm-li.on{background:#E5EAF0}
+.usm-tip.sheet .ut-x{float:right;border:0;background:none;font-size:16px;line-height:1;color:#94A3B8;cursor:pointer;margin:-2px -4px 0 0;padding:2px 4px}
+@media (max-width:560px){.usm-er{font-size:11px;padding:2px 0}}
+#us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */
+
+/* 펼친 목록 머리 — 평균·대표 ETF 숫자를 이름 옆에(2026-12-07 사용자 결정: PC = 한 줄 B, 폰 = A) */
+.usm-lst .usm-lh.usm-pc,.usm-lst .usm-lh.usm-mo{justify-content:flex-start;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.usm-lh.usm-pc{padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid #E5E8EB}
+.usm-lh .ue-t{font-weight:800}.usm-lh .ue-mu{font-size:12px;font-weight:500;color:var(--muted)}
+.usm-lh .ue-v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.usm-lh .ue-sep{width:1px;height:12px;background:#CBD5E1;align-self:center;margin:0 2px}
+.usm-lh .ue-s{font-size:13.5px;font-weight:800;color:#0F172A}
+.usm-lh .ue-cmp,.usm-etf .ue-cmp{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.usm-lst .ue-k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none;align-self:center}
+.usm-etf{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
+.usm-etf .ue-nm{color:#334155}.usm-etf .ue-nm b{display:inline;color:#0F172A}
+.usm-etf .ue-v{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.usm-lh .up,.usm-etf .up{color:#E03131}.usm-lh .dn,.usm-etf .dn{color:#2775ED}.usm-lh .z,.usm-etf .z{color:#94A3B8}
+.usm-lst .usm-mo{display:none}
+@media (max-width:560px){.usm-lst .usm-pc{display:none}.usm-lst .usm-lh.usm-mo,.usm-lst .usm-etf.usm-mo{display:flex}}
+
+/* 지금 미국 박스 간격(2026-12-07 사용자 지적 — 섹션끼리 붙어 보였다). 섹션 사이 20+18px·진한 구분선, 설명 아래 12px */
+#us-evening .ue-h{margin-bottom:10px}
+#us-evening .ue-sec,#us-evening .ue-sec+.ue-sec,#us-evening #ue-cap+.usm{border-top:1px solid #E5E8EB;margin-top:20px;padding-top:18px}
+#us-evening .ue-sd{margin:4px 0 12px;line-height:1.55;word-break:keep-all}
+#us-evening .ue-g{margin-top:12px}
+#us-evening .ue-gt{margin-bottom:4px}
+#us-evening #ue-cap{margin-top:12px!important;line-height:1.5}
+#us-evening .usm-hot2{gap:8px;margin:0 0 14px}
+#us-evening .usm-lst{margin-top:12px}
+#us-evening .usm-lg{margin-top:14px}
+#us-evening .usm-ft{margin-top:10px}
+/* 휴대폰 '거래 적은 영역' — 지도 아래 전체 폭 띠, 두 줄 칸(us-sector-map.js etcWide) */
+.usm-etcw{margin-top:6px;background:#F9FAFB;border-radius:12px;padding:9px 12px}
+.usm-etcw .usm-en{margin-bottom:6px}
+.usm-etcg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.usm-etcw .usm-er{font-size:12.5px;padding:4px 4px}
+.usm-er.on{background:#E5E8EB;font-weight:700}
+/* 영역 지도 맨 아래 설명 — 기본 접힘(2026-12-07) */
+.usm-ftd{margin-top:12px}
+.usm-ftd summary{font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
+.usm-ftd summary::-webkit-details-marker{display:none}
+.usm-ftd summary::after{content:' ▾'}.usm-ftd[open] summary::after{content:' ▴'}
+#us-evening .usm-ftd .usm-ft{margin-top:6px}
+/* 영역 지도 칸 아래 점 분포(2026-12-07 A안) — 종목마다 점, 가운데 0선, 검은 막대 = 묶음 평균, 축 ±6% */
+.usm-dots{position:relative;height:16px;margin-top:6px}   /* 흰 띠 없이 가는 선 위 점(A안) */
+.usm-dots:before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(15,23,42,.12)}
+.usm-dots .z{position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:rgba(15,23,42,.25)}
+.usm-dots i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;opacity:.9;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.usm-dots i.up{background:#E03131}.usm-dots i.dn{background:#2775ED}.usm-dots i.fl{background:#94A3B8}
+.usm-dots b{position:absolute;top:1px;bottom:1px;width:3px;margin-left:-1.5px;background:#191F28;border-radius:2px}
+.usm-dots .o{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;font-weight:800;color:#0F172A;line-height:1}
+.usm-dots .o.l{left:2px}.usm-dots .o.r{right:2px}
+.usm-ax{display:flex;justify-content:space-between;font-size:9.5px;color:#8B95A1;margin-top:2px;font-variant-numeric:tabular-nums}
+#us-evening .ue-st h4{display:inline-flex;align-items:center}
+/* '거래 적은 영역' 칸(PC) — 넘치면 칸 안에서 스크롤(스크롤바 숨김), 아래 더 있으면 끝을 흐리게·제목은 위에 붙여 둔다(2026-12-07) */
+.usm-etc{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.usm-etc::-webkit-scrollbar{display:none}
+.usm-etc .usm-en{position:sticky;top:-7px;margin:-7px -8px 4px;padding:7px 8px 4px;background:#F9FAFB;z-index:1}
+.usm-etc.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
+/* 칸 내용이 넘쳐도 위(묶음 이름)는 잘리지 않게 — 가운데 정렬이 넘치면 위아래를 함께 잘랐다(2026-12-07) */
+.usm-g{justify-content:safe center}
+/* 누른 칸 옆 말풍선(2026-12-08 사용자 결정 B안) — 위치는 us-sector-map.js placePop. 나머지 칸은 흐리게 */
+.usm-stage{position:relative}
+.usm-map.dim .usm-t:not(.on){opacity:.4}
+.usm-map .usm-t{transition:opacity .15s}
+.usm-pop{position:absolute;z-index:8;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:16px 18px}
+.usm-pop:before{content:'';position:absolute;width:12px;height:12px;background:#fff;border-left:1px solid #E5E8EB;border-bottom:1px solid #E5E8EB}
+.usm-pop.at-r:before{left:-7px;top:var(--ay,24px);margin-top:-6px;transform:rotate(45deg)}
+.usm-pop.at-l:before{right:-7px;top:var(--ay,24px);margin-top:-6px;transform:rotate(-135deg)}
+.usm-pop.at-b:before{top:-7px;left:var(--ax,40px);margin-left:-6px;transform:rotate(135deg)}
+.usm-pop .usm-px{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1;color:#94A3B8;cursor:pointer;padding:2px 4px}
+.usm-pop .usm-lst{margin:0;border:0;padding:0;background:none}
+.usm-pop .usm-lst .usm-pc{display:none}
+.usm-pop .usm-lst .usm-lh.usm-mo{display:flex;padding-right:22px;font-size:15px;margin-bottom:10px}
+.usm-pop .usm-lh .ue-v{font-size:17px}
+.usm-pop .usm-lst .usm-etf.usm-mo{display:flex}
+.usm-pop .usm-etf{background:#F8FAFC;padding:9px 11px;margin-bottom:10px;font-size:13px}
+/* P2안 — 한 줄에 한 종목 + 0선 기준 막대(2026-12-08 사용자 결정, docs/prototypes/2026-12-08-sector-map-popover.html).
+   줄 높이를 키워 마우스를 올릴 때 옆 줄로 어긋나지 않게 했다. 막대 길이는 목록 안 가장 크게 움직인 종목 기준(us-sector-map.js listHtml) */
+.usm-pop .usm-lgr{grid-template-columns:1fr;gap:0;font-size:13.5px}
+.usm-pop .usm-li{display:grid;grid-template-columns:minmax(0,1fr) 96px 58px;gap:10px;align-items:center;min-width:0;padding:7px 8px;border-radius:8px}
+.usm-pop .usm-li:nth-child(odd):not(.more){background:#F9FAFB}
+.usm-pop .usm-li[data-s]:hover,.usm-pop .usm-li.on{background:#EEF2F6}
+.usm-pop .usm-li span b{font-size:13.5px;margin-right:3px}
+.usm-pop .usm-li>b{font-size:14px;text-align:right}
+.usm-pop .usm-li.more{display:block}
+.usm-bw{position:relative;height:8px;background:#F1F3F5;border-radius:4px}
+.usm-bw:before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#CBD2DA}
+.usm-bw i{position:absolute;top:0;bottom:0;border-radius:4px}
+.usm-bw i.up{background:#E86464}.usm-bw i.dn{background:#5D97F1}.usm-bw i.z{background:#CBD2DA}
+@media (max-width:560px){.usm-pop{padding:14px}.usm-pop .usm-li{grid-template-columns:minmax(0,1fr) 60px 52px;gap:8px}}
+/* '외 N종목' 줄 — 페이지 공용 .more(전체 보기 링크) 규칙이 겹쳐 가운데 정렬·윗선·회색 바탕이 붙던 것을 끈다(2026-12-08) */
+.usm-li.more{border-top:0;background:none;text-align:left;font-weight:500;padding:10px 8px 0;font-size:12.5px;color:inherit}
+</style>
+<style>
+body{background:#F4F5F7}
+.pw{max-width:880px;margin:0 auto;padding:24px 16px 120px;font-family:Pretendard,-apple-system,sans-serif}
+.pw h1{font-size:20px;margin:0 0 6px;color:#0F172A}.pw .lead{font-size:13.5px;color:#6B7280;margin:0 0 12px;line-height:1.6}
+.vh{font-size:15px;margin:34px 0 4px;display:flex;gap:8px;align-items:center;color:#0F172A}
+.vh .tag{font-size:11px;font-weight:800;background:#0F172A;color:#fff;border-radius:999px;padding:2px 9px}
+.why{font-size:12.5px;color:#6B7280;margin:0 0 10px;line-height:1.6}
+.pcard{background:#fff;border:1px solid #E5E8EB;border-radius:12px;padding:16px;margin:0 auto 260px}
+#us-evening .pcard .ue-sec{border-top:0;margin-top:0;padding-top:0}
+/* S1 — 종목 창 오른쪽에 붙는 카드 */
+.usm-tip.side{position:absolute;z-index:9;pointer-events:auto;width:300px}
+.usm-tip.side:before{content:'';position:absolute;width:12px;height:12px;background:#fff;border-left:1px solid #E5E8EB;border-bottom:1px solid #E5E8EB;top:var(--ay,24px);margin-top:-6px}
+.usm-tip.side.at-r:before{left:-7px;transform:rotate(45deg)}.usm-tip.side.at-l:before{right:-7px;transform:rotate(-135deg)}
+.usm-tip.side .ut-x{position:absolute;top:8px;right:10px;float:none;border:0;background:none;font-size:18px;color:#94A3B8;cursor:pointer}
+/* S2 — 넓은 창 안 오른쪽 칸 */
+.vS2 .usm-pop.wide{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding-right:18px}
+.vS2 .usm-pop.wide:before{display:none}
+.vS2 .usm-pop.wide .usm-px{z-index:2}
+.vS2 .wd{border-left:1px solid #EEF1F4;padding-left:18px;position:relative}
+.vS2 .wd .usm-tip{position:static;width:auto;box-shadow:none;border:0;padding:4px 0 0;pointer-events:auto}
+.vS2 .wd .hint{font-size:13px;color:#8B95A1;padding-top:40px;text-align:center}
+.usm-li.on{background:#E5EAF0!important}
+</style></head><body><div class="pw">
+<h1>영역 지도 — PC에서 종목 상세를 오른쪽에</h1>
+<p class="lead">반도체 칸과 그 첫 종목을 눌러 둔 상태로 열어 뒀어요. 다른 칸·종목도 눌러 보세요. 휴대폰은 지금처럼 줄 바로 아래에 열려요(이 시안은 PC 폭 기준).</p>
+<div id="us-evening">
+ <div class="vh"><span class="tag">S1</span>종목 창 옆에 붙는 카드</div><p class="why">종목 창은 그대로 두고, 누른 줄 높이에 맞춰 오른쪽에 카드가 따로 떠요. 화살표가 누른 줄을 가리켜요. 오른쪽에 자리가 없으면(종목 창이 지도 오른쪽에 뜬 경우) 창 왼쪽에 떠요.</p>
+ <div class="pcard vS1"><div class="ue-sec usm"></div></div>
+ <div class="vh"><span class="tag">S2</span>넓은 창 — 왼쪽 목록 · 오른쪽 상세</div><p class="why">종목 창을 넓혀 왼쪽은 종목 목록, 오른쪽은 고른 종목 상세. 처음엔 가장 크게 움직인 종목이 열려 있고, 목록을 누르면 오른쪽만 바뀌어요. 상세 자리가 늘 같아 눈이 덜 움직여요. 대신 창이 지도를 거의 다 가려요.</p>
+ <div class="pcard vS2"><div class="ue-sec usm"></div></div>
+</div></div>
+<script>var FIX={"date": "2026-12-07", "latestAt": "2026-12-08T03:30:24.479Z", "groups": [{"key": "semi", "name": "반도체", "theme": true, "share": 26.7, "ushare": 30.3, "ratio": 0.79, "now": 1.52, "n": 23, "members": 23, "up2": 2, "dn2": 0, "band": [2.2, 2.1, 1.9, 1.8, 1.8, 1.7, 1.7, 1.7, 1.7, 1.7, 1.7, 1.4, 1.3, 1.2, 1.1, 1.1, 1.1, 1, 0.9, 0.7, 0.3, 0, 0], "list": [{"s": "MRVL", "now": 2.17, "t": {"ko": "마벨 테크놀로지 그룹", "en": "Marvell Technology", "px": 149.9, "at": "2026-12-08T03:30:22.478Z", "cl": 146.71, "cd": "2026-12-07", "vol": 24281984, "avg": 33002753, "md": "2026-12-07", "hi": 329.88, "hid": "2026-06-18", "lo": 70.685, "lod": "2026-02-05"}}, {"s": "AMD", "now": 2.05, "t": {"ko": "AMD(어드밴스드 마이크로 디바이시스)", "en": "Advanced Micro Devices", "px": 437.49, "at": "2026-12-08T03:30:22.523Z", "cl": 428.69, "cd": "2026-12-07", "vol": 22100893, "avg": 44486464, "md": "2026-12-07", "hi": 658.52, "hid": "2026-10-06", "lo": 188.22, "lod": "2026-03-03"}}, {"s": "KLAC", "now": 1.89, "t": {"ko": "KLA", "en": "KLA Corporation", "px": 142.83, "at": "2026-12-08T03:29:58.571Z", "cl": 140.18, "cd": "2026-12-07", "vol": 10609007, "avg": 14531782, "md": "2026-12-07", "hi": 307.3743, "hid": "2026-06-30", "lo": 116.939, "lod": "2025-12-17"}}, {"s": "NVDA", "now": 1.79, "t": {"ko": "엔비디아", "en": "Nvidia", "px": 133.21, "at": "2026-12-08T03:30:24.479Z", "cl": 130.87, "cd": "2026-12-07", "vol": 330566284, "avg": 377752660, "md": "2026-12-07", "hi": 243.37, "hid": "2026-10-06", "lo": 124.5, "lod": "2026-11-20"}}, {"s": "SNDK", "now": 1.77, "t": {"ko": "샌디스크", "en": "Sandisk", "px": 92.44, "at": "2026-12-08T03:30:18.508Z", "cl": 90.83, "cd": "2026-12-07", "vol": 118543630, "avg": 127136202, "md": "2026-12-07", "hi": 294.298738, "hid": "2026-06-22", "lo": 24.9375, "lod": "2025-12-16"}}, {"s": "MPWR", "now": 1.74, "t": {"ko": "모놀리식 파워 시스템즈", "en": "Monolithic Power Systems", "px": 1329.99, "at": "2026-12-08T03:28:07.808Z", "cl": 1307.28, "cd": "2026-12-07", "vol": 779017, "avg": 963122, "md": "2026-12-07", "hi": 1714.0899, "hid": "2026-05-26", "lo": 906.33, "lod": "2025-12-31"}}, {"s": "TER", "now": 1.74, "t": {"ko": "테라다인", "en": "Teradyne", "px": 225.66, "at": "2026-12-08T03:28:16.015Z", "cl": 221.81, "cd": "2026-12-07", "vol": 3207926, "avg": 3993930, "md": "2026-12-07", "hi": 487.91, "hid": "2026-06-30", "lo": 182.16, "lod": "2025-12-17"}}, {"s": "INTC", "now": 1.71, "t": {"ko": "인텔", "en": "Intel", "px": 56.59, "at": "2026-12-08T03:30:11.187Z", "cl": 55.64, "cd": "2026-12-07", "vol": 86233693, "avg": 116056227, "md": "2026-12-07", "hi": 142.35, "hid": "2026-06-30", "lo": 34.95, "lod": "2025-12-24"}}, {"s": "MU", "now": 1.69, "t": {"ko": "마이크론 테크놀로지", "en": "Micron Technology", "px": 689.58, "at": "2026-12-08T03:30:18.445Z", "cl": 678.12, "cd": "2026-12-07", "vol": 31040990, "avg": 35903720, "md": "2026-12-07", "hi": 1255, "hid": "2026-06-25", "lo": 221.69, "lod": "2025-12-17"}}, {"s": "LRCX", "now": 1.68, "t": {"ko": "램 리서치", "en": "Lam Research", "px": 193.61, "at": "2026-12-08T03:30:05.086Z", "cl": 190.42, "cd": "2026-12-07", "vol": 10855285, "avg": 14280757, "md": "2026-12-07", "hi": 438.5, "hid": "2026-06-30", "lo": 153.6, "lod": "2025-12-17"}}, {"s": "WDC", "now": 1.67, "t": {"ko": "웨스턴 디지털", "en": "Western Digital", "px": 303.81, "at": "2026-12-08T03:30:22.852Z", "cl": 298.83, "cd": "2026-12-07", "vol": 4120161, "avg": 6899040, "md": "2026-12-07", "hi": 799.87, "hid": "2026-06-18", "lo": 165.4699, "lod": "2025-12-17"}}, {"s": "STX", "now": 1.4, "t": {"ko": "씨게이트", "en": "Seagate Technology", "px": 516.79, "at": "2026-12-08T03:27:37.801Z", "cl": 509.63, "cd": "2026-12-07", "vol": 2775641, "avg": 4520068, "md": "2026-12-07", "hi": 1145, "hid": "2026-06-18", "lo": 274.27, "lod": "2025-12-31"}}], "etf": {"s": "SOXX", "name": "iShares 반도체 ETF", "now": 1.48}}, {"key": "big", "name": "빅테크", "theme": true, "share": 16.5, "ushare": 14.5, "ratio": 1.02, "now": 0.07, "n": 6, "members": 6, "up2": 0, "dn2": 0, "band": [0.5, 0.2, 0.2, 0.1, 0.1, -0.3], "list": [{"s": "META", "now": 0.52, "t": {"ko": "메타", "en": "Meta Platforms", "px": 654, "at": "2026-12-08T03:30:01.224Z", "cl": 650.6, "cd": "2026-12-07", "vol": 15804934, "avg": 15491259, "md": "2026-12-07", "hi": 779.8192, "hid": "2026-09-24", "lo": 520.26, "lod": "2026-03-27"}}, {"s": "MSFT", "now": 0.21, "t": {"ko": "마이크로소프트", "en": "Microsoft", "px": 459.52, "at": "2026-12-08T03:29:15.977Z", "cl": 458.57, "cd": "2026-12-07", "vol": 22047250, "avg": 27195836, "md": "2026-12-07", "hi": 559.15, "hid": "2026-11-04", "lo": 349.2, "lod": "2026-06-25"}}, {"s": "GOOGL", "now": 0.16, "t": {"ko": "알파벳 Class A", "en": "Alphabet Inc. (Class A)", "px": 288.22, "at": "2026-12-08T03:30:16.527Z", "cl": 287.75, "cd": "2026-12-07", "vol": 25617921, "avg": 36542472, "md": "2026-12-07", "hi": 408.61, "hid": "2026-05-18", "lo": 262.73, "lod": "2026-11-25"}}, {"s": "AMZN", "now": 0.11, "t": {"ko": "아마존닷컴", "en": "Amazon", "px": 255.55, "at": "2026-12-08T03:29:18.688Z", "cl": 255.26, "cd": "2026-12-07", "vol": 30145812, "avg": 44429414, "md": "2026-12-07", "hi": 287.2, "hid": "2026-08-03", "lo": 196, "lod": "2026-02-17"}}, {"s": "TSLA", "now": 0.1, "vr": 2.1, "t": {"ko": "테슬라", "en": "Tesla, Inc.", "px": 368.5, "at": "2026-12-08T03:30:03.542Z", "cl": 368.12, "cd": "2026-12-07", "vol": 73632283, "avg": 34283443, "md": "2026-12-07", "hi": 498.83, "hid": "2025-12-22", "lo": 297.38, "lod": "2026-07-29"}}, {"s": "AAPL", "now": -0.28, "t": {"ko": "애플", "en": "Apple Inc.", "px": 348.48, "at": "2026-12-08T03:30:02.845Z", "cl": 349.46, "cd": "2026-12-07", "vol": 30017350, "avg": 41732961, "md": "2026-12-07", "hi": 360.83, "hid": "2026-11-13", "lo": 243.42, "lod": "2026-01-20"}}], "etf": {"s": "MAGS", "name": "라운드힐 매그니피센트 7 ETF", "now": 0.25}}, {"key": "health", "name": "헬스케어", "theme": false, "share": 8.2, "ushare": 8.2, "ratio": 0.9, "now": -0.15, "n": 59, "members": 59, "up2": 0, "dn2": 0, "band": [1.3, 0.8, 0.5, 0.3, 0.3, 0.2, 0.2, 0.2, 0.1, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.2, -0.3, -0.3, -0.3, -0.3, -0.4, -0.4, -0.4, -0.5, -0.5, -0.5, -0.6, -0.6, -0.6, -0.7, -1.3], "list": [{"s": "BAX", "now": -1.33, "t": {"ko": "박스터 인터내셔널", "en": "Baxter International", "px": 26.62, "at": "2026-12-08T02:34:02.112Z", "cl": 26.98, "cd": "2026-12-07", "vol": 6112533, "avg": 5283967, "md": "2026-12-07", "hi": 30, "hid": "2026-07-30", "lo": 15.73, "lod": "2026-03-30"}}, {"s": "IQV", "now": -0.66, "t": {"ko": "아이큐비아 홀딩스", "en": "IQVIA", "px": 262, "at": "2026-12-07T22:08:39.999Z", "cl": 263.74, "cd": "2026-12-07", "vol": 907289, "avg": 1445082, "md": "2026-12-07", "hi": 284.5, "hid": "2026-10-27", "lo": 154.5, "lod": "2026-04-30"}}, {"s": "REGN", "now": -0.64, "t": {"ko": "리제네론 파마슈티컬스", "en": "Regeneron Pharmaceuticals", "px": 1028.61, "at": "2026-12-08T03:10:08.454Z", "cl": 1035.23, "cd": "2026-12-07", "vol": 1140393, "avg": 899171, "md": "2026-12-07", "hi": 1037.96, "hid": "2026-12-07", "lo": 591.52, "lod": "2026-06-02"}}, {"s": "ABT", "now": -0.62, "t": {"ko": "애보트 래보라토리", "en": "Abbott Laboratories", "px": 105.81, "at": "2026-12-08T03:00:27.622Z", "cl": 106.47, "cd": "2026-12-07", "vol": 5619189, "avg": 7369907, "md": "2026-12-07", "hi": 129.64, "hid": "2025-12-15", "lo": 81.97, "lod": "2026-05-11"}}, {"s": "HUM", "now": -0.6, "t": {"ko": "휴마나", "en": "Humana", "px": 425, "at": "2026-12-08T02:00:44.681Z", "cl": 427.56, "cd": "2026-12-07", "vol": 976910, "avg": 1850868, "md": "2026-12-07", "hi": 462.869, "hid": "2026-11-16", "lo": 163.11, "lod": "2026-03-20"}}, {"s": "VRTX", "now": -0.51, "t": {"ko": "버텍스 파마슈티컬", "en": "Vertex Pharmaceuticals", "px": 543.27, "at": "2026-12-08T03:11:15.305Z", "cl": 546.05, "cd": "2026-12-07", "vol": 927512, "avg": 1480979, "md": "2026-12-07", "hi": 571.75, "hid": "2026-11-25", "lo": 412.27, "lod": "2026-05-05"}}, {"s": "MCK", "now": -0.47, "t": {"ko": "매케슨", "en": "McKesson", "px": 1075.06, "at": "2026-12-08T02:21:34.706Z", "cl": 1080.1, "cd": "2026-12-07", "vol": 792694, "avg": 711282, "md": "2026-12-07", "hi": 1121.5, "hid": "2026-11-05", "lo": 723.68, "lod": "2026-05-11"}}, {"s": "AMGN", "now": -0.46, "t": {"ko": "암젠", "en": "Amgen", "px": 479.03, "at": "2026-12-08T03:11:15.290Z", "cl": 481.26, "cd": "2026-12-07", "vol": 2602563, "avg": 2747860, "md": "2026-12-07", "hi": 488.5317, "hid": "2026-12-04", "lo": 312.385, "lod": "2025-12-11"}}, {"s": "BSX", "now": -0.45, "t": {"ko": "보스턴 사이언티픽", "en": "Boston Scientific", "px": 44, "at": "2026-12-08T02:21:22.026Z", "cl": 44.2, "cd": "2026-12-07", "vol": 12489853, "avg": 14463148, "md": "2026-12-07", "hi": 100.9, "hid": "2026-01-08", "lo": 39.57, "lod": "2026-10-28"}}, {"s": "A", "now": -0.44, "t": {"ko": "애질런트 테크놀로지스", "en": "Agilent Technologies", "px": 184.14, "at": "2026-12-08T01:49:21.059Z", "cl": 184.95, "cd": "2026-12-07", "vol": 1408136, "avg": 2063064, "md": "2026-12-07", "hi": 188.99, "hid": "2026-11-24", "lo": 108.35, "lod": "2026-05-20"}}, {"s": "ABBV", "now": -0.36, "t": {"ko": "애브비", "en": "AbbVie", "px": 288.32, "at": "2026-12-08T03:03:45.185Z", "cl": 289.37, "cd": "2026-12-07", "vol": 4807075, "avg": 5484816, "md": "2026-12-07", "hi": 302.98, "hid": "2026-11-25", "lo": 190.75, "lod": "2026-04-29"}}, {"s": "MDT", "now": -0.35, "t": {"ko": "메드트로닉", "en": "Medtronic", "px": 93.79, "at": "2026-12-08T03:05:01.818Z", "cl": 94.12, "cd": "2026-12-07", "vol": 6047285, "avg": 8131326, "md": "2026-12-07", "hi": 106.2, "hid": "2026-11-05", "lo": 73.31, "lod": "2026-06-02"}}], "etf": {"s": "XLV", "name": "SPDR 헬스케어 섹터 ETF", "now": -0.2}}, {"key": "fin", "name": "금융", "theme": false, "share": 7.7, "ushare": 7.6, "ratio": 0.91, "now": -0.07, "n": 75, "members": 75, "up2": 0, "dn2": 0, "band": [1.1, 1.1, 1.1, 0.6, 0.3, 0.3, 0.2, 0.2, 0.2, 0.2, 0.2, 0.1, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.2, -0.2, -0.2, -0.2, -0.2, -0.3, -0.3, -0.3, -0.3, -0.3, -0.3, -0.4, -0.4, -0.4, -0.4, -0.5, -0.5, -0.5, -0.6, -0.6, -0.8, -0.9, -1.3, -1.4], "list": [{"s": "COIN", "now": -1.36, "vr": 1.5, "t": {"ko": "코인베이스 글로벌", "en": "Coinbase", "px": 97.21, "at": "2026-12-08T03:30:10.808Z", "cl": 98.55, "cd": "2026-12-07", "vol": 15379258, "avg": 10093153, "md": "2026-12-07", "hi": 284.74, "hid": "2025-12-09", "lo": 90.32, "lod": "2026-12-07"}}, {"s": "BLK", "now": -1.33, "t": {"ko": "블랙록", "en": "BlackRock", "px": 1119, "at": "2026-12-08T02:21:34.704Z", "cl": 1134.03, "cd": "2026-12-07", "vol": 570512, "avg": 627436, "md": "2026-12-07", "hi": 1242.12, "hid": "2026-11-05", "lo": 917.39, "lod": "2026-03-12"}}, {"s": "STT", "now": -0.92, "t": {"ko": "스테이트 스트리트", "en": "State Street Corporation", "px": 159.26, "at": "2026-12-07T22:24:39.830Z", "cl": 160.74, "cd": "2026-12-07", "vol": 1624723, "avg": 1489262, "md": "2026-12-07", "hi": 195.93, "hid": "2026-08-27", "lo": 116.15, "lod": "2026-03-09"}}, {"s": "SPGI", "now": -0.85, "t": {"ko": "S&P 글로벌", "en": "S&P Global", "px": 471.27, "at": "2026-12-08T02:00:08.359Z", "cl": 475.33, "cd": "2026-12-07", "vol": 1156692, "avg": 1353429, "md": "2026-12-07", "hi": 525.419486, "hid": "2026-01-15", "lo": 363.065103, "lod": "2026-02-12"}}, {"s": "CB", "now": -0.6, "t": {"ko": "처브", "en": "Chubb Limited", "px": 376.2, "at": "2026-12-08T03:21:39.125Z", "cl": 378.46, "cd": "2026-12-07", "vol": 1578779, "avg": 1624023, "md": "2026-12-07", "hi": 384.26, "hid": "2026-11-05", "lo": 293.365, "lod": "2025-12-08"}}, {"s": "SCHW", "now": -0.59, "t": {"ko": "찰스 슈왑", "en": "Charles Schwab Corporation", "px": 90.66, "at": "2026-12-08T03:27:43.614Z", "cl": 91.2, "cd": "2026-12-07", "vol": 9010637, "avg": 9639429, "md": "2026-12-07", "hi": 114.53, "hid": "2026-08-24", "lo": 83.96, "lod": "2026-05-28"}}, {"s": "HBAN", "now": -0.5, "t": {"ko": "헌팅턴 뱅크셰어스", "en": "Huntington Bancshares", "px": 13.99, "at": "2026-12-08T02:34:02.107Z", "cl": 14.06, "cd": "2026-12-07", "vol": 20992984, "avg": 18149060, "md": "2026-12-07", "hi": 19.455, "hid": "2026-02-06", "lo": 13.99, "lod": "2026-12-07"}}, {"s": "TFC", "now": -0.5, "t": {"ko": "트루이스트 파이낸셜", "en": "Truist Financial", "px": 45.5, "at": "2026-12-07T23:19:52.077Z", "cl": 45.73, "cd": "2026-12-07", "vol": 5593427, "avg": 6960485, "md": "2026-12-07", "hi": 56.195, "hid": "2026-02-06", "lo": 43.125, "lod": "2026-03-19"}}, {"s": "BNY", "now": -0.49, "t": {"ko": "뉴욕멜론은행", "en": "BNY Mellon", "px": 142.89, "at": "2026-12-08T02:34:02.128Z", "cl": 143.59, "cd": "2026-12-07", "vol": 3751967, "avg": 2862587, "md": "2026-12-07", "hi": 165.84, "hid": "2026-09-04", "lo": 111.71, "lod": "2026-03-09"}}, {"s": "FITB", "now": -0.4, "vr": 1.6, "t": {"ko": "피프스 서드 뱅코프", "en": "Fifth Third Bancorp", "px": 49.23, "at": "2026-12-08T02:21:34.684Z", "cl": 49.43, "cd": "2026-12-07", "vol": 9287279, "avg": 5816410, "md": "2026-12-07", "hi": 59.5, "hid": "2026-07-16", "lo": 42.94, "lod": "2026-03-19"}}, {"s": "AIG", "now": -0.38, "t": {"ko": "아메리칸 인터내셔널 그룹", "en": "American International Group", "px": 78.75, "at": "2026-12-08T02:34:02.112Z", "cl": 79.05, "cd": "2026-12-07", "vol": 3278808, "avg": 3208849, "md": "2026-12-07", "hi": 87.29, "hid": "2025-12-24", "lo": 71.245, "lod": "2026-01-23"}}, {"s": "MET", "now": -0.38, "t": {"ko": "메트라이프", "en": "MetLife", "px": 98.6, "at": "2026-12-08T02:34:02.107Z", "cl": 98.98, "cd": "2026-12-07", "vol": 3020119, "avg": 3248209, "md": "2026-12-07", "hi": 106.719, "hid": "2026-11-05", "lo": 67.33, "lod": "2026-03-27"}}], "etf": {"s": "XLF", "name": "SPDR 금융 섹터 ETF", "now": 0.18}}, {"key": "ind", "name": "산업재", "theme": false, "share": 7.2, "ushare": 7.3, "ratio": 0.88, "now": 0.02, "n": 78, "members": 78, "up2": 1, "dn2": 1, "band": [3.2, 1, 0.6, 0.6, 0.6, 0.6, 0.6, 0.5, 0.3, 0.2, 0.2, 0.2, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.1, -0.1, -0.1, -0.2, -0.3, -0.3, -0.3, -0.3, -0.3, -0.3, -0.4, -0.5, -0.6, -0.8, -0.9, -1.2, -1.4, -2.3], "list": [{"s": "BE", "now": 3.23, "t": {"ko": "블룸 에너지", "en": "Bloom Energy", "px": 201.57, "at": "2026-12-08T03:29:16.202Z", "cl": 195.27, "cd": "2026-12-07", "vol": 14917388, "avg": 17875999, "md": "2026-12-07", "hi": 351.28, "hid": "2026-06-25", "lo": 75.7, "lod": "2025-12-17"}}, {"s": "FIX", "now": 1.04, "t": {"ko": "컴포트 시스템즈 USA", "en": "Comfort Systems USA", "px": 1150.59, "at": "2026-12-08T02:49:25.329Z", "cl": 1138.7, "cd": "2026-12-07", "vol": 633945, "avg": 654517, "md": "2026-12-07", "hi": 2073.9883, "hid": "2026-05-14", "lo": 878.59, "lod": "2025-12-17"}}, {"s": "DAL", "now": 0.63, "t": {"ko": "델타 에어라인스", "en": "Delta Air Lines", "px": 81.12, "at": "2026-12-08T03:18:04.103Z", "cl": 80.61, "cd": "2026-12-07", "vol": 4494183, "avg": 5027820, "md": "2026-12-07", "hi": 95.68, "hid": "2026-07-02", "lo": 55.28, "lod": "2026-03-09"}}, {"s": "CSX", "now": 0.62, "t": {"ko": "CSX", "en": "CSX Corporation", "px": 52, "at": "2026-12-08T03:01:45.220Z", "cl": 51.68, "cd": "2026-12-07", "vol": 7084591, "avg": 10352512, "md": "2026-12-07", "hi": 53.6, "hid": "2026-07-27", "lo": 34.785, "lod": "2026-01-12"}}, {"s": "CAT", "now": 0.58, "t": {"ko": "캐터필러", "en": "Caterpillar Inc.", "px": 566.97, "at": "2026-12-08T03:30:10.902Z", "cl": 563.69, "cd": "2026-12-07", "vol": 2824989, "avg": 3482695, "md": "2026-12-07", "hi": 1073.46, "hid": "2026-06-30", "lo": 508.11, "lod": "2026-11-20"}}, {"s": "DE", "now": 0.57, "t": {"ko": "디어", "en": "Deere & Company", "px": 665.01, "at": "2026-12-08T03:00:41.368Z", "cl": 661.22, "cd": "2026-12-07", "vol": 1005543, "avg": 1394158, "md": "2026-12-07", "hi": 721.22, "hid": "2026-09-23", "lo": 455.905, "lod": "2025-12-10"}}, {"s": "GNRC", "now": 0.56, "t": {"ko": "제네락 홀딩스", "en": "Generac", "px": 216.14, "at": "2026-12-08T02:08:27.132Z", "cl": 214.94, "cd": "2026-12-07", "vol": 1100870, "avg": 1162708, "md": "2026-12-07", "hi": 296.44, "hid": "2026-06-25", "lo": 134.8, "lod": "2025-12-18"}}, {"s": "UNP", "now": 0.54, "t": {"ko": "유니온 퍼시픽", "en": "Union Pacific Corporation", "px": 300.86, "at": "2026-12-08T02:47:32.047Z", "cl": 299.25, "cd": "2026-12-07", "vol": 2265063, "avg": 2961144, "md": "2026-12-07", "hi": 315.99, "hid": "2026-07-23", "lo": 219.98, "lod": "2026-01-20"}}, {"s": "BA", "now": 0.32, "t": {"ko": "보잉", "en": "Boeing", "px": 165.51, "at": "2026-12-08T03:23:23.090Z", "cl": 164.99, "cd": "2026-12-07", "vol": 6056233, "avg": 6886218, "md": "2026-12-07", "hi": 254.3499, "hid": "2026-01-27", "lo": 155.56, "lod": "2026-11-20"}}, {"s": "TXT", "now": 0.24, "t": {"ko": "텍스트론", "en": "Textron", "px": 81, "at": "2026-12-08T02:48:39.715Z", "cl": 80.81, "cd": "2026-12-07", "vol": 2503506, "avg": 2422593, "md": "2026-12-07", "hi": 101.57, "hid": "2026-02-18", "lo": 71.87, "lod": "2026-10-08"}}, {"s": "UAL", "now": 0.2, "t": {"ko": "유나이티드 에어라인스 홀딩스", "en": "United Airlines Holdings", "px": 102.2, "at": "2026-12-08T02:28:24.513Z", "cl": 102, "cd": "2026-12-07", "vol": 3456337, "avg": 4598252, "md": "2026-12-07", "hi": 138.77, "hid": "2026-06-30", "lo": 84.6423, "lod": "2026-03-30"}}, {"s": "UBER", "now": 0.19, "t": {"ko": "우버", "en": "Uber", "px": 63.98, "at": "2026-12-08T03:27:18.888Z", "cl": 63.86, "cd": "2026-12-07", "vol": 21843068, "avg": 17920745, "md": "2026-12-07", "hi": 92.78, "hid": "2025-12-08", "lo": 63.29, "lod": "2026-11-20"}}], "etf": {"s": "XLI", "name": "SPDR 산업재 섹터 ETF", "now": 0.11}}, {"key": "disc", "name": "경기소비재", "theme": false, "share": 5.2, "ushare": 4.6, "ratio": 1.02, "now": -0.17, "n": 45, "members": 45, "up2": 0, "dn2": 0, "band": [1.7, 1.4, 1.4, 0.4, 0.2, 0.1, 0.1, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.1, -0.1, -0.2, -0.2, -0.2, -0.2, -0.3, -0.3, -0.3, -0.3, -0.3, -0.4, -0.4, -0.4, -0.4, -0.6, -0.6, -0.8, -1, -1.1, -1.3, -1.6], "list": [{"s": "WYNN", "now": -1.58, "t": {"ko": "윈 리조트", "en": "Wynn Resorts", "px": 82.01, "at": "2026-12-08T02:54:49.745Z", "cl": 83.33, "cd": "2026-12-07", "vol": 1734259, "avg": 1895523, "md": "2026-12-07", "hi": 132.79, "hid": "2025-12-08", "lo": 70.79, "lod": "2026-10-28"}}, {"s": "DHI", "now": -1.34, "t": {"ko": "D.R. 호튼", "en": "D. R. Horton", "px": 147, "at": "2026-12-08T00:51:29.753Z", "cl": 149, "cd": "2026-12-07", "vol": 2393407, "avg": 2442378, "md": "2026-12-07", "hi": 170.785, "hid": "2026-06-25", "lo": 130.4, "lod": "2026-10-14"}}, {"s": "PHM", "now": -1.07, "t": {"ko": "풀티 그룹", "en": "PulteGroup", "px": 126.84, "at": "2026-12-08T00:17:08.647Z", "cl": 128.21, "cd": "2026-12-07", "vol": 1559461, "avg": 1739945, "md": "2026-12-07", "hi": 144.495, "hid": "2026-02-17", "lo": 107.155, "lod": "2026-10-14"}}, {"s": "WSM", "now": -1.05, "t": {"ko": "윌리엄 소노마", "en": "Williams-Sonoma, Inc.", "px": 187, "at": "2026-12-08T03:09:25.381Z", "cl": 188.98, "cd": "2026-12-07", "vol": 1536353, "avg": 1496382, "md": "2026-12-07", "hi": 274.445, "hid": "2026-11-05", "lo": 165.51, "lod": "2026-05-19"}}, {"s": "GM", "now": -0.83, "t": {"ko": "제너럴 모터스 컴퍼니", "en": "General Motors", "px": 83.65, "at": "2026-12-08T03:23:22.253Z", "cl": 84.35, "cd": "2026-12-07", "vol": 4494878, "avg": 5736247, "md": "2026-12-07", "hi": 93.7, "hid": "2026-11-04", "lo": 70.425, "lod": "2026-05-19"}}, {"s": "LEN", "now": -0.62, "t": {"ko": "레나 Class A", "en": "Lennar", "px": 78.08, "at": "2026-12-08T03:17:32.203Z", "cl": 78.57, "cd": "2026-12-07", "vol": 2960716, "avg": 3405837, "md": "2026-12-07", "hi": 128.205, "hid": "2025-12-05", "lo": 71.78, "lod": "2026-10-14"}}, {"s": "TJX", "now": -0.56, "t": {"ko": "TJX 컴퍼니스", "en": "TJX Companies", "px": 136.5, "at": "2026-12-08T02:07:02.948Z", "cl": 137.27, "cd": "2026-12-07", "vol": 7602052, "avg": 8487431, "md": "2026-12-07", "hi": 170, "hid": "2026-06-11", "lo": 122.78, "lod": "2026-09-16"}}, {"s": "F", "now": -0.41, "vr": 1.5, "t": {"ko": "포드 모터", "en": "Ford Motor Company", "px": 12.06, "at": "2026-12-08T03:20:22.001Z", "cl": 12.11, "cd": "2026-12-07", "vol": 80327855, "avg": 52532447, "md": "2026-12-07", "hi": 17.78, "hid": "2026-05-29", "lo": 11.045, "lod": "2026-11-19"}}, {"s": "LULU", "now": -0.38, "t": {"ko": "룰루레몬 애슬레티카", "en": "Lululemon Athletica", "px": 96.52, "at": "2026-12-08T03:12:10.738Z", "cl": 96.89, "cd": "2026-12-07", "vol": 4146198, "avg": 2789986, "md": "2026-12-07", "hi": 225.98, "hid": "2025-12-18", "lo": 90.38, "lod": "2026-10-08"}}, {"s": "CMG", "now": -0.36, "t": {"ko": "치폴레 멕시칸 그릴", "en": "Chipotle Mexican Grill", "px": 38.32, "at": "2026-12-08T02:21:34.688Z", "cl": 38.46, "cd": "2026-12-07", "vol": 16026135, "avg": 13963845, "md": "2026-12-07", "hi": 41.42, "hid": "2026-01-21", "lo": 27.31, "lod": "2026-10-23"}}, {"s": "LOW", "now": -0.36, "t": {"ko": "로우스 컴퍼니", "en": "Lowe's", "px": 232.51, "at": "2026-12-08T02:38:07.629Z", "cl": 233.35, "cd": "2026-12-07", "vol": 2881358, "avg": 3367587, "md": "2026-12-07", "hi": 293.06, "hid": "2026-02-12", "lo": 178.45, "lod": "2026-10-05"}}, {"s": "ORLY", "now": -0.35, "t": {"ko": "오레일리 오토모티브", "en": "O'Reilly Automotive", "px": 92, "at": "2026-12-08T03:10:12.399Z", "cl": 92.32, "cd": "2026-12-07", "vol": 7894009, "avg": 6261452, "md": "2026-12-07", "hi": 102.11, "hid": "2026-01-26", "lo": 82.59, "lod": "2026-07-15"}}], "etf": {"s": "XLY", "name": "SPDR 경기소비재 섹터 ETF", "now": -0.11}}, {"key": "ai", "name": "AI 인프라", "theme": true, "share": 4.6, "ushare": 4.8, "ratio": 0.87, "now": 1.12, "n": 17, "members": 17, "up2": 3, "dn2": 0, "band": [3.2, 2.4, 2.1, 1.8, 1.6, 1.4, 1.3, 1.1, 1, 0.9, 0.8, 0.3, 0.3, 0.2, 0, 0, -0.3], "list": [{"s": "COHR", "now": 3.18, "t": {"ko": "코히런트", "en": "Coherent Corp.", "px": 246.56, "at": "2026-12-08T03:28:07.694Z", "cl": 238.95, "cd": "2026-12-07", "vol": 7500101, "avg": 10513798, "md": "2026-12-07", "hi": 440, "hid": "2026-06-03", "lo": 160.231, "lod": "2026-11-05"}}, {"s": "LITE", "now": 2.35, "t": {"ko": "루멘텀 홀딩스", "en": "Lumentum", "px": 565.26, "at": "2026-12-08T03:30:18.195Z", "cl": 552.29, "cd": "2026-12-07", "vol": 3456579, "avg": 4686679, "md": "2026-12-07", "hi": 1143, "hid": "2026-10-09", "lo": 309.07, "lod": "2025-12-16"}}, {"s": "DELL", "now": 2.05, "t": {"ko": "델테크놀로지", "en": "Dell Technologies", "px": 341, "at": "2026-12-08T03:30:01.198Z", "cl": 334.14, "cd": "2026-12-07", "vol": 8196506, "avg": 10386683, "md": "2026-12-07", "hi": 595.51, "hid": "2026-09-18", "lo": 110.22, "lod": "2026-01-21"}}, {"s": "CIEN", "now": 1.8, "t": {"ko": "시에나", "en": "Ciena", "px": 275.27, "at": "2026-12-08T03:30:11.314Z", "cl": 270.39, "cd": "2026-12-07", "vol": 2545976, "avg": 3060412, "md": "2026-12-07", "hi": 637.51, "hid": "2026-06-03", "lo": 194.85, "lod": "2025-12-05"}}, {"s": "VRT", "now": 1.62, "t": {"ko": "버티브 홀딩스", "en": "Vertiv", "px": 177.61, "at": "2026-12-08T03:25:26.557Z", "cl": 174.77, "cd": "2026-12-07", "vol": 7883892, "avg": 6582179, "md": "2026-12-07", "hi": 379.935, "hid": "2026-05-14", "lo": 147.82, "lod": "2025-12-17"}}, {"s": "GLW", "now": 1.37, "t": {"ko": "코닝", "en": "Corning Inc.", "px": 108.57, "at": "2026-12-08T03:30:07.164Z", "cl": 107.1, "cd": "2026-12-07", "vol": 5541670, "avg": 8581590, "md": "2026-12-07", "hi": 271.78, "hid": "2026-06-30", "lo": 83.95, "lod": "2026-01-08"}}, {"s": "HPE", "now": 1.32, "t": {"ko": "휴렛패커드 엔터프라이즈", "en": "Hewlett Packard Enterprise", "px": 44.55, "at": "2026-12-08T03:21:32.589Z", "cl": 43.97, "cd": "2026-12-07", "vol": 19760689, "avg": 19648045, "md": "2026-12-07", "hi": 73.56, "hid": "2026-10-09", "lo": 19.84, "lod": "2026-02-24"}}, {"s": "GEV", "now": 1.07, "t": {"ko": "GE 버노바", "en": "GE Vernova", "px": 739.28, "at": "2026-12-08T03:27:19.507Z", "cl": 731.42, "cd": "2026-12-07", "vol": 4162319, "avg": 3885817, "md": "2026-12-07", "hi": 1195.94, "hid": "2026-07-06", "lo": 607.4, "lod": "2025-12-08"}}, {"s": "ANET", "now": 1.03, "t": {"ko": "아리스타 네트웍스", "en": "Arista Networks", "px": 193.17, "at": "2026-12-08T03:29:19.165Z", "cl": 191.2, "cd": "2026-12-07", "vol": 5702618, "avg": 9005845, "md": "2026-12-07", "hi": 217.4099, "hid": "2026-10-09", "lo": 115.42, "lod": "2026-03-30"}}, {"s": "APH", "now": 0.85, "t": {"ko": "암페놀", "en": "Amphenol", "px": 76.8, "at": "2026-12-08T03:09:01.528Z", "cl": 76.15, "cd": "2026-12-07", "vol": 15728576, "avg": 14908629, "md": "2026-12-07", "hi": 89.93, "hid": "2026-10-06", "lo": 59.005, "lod": "2026-05-19"}}, {"s": "ETN", "now": 0.83, "t": {"ko": "이튼", "en": "Eaton Corporation", "px": 330.92, "at": "2026-12-08T03:30:00.475Z", "cl": 328.21, "cd": "2026-12-07", "vol": 2953540, "avg": 3118194, "md": "2026-12-07", "hi": 478, "hid": "2026-08-12", "lo": 301.4271, "lod": "2026-11-25"}}, {"s": "PWR", "now": 0.3, "t": {"ko": "콴타 서비스", "en": "Quanta Services", "px": 624.57, "at": "2026-12-08T02:17:25.594Z", "cl": 622.69, "cd": "2026-12-07", "vol": 1610922, "avg": 1473009, "md": "2026-12-07", "hi": 788.75, "hid": "2026-05-06", "lo": 408.36, "lod": "2026-01-08"}}], "etf": {"s": "DTCR", "name": "글로벌X 데이터센터·디지털 인프라 ETF", "now": 0}}, {"key": "stap", "name": "필수소비재", "theme": false, "share": 4.4, "ushare": 4.5, "ratio": 0.89, "now": -0.24, "n": 32, "members": 32, "up2": 1, "dn2": 0, "band": [2.1, 1.2, 0.2, 0.1, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.2, -0.2, -0.2, -0.2, -0.2, -0.4, -0.4, -0.5, -0.5, -0.5, -0.8, -1.3, -1.5], "list": [{"s": "CLX", "now": -1.47, "t": {"ko": "크로락스", "en": "Clorox", "px": 112, "at": "2026-12-08T03:12:40.704Z", "cl": 113.67, "cd": "2026-12-07", "vol": 1677384, "avg": 3176647, "md": "2026-12-07", "hi": 128.9, "hid": "2026-02-26", "lo": 79.12, "lod": "2026-10-01"}}, {"s": "MNST", "now": -1.26, "t": {"ko": "몬스터 베버리지", "en": "Monster Beverage", "px": 44.62, "at": "2026-12-08T03:16:53.212Z", "cl": 45.19, "cd": "2026-12-07", "vol": 10762410, "avg": 11485764, "md": "2026-12-07", "hi": 50.17, "hid": "2026-07-17", "lo": 35.43, "lod": "2026-03-31"}}, {"s": "SYY", "now": -0.82, "t": {"ko": "시스코", "en": "Sysco", "px": 82.54, "at": "2026-12-07T21:47:52.300Z", "cl": 83.22, "cd": "2026-12-07", "vol": 3414753, "avg": 3234549, "md": "2026-12-07", "hi": 91.845, "hid": "2026-02-17", "lo": 68.19, "lod": "2026-03-31"}}, {"s": "KMB", "now": -0.55, "t": {"ko": "킴벌리클라크", "en": "Kimberly-Clark", "px": 108.8, "at": "2026-12-08T02:34:02.107Z", "cl": 109.4, "cd": "2026-12-07", "vol": 6550307, "avg": 6383686, "md": "2026-12-07", "hi": 116.82, "hid": "2026-07-07", "lo": 92.42, "lod": "2026-04-07"}}, {"s": "PG", "now": -0.55, "t": {"ko": "P&G(프록터 & 갬블)", "en": "Procter & Gamble", "px": 175.8, "at": "2026-12-08T03:03:45.185Z", "cl": 176.77, "cd": "2026-12-07", "vol": 6631796, "avg": 9054289, "md": "2026-12-07", "hi": 178.24, "hid": "2026-12-04", "lo": 137.62, "lod": "2026-01-07"}}, {"s": "KR", "now": -0.46, "t": {"ko": "크로거", "en": "Kroger", "px": 70, "at": "2026-12-08T02:34:02.112Z", "cl": 70.32, "cd": "2026-12-07", "vol": 5846747, "avg": 6315436, "md": "2026-12-07", "hi": 76.58, "hid": "2026-03-12", "lo": 54.15, "lod": "2026-07-01"}}, {"s": "COST", "now": -0.43, "t": {"ko": "코스트코 홀세일", "en": "Costco", "px": 1092, "at": "2026-12-08T03:23:22.671Z", "cl": 1096.73, "cd": "2026-12-07", "vol": 1773232, "avg": 2519491, "md": "2026-12-07", "hi": 1123.6699, "hid": "2026-11-17", "lo": 844.06, "lod": "2025-12-16"}}, {"s": "EL", "now": -0.39, "t": {"ko": "에스티 로더", "en": "Estée Lauder Companies (The)", "px": 113, "at": "2026-12-08T02:30:11.981Z", "cl": 113.44, "cd": "2026-12-07", "vol": 3139273, "avg": 3457525, "md": "2026-12-07", "hi": 121.635, "hid": "2026-02-03", "lo": 66.22, "lod": "2026-04-02"}}, {"s": "TGT", "now": -0.25, "t": {"ko": "타겟", "en": "Target Corporation", "px": 178.25, "at": "2026-12-08T03:21:17.953Z", "cl": 178.7, "cd": "2026-12-07", "vol": 3679178, "avg": 4650952, "md": "2026-12-07", "hi": 180.86, "hid": "2026-12-04", "lo": 90.85, "lod": "2025-12-05"}}, {"s": "KO", "now": -0.19, "t": {"ko": "코카콜라", "en": "Coca-Cola Company (The)", "px": 96.16, "at": "2026-12-08T03:25:10.454Z", "cl": 96.34, "cd": "2026-12-07", "vol": 19588021, "avg": 20618411, "md": "2026-12-07", "hi": 100.56, "hid": "2026-11-16", "lo": 67.274, "lod": "2026-01-07"}}, {"s": "KHC", "now": -0.19, "t": {"ko": "크래프트 하인즈 컴퍼니", "en": "Kraft Heinz", "px": 25.63, "at": "2026-12-08T03:04:15.978Z", "cl": 25.68, "cd": "2026-12-07", "vol": 23428074, "avg": 16177345, "md": "2026-12-07", "hi": 28.09, "hid": "2026-07-29", "lo": 21.035, "lod": "2026-03-24"}}, {"s": "WMT", "now": -0.17, "t": {"ko": "월마트", "en": "Walmart", "px": 125.51, "at": "2026-12-08T03:21:15.468Z", "cl": 125.72, "cd": "2026-12-07", "vol": 21903186, "avg": 25061700, "md": "2026-12-07", "hi": 135.155, "hid": "2026-05-19", "lo": 102.15, "lod": "2026-08-21"}}], "etf": {"s": "XLP", "name": "SPDR 필수소비재 섹터 ETF", "now": -0.27}}, {"key": "sw", "name": "소프트웨어", "theme": true, "share": 4.3, "ushare": 3.8, "ratio": 1.01, "now": 0.26, "n": 19, "members": 19, "up2": 0, "dn2": 0, "band": [0.7, 0.7, 0.5, 0.4, 0.4, 0.3, 0.2, 0.1, 0, 0, 0, 0, 0, 0, -0.2, -0.2, -0.3, -0.3, -1.4], "list": [{"s": "ORCL", "now": 0.71, "t": {"ko": "오라클", "en": "Oracle Corporation", "px": 95.47, "at": "2026-12-08T03:30:13.625Z", "cl": 94.8, "cd": "2026-12-07", "vol": 38984923, "avg": 29862672, "md": "2026-12-07", "hi": 250.25, "hid": "2026-06-01", "lo": 92.27, "lod": "2026-12-07"}}, {"s": "DDOG", "now": 0.68, "t": {"ko": "데이터도그", "en": "Datadog", "px": 175.83, "at": "2026-12-08T03:23:04.862Z", "cl": 174.64, "cd": "2026-12-07", "vol": 5287575, "avg": 4775037, "md": "2026-12-07", "hi": 300.68, "hid": "2026-10-12", "lo": 98.0101, "lod": "2026-02-24"}}, {"s": "SNPS", "now": 0.54, "t": {"ko": "시놉시스", "en": "Synopsys", "px": 402.05, "at": "2026-12-08T03:28:55.320Z", "cl": 399.9, "cd": "2026-12-07", "vol": 2332968, "avg": 1634767, "md": "2026-12-07", "hi": 539.48, "hid": "2026-05-26", "lo": 362.55, "lod": "2026-09-15"}}, {"s": "PLTR", "now": 0.41, "t": {"ko": "팔란티어 테크놀로지스", "en": "Palantir Technologies", "px": 178.28, "at": "2026-12-08T03:30:11.621Z", "cl": 177.56, "cd": "2026-12-07", "vol": 14256648, "avg": 22140475, "md": "2026-12-07", "hi": 212.9399, "hid": "2026-10-12", "lo": 106.37, "lod": "2026-06-25"}}, {"s": "APP", "now": 0.38, "t": {"ko": "앱러빈", "en": "AppLovin", "px": 390.51, "at": "2026-12-08T03:25:37.760Z", "cl": 389.04, "cd": "2026-12-07", "vol": 6988954, "avg": 5648404, "md": "2026-12-07", "hi": 738.01, "hid": "2025-12-22", "lo": 225.19005, "lod": "2026-10-30"}}, {"s": "CDNS", "now": 0.3, "t": {"ko": "케이던스 디자인 시스템즈", "en": "Cadence Design Systems", "px": 291, "at": "2026-12-08T02:58:57.847Z", "cl": 290.14, "cd": "2026-12-07", "vol": 2348838, "avg": 2085538, "md": "2026-12-07", "hi": 416.69, "hid": "2026-06-02", "lo": 262.749, "lod": "2026-02-03"}}, {"s": "NOW", "now": 0.22, "t": {"ko": "서비스나우", "en": "ServiceNow", "px": 83.67, "at": "2026-12-08T03:29:18.934Z", "cl": 83.49, "cd": "2026-12-07", "vol": 17590643, "avg": 16880575, "md": "2026-12-07", "hi": 175, "hid": "2025-12-11", "lo": 81.24, "lod": "2026-04-10"}}, {"s": "INTU", "now": 0.07, "t": {"ko": "인튜이트", "en": "Intuit", "px": 273.97, "at": "2026-12-08T03:21:18.493Z", "cl": 273.77, "cd": "2026-12-07", "vol": 3923066, "avg": 3543601, "md": "2026-12-07", "hi": 681.195, "hid": "2025-12-12", "lo": 252.84, "lod": "2026-06-22"}}, {"s": "FICO", "now": 0, "t": {"ko": "페어 아이작", "en": "Fair Isaac", "px": 653.25, "at": "2026-12-07T21:29:09.241Z", "cl": 653.25, "cd": "2026-12-07", "vol": 503449, "avg": 591443, "md": "2026-12-07", "hi": 1858.91, "hid": "2025-12-12", "lo": 586.0497, "lod": "2026-09-30"}}, {"s": "IT", "now": 0, "t": {"ko": "가트너", "en": "Gartner", "px": 187.01, "at": "2026-12-07T21:29:09.252Z", "cl": 187.01, "cd": "2026-12-07", "vol": 1081725, "avg": 895528, "md": "2026-12-07", "hi": 256.895, "hid": "2025-12-17", "lo": 124.25, "lod": "2026-06-22"}}, {"s": "PTC", "now": 0, "t": {"ko": "PTC", "en": "PTC Inc.", "px": 196.12, "at": "2026-12-07T21:29:09.272Z", "cl": 196.12, "cd": "2026-12-07", "vol": 1457266, "avg": 1493683, "md": "2026-12-07", "hi": 197.075, "hid": "2026-11-25", "lo": 108.5, "lod": "2026-06-12"}}, {"s": "TRMB", "now": 0, "t": {"ko": "트림블", "en": "Trimble Inc.", "px": 54.82, "at": "2026-12-07T21:29:09.286Z", "cl": 54.82, "cd": "2026-12-07", "vol": 2648892, "avg": 2756990, "md": "2026-12-07", "hi": 84.42, "hid": "2025-12-05", "lo": 47.92, "lod": "2026-06-18"}}], "etf": {"s": "IGV", "name": "iShares 소프트웨어 ETF", "now": 0.36}}, {"key": "sec", "name": "보안", "theme": true, "share": 2.6, "ushare": 2.1, "ratio": 1.1, "now": 0.52, "n": 7, "members": 7, "up2": 0, "dn2": 0, "band": [1, 0.5, 0.4, 0.3, 0, 0, -0.4], "list": [{"s": "CRWD", "now": 1.01, "t": {"ko": "크라우드 스트라이크 홀딩스", "en": "CrowdStrike", "px": 247.96, "at": "2026-12-08T03:29:45.985Z", "cl": 245.47, "cd": "2026-12-07", "vol": 13757940, "avg": 12844334, "md": "2026-12-07", "hi": 286.9899, "hid": "2026-10-06", "lo": 85.68, "lod": "2026-02-23"}}, {"s": "OKTA", "now": 0.5, "t": {"ko": "옥타", "en": "Okta, Inc.", "px": 209.78, "at": "2026-12-08T03:19:48.350Z", "cl": 208.74, "cd": "2026-12-07", "vol": 4704839, "avg": 3867106, "md": "2026-12-07", "hi": 244.9899, "hid": "2026-12-03", "lo": 62.66, "lod": "2026-04-10"}}, {"s": "PANW", "now": 0.44, "t": {"ko": "팔로 알토 네트웍스", "en": "Palo Alto Networks", "px": 457.12, "at": "2026-12-08T03:29:02.792Z", "cl": 455.14, "cd": "2026-12-07", "vol": 9433674, "avg": 9057914, "md": "2026-12-07", "hi": 476, "hid": "2026-12-07", "lo": 139.5706, "lod": "2026-02-24"}}, {"s": "AKAM", "now": 0.34, "t": {"ko": "아카마이 테크놀로지", "en": "Akamai Technologies", "px": 107.58, "at": "2026-12-08T03:07:10.073Z", "cl": 107.22, "cd": "2026-12-07", "vol": 5250760, "avg": 7733227, "md": "2026-12-07", "hi": 165.45, "hid": "2026-05-13", "lo": 77.37, "lod": "2026-11-05"}}, {"s": "FTNT", "now": 0.04, "t": {"ko": "포티넷", "en": "Fortinet", "px": 168.46, "at": "2026-12-08T03:29:58.694Z", "cl": 168.39, "cd": "2026-12-07", "vol": 7914863, "avg": 5543942, "md": "2026-12-07", "hi": 197.13, "hid": "2026-10-13", "lo": 73.55, "lod": "2026-01-20"}}, {"s": "GEN", "now": 0.03, "t": {"ko": "젠 디지털", "en": "Gen Digital", "px": 31.56, "at": "2026-12-08T02:00:26.515Z", "cl": 31.55, "cd": "2026-12-07", "vol": 7314991, "avg": 9429963, "md": "2026-12-07", "hi": 32.898, "hid": "2026-12-07", "lo": 17.78, "lod": "2026-04-13"}}, {"s": "FFIV", "now": -0.44, "vr": 2.1, "t": {"ko": "F5", "en": "F5, Inc.", "px": 394.14, "at": "2026-12-08T02:11:42.039Z", "cl": 395.88, "cd": "2026-12-07", "vol": 2044839, "avg": 969762, "md": "2026-12-07", "hi": 483.3, "hid": "2026-10-12", "lo": 243.03, "lod": "2025-12-05"}}], "etf": {"s": "CIBR", "name": "퍼스트트러스트 사이버보안 ETF", "now": 0.15}}, {"key": "energy", "name": "에너지", "theme": false, "share": 2.6, "ushare": 2.8, "ratio": 0.85, "now": -0.02, "n": 21, "members": 21, "up2": 0, "dn2": 0, "band": [1.8, 0.4, 0.2, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.1, -0.2, -0.2, -0.7, -1], "list": [{"s": "VLO", "now": -1.03, "t": {"ko": "발레로 에너지", "en": "Valero Energy", "px": 347.3, "at": "2026-12-08T02:34:02.129Z", "cl": 350.93, "cd": "2026-12-07", "vol": 2347776, "avg": 2705140, "md": "2026-12-07", "hi": 461.5198, "hid": "2026-10-14", "lo": 159.9001, "lod": "2025-12-17"}}, {"s": "SLB", "now": -0.72, "t": {"ko": "SLB", "en": "Schlumberger", "px": 47.01, "at": "2026-12-08T02:37:48.195Z", "cl": 47.35, "cd": "2026-12-07", "vol": 7907612, "avg": 10157693, "md": "2026-12-07", "hi": 60.46, "hid": "2026-08-31", "lo": 37.485, "lod": "2025-12-16"}}, {"s": "DVN", "now": -0.25, "t": {"ko": "데번 에너지", "en": "Devon Energy", "px": 43.2, "at": "2026-12-08T02:54:17.357Z", "cl": 43.31, "cd": "2026-12-07", "vol": 14039110, "avg": 13062252, "md": "2026-12-07", "hi": 52.71, "hid": "2026-03-30", "lo": 34.23, "lod": "2026-01-07"}}, {"s": "APA", "now": -0.16, "t": {"ko": "APA", "en": "APA Corporation", "px": 44.3, "at": "2026-12-08T02:00:00.055Z", "cl": 44.37, "cd": "2026-12-07", "vol": 5452795, "avg": 4923993, "md": "2026-12-07", "hi": 52.96, "hid": "2026-10-30", "lo": 23.245, "lod": "2026-01-07"}}, {"s": "COP", "now": -0.15, "t": {"ko": "코노코필립스", "en": "ConocoPhillips", "px": 135.81, "at": "2026-12-08T03:27:50.722Z", "cl": 136.01, "cd": "2026-12-07", "vol": 6361163, "avg": 6875019, "md": "2026-12-07", "hi": 154.28, "hid": "2026-10-30", "lo": 90.75, "lod": "2025-12-26"}}, {"s": "FANG", "now": -0.15, "t": {"ko": "다이아몬드백 에너지", "en": "Diamondback Energy", "px": 179.9, "at": "2026-12-08T03:09:25.449Z", "cl": 180.17, "cd": "2026-12-07", "vol": 1335604, "avg": 2018103, "md": "2026-12-07", "hi": 216.9, "hid": "2026-08-20", "lo": 139.41, "lod": "2026-01-07"}}, {"s": "XOM", "now": -0.07, "t": {"ko": "엑슨모빌 홀딩스", "en": "ExxonMobil", "px": 162.04, "at": "2026-12-08T03:23:55.273Z", "cl": 162.15, "cd": "2026-12-07", "vol": 9701344, "avg": 14497175, "md": "2026-12-07", "hi": 188.5, "hid": "2026-10-30", "lo": 114.61, "lod": "2025-12-16"}}, {"s": "CVX", "now": -0.04, "t": {"ko": "셰브론", "en": "Chevron Corporation", "px": 211.94, "at": "2026-12-08T03:28:27.571Z", "cl": 212.02, "cd": "2026-12-07", "vol": 6274026, "avg": 8349979, "md": "2026-12-07", "hi": 236.48, "hid": "2026-10-30", "lo": 146.49, "lod": "2025-12-16"}}, {"s": "EOG", "now": 0, "t": {"ko": "EOG 리소시스", "en": "EOG Resources", "px": 149.61, "at": "2026-12-07T21:29:09.235Z", "cl": 149.61, "cd": "2026-12-07", "vol": 3271683, "avg": 3917754, "md": "2026-12-07", "hi": 165.93, "hid": "2026-10-30", "lo": 101.5936, "lod": "2025-12-19"}}, {"s": "EQT", "now": 0, "t": {"ko": "EQT", "en": "EQT Corporation", "px": 50.23, "at": "2026-12-08T02:39:15.619Z", "cl": 50.23, "cd": "2026-12-07", "vol": 8390414, "avg": 7282258, "md": "2026-12-07", "hi": 68.24, "hid": "2026-03-27", "lo": 47.9366, "lod": "2026-07-10"}}, {"s": "EXE", "now": 0, "t": {"ko": "익스팬드 에너지", "en": "Expand Energy", "px": 83.54, "at": "2026-12-07T21:29:09.236Z", "cl": 83.54, "cd": "2026-12-07", "vol": 3294831, "avg": 2824149, "md": "2026-12-07", "hi": 122.3999, "hid": "2025-12-08", "lo": 80.46, "lod": "2026-11-23"}}, {"s": "OKE", "now": 0, "t": {"ko": "원오케이", "en": "Oneok", "px": 92, "at": "2026-12-07T21:29:10.241Z", "cl": 92, "cd": "2026-12-07", "vol": 3386589, "avg": 2950484, "md": "2026-12-07", "hi": 99.845, "hid": "2026-09-01", "lo": 70.41, "lod": "2026-01-08"}}], "etf": {"s": "XLE", "name": "SPDR 에너지 섹터 ETF", "now": 0.19}}, {"key": "comm", "name": "커뮤니케이션", "theme": false, "share": 2.6, "ushare": 2.4, "ratio": 0.96, "now": -0.41, "n": 18, "members": 18, "up2": 0, "dn2": 1, "band": [0.7, 0.5, 0.2, 0.1, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.2, -0.2, -0.3, -0.4, -1.9, -3], "list": [{"s": "T", "now": -3, "t": {"ko": "AT&T", "en": "AT&T", "px": 22.29, "at": "2026-12-08T03:27:18.878Z", "cl": 22.98, "cd": "2026-12-07", "vol": 52331665, "avg": 42966018, "md": "2026-12-07", "hi": 29.435, "hid": "2026-03-24", "lo": 19.89, "lod": "2026-07-02"}}, {"s": "FOXA", "now": -1.95, "t": {"ko": "폭스 Class A", "en": "Fox Corporation (Class A)", "px": 68.44, "at": "2026-12-07T23:34:27.582Z", "cl": 69.8, "cd": "2026-12-07", "vol": 4269288, "avg": 8984866, "md": "2026-12-07", "hi": 76.39, "hid": "2026-01-09", "lo": 48.34, "lod": "2026-06-25"}}, {"s": "TMUS", "now": -0.42, "t": {"ko": "T-모바일 US", "en": "T-Mobile US", "px": 168.16, "at": "2026-12-08T03:11:15.294Z", "cl": 168.87, "cd": "2026-12-07", "vol": 4555705, "avg": 4727393, "md": "2026-12-07", "hi": 224.75, "hid": "2026-02-24", "lo": 143.75, "lod": "2026-10-28"}}, {"s": "CHTR", "now": -0.32, "t": {"ko": "차터 커뮤니케이션", "en": "Charter Communications", "px": 159.5, "at": "2026-12-08T03:04:22.363Z", "cl": 160.02, "cd": "2026-12-07", "vol": 4458569, "avg": 3481354, "md": "2026-12-07", "hi": 254.11, "hid": "2026-04-23", "lo": 101.11, "lod": "2026-10-26"}}, {"s": "VZ", "now": -0.23, "t": {"ko": "버라이존", "en": "Verizon", "px": 48.61, "at": "2026-12-08T03:26:33.024Z", "cl": 48.72, "cd": "2026-12-07", "vol": 25021092, "avg": 19441026, "md": "2026-12-07", "hi": 51.68, "hid": "2026-03-24", "lo": 38.68, "lod": "2026-01-20"}}, {"s": "ECHO", "now": -0.19, "t": {"ko": "에코스타", "en": "EchoStar", "px": 92.37, "at": "2026-12-08T02:31:01.250Z", "cl": 92.55, "cd": "2026-12-07", "vol": 2599546, "avg": 3801935, "md": "2026-12-07", "hi": 147.252, "hid": "2026-05-18", "lo": 79.6, "lod": "2026-11-25"}}, {"s": "TTWO", "now": -0.07, "t": {"ko": "테이크-투 인터랙티브 소프트웨어", "en": "Take-Two Interactive", "px": 231.86, "at": "2026-12-08T03:29:34.823Z", "cl": 232.03, "cd": "2026-12-07", "vol": 2081791, "avg": 5704888, "md": "2026-12-07", "hi": 265.94, "hid": "2026-07-07", "lo": 183.86, "lod": "2026-10-30"}}, {"s": "DIS", "now": -0.04, "t": {"ko": "월트 디즈니", "en": "Walt Disney Company (The)", "px": 132.89, "at": "2026-12-08T03:26:12.405Z", "cl": 132.94, "cd": "2026-12-07", "vol": 10495228, "avg": 11938879, "md": "2026-12-07", "hi": 133.08, "hid": "2026-12-07", "lo": 92.185, "lod": "2026-03-27"}}, {"s": "FOX", "now": 0, "t": {"ko": "폭스 Class B", "en": "Fox Corporation (Class B)", "px": 62.41, "at": "2026-12-07T21:29:09.239Z", "cl": 62.41, "cd": "2026-12-07", "vol": 923731, "avg": 1055469, "md": "2026-12-07", "hi": 68.175, "hid": "2026-01-06", "lo": 44.0803, "lod": "2026-06-25"}}, {"s": "LYV", "now": 0, "t": {"ko": "라이브 네이션 엔터테인먼트", "en": "Live Nation Entertainment", "px": 191.37, "at": "2026-12-08T02:30:18.516Z", "cl": 191.37, "cd": "2026-12-07", "vol": 2634911, "avg": 2987202, "md": "2026-12-07", "hi": 193.93, "hid": "2026-12-07", "lo": 135.05, "lod": "2025-12-17"}}, {"s": "NWSA", "now": 0, "t": {"ko": "뉴스 코퍼레이션 Class A", "en": "News Corp (Class A)", "px": 26.53, "at": "2026-12-07T21:29:09.266Z", "cl": 26.53, "cd": "2026-12-07", "vol": 3569815, "avg": 4277020, "md": "2026-12-07", "hi": 31.66, "hid": "2026-08-27", "lo": 22.2, "lod": "2026-02-09"}}, {"s": "NWS", "now": 0, "t": {"ko": "뉴스 코퍼레이션 Class B", "en": "News Corp (Class B)", "px": 29.88, "at": "2026-12-07T21:29:09.264Z", "cl": 29.88, "cd": "2026-12-07", "vol": 1473348, "avg": 1216262, "md": "2026-12-07", "hi": 35.76, "hid": "2026-08-27", "lo": 25.49, "lod": "2026-02-13"}}], "etf": {"s": "XLC", "name": "SPDR 커뮤니케이션 섹터 ETF", "now": 0}}, {"key": "tech", "name": "IT 하드웨어·서비스", "theme": false, "share": 2.2, "ushare": 2, "ratio": 0.97, "now": 0.21, "n": 17, "members": 17, "up2": 1, "dn2": 0, "band": [3.2, 1.7, 1.3, 0.9, 0.8, 0.3, 0.3, 0, 0, 0, 0, 0, -0.1, -0.1, -0.2, -0.6, -0.7], "list": [{"s": "Q", "now": 3.21, "t": {"ko": "큐니티 일렉트로닉스", "en": "Qnity Electronics", "px": 114, "at": "2026-12-08T03:05:32.878Z", "cl": 110.45, "cd": "2026-12-07", "vol": 1996027, "avg": 2208338, "md": "2026-12-07", "hi": 177.2799, "hid": "2026-06-22", "lo": 75.655, "lod": "2025-12-15"}}, {"s": "FLEX", "now": 1.65, "t": {"ko": "플렉스", "en": "Flex Ltd.", "px": 70.7, "at": "2026-12-08T03:22:51.231Z", "cl": 69.55, "cd": "2026-12-07", "vol": 4030632, "avg": 5656132, "md": "2026-12-07", "hi": 166.86, "hid": "2026-06-03", "lo": 55.1601, "lod": "2026-02-04"}}, {"s": "P", "now": 1.33, "t": {"ko": "에버퓨어", "en": "Everpure", "px": 109.64, "at": "2026-12-08T03:01:32.983Z", "cl": 108.2, "cd": "2026-12-07", "vol": 1642277, "avg": 3702377, "md": "2026-12-07", "hi": 157.57, "hid": "2026-10-13", "lo": 56.78, "lod": "2026-03-30"}}, {"s": "KEYS", "now": 0.86, "t": {"ko": "키사이트 테크놀로지스", "en": "Keysight Technologies", "px": 293.02, "at": "2026-12-08T00:53:28.907Z", "cl": 290.51, "cd": "2026-12-07", "vol": 1390510, "avg": 1742979, "md": "2026-12-07", "hi": 389.93, "hid": "2026-10-06", "lo": 196.39, "lod": "2025-12-17"}}, {"s": "NTAP", "now": 0.83, "t": {"ko": "넷앱", "en": "NetApp", "px": 173.95, "at": "2026-12-08T03:21:51.606Z", "cl": 172.51, "cd": "2026-12-07", "vol": 2282429, "avg": 2198660, "md": "2026-12-07", "hi": 240.87, "hid": "2026-10-13", "lo": 93.69, "lod": "2026-01-20"}}, {"s": "CSCO", "now": 0.32, "t": {"ko": "시스코 시스템즈", "en": "Cisco", "px": 110.99, "at": "2026-12-08T03:28:17.729Z", "cl": 110.64, "cd": "2026-12-07", "vol": 24664240, "avg": 23259106, "md": "2026-12-07", "hi": 130.3656, "hid": "2026-06-04", "lo": 72.8, "lod": "2026-01-12"}}, {"s": "HPQ", "now": 0.32, "t": {"ko": "HP", "en": "HP Inc.", "px": 31.33, "at": "2026-12-08T02:00:09.985Z", "cl": 31.23, "cd": "2026-12-07", "vol": 13180212, "avg": 14593169, "md": "2026-12-07", "hi": 36.225, "hid": "2026-09-11", "lo": 17.56, "lod": "2026-02-25"}}, {"s": "JBL", "now": 0, "t": {"ko": "자빌", "en": "Jabil", "px": 236.45, "at": "2026-12-07T22:28:02.947Z", "cl": 236.45, "cd": "2026-12-07", "vol": 1163057, "avg": 1070322, "md": "2026-12-07", "hi": 428.9322, "hid": "2026-06-17", "lo": 206.76, "lod": "2025-12-18"}}, {"s": "TDY", "now": 0, "t": {"ko": "텔레다인 테크놀로지스", "en": "Teledyne Technologies", "px": 649.61, "at": "2026-12-07T21:29:09.281Z", "cl": 649.61, "cd": "2026-12-07", "vol": 246778, "avg": 294741, "md": "2026-12-07", "hi": 697.67, "hid": "2026-08-10", "lo": 500.02, "lod": "2025-12-18"}}, {"s": "VRSN", "now": 0, "t": {"ko": "베리사인", "en": "Verisign", "px": 326.41, "at": "2026-12-07T21:29:09.494Z", "cl": 326.41, "cd": "2026-12-07", "vol": 963147, "avg": 1029081, "md": "2026-12-07", "hi": 343.875, "hid": "2026-12-04", "lo": 208.8601, "lod": "2026-02-06"}}, {"s": "ZBRA", "now": 0, "t": {"ko": "지브라 테크놀로지스", "en": "Zebra Technologies", "px": 325.83, "at": "2026-12-07T21:29:09.497Z", "cl": 325.83, "cd": "2026-12-07", "vol": 318485, "avg": 589799, "md": "2026-12-07", "hi": 392.78, "hid": "2026-10-21", "lo": 199.05, "lod": "2026-03-30"}}, {"s": "CDW", "now": -0.02, "t": {"ko": "CDW", "en": "CDW Corporation", "px": 184, "at": "2026-12-08T02:10:19.260Z", "cl": 184.04, "cd": "2026-12-07", "vol": 1404227, "avg": 1329312, "md": "2026-12-07", "hi": 188.86, "hid": "2026-12-04", "lo": 97.12, "lod": "2026-05-12"}}], "etf": {"s": "XLK", "name": "SPDR 기술 섹터 ETF", "now": 0.74}}, {"key": "util", "name": "유틸리티", "theme": false, "share": 2, "ushare": 1.9, "ratio": 0.94, "now": -0.14, "n": 27, "members": 27, "up2": 0, "dn2": 0, "band": [0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.2, -0.2, -0.5, -0.8, -1, -1], "list": [{"s": "SRE", "now": -1.01, "t": {"ko": "셈프라 에너지", "en": "Sempra", "px": 80.96, "at": "2026-12-08T00:04:48.938Z", "cl": 81.79, "cd": "2026-12-07", "vol": 4532568, "avg": 4523002, "md": "2026-12-07", "hi": 101.039, "hid": "2026-04-09", "lo": 75.97, "lod": "2026-11-20"}}, {"s": "PCG", "now": -0.97, "t": {"ko": "퍼시픽 가스 & 일렉트릭", "en": "PG&E Corporation", "px": 14.22, "at": "2026-12-08T03:12:19.505Z", "cl": 14.36, "cd": "2026-12-07", "vol": 25676195, "avg": 25067690, "md": "2026-12-07", "hi": 19.155, "hid": "2026-03-02", "lo": 11.765, "lod": "2026-09-29"}}, {"s": "PEG", "now": -0.85, "t": {"ko": "퍼블릭 서비스 엔터프라이즈", "en": "Public Service Enterprise Group", "px": 75.65, "at": "2026-12-08T00:03:25.167Z", "cl": 76.3, "cd": "2026-12-07", "vol": 2035140, "avg": 2777801, "md": "2026-12-07", "hi": 87.63, "hid": "2026-02-26", "lo": 66.15, "lod": "2026-09-25"}}, {"s": "D", "now": -0.46, "t": {"ko": "도미니언 에너지", "en": "Dominion Energy", "px": 68.5, "at": "2026-12-08T02:21:34.684Z", "cl": 68.82, "cd": "2026-12-07", "vol": 4405352, "avg": 4796392, "md": "2026-12-07", "hi": 72.99, "hid": "2026-07-17", "lo": 55.8542, "lod": "2025-12-22"}}, {"s": "AEP", "now": -0.24, "t": {"ko": "아메리칸 일렉트릭 파워 컴퍼니", "en": "American Electric Power", "px": 128.05, "at": "2026-12-08T02:34:02.112Z", "cl": 128.36, "cd": "2026-12-07", "vol": 3088628, "avg": 3549449, "md": "2026-12-07", "hi": 140.58, "hid": "2026-07-07", "lo": 112.535, "lod": "2026-01-05"}}, {"s": "XEL", "now": -0.22, "t": {"ko": "엑셀 에너지", "en": "Xcel Energy", "px": 80.73, "at": "2026-12-08T03:11:15.289Z", "cl": 80.91, "cd": "2026-12-07", "vol": 10492489, "avg": 8912027, "md": "2026-12-07", "hi": 84.23, "hid": "2026-02-26", "lo": 68.72, "lod": "2026-09-25"}}, {"s": "DUK", "now": -0.09, "t": {"ko": "듀크 에너지", "en": "Duke Energy", "px": 131.97, "at": "2026-12-08T02:21:34.688Z", "cl": 132.09, "cd": "2026-12-07", "vol": 3034386, "avg": 4815562, "md": "2026-12-07", "hi": 134.49, "hid": "2026-03-17", "lo": 112.4, "lod": "2026-09-29"}}, {"s": "NEE", "now": -0.07, "t": {"ko": "넥스트에라 에너지", "en": "NextEra Energy", "px": 86.97, "at": "2026-12-08T03:00:15.535Z", "cl": 87.03, "cd": "2026-12-07", "vol": 9379039, "avg": 11225360, "md": "2026-12-07", "hi": 98.75, "hid": "2026-05-01", "lo": 74.41, "lod": "2026-10-01"}}, {"s": "LNT", "now": 0, "t": {"ko": "얼라이언트 에너지", "en": "Alliant Energy", "px": 73.27, "at": "2026-12-07T21:29:09.252Z", "cl": 73.27, "cd": "2026-12-07", "vol": 1852728, "avg": 2628859, "md": "2026-12-07", "hi": 78.81, "hid": "2026-07-07", "lo": 62.54, "lod": "2026-10-01"}}, {"s": "AEE", "now": 0, "t": {"ko": "애머런", "en": "Ameren", "px": 113.31, "at": "2026-12-07T21:29:08.733Z", "cl": 113.31, "cd": "2026-12-07", "vol": 2874047, "avg": 2015501, "md": "2026-12-07", "hi": 118.32, "hid": "2026-06-26", "lo": 96.57, "lod": "2025-12-12"}}, {"s": "AWK", "now": 0, "t": {"ko": "아메리칸 워터 웍스", "en": "American Water Works", "px": 159, "at": "2026-12-08T01:32:31.997Z", "cl": 159, "cd": "2026-12-07", "vol": 1639584, "avg": 1965064, "md": "2026-12-07", "hi": 159.14, "hid": "2026-12-07", "lo": 120.57, "lod": "2026-06-02"}}, {"s": "ATO", "now": 0, "t": {"ko": "애트모스 에너지", "en": "Atmos Energy", "px": 172.23, "at": "2026-12-07T21:29:08.738Z", "cl": 172.23, "cd": "2026-12-07", "vol": 1561104, "avg": 1188576, "md": "2026-12-07", "hi": 192.5099, "hid": "2026-04-09", "lo": 154.72, "lod": "2026-10-01"}}], "etf": {"s": "XLU", "name": "SPDR 유틸리티 섹터 ETF", "now": -0.11}}, {"key": "mat", "name": "소재", "theme": false, "share": 1.6, "ushare": 1.7, "ratio": 0.86, "now": -0.12, "n": 24, "members": 24, "up2": 0, "dn2": 0, "band": [0.9, 0.8, 0.4, 0.4, 0.1, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -1.1], "list": [{"s": "LIN", "now": -1.12, "t": {"ko": "린드", "en": "Linde plc", "px": 516.29, "at": "2026-12-08T03:10:12.411Z", "cl": 522.16, "cd": "2026-12-07", "vol": 1712680, "avg": 2117405, "md": "2026-12-07", "hi": 548.2, "hid": "2026-07-07", "lo": 387.78, "lod": "2025-12-08"}}, {"s": "APD", "now": -0.11, "t": {"ko": "에어 프로덕츠 앤 케미컬스", "en": "Air Products", "px": 313.69, "at": "2026-12-07T23:54:21.063Z", "cl": 314.03, "cd": "2026-12-07", "vol": 651938, "avg": 982247, "md": "2026-12-07", "hi": 325.29, "hid": "2026-12-03", "lo": 229.11, "lod": "2025-12-10"}}, {"s": "AMCR", "now": -0.07, "t": {"ko": "앰코", "en": "Amcor", "px": 44.69, "at": "2026-12-08T01:50:00.006Z", "cl": 44.72, "cd": "2026-12-07", "vol": 3258249, "avg": 3205202, "md": "2026-12-07", "hi": 50.94, "hid": "2026-02-24", "lo": 36.25, "lod": "2026-05-20"}}, {"s": "MLM", "now": -0.05, "t": {"ko": "마틴 마리에타 머터리얼스", "en": "Martin Marietta Materials", "px": 538.4, "at": "2026-12-07T22:24:29.036Z", "cl": 538.68, "cd": "2026-12-07", "vol": 585473, "avg": 774443, "md": "2026-12-07", "hi": 710.97, "hid": "2026-02-10", "lo": 464.92, "lod": "2026-10-14"}}, {"s": "AVY", "now": 0, "t": {"ko": "에이버리 데니슨", "en": "Avery Dennison", "px": 184.93, "at": "2026-12-07T21:29:08.738Z", "cl": 184.93, "cd": "2026-12-07", "vol": 394402, "avg": 516674, "md": "2026-12-07", "hi": 199.54, "hid": "2026-02-24", "lo": 152.42, "lod": "2026-06-08"}}, {"s": "BALL", "now": 0, "t": {"ko": "볼", "en": "Ball Corporation", "px": 66.59, "at": "2026-12-07T21:29:08.739Z", "cl": 66.59, "cd": "2026-12-07", "vol": 2274888, "avg": 1755400, "md": "2026-12-07", "hi": 69.575, "hid": "2026-11-05", "lo": 46.653, "lod": "2025-12-10"}}, {"s": "CF", "now": 0, "t": {"ko": "CF 인더스트리스 홀딩스", "en": "CF Industries", "px": 117.76, "at": "2026-12-07T21:29:08.751Z", "cl": 117.76, "cd": "2026-12-07", "vol": 1552583, "avg": 1739807, "md": "2026-12-07", "hi": 141.96, "hid": "2026-03-30", "lo": 75.415, "lod": "2025-12-10"}}, {"s": "CRH", "now": 0, "t": {"ko": "CRH", "en": "CRH plc", "px": 93.65, "at": "2026-12-07T21:29:10.236Z", "cl": 93.65, "cd": "2026-12-07", "vol": 4333629, "avg": 4777512, "md": "2026-12-07", "hi": 131.55, "hid": "2026-01-09", "lo": 78.62, "lod": "2026-10-14"}}, {"s": "ECL", "now": 0, "t": {"ko": "이콜랩", "en": "Ecolab", "px": 309.36, "at": "2026-12-07T21:29:09.234Z", "cl": 309.36, "cd": "2026-12-07", "vol": 1185405, "avg": 1422441, "md": "2026-12-07", "hi": 318.93, "hid": "2026-11-05", "lo": 243.15, "lod": "2026-05-19"}}, {"s": "IFF", "now": 0, "t": {"ko": "인터내셔널 플레이버스 & 프레그런스", "en": "International Flavors & Fragrances", "px": 84.95, "at": "2026-12-07T21:29:09.249Z", "cl": 84.95, "cd": "2026-12-07", "vol": 1670762, "avg": 2383403, "md": "2026-12-07", "hi": 95.27, "hid": "2026-11-02", "lo": 62.06, "lod": "2025-12-11"}}, {"s": "MOS", "now": 0, "t": {"ko": "모자이크", "en": "Mosaic Company (The)", "px": 20.81, "at": "2026-12-08T01:36:55.515Z", "cl": 20.81, "cd": "2026-12-07", "vol": 8323660, "avg": 8444730, "md": "2026-12-07", "hi": 32.25, "hid": "2026-03-12", "lo": 16.99, "lod": "2026-10-22"}}, {"s": "NUE", "now": 0, "t": {"ko": "뉴코", "en": "Nucor", "px": 266.56, "at": "2026-12-07T21:29:09.264Z", "cl": 266.56, "cd": "2026-12-07", "vol": 1064904, "avg": 1497604, "md": "2026-12-07", "hi": 287.7, "hid": "2026-11-02", "lo": 155, "lod": "2025-12-19"}}], "etf": {"s": "XLB", "name": "SPDR 소재 섹터 ETF", "now": 0.25}}, {"key": "re", "name": "부동산", "theme": false, "share": 1.5, "ushare": 1.6, "ratio": 0.87, "now": 0.04, "n": 30, "members": 30, "up2": 1, "dn2": 0, "band": [3.3, 0.9, 0.8, 0.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.1, -0.1, -0.1, -0.2, -0.2, -0.2], "list": [{"s": "DOC", "now": 3.3, "t": {"ko": "헬스피크 프로퍼티스", "en": "Healthpeak Properties", "px": 21, "at": "2026-12-08T02:33:42.910Z", "cl": 20.33, "cd": "2026-12-07", "vol": 4755913, "avg": 5922738, "md": "2026-12-07", "hi": 22.949, "hid": "2026-07-28", "lo": 15.7, "lod": "2026-04-28"}}, {"s": "HST", "now": 0.93, "t": {"ko": "호스트 호텔스 & 리조트", "en": "Host Hotels & Resorts", "px": 26.09, "at": "2026-12-08T01:00:00.162Z", "cl": 25.85, "cd": "2026-12-07", "vol": 7207863, "avg": 7702063, "md": "2026-12-07", "hi": 26.19, "hid": "2026-11-05", "lo": 17.0445, "lod": "2025-12-08"}}, {"s": "BXP", "now": 0.84, "t": {"ko": "BXP", "en": "BXP, Inc.", "px": 63.79, "at": "2026-12-08T03:29:28.237Z", "cl": 63.26, "cd": "2026-12-07", "vol": 1389760, "avg": 1179678, "md": "2026-12-07", "hi": 74.94, "hid": "2026-07-29", "lo": 49.72, "lod": "2026-03-09"}}, {"s": "ARE", "now": 0.6, "vr": 2, "t": {"ko": "알렉산드리아 리얼에스테이트 이쿼티", "en": "Alexandria Real Estate Equities", "px": 38.5, "at": "2026-12-07T23:30:30.966Z", "cl": 38.27, "cd": "2026-12-07", "vol": 4631342, "avg": 2277843, "md": "2026-12-07", "hi": 59.76, "hid": "2026-01-23", "lo": 37.91, "lod": "2026-12-07"}}, {"s": "VICI", "now": 0.04, "t": {"ko": "비치 프로퍼티스", "en": "Vici Properties", "px": 24.48, "at": "2026-12-08T02:30:37.158Z", "cl": 24.47, "cd": "2026-12-07", "vol": 8775840, "avg": 8895564, "md": "2026-12-07", "hi": 30.485, "hid": "2026-02-27", "lo": 22.425, "lod": "2026-10-05"}}, {"s": "WELL", "now": 0.02, "t": {"ko": "웰타워", "en": "Welltower", "px": 254.53, "at": "2026-12-08T02:21:34.702Z", "cl": 254.49, "cd": "2026-12-07", "vol": 2360033, "avg": 2945408, "md": "2026-12-07", "hi": 258.225, "hid": "2026-12-07", "lo": 181.47, "lod": "2026-02-03"}}, {"s": "AMT", "now": 0, "t": {"ko": "아메리칸 타워", "en": "American Tower", "px": 188.84, "at": "2026-12-07T21:29:08.737Z", "cl": 188.84, "cd": "2026-12-07", "vol": 2099687, "avg": 2428050, "md": "2026-12-07", "hi": 202.5, "hid": "2026-10-23", "lo": 160.06, "lod": "2026-07-06"}}, {"s": "CPT", "now": 0, "t": {"ko": "캠든 프로퍼티 트러스트", "en": "Camden Property Trust", "px": 98.27, "at": "2026-12-07T21:29:08.753Z", "cl": 98.27, "cd": "2026-12-07", "vol": 1221001, "avg": 1042446, "md": "2026-12-07", "hi": 119.81, "hid": "2026-07-07", "lo": 94.895, "lod": "2026-11-23"}}, {"s": "CBRE", "now": 0, "t": {"ko": "CBRE 그룹", "en": "CBRE Group", "px": 136.76, "at": "2026-12-07T21:29:08.749Z", "cl": 136.76, "cd": "2026-12-07", "vol": 1649528, "avg": 2020656, "md": "2026-12-07", "hi": 174.27, "hid": "2026-02-10", "lo": 121.44, "lod": "2026-10-26"}}, {"s": "DLR", "now": 0, "t": {"ko": "디지털 리얼티 트러스트", "en": "Digital Realty", "px": 166.4, "at": "2026-12-07T21:29:08.756Z", "cl": 166.4, "cd": "2026-12-07", "vol": 1600854, "avg": 2601934, "md": "2026-12-07", "hi": 208.14, "hid": "2026-04-24", "lo": 146.23, "lod": "2025-12-18"}}, {"s": "ESS", "now": 0, "t": {"ko": "에섹스 프로퍼티 트러스트", "en": "Essex Property Trust", "px": 274.35, "at": "2026-12-07T21:29:09.235Z", "cl": 274.35, "cd": "2026-12-07", "vol": 313883, "avg": 491035, "md": "2026-12-07", "hi": 303.345, "hid": "2026-07-07", "lo": 238.46, "lod": "2026-03-27"}}, {"s": "EXR", "now": 0, "t": {"ko": "엑스트라 스페이스 스토리지", "en": "Extra Space Storage", "px": 161.2, "at": "2026-12-07T21:29:09.236Z", "cl": 161.2, "cd": "2026-12-07", "vol": 816371, "avg": 1273144, "md": "2026-12-07", "hi": 163.74, "hid": "2026-12-07", "lo": 125.71, "lod": "2025-12-09"}}], "etf": {"s": "XLRE", "name": "SPDR 부동산 섹터 ETF", "now": 0.48}}], "themes": {"semi": ["AMAT", "LRCX", "KLAC", "TER", "SNDK", "STX", "WDC"], "big": ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA"], "sw": ["ORCL", "CRM", "NOW", "ADBE", "INTU", "WDAY", "PLTR", "ADSK", "SNPS", "CDNS", "DDOG", "PTC", "TYL", "FICO", "ROP", "APP", "IT", "TWLO", "TRMB"], "sec": ["PANW", "CRWD", "FTNT", "OKTA", "GEN", "FFIV", "AKAM"], "ai": ["VRT", "ETN", "GEV", "VST", "CEG", "NRG", "ANET", "DELL", "SMCI", "APH", "GLW", "PWR", "HPE", "CIEN", "COHR", "LITE", "JCI"]}};</script>
+<script>// '지금 미국' 박스 맨 아래 '지금 돈은 어디로' — S&P 500 테마·영역 지도(칸 크기 = 거래대금 몫, 색·숫자 = 묶음 평균 등락, 점 = 소속 종목 등락)
+// 2026-12-07 사용자 결정 4안(docs/prototypes/2026-12-07-sector-map-themes-v3.html). 숫자는 /api/stocks-live?sectors=1 그대로.
+// 위 '지금 쏠린 묶음' 단추와 칸을 누르면 그 묶음 종목이 지도 아래 펼쳐진다. 종목 줄을 누르면 그 줄 아래에 상세 카드(PC·휴대폰 같음).
+(function(){
+  var SMALL=3;          // 거래대금 몫 3% 미만 영역은 '그 밖' 칸 하나로 묶는다(작은 칸이 찌그러지지 않게)
+  var SMALL_MOB=5;      // 휴대폰은 지도가 좁아 5% 미만까지 아래 띠로 옮긴다(2026-12-07)
+  var HOT_MIN=7;        // 쏠린 묶음은 거래대금 몫이 작아도 칸을 이만큼(%)은 키워 보인다(보안 2.7%가 '그 밖'에 묻히던 문제)
+  var POLL_LIVE=120000, POLL_IDLE=300000;   // 장중 2분 — 엣지 캐시(60+60초)와 맞춰 한 사람이 보고 있어도 2분에 한 번만 계산된다(2026-12-07)
+
+  // 색은 보이는 숫자 기준 — 소수 n자리로 0.0%가 되면 회색(0.04%를 '+'색 0.0%로 보이지 않게, 2026-12-07)
+  function cls(v,n){ return (typeof v!=='number'||!isFinite(v)||Number(v.toFixed(n==null?2:n))===0)?'z':(v>0?'up':'dn'); }
+  function pc(v,n){
+    if(typeof v!=='number'||!isFinite(v)) return '—';
+    n=n==null?2:n;
+    var r=v.toFixed(n); if(Number(r)===0) return (0).toFixed(n)+'%';
+    return (v>0?'+':'')+r+'%';
+  }
+  // 색 9단계 — 경계 ±0.25 · ±0.75 · ±1.5%. 오르내림에만 빨강·파랑을 쓴다.
+  function tone(v){
+    if(typeof v!=='number'||!isFinite(v)||Number(v.toFixed(1))===0) return 't0';   // 칸은 소수 한 자리로 보인다 — 0.0%면 회색
+    var a=Math.abs(v), k=a<0.25?1:a<0.75?2:a<1.5?3:4;
+    return (v>0?'u':'d')+k;
+  }
+  function josa(w,a,b){
+    var c=w.charCodeAt(w.length-1);
+    return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?w+a:w+b;
+  }
+  // 한 줄 판정 — 숫자에서 고정 문구로만 고른다(LLM 없음).
+  function say(groups){
+    var g=groups.filter(function(x){ return typeof x.now==='number'&&isFinite(x.now); });
+    if(g.length<2) return '';
+    g.sort(function(a,b){ return b.now-a.now; });
+    var top=g[0], bot=g[g.length-1];
+    if(top.now>=0.05&&bot.now<=-0.05)
+      return josa(bot.name,'이','가')+' 가장 많이 내리고('+pc(bot.now)+') '+josa(top.name,'은','는')+' 가장 많이 올라요('+pc(top.now)+').';
+    if(top.now<0.05) return '모든 영역이 내리거나 제자리예요. '+josa(bot.name,'이','가')+' 가장 많이 밀려요('+pc(bot.now)+').';
+    return '모든 영역이 오르거나 제자리예요. '+josa(top.name,'이','가')+' 가장 많이 올라요('+pc(top.now)+').';
+  }
+  function dateLabel(ymd){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||''); if(!m) return '';
+    var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+    return (+m[2])+'/'+(+m[3])+'('+'일월화수목금토'[d.getUTCDay()]+') 종가 대비';
+  }
+  // 지금 어느 시간대 체결인지 — 가장 최근 체결(latestAt)의 뉴욕 시각으로 정한다. 10분 안 체결이 없으면 빈 문자열(장이 쉬는 중).
+  function sessionName(latestAt,nowMs){
+    var at=Date.parse(latestAt||'');
+    if(!isFinite(at)||nowMs-at>600e3) return '';
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(at));
+    var hm=Number(p.find(function(x){return x.type==='hour';}).value)*60+Number(p.find(function(x){return x.type==='minute';}).value);
+    if(hm<240||hm>=1200) return '주간거래';
+    if(hm<570) return '프리장';
+    if(hm<960) return '정규장';
+    return '애프터장';
+  }
+  // 칸 나누기(squarified treemap) — items: [[값, 데이터]], 큰 값부터. 결과 [x,y,w,h,데이터]
+  function squarify(items,W,H){
+    var out=[], x=0, y=0, w=W, h=H; items=items.slice();
+    while(items.length){
+      var horiz=w>=h, side=horiz?h:w, total=0, i;
+      for(i=0;i<items.length;i++) total+=items[i][0];
+      var row=[], best=null;
+      for(i=0;i<items.length;i++){
+        var tr=row.concat([items[i]]), s=0, j; for(j=0;j<tr.length;j++) s+=tr[j][0];
+        var th=s/total*(horiz?w:h), worst=0;
+        for(j=0;j<tr.length;j++){ var l=tr[j][0]/s*side; worst=Math.max(worst, Math.max(l/th, th/l)); }
+        if(best!==null&&worst>best) break;
+        row=tr; best=worst;
+      }
+      var rs=0; row.forEach(function(it){ rs+=it[0]; });
+      var thick=rs/total*(horiz?w:h), off=0;
+      row.forEach(function(it){
+        var l=it[0]/rs*side;
+        out.push(horiz?[x,y+off,thick,l,it[1]]:[x+off,y,l,thick,it[1]]);
+        off+=l;
+      });
+      if(horiz){ x+=thick; w-=thick; } else { y+=thick; h-=thick; }
+      items=items.slice(row.length);
+    }
+    return out;
+  }
+  // 작은 영역을 '그 밖' 하나로 — 묶을 영역이 하나뿐이면 그대로 둔다
+  function groupsOf(groups,lim){
+    var big=[], small=[]; lim=lim||SMALL;
+    groups.forEach(function(g){ (g.share>=lim||g.hot?big:small).push(g); });   // 쏠린 묶음은 접지 않는다
+    if(small.length<2) return groups.slice();
+    var s=0; small.forEach(function(g){ s+=g.share; });
+    small.sort(function(a,b){ return b.share-a.share; });
+    return big.concat([{key:'etc', name:'그 밖', share:s, etc:small}]);
+  }
+  function pos(x,y,w,h,W,H){
+    return 'left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+(w/W*100).toFixed(2)+'%;height:'+(h/H*100).toFixed(2)+'%';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  // 칸 안 점 분포(2026-12-07 A안, docs/prototypes/2026-12-07-sector-band-variants.html) — 소속 종목마다 점 하나를 −6%~+6% 축에 찍는다.
+  // 같이 움직였는지와 얼마나 움직였는지를 함께 보여준다. 축 밖 종목은 끝에 붙이고 ‹ › 표시, 검은 막대는 묶음 평균.
+  var DOT_MAX=6;
+  function dotX(v){ return ((Math.max(-DOT_MAX,Math.min(DOT_MAX,v))+DOT_MAX)/(2*DOT_MAX)*100).toFixed(1); }
+  // full=false면 점만(눈금·종목 수 줄 없이) — 높이가 낮은 칸에서 이름이 위아래로 잘리지 않게(2026-12-07 휴대폰 AI 인프라 칸)
+  function band(g,full){
+    var b=g.band||[]; if(!b.length) return '';
+    var lo=b.some(function(v){ return v<-DOT_MAX; }), hi=b.some(function(v){ return v>DOT_MAX; });
+    return '<div class="usm-dots"><span class="z"></span>'
+      +b.map(function(v){ return '<i class="'+(Math.abs(v)<0.25?'fl':v>0?'up':'dn')+'" style="left:'+dotX(v)+'%"></i>'; }).join('')
+      +(typeof g.now==='number'?'<b style="left:'+dotX(g.now)+'%"></b>':'')
+      +(lo?'<span class="o l">‹</span>':'')+(hi?'<span class="o r">›</span>':'')+'</div>'
+      +(full===false?'':'<div class="usm-ax"><span>−6%</span><span>0</span><span>+6%</span></div>'
+      +'<div class="usm-bk">'+b.length+'종목'+(g.up2?' · ▲2%↑ '+g.up2:'')+(g.dn2?' · ▼2%↓ '+g.dn2:'')+'</div>');
+  }
+  // '거래 적은 영역' 줄들 — 지도 칸 안(PC)과 지도 아래 넓은 띠(휴대폰)가 같이 쓴다
+  function etcRows(g){ return g.etc.map(function(e){ return '<div class="usm-er" data-g="'+esc(e.key)+'"><span>'+esc(e.name)+'</span><b class="'+cls(e.now)+'">'+pc(e.now)+'</b></div>'; }).join(''); }
+  function etcHead(lim){ return '<div class="usm-en">거래 적은 영역<small>몫 '+(lim||SMALL)+'%↓</small></div>'; }
+  // 휴대폰(560px 이하)은 '거래 적은 영역'을 지도 칸에서 빼 지도 아래 전체 폭 띠로 둔다 — 칸 안에선 이름이 'IT 하…'로 잘렸다(2026-12-07)
+  function etcWide(groups){
+    var g=groupsOf(groups,SMALL_MOB).filter(function(x){ return x.etc&&x.share>0; })[0];
+    return g?'<div class="usm-etcw">'+etcHead(SMALL_MOB)+'<div class="usm-etcg">'+etcRows(g)+'</div></div>':'';
+  }
+  function mapHtml(groups,W,H,noEtc){
+    var cells=squarify(groupsOf(groups,noEtc?SMALL_MOB:SMALL).filter(function(g){ return g.share>0&&!(noEtc&&g.etc); })
+      .map(function(g){ return [g.hot?Math.max(g.share,HOT_MIN):g.share,g]; }).sort(function(a,b){ return b[0]-a[0]; }),W,H);
+    return cells.map(function(c){
+      var w=c[2], h=c[3], g=c[4], st=pos(c[0],c[1],w,h,W,H), small=w<84||h<62;
+      if(g.etc){
+        return '<div class="usm-t usm-etc" style="'+st+'">'+etcHead()+etcRows(g)+'</div>';
+      }
+      return '<div class="usm-t usm-g '+tone(g.now)+(g.hot?' usm-hot':'')+(small?' sm':'')+'" data-g="'+esc(g.key)+'" style="'+st+'"><div class="usm-n">'+esc(g.name)+'</div><div class="usm-v">'+pc(g.now)+'</div>'+(w>=96&&h>=130?band(g):w>=96&&h>=86?band(g,false):'')+'</div>';
+    }).join('');
+  }
+  // '지금 쏠린 묶음' — 서버가 정한 hot(같은 방향 2% 넘게 움직인 종목 수)이 있는 묶음, 크게 움직인 순
+  function hotPills(groups){
+    var hs=groups.filter(function(g){ return g.hot; }).sort(function(a,b){ return Math.abs(b.now)-Math.abs(a.now); });
+    if(!hs.length) return '';
+    return '<div class="usm-hot2"><p>지금 쏠린 묶음</p>'+hs.map(function(g){ return '<button type="button" class="usm-pill" data-g="'+esc(g.key)+'">'+esc(g.name)+' <b class="'+cls(g.now)+'">'+pc(g.now)+'</b><small>'+g.hot+'/'+g.n+'종목 '+(g.now>0?'+2%↑':'−2%↓')+'</small></button>'; }).join('')+'</div>';
+  }
+  // 펼친 종목 목록 — 서버가 묶음 방향으로 크게 움직인 순 12개를 준다. 종목 줄을 누르면 그 줄 아래 상세 카드
+  // 머리 — 평균·대표 ETF 숫자를 이름 바로 옆에 둔다(2026-12-07 사용자 결정: PC는 한 줄로 합친 B, 폰은 이름 옆에 붙인 A).
+  // 묶음 평균은 시가총액 가중이라 ETF와 다를 수 있어 차이를 함께 적는다.
+  function etfCmp(etf,avg){
+    if(typeof avg!=='number') return '';
+    var d=Math.round((etf-avg)*10)/10;
+    if(d===0) return '평균과 같음';
+    var a=Math.abs(d).toFixed(1)+'%p ';
+    return '평균보다 '+a+(avg<0?(d>0?'덜 빠짐':'더 빠짐'):(d>0?'더 오름':'덜 오름'));
+  }
+  function headHtml(g){
+    var e=g.etf&&typeof g.etf.now==='number'?g.etf:null, c=e?etfCmp(e.now,g.now):'';
+    var nm=esc(g.name)+' '+(g.members||g.n)+'종목', avg='<span class="ue-mu">평균</span><b class="ue-v '+cls(g.now)+'">'+pc(g.now)+'</b>';
+    var pcB='<div class="usm-lh usm-pc"><span class="ue-t">'+nm+'</span>'+avg
+      +(e?'<span class="ue-sep"></span><span class="ue-k">대표 ETF</span><span class="ue-s" title="'+esc(e.name||'')+'"><b>'+esc(e.s)+'</b></span><b class="ue-v '+cls(e.now)+'">'+pc(e.now)+'</b>'+(c?'<span class="ue-cmp">'+c+'</span>':''):'')+'</div>';
+    var moA='<div class="usm-lh usm-mo"><span class="ue-t">'+nm+'</span>'+avg+'</div>'
+      +(e?'<div class="usm-etf usm-mo"><span class="ue-k">대표 ETF</span><span class="ue-nm"><b>'+esc(e.s)+'</b> '+esc(e.name||'')+'</span><b class="ue-v '+cls(e.now)+'">'+pc(e.now)+'</b>'+(c?'<span class="ue-cmp">'+c+'</span>':'')+'</div>':'');
+    return pcB+moA;
+  }
+  // 누른 칸 옆 말풍선(2026-12-08 사용자 결정 B안, docs/prototypes/2026-12-08-sector-map-drilldown.html) — 자리는 그린 뒤 placePop이 정한다
+  function popHtml(g){
+    var l=listHtml(g); if(!l) return '';
+    return '<div class="usm-pop" role="dialog" aria-label="'+esc(g.name)+' 종목"><button type="button" class="usm-px" aria-label="닫기">×</button>'+l+'</div>';
+  }
+  // 0선 기준 막대(P2안, 2026-12-08) — 가운데가 0, 오른쪽 빨강·왼쪽 파랑. 값이 없으면 빈 막대
+  function bar(v,mx){
+    var ok=typeof v==='number'&&isFinite(v), w=ok?Math.min(50,Math.abs(v)/mx*50):0;
+    return '<span class="usm-bw"><i class="'+cls(v,1)+'" style="'+(ok&&v<0?'right':'left')+':50%;width:'+w.toFixed(1)+'%"></i></span>';
+  }
+  function listHtml(g){
+    if(!g||!(g.list||[]).length) return '';
+    var more=(g.n||0)-g.list.length;
+    var mx=Math.max.apply(null,g.list.map(function(x){ return typeof x.now==='number'&&isFinite(x.now)?Math.abs(x.now):0; }).concat([0.5]));   // 막대 끝 = 가장 크게 움직인 종목(최소 0.5%)
+    return '<div class="usm-lst" data-g="'+esc(g.key)+'">'+headHtml(g)+'<div class="usm-lgr">'
+      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+(x.t&&x.t.md?md(x.t.md)+' ':'')+'거래 '+x.vr.toFixed(1)+'배</em>':'')+'</span>'+bar(x.now,mx)+'<b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
+      +(more>0?'<div class="usm-li more"><span>외 '+more+'종목</span></div>':'')+'</div></div>';
+  }
+  // ── 종목 툴팁 ── 숫자는 API가 준 그대로(받은 값이 없으면 그 줄을 뺀다)
+  function nyMin(ms){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms));
+    return Number(p.find(function(x){return x.type==='hour';}).value)*60+Number(p.find(function(x){return x.type==='minute';}).value);
+  }
+  function sesOf(ms){ var hm=nyMin(ms); return hm<240||hm>=1200?'주간거래':hm<570?'프리장':hm<960?'정규장':'애프터장'; }
+  function kst(ms){ var d=new Date(ms+9*3600e3); return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'); }
+  function md(ymd){ var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(ymd||''); return m?(+m[1])+'/'+(+m[2]):''; }
+  // 52주 최고·최저 날짜 — 올해가 아니면 연도를 붙인다('12/17'이 다가올 날처럼 읽히지 않게)
+  function mdY(ymd,nowMs){ var y=/^(\d{4})-/.exec(ymd||''); return y&&+y[1]!==new Date(nowMs+9*3600e3).getUTCFullYear()?y[1]+'/'+md(ymd):md(ymd); }
+  function usd(v){ return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function shares(v){
+    if(v>=1e8) return (v/1e8).toFixed(1).replace(/\.0$/,'')+'억 주';
+    if(v>=1e4) return Math.round(v/1e4).toLocaleString('ko-KR')+'만 주';
+    return Math.round(v).toLocaleString('ko-KR')+'주';
+  }
+  function where(p,lo,hi){
+    if(p<lo) return '52주 최저보다 아래';
+    if(p>hi) return '52주 최고보다 위';
+    if(p<=lo*1.03) return '52주 최저 근처';
+    if(p>=hi*0.97) return '52주 최고 근처';
+    var r=(p-lo)/(hi-lo);
+    return r<1/3?'52주 범위 아래쪽':r<2/3?'52주 범위 중간':'52주 범위 위쪽';
+  }
+  // 종목 상세(툴팁·휴대폰 카드) — 다듬은 T2+T3안(2026-12-08 사용자 결정, docs/prototypes/2026-12-08-sector-map-stock-card.html).
+  // 가격·등락 배지를 크게 → 무엇 대비인지 한 줄 → 칸 셋(거래 배수 · 52주 최고보다 · 최저보다) → 52주 막대. 받은 값이 없으면 그 칸·줄을 뺀다.
+  function tipHtml(it,sheet,nowMs){
+    if(nowMs==null) nowMs=Date.now();
+    var t=(it&&it.t)||{}, out=[], name=t.ko||t.en||'';
+    out.push((sheet?'<button type="button" class="ut-x" aria-label="닫기">×</button>':'')+'<div class="ut-nm"><b>'+esc(it.s)+'</b>'+(name?'<span>'+esc(name)+'</span>':'')+'</div>'+(t.ko&&t.en?'<div class="ut-en">'+esc(t.en)+'</div>':''));
+    var at=Date.parse(t.at||''), cl=t.cl?(t.cd?md(t.cd)+' ':'')+'종가 '+usd(t.cl):'';
+    if(t.px&&typeof it.now==='number'&&isFinite(at))
+      out.push('<div class="ut-px"><b>'+usd(t.px)+'</b><span class="ut-pill '+cls(it.now)+'">'+pc(it.now)+'</span></div><div class="ut-when">'+sesOf(at)+' '+kst(at)+' 체결'+(cl?' · '+cl+' 대비':'')+'</div>');
+    else if(t.cl) out.push('<div class="ut-px"><b>'+usd(t.cl)+'</b></div><div class="ut-when">'+(t.cd?md(t.cd)+' ':'')+'종가 · 그 뒤 체결 없음</div>');
+    var p=t.px||t.cl, rng=t.hi>t.lo&&p>0, tiles=[];
+    if(t.vol){
+      var vr=t.avg?t.vol/t.avg:null;
+      tiles.push('<div class="ut-tl'+(vr>=1.5?' ut-hot':'')+'"><span>'+(t.md?md(t.md)+' ':'')+'거래</span><b>'+(vr?vr.toFixed(1)+'배':shares(t.vol))+'</b>'+(vr?'<small>'+shares(t.vol)+'</small>':'')+'</div>');
+    }
+    if(rng){
+      tiles.push('<div class="ut-tl"><span>최고보다</span><b>'+pc((p/t.hi-1)*100,1)+'</b><small>'+usd(t.hi)+'</small></div>');
+      tiles.push('<div class="ut-tl"><span>최저보다</span><b>'+pc((p/t.lo-1)*100,1)+'</b><small>'+usd(t.lo)+'</small></div>');
+    }
+    if(tiles.length) out.push('<div class="ut-tiles">'+tiles.join('')+'</div>');
+    if(rng){
+      var x=Math.max(0,Math.min(100,(p-t.lo)/(t.hi-t.lo)*100));
+      out.push('<div class="ut-rng"><div class="ut-rt"><span>52주 범위</span><b>'+where(p,t.lo,t.hi).replace('52주 ','').replace('범위 ','')+'</b></div><div class="ut-bar"><i style="left:'+x.toFixed(1)+'%"></i></div><div class="ut-ends"><span>'+usd(t.lo)+(t.lod?' ('+mdY(t.lod,nowMs)+')':'')+'</span><span>'+usd(t.hi)+(t.hid?' ('+mdY(t.hid,nowMs)+')':'')+'</span></div></div>');
+    }
+    return out.join('');
+  }
+  var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
+  function html(data,W,sel){
+    if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
+    var mob=W<=560, H=mob?400:380, dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now()), pills=hotPills(data.groups), line=pills?'':say(data.groups);
+    var g=sel&&data.groups.filter(function(x){ return x.key===sel; })[0];
+    var lab=(ses?'<span class="upd-badge usm-ses"><span class="dot"></span>'+ses+'</span>':'')+(dl?'<span class="usm-dl">'+dl+'</span>':'');   // 지금 미국 배지와 같은 회색 태그
+    return '<div class="ue-st"><h4>지금 돈은 어디로<a class="help-q" href="/glossary/#us-sector-map" data-tip-title="지금 돈은 어디로 읽는 법" data-tip="칸 하나가 S&amp;P 500의 한 묶음(테마나 영역)이에요.&lt;br&gt;&lt;br&gt;· &lt;b&gt;칸 크기&lt;/b&gt; — 최근 정규장 거래대금 몫. 클수록 돈이 많이 오간 곳이에요.&lt;br&gt;· &lt;b&gt;색·큰 숫자&lt;/b&gt; — 묶음 평균 등락(시가총액 가중). 빨강은 오름, 파랑은 내림.&lt;br&gt;· &lt;b&gt;칸 아래 점&lt;/b&gt; — 소속 종목 하나하나. 가운데 선이 0%, 왼쪽 끝 −6%·오른쪽 끝 +6%예요. 점이 한쪽에 몰려 있으면 다 같이 움직인 거고, 흩어져 있으면 종목마다 갈린 거예요. 검은 막대는 묶음 평균.&lt;br&gt;· &lt;b&gt;주황 &#39;쏠림&#39; 딱지&lt;/b&gt; — 여러 종목이 같은 방향으로 2% 넘게 움직인 묶음이에요.&lt;br&gt;&lt;br&gt;칸을 누르면 그 묶음 종목과 대표 ETF가 펼쳐져요.">?</a></h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
+      +'<p class="ue-sd">칸 크기는 거래대금, 색은 등락. 누르면 종목이 보여요.</p>'
+      +pills+(line?'<p class="usm-say">'+line+'</p>':'')
+      +'<div class="usm-stage"><div class="usm-map'+(g?' dim':'')+'" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+popHtml(g)+'</div>'+LEGEND
+      +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 아래 점은 소속 종목 하나하나로, −6%~+6% 축 위 위치가 그 종목 등락이고 검은 막대는 묶음 평균이에요(축 밖 종목은 끝에 ‹ ›). 테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 \'쏠림\' 딱지는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
+  }
+
+  var ftOpen=false;   // 맨 아래 설명은 기본 접힘(2026-12-07) — 펼쳐 두면 2분마다 다시 그려도 펼친 채로 둔다
+  var last=null, lastW=0, pollId=null, curPoll=0, openS=null, sel=null;
+  function item(s){
+    var r=null;
+    (last&&last.groups||[]).forEach(function(g){ (g.list||[]).forEach(function(t){ if(t.s===s) r=t; }); });
+    return r;
+  }
+  // 종목 상세 카드 — 누른 종목 줄 바로 아래(2026-12-08 — 목록 맨 아래에 뜨면 긴 목록에서 열린 줄 몰랐다). PC도 클릭(같은 날 — 마우스 오버 툴팁은 창을 가리고 옆 줄로 어긋났다). 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
+  function openSheet(el,s){
+    var old=el.querySelector('.usm-tip.sheet'); if(old) old.remove();
+    el.querySelectorAll('.usm-li.on').forEach(function(x){ x.classList.remove('on'); });
+    var it=item(s), lst=el.querySelector('.usm-lst'), row=el.querySelector('.usm-li[data-s="'+s+'"]');
+    if(!it||!lst||!row){ openS=null; return; }
+    openS=s; row.classList.add('on');
+    var c=document.createElement('div'); c.className='usm-tip sheet'; c.innerHTML=tipHtml(it,true);
+    row.insertAdjacentElement('afterend',c);
+    if(c.getBoundingClientRect().bottom>window.innerHeight&&c.scrollIntoView) c.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  function bindTip(el){
+    if(el.__tipBound) return; el.__tipBound=true;
+    // 말풍선 밖을 누르면 닫는다(다른 칸·쏠림 단추·거래 적은 영역 줄은 그 묶음으로 바꾼다 — 아래 click에서). Esc도 닫는다.
+    document.addEventListener('click',function(e){
+      if(!sel) return;
+      var t=e.target; if(!t||!t.closest||!document.contains(t)) return;   // 칸을 누르면 그 자리에서 다시 그려 원래 칸이 사라진다 — 그건 밖 클릭이 아니다
+      if(t.closest('#us-sector-map .usm-pop, #us-sector-map [data-g], #us-sector-map .usm-tip')) return;
+      closePop();
+    });
+    document.addEventListener('keydown',function(e){ if(sel&&e.key==='Escape') closePop(); });
+    el.addEventListener('toggle',function(e){ if(e.target.classList&&e.target.classList.contains('usm-ftd')) ftOpen=e.target.open; },true);
+    el.addEventListener('click',function(e){
+      if(e.target.closest('.usm-tip.sheet .ut-x')){ openSheet(el,null); return; }
+      if(e.target.closest('.usm-px')){ closePop(); return; }
+      // 칸·쏠림 단추·'그 밖' 줄 — 그 묶음 종목을 펼친다(같은 것을 다시 누르면 닫는다)
+      var gEl=e.target.closest('.usm-g[data-g], .usm-pill[data-g], .usm-er[data-g]');
+      if(gEl){
+        var k=gEl.getAttribute('data-g'); sel=sel===k?null:k; openS=null; render();
+        return;
+      }
+      var row=e.target.closest('.usm-li[data-s]'); if(!row) return;
+      var s=row.getAttribute('data-s');
+      openSheet(el,openS===s?null:s);
+    });
+  }
+  function root(){
+    var el=document.getElementById('us-sector-map');
+    if(el) return el;
+    var box=document.getElementById('us-evening'); if(!box) return null;
+    el=document.createElement('div'); el.className='ue-sec usm'; el.id='us-sector-map'; el.hidden=true;
+    box.appendChild(el);
+    return el;
+  }
+  // '거래 적은 영역' 칸(PC) — 영역이 많아 칸을 넘치면 스크롤바 없이 칸 안에서 스크롤하고, 아래 더 있으면 끝을 흐리게 한다(2026-12-07)
+  function etcFade(el){
+    var c=el.querySelector('.usm-etc'); if(!c) return;
+    function upd(){ c.classList.toggle('more', c.scrollTop+c.clientHeight<c.scrollHeight-2); }
+    upd(); c.addEventListener('scroll',upd,{passive:true});
+  }
+  function closePop(){ sel=null; openS=null; render(); }
+  // 말풍선 자리 — PC는 누른 칸 오른쪽(자리가 없으면 왼쪽, 그래도 없으면 칸 아래), 휴대폰은 누른 칸 바로 아래 전체 폭. 화살표가 누른 칸을 가리킨다.
+  function placePop(el){
+    var p=el.querySelector('.usm-pop'), st=el.querySelector('.usm-stage'); if(!p||!st) return;
+    var t=st.querySelector('.usm-g.on')||st.querySelector('.usm-er.on');
+    if(!t){ p.remove(); return; }
+    var s=st.getBoundingClientRect(), r=t.getBoundingClientRect(), pw=Math.min(440,s.width), gap=10;
+    var tl=r.left-s.left, tt=r.top-s.top, tr=tl+r.width, tb=tt+r.height;
+    p.style.width=pw+'px';
+    var side=s.width>560&&tr+gap+pw<=s.width?'r':s.width>560&&tl-gap-pw>=0?'l':'b';
+    p.className='usm-pop at-'+side;
+    if(side==='b'){
+      var left=Math.max(0,Math.min(s.width-pw,tl+r.width/2-pw/2));
+      p.style.left=left+'px'; p.style.top=(Math.min(tb,tt+140)+gap)+'px';
+      p.style.setProperty('--ax',Math.max(14,Math.min(pw-14,tl+r.width/2-left))+'px');
+    }else{
+      p.style.left=(side==='r'?tr+gap:tl-gap-pw)+'px';
+      var top=Math.max(0,Math.min(tt,s.height-p.offsetHeight));
+      p.style.top=top+'px';
+      p.style.setProperty('--ay',Math.max(14,Math.min(p.offsetHeight-14,tt+Math.min(r.height,80)/2-top))+'px');
+    }
+    var pr=p.getBoundingClientRect();
+    if(pr.bottom>window.innerHeight&&p.scrollIntoView) p.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  function render(){
+    var el=root(); if(!el) return;
+    var W=el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0;
+    if(!W){ if(last) setTimeout(render,1000); return; }   // 박스가 아직 숨어 있으면(시간대 판정 전) 잠시 뒤 다시
+    if(sel&&!(last&&last.groups.some(function(g){ return g.key===sel; }))) sel=null;
+    var h=html(last,W,sel);
+    el.hidden=!h;
+    if(h){
+      el.innerHTML=h; lastW=W; bindTip(el);
+      if(typeof window.__bindHelpQ==='function') window.__bindHelpQ(el);
+      etcFade(el);   // 제목 옆 ?(다시 그릴 때마다 새로 붙인다)
+      if(sel){ el.querySelectorAll('.usm-g[data-g="'+sel+'"], .usm-er[data-g="'+sel+'"]').forEach(function(on){ on.classList.add('on'); }); }
+      placePop(el);
+      if(openS) openSheet(el,openS);
+    }
+  }
+  function setPoll(ms){
+    if(pollId&&curPoll===ms) return;
+    if(pollId) clearInterval(pollId);
+    curPoll=ms; pollId=setInterval(load,ms);
+  }
+  // 보이는 시간 — 한국 시각 08:00 ~ 다음 날 01:00(미국 정규장 시작 뒤 1시간 반까지). 01:00~08:00엔 영역을 빼고 부르지도 않는다(2026-12-07 사용자 결정).
+  function shownAt(ms){ var h=new Date(ms+9*3600e3).getUTCHours(); return h>=8||h<1; }
+  function off(){
+    var el=document.getElementById('us-sector-map');
+    if(el){ el.hidden=true; el.innerHTML=''; }
+    last=null; lastW=0; openS=null; sel=null;
+    setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 08:00이 되면 다시 부른다
+  }
+  function load(){
+    if(!shownAt(Date.now())){ off(); return; }
+    if(last&&document.hidden) return;
+    fetch('/api/stocks-live?sectors=1',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){
+        if(!shownAt(Date.now())){ off(); return; }
+        var s=j&&j.sectors;
+        if(s) last=s;
+        render();
+        var at=Date.parse((s&&s.latestAt)||'');
+        setPoll(isFinite(at)&&Date.now()-at<600e3?POLL_LIVE:POLL_IDLE);
+      });
+  }
+  var rt=null;
+  window.__usm={cls:cls, tipHtml:tipHtml, where:where, shares:shares, hotPills:hotPills, listHtml:listHtml, popHtml:popHtml, etfCmp:etfCmp, band:band, shownAt:shownAt, sessionName:sessionName, say:say, tone:tone, pc:pc, squarify:squarify, groupsOf:groupsOf, etcWide:etcWide, mapHtml:mapHtml, etcFade:etcFade, html:html, dateLabel:dateLabel};
+  if(typeof document!=='undefined'&&document.getElementById){
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden&&pollId) load(); });
+    window.addEventListener('resize',function(){
+      clearTimeout(rt); rt=setTimeout(function(){ var el=document.getElementById('us-sector-map'); if(el&&last&&el.clientWidth!==lastW&&shownAt(Date.now())) render(); },150);
+    });
+    
+  }
+})();
+</script>
+<script>
+(function(){
+  var U=window.__usm, sel={vS1:'semi',vS2:'semi'}, stk={vS1:null,vS2:null};
+  FIX.latestAt=new Date().toISOString();
+  function item(s){ var r=null; FIX.groups.forEach(function(g){ (g.list||[]).forEach(function(t){ if(t.s===s) r=t; }); }); return r; }
+  function first(g){ var gg=FIX.groups.filter(function(x){ return x.key===g; })[0]; return gg&&gg.list&&gg.list[0]&&gg.list[0].s; }
+  function place(st,pw,wide){
+    var p=st.querySelector('.usm-pop'); if(!p) return;
+    var t=st.querySelector('.usm-g.on')||st.querySelector('.usm-er.on'); if(!t){ p.remove(); return; }
+    var s=st.getBoundingClientRect(), r=t.getBoundingClientRect(), gap=10; pw=Math.min(pw,s.width);
+    var tl=r.left-s.left, tt=r.top-s.top, tr=tl+r.width;
+    p.style.width=pw+'px';
+    if(wide){ p.className='usm-pop wide'; p.style.left=Math.max(0,Math.min(s.width-pw,tl))+'px'; p.style.top=Math.max(0,Math.min(tt,s.height-p.offsetHeight))+'px'; return; }
+    var side=tr+gap+pw<=s.width?'r':tl-gap-pw>=0?'l':'b';
+    p.className='usm-pop at-'+side;
+    if(side==='b'){ var left=Math.max(0,Math.min(s.width-pw,tl+r.width/2-pw/2)); p.style.left=left+'px'; p.style.top=(Math.min(tt+r.height,tt+140)+gap)+'px'; p.style.setProperty('--ax',Math.max(14,Math.min(pw-14,tl+r.width/2-left))+'px'); }
+    else{ p.style.left=(side==='r'?tr+gap:tl-gap-pw)+'px'; var top=Math.max(0,Math.min(tt,s.height-p.offsetHeight)); p.style.top=top+'px'; p.style.setProperty('--ay',Math.max(14,Math.min(p.offsetHeight-14,tt+Math.min(r.height,80)/2-top))+'px'); }
+  }
+  function side(el,s){
+    var st=el.querySelector('.usm-stage'), p=el.querySelector('.usm-pop'), row=el.querySelector('.usm-li[data-s="'+s+'"]'); if(!st||!p||!row) return;
+    row.classList.add('on');
+    var c=document.createElement('div'); c.className='usm-tip side'; c.innerHTML=U.tipHtml(item(s),true); st.appendChild(c);
+    var sr=st.getBoundingClientRect(), pr=p.getBoundingClientRect(), rr=row.getBoundingClientRect(), w=300, gap=12;
+    var right=pr.right+gap+w<=window.innerWidth-12, left=pr.left-gap-w>=12;
+    var at=right?'r':left?'l':'r';
+    c.classList.add('at-'+at);
+    c.style.left=(at==='r'?pr.right-sr.left+gap:pr.left-sr.left-gap-w)+'px';
+    var top=Math.max(pr.top-sr.top,rr.top-sr.top+rr.height/2-40); c.style.top=top+'px';
+    c.style.setProperty('--ay',(rr.top-sr.top+rr.height/2-top)+'px');
+  }
+  function draw(card){
+    var k=card.className.split(' ')[1], el=card.querySelector('.usm');
+    el.innerHTML=U.html(FIX,el.clientWidth,sel[k]);
+    if(sel[k]) el.querySelectorAll('.usm-g[data-g="'+sel[k]+'"], .usm-er[data-g="'+sel[k]+'"]').forEach(function(x){ x.classList.add('on'); });
+    var st=el.querySelector('.usm-stage');
+    if(k==='vS2'&&el.querySelector('.usm-pop')){
+      var p=el.querySelector('.usm-pop'), s=stk[k]||first(sel[k]);
+      var wd=document.createElement('div'); wd.className='wd'; wd.innerHTML=s?'<div class="usm-tip">'+U.tipHtml(item(s))+'</div>':'<div class="hint">종목을 누르면 여기에 상세가 보여요</div>';
+      var inner=document.createElement('div'); while(p.children.length) inner.appendChild(p.firstChild); var x=inner.querySelector('.usm-px'); p.appendChild(x); p.appendChild(inner); p.appendChild(wd);
+      if(s){ var r=p.querySelector('.usm-li[data-s="'+s+'"]'); if(r) r.classList.add('on'); }
+      if(st) place(st,760,true);
+    }else{
+      if(st) place(st,440,false);
+      if(stk[k]) side(el,stk[k]);
+    }
+  }
+  function all(){ stk.vS1=stk.vS1||first('semi'); document.querySelectorAll('.pcard').forEach(draw); }
+  document.addEventListener('click',function(e){
+    var card=e.target.closest('.pcard'); if(!card) return; var k=card.className.split(' ')[1];
+    if(e.target.closest('.usm-tip .ut-x')){ stk[k]=null; draw(card); return; }
+    if(e.target.closest('.usm-px')){ sel[k]=null; stk[k]=null; draw(card); return; }
+    var g=e.target.closest('.usm-g[data-g], .usm-pill[data-g], .usm-er[data-g]');
+    if(g){ var v=g.getAttribute('data-g'); sel[k]=sel[k]===v?null:v; stk[k]=null; draw(card); return; }
+    var row=e.target.closest('.usm-li[data-s]');
+    if(row){ var s=row.getAttribute('data-s'); stk[k]=(stk[k]===s&&k==='vS1')?null:s; draw(card); return; }
+    if(!e.target.closest('.usm-pop, .usm-tip')){ sel[k]=null; stk[k]=null; draw(card); }
+  });
+  window.addEventListener('resize',function(){ document.querySelectorAll('.pcard').forEach(draw); });
+  all();
+})();
+</script></body></html>
