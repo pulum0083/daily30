@@ -1,27 +1,37 @@
 {
-  "generated_at": "2026-12-08T10:01:18.460701+09:00",
+  "generated_at": "2026-12-08T10:31:19.185548+09:00",
   "date": "2026-12-08",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -1.73,
-      "surge": 0.19,
+      "changePct": -1.4,
+      "surge": 0.23,
       "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -2.03,
-      "surge": 0.18,
+      "changePct": -1.78,
+      "surge": 0.25,
       "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 0.0,
-      "surge": 0.17,
-      "events": []
+      "changePct": 0.65,
+      "surge": 0.21,
+      "events": [
+        {
+          "time": "10:21",
+          "headline": "현대차, 장중 26만8500원 소폭 상승세 : 기업주식정보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9leWtjaW1qTXJONW5ESzZEbTVud1I5VUl0RzlKTE11d1ZhY1lfM0FZdkc0S1BwczBaVFhnc3RaUU14NzFOSk1vTm45Yw?oc=5",
+          "source": "재경일보",
+          "why": "현대차 주가가 장중 26만8500원으로 소폭 상승세를 보이고 있다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
