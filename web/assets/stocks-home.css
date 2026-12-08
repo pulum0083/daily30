@@ -1068,6 +1068,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-tip .ut-bar{position:relative;height:5px;background:#E5E8EB;border-radius:3px;margin:5px 0 3px}.usm-tip .ut-bar i{position:absolute;top:-3px;width:3px;height:11px;margin-left:-1.5px;background:#0F172A;border-radius:2px}
 .usm-tip .ut-ends{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums}
 .usm-tip.sheet{position:static;width:auto;box-shadow:none;margin-top:10px;pointer-events:auto;background:#F8FAFC}
+.usm-lgr>.usm-tip.sheet{margin:4px 0 8px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08)}   /* 종목 줄 바로 아래에 열린 카드 */
+.usm-pop .usm-li.on{background:#E5EAF0}
 .usm-tip.sheet .ut-x{float:right;border:0;background:none;font-size:16px;line-height:1;color:#94A3B8;cursor:pointer;margin:-2px -4px 0 0;padding:2px 4px}
 @media (max-width:560px){.usm-er{font-size:11px;padding:2px 0}}
 #us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */

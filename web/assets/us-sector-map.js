@@ -231,7 +231,7 @@
     return r;
   }
   function hideTip(){ var t=document.querySelector('#us-sector-map .usm-tip:not(.sheet)'); if(t) t.remove(); }
-  // 휴대폰 카드 — 펼친 목록 바로 아래. 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
+  // 휴대폰 카드 — 누른 종목 줄 바로 아래(2026-12-08 — 목록 맨 아래에 뜨면 긴 목록에서 열린 줄 몰랐다). 같은 줄을 다시 누르거나 ×로 닫는다. 2분마다 다시 그려도 열린 카드는 유지한다.
   function openSheet(el,s){
     var old=el.querySelector('.usm-tip.sheet'); if(old) old.remove();
     el.querySelectorAll('.usm-li.on').forEach(function(x){ x.classList.remove('on'); });
@@ -239,7 +239,8 @@
     if(!it||!lst||!row){ openS=null; return; }
     openS=s; row.classList.add('on');
     var c=document.createElement('div'); c.className='usm-tip sheet'; c.innerHTML=tipHtml(it,true);
-    lst.insertAdjacentElement('afterend',c);
+    row.insertAdjacentElement('afterend',c);
+    if(c.getBoundingClientRect().bottom>window.innerHeight&&c.scrollIntoView) c.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
   function bindTip(el){
     if(el.__tipBound) return; el.__tipBound=true;
