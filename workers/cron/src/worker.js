@@ -131,4 +131,63 @@ export default {
 
     console.log('[cron] no matching job, skip');
   },
+
+  // 좋아요 카운터 — 페이지(like-btn.js)가 workers.dev로 직접 부른다(CORS). Vercel을 거치면 모든 방문자 IP가 Vercel 하나로 보여 분당 상한이 사이트 전체에 걸린다
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (!url.pathname.endsWith('/likes')) return new Response('not found', { status: 404 });
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(request) });
+    if (request.method !== 'GET' && request.method !== 'POST') return new Response('method', { status: 405 });
+    const stub = env.LIKES.get(env.LIKES.idFromName('site'));
+    const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || '';
+    const r = await stub.fetch('https://likes/count', {
+      method: request.method,
+      headers: { 'x-ip': ip },
+      body: request.method === 'POST' ? await request.text() : undefined,
+    });
+    const h = new Headers(cors(request));
+    h.set('content-type', 'application/json');
+    h.set('cache-control', 'no-store');
+    return new Response(await r.text(), { status: r.status, headers: h });
+  },
 };
+
+const ALLOW = /^https:\/\/(www\.)?doubleshot\.space$|^http:\/\/localhost(:\d+)?$/;
+function cors(request) {
+  const o = request.headers.get('origin') || '';
+  return ALLOW.test(o) ? { 'access-control-allow-origin': o, 'access-control-allow-methods': 'GET, POST', 'vary': 'origin' } : {};
+}
+
+// 사이트 전체 좋아요 누적 숫자 하나. 한 번에 최대 50, 같은 IP는 1분에 300까지만 받는다.
+const LIKE_MAX_PER_POST = 50;
+const LIKE_MAX_PER_MIN = 300;
+export class LikeCounter {
+  constructor(state) {
+    this.state = state;
+    this.recent = new Map(); // ip → { t: 분 시작 ms, n }
+  }
+  async fetch(request) {
+    let count = (await this.state.storage.get('count')) || 0;
+    if (request.method === 'POST') {
+      let n = 0;
+      try { n = Math.floor(Number(JSON.parse(await request.text()).n)); } catch { n = 0; }
+      if (!(n >= 1)) return json({ error: 'n' }, 400);
+      n = Math.min(n, LIKE_MAX_PER_POST);
+      const ip = request.headers.get('x-ip') || '?';
+      const now = Date.now();
+      const rec = this.recent.get(ip);
+      const cur = rec && now - rec.t < 60_000 ? rec : { t: now, n: 0 };
+      const room = Math.max(0, LIKE_MAX_PER_MIN - cur.n);
+      n = Math.min(n, room);
+      cur.n += n;
+      this.recent.set(ip, cur);
+      if (this.recent.size > 5000) this.recent.clear();
+      if (n > 0) { count += n; await this.state.storage.put('count', count); }
+      return json({ count, added: n });
+    }
+    return json({ count });
+  }
+}
+function json(o, status = 200) {
+  return new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
+}

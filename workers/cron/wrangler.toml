@@ -16,3 +16,13 @@ crons = [
                                            #   Cloudflare는 매칭되는 크론 표현식마다 별도로 scheduled()를
                                            #   호출해 같은 시각에 두 번 dispatch → rebase 충돌 사고(2026-07-26).
 ]
+
+# ── 좋아요 카운터 (Durable Object, SQLite — 무료 플랜) ─────────────────────
+# 페이지 like-btn.js → https://doubleshot-cron.pulum0083.workers.dev/likes → fetch() → LikeCounter
+[[durable_objects.bindings]]
+name       = "LIKES"
+class_name = "LikeCounter"
+
+[[migrations]]
+tag                = "v1-likes"
+new_sqlite_classes = ["LikeCounter"]

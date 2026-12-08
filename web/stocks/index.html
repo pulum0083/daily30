@@ -31,8 +31,9 @@
 <script src="/assets/vs-yesterday.js?v=34" defer></script>
 <script src="/assets/home-hero.js?v=35" defer></script>
 <script src="/assets/us-sector-map.js?v=33" defer></script>
+<script src="/assets/like-btn.js?v=1" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/assets/stocks-home.css?v=114">
+<link rel="stylesheet" href="/assets/stocks-home.css?v=115">
 <link rel="stylesheet" href="/assets/ds-subnav.css?v=2">
 <link rel="stylesheet" href="/assets/vs-yesterday.css?v=24">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262578476089316" crossorigin="anonymous"></script>
@@ -139,6 +140,7 @@
 
     <!-- 실적 발표(2026-12-06, 12-06 위치 변경) — 맨 아래 최근 브리핑 바로 위(검색 유입 시험용), 장기 신호와 같은 줄 형식. home-hero.js가 /data/earnings-home.json으로 채운다. -->
     <section class="block struct-sig" id="earn-sig" hidden></section>
+    <section class="block" id="like-sig" data-like-box></section>
 
     <!-- 최근 브리핑 — 크롤러가 스크립트 없이 읽는 정적 목록. 표시 사이는 generate_html.write_stocks_recent_briefings()가 브리핑 발행 때마다 다시 쓴다(§70) -->
     <section class="block" id="recent-briefings">

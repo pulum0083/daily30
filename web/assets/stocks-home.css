@@ -915,7 +915,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #dev-slot-bar a.on{background:#0F172A;border-color:#0F172A;color:#fff}
 
 /* 최근 브리핑(§70) — 크롤러가 읽는 정적 목록. 홈 맨 아래(모든 시간대). 제목이 주인공, 날짜·종류는 작은 회색(§4) */
-#home #earn-sig{order:98} #home #recent-briefings{order:99}   /* 실적 발표 — 모든 시간대에 최근 브리핑 바로 위(2026-12-06) */
+#home #earn-sig{order:97} #home #like-sig{order:98} #home #recent-briefings{order:99}   /* 실적 발표 → 좋아요(2026-12-08) → 최근 브리핑, 모든 시간대 */
 /* 장중엔 '어디가 이끄나'(대결판)가 섹터를 보여준다 — 계산 기준이 달라 한 화면에 섹터 숫자가 둘이 됐다(2026-10-29) */
 #home.slot-intraday .sbx-block{display:none}
 #recent-briefings .block__t{margin:0}

@@ -3250,3 +3250,16 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - 한 줄 요약은 MU·SNDK 두 칸 부호로 고르는 고정 문구. 텔레그램엔 넣지 않는다.
 - 남은 것: 맨 위 '지금 프리마켓' 띠와 숫자가 겹친다(유지 여부 미정), 분석 프롬프트에 이 표 넣기, 3번 신호 기록(`data/us_overnight_log.json`).
 - 테스트 `scripts/test_us_premarket_flow.py`.
+
+
+### 99. 좋아요 버튼 — 사이트 전체 누적 숫자 (2026-12-08 신설)
+
+사용자 반응을 받으려고 하트 버튼을 넣었다. 여러 번 연달아 누를 수 있고, 누른 횟수는 사이트 전체 숫자 하나로 계속 쌓인다. 시안 `docs/prototypes/2026-12-08-like-button.html`(하트 팡팡 + 콤보).
+
+- **자리**: 종목 홈 맨 아래(실적 발표 → 좋아요 `#like-sig` → 최근 브리핑, 모든 시간대 `order:98`)와 세 브리핑 본문 끝·광고 위(`sections/_like.html`). 이미 발행된 브리핑엔 붙지 않는다(§33) — 새 발행분부터다.
+- **화면** `web/assets/like-btn.js` 하나가 `[data-like-box]` 자리에 버튼·문구·스타일을 그린다(`data-like-variant="brief"`면 가운데 정렬). 누를 때마다 하트·☕·✨이 튀고, 연타하면 '+N 콤보!', 10번째마다 크게 터지고 10·50·100번째엔 화면 가운데 한마디. '내가 누른 하트 N번'은 브라우저 저장소(`ds-like-mine`)에만 있다.
+- **저장** — Cloudflare 워커 `doubleshot-cron`의 Durable Object `LikeCounter`(SQLite, 무료 플랜), 주소 `https://doubleshot-cron.pulum0083.workers.dev/likes`(GET 숫자 / POST `{"n":N}` 더하기). 페이지가 워커를 **직접** 부른다(CORS는 doubleshot.space·localhost만). Vercel 리라이트로 감싸면 모든 방문자 IP가 Vercel 하나로 보여 아래 분당 상한이 사이트 전체에 걸린다 — 감싸지 말 것. git 커밋으로 쌓지 않는 이유는 누를 때마다 배포가 생겨 하루 100회 한도에 걸리기 때문이다(§77).
+- **연타 묶음·상한** — 화면은 손을 멈추고 0.8초 뒤(또는 50개가 차면, 페이지를 떠날 때) 모아서 한 번에 보낸다. 워커는 한 번에 50, 같은 IP는 1분에 300까지만 더한다(`LIKE_MAX_PER_POST`·`LIKE_MAX_PER_MIN`, 화면의 `MAX_SEND`와 같은 값). 숫자를 부풀리기 어렵게 하는 장치일 뿐 막지는 못한다 — 피드백 지표로만 쓴다.
+- 숫자를 못 받으면 '지금까지 N번' 줄만 빠진다(숫자를 지어내지 않는다, §0). 0이면 '첫 하트를 기다리고 있어요.'
+- GA4 이벤트 `like_tap`(value = 한 번에 보낸 수).
+- **워커 배포**: `cd workers/cron && npx wrangler deploy` — 크론 4개도 같은 워커라 함께 올라간다. 배포 전에 로컬 워커 코드가 마지막 배포 이후 커밋과 같은지 확인한다(`npx wrangler deployments list`).
