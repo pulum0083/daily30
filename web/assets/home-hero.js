@@ -424,7 +424,7 @@
   function earnHtml(data, today) {
     var rows = ((data && data.rows) || []).slice().sort(function (a, b) { return a.kr_day < b.kr_day ? -1 : 1; })
       .map(function (r) { return earnRow(r, today); }).join('');
-    return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📅</span>실적 발표' + HELP_EARN + '</span><span class="block__s">한국 시간</span></div>' + rows : '';
+    return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📅</span>실적 발표' + HELP_EARN + '</span></div><p class="sig-intro">날짜는 한국 시간이에요.</p>' + rows : '';
   }
   var earnEl = document.getElementById('earn-sig');
   function loadEarn(today) {

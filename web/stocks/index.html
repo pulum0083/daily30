@@ -117,7 +117,7 @@
     <!-- 섹터별 종목 브라우저 (탭 전환) — PC 1단 전폭 (곡선 그래프 종목이 많아 넓게 보여줌) -->
     <div class="block sbx-block">
       <div class="sbx-hdr">
-        <div class="block__h"><span class="block__t"><span class="ic">🧭</span>코스피 섹터 한눈에</span><span class="block__s"><span class="sbx-live off" id="sbx-live"><span class="sl-dot"></span>—</span></span></div>
+        <div class="block__h"><span class="block__t"><span class="ic">🧭</span>코스피 섹터 한눈에<a class="help-q" href="/glossary/#sectors" data-tip-title="코스피 섹터 한눈에" data-tip="종목 시그널이 지켜보는 코스피 46종목을 8개 섹터로 나눠, 섹터마다 소속 종목 등락률의 평균을 막대로 보여줘요. 많이 오른 섹터가 위에 와요.<br><br>장중엔 실시간으로, 장이 끝나면 그날 정규장 종가로 계산해요. 섹터를 누르면 그 섹터 종목을 모은 페이지로 가요.">?</a></span><span class="block__s"><span class="sbx-live off" id="sbx-live"><span class="sl-dot"></span>—</span></span></div>
       </div>
       <!-- 섹터 8개 등락 막대(§68 ③) — 섹터 대표 종목 평균, 누르면 섹터 페이지 -->
       <div class="sb-bars" id="sb-bars"></div>
@@ -142,8 +142,8 @@
 
     <!-- 최근 브리핑 — 크롤러가 스크립트 없이 읽는 정적 목록. 표시 사이는 generate_html.write_stocks_recent_briefings()가 브리핑 발행 때마다 다시 쓴다(§70) -->
     <section class="block" id="recent-briefings">
-      <div class="block__h"><h2 class="block__t"><span class="ic">📰</span>최근 브리핑</h2><a class="rb-more" href="/briefings/">브리핑 전체 보기 →</a></div>
-      <p class="rb-intro">매일 아침 코스피 시초가 예측, 오후 코스피 마감, 저녁 미국 시장 브리핑이 나가요. 토요일엔 한 주를 정리한 주간 장기 리포트가 나가요.</p>
+      <div class="block__h"><h2 class="block__t"><span class="ic">📰</span>최근 브리핑</h2></div>
+      <p class="rb-intro">매일 아침 코스피 시초가 예측, 오후 코스피 마감, 저녁 미국 시장 브리핑이 나가요. 토요일엔 한 주를 정리한 주간 장기 리포트가 나가요. <a class="rb-more" href="/briefings/">브리핑 전체 보기 →</a></p>
       <ol class="rb-list">
       <!-- RECENT_BRIEFINGS:START -->
       <li class="rb-item feat"><a href="/briefings/2026-12-08/close/"><div class="rb-meta">12/8(화) · 코스피 마감</div><div class="rb-h">외국인 1조원 팔아도, 2차전지가 코스피를 +2%로 돌려세웠다</div><div class="rb-d">미국 반도체주 급락에 하락 출발했지만 2차전지·금융주가 지수를 끌어올렸어요.</div></a></li>

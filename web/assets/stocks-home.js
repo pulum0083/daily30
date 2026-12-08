@@ -1005,8 +1005,8 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
   // 막대 머리 배지 — 장중이면 신호 갱신 주기, 아니면 막대가 쓴 데이터의 날짜.
   function renderSectorBadge(){
     var el=document.getElementById('sbx-live'); if(!el) return;
-    if(krMarketOpen()){ el.className='sbx-live on'; el.innerHTML='<span class="sl-dot"></span>실시간 장중 · 5분 갱신'; }
-    else { var d=sbxSnapBehind()?_asOfYmd:(sbxSigDate()||_asOfYmd); el.className='sbx-live off'; el.innerHTML='<span class="sl-dot"></span>장마감 · '+(d||'')+' 종가 기준'; }
+    if(krMarketOpen()){ el.className='sbx-live on'; el.innerHTML='<span class="sl-dot"></span>실시간 · 5분'; }
+    else { var d=sbxSnapBehind()?_asOfYmd:(sbxSigDate()||_asOfYmd); el.className='sbx-live off'; el.innerHTML='<span class="sl-dot"></span>'+(d?fmtKoDate(d)+' 종가':'장 마감 기준'); }
   }
   loadSignals();
   fetch('/data/stocks-snapshot.json',{cache:'no-store'})

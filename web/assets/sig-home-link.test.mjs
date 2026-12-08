@@ -143,7 +143,7 @@ test('장 마감 직후(스냅샷은 어제) — 섹터 막대·배지가 오늘
   const { bars, badge } = await loadAt('2026-10-29T06:50:00Z', { snapDate: '2026-10-28', sigDate: '2026-10-29' });
   assert.ok(bars.includes('−2.50%'), '오늘 신호 값');
   assert.ok(!bars.includes('+1.00%'), '어제 스냅샷 값을 쓰지 않는다');
-  assert.ok(badge.includes('2026-10-29'), badge);
+  assert.ok(badge.includes('10/29(목) 종가'), badge);
 });
 
 test('장 마감 직후 — 특이 신호 제목도 신호 날짜다(스냅샷 날짜로 덮지 않는다)', async () => {
@@ -154,5 +154,5 @@ test('장 마감 직후 — 특이 신호 제목도 신호 날짜다(스냅샷 �
 test('신호가 스냅샷보다 오래되면 스냅샷으로 그린다 — 한 막대에 날짜를 섞지 않는다', async () => {
   const { bars, badge } = await loadAt('2026-10-29T06:50:00Z', { snapDate: '2026-10-29', sigDate: '2026-10-28' });
   assert.ok(bars.includes('+1.00%') && !bars.includes('−2.50%'));
-  assert.ok(badge.includes('2026-10-29'), badge);
+  assert.ok(badge.includes('10/29(목) 종가'), badge);
 });
