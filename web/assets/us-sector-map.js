@@ -165,7 +165,7 @@
     var more=(g.n||0)-g.list.length;
     var mx=Math.max.apply(null,g.list.map(function(x){ return typeof x.now==='number'&&isFinite(x.now)?Math.abs(x.now):0; }).concat([0.5]));   // 막대 끝 = 가장 크게 움직인 종목(최소 0.5%)
     return '<div class="usm-lst" data-g="'+esc(g.key)+'">'+headHtml(g)+'<div class="usm-lgr">'
-      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+x.vr.toFixed(1)+'배</em>':'')+'</span>'+bar(x.now,mx)+'<b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
+      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 거래 '+x.vr.toFixed(1)+'배</em>':'')+'</span>'+bar(x.now,mx)+'<b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
       +(more>0?'<div class="usm-li more"><span>외 '+more+'종목</span></div>':'')+'</div></div>';
   }
   // ── 종목 툴팁 ── 숫자는 API가 준 그대로(받은 값이 없으면 그 줄을 뺀다)
