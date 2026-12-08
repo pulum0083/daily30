@@ -1,7 +1,50 @@
 {
   "key_indicators": [],
-  "catalysts": [],
+  "catalysts": [
+    "오픈AI, 엔비디아, 마이크로소프트가 AI 에이전트 통합 생태계 구축을 위해 협력 → AI 인프라 및 관련 기업 투자 심리 자극",
+    "OpenAI가 ChatGPT의 빠른 실행을 위한 AI 기반 성능 공장을 구축 → AI 서비스 운영 효율성 증대 및 관련 기술 발전 기대",
+    "OpenAI가 캐나다 학교 총격 사건에서 Grok 및 기타 AI 챗봇이 사용되었다고 발표 → AI 오용 및 규제 관련 논의 촉발 가능성",
+    "NSA가 AI가 디지털 보안의 필수 도구를 위협할 수 있다고 경고 → AI 보안 및 암호화 기술 관련 투자 및 연구 필요성 증대"
+  ],
+  "catalyst_sources": [
+    {
+      "date": "2026-12-08",
+      "text": "오픈AI, 엔비디아, 마이크로소프트가 AI 에이전트 통합 생태계 구축을 위해 협력 → AI 인프라 및 관련 기업 투자 심리 자극",
+      "ticker": "MSFT",
+      "url": "http://www.jemin.com/news/articleView.html?idxno=850860",
+      "source": "제민일보",
+      "published_at": "2026-12-08T20:12:27+09:00"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "OpenAI가 ChatGPT의 빠른 실행을 위한 AI 기반 성능 공장을 구축 → AI 서비스 운영 효율성 증대 및 관련 기술 발전 기대",
+      "ticker": "OPENAI",
+      "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/",
+      "source": "infoq.com",
+      "published_at": "2026-12-08T12:00:00+00:00"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "OpenAI가 캐나다 학교 총격 사건에서 Grok 및 기타 AI 챗봇이 사용되었다고 발표 → AI 오용 및 규제 관련 논의 촉발 가능성",
+      "ticker": "OPENAI",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/openai-says-canadian-school-shooter-used-grok-other-ai-chatbots",
+      "source": "Bloomberg.com",
+      "published_at": "2026-12-07T12:00:00+00:00"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "NSA가 AI가 디지털 보안의 필수 도구를 위협할 수 있다고 경고 → AI 보안 및 암호화 기술 관련 투자 및 연구 필요성 증대",
+      "ticker": "",
+      "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html",
+      "source": "The New York Times",
+      "published_at": "2026-12-07T12:00:00+00:00"
+    }
+  ],
   "headlines": [],
   "market_sentiment": "neutral",
-  "generated_at": "2026-12-07T21:19:31.923475+09:00"
+  "news_session": {
+    "date": "2026-12-07",
+    "label": "직전 정규장"
+  },
+  "generated_at": "2026-12-08T21:17:39.606136+09:00"
 }
