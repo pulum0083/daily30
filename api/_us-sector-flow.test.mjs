@@ -83,10 +83,10 @@ test('쏠림 — 평균 ±1% 이상, 같은 방향 2% 넘게 3종목 이상이�
   assert.equal(hotOf(null, [3, 3, 3]), 0);
 });
 
-test('펼칠 종목 — 묶음 방향으로 큰 순 12개, 거래 1.5배 이상이면 배수', () => {
+test('펼칠 종목 — 묶음 방향으로 큰 순 전부(화면이 앞 12개만 먼저 보인다), 거래 1.5배 이상이면 배수', () => {
   const st = Array.from({ length: 15 }, (_, i) => ({ s: 'S' + i, now: i - 7, vr: i === 0 ? 2.34 : 1 }));
   const up = listOf(st, 1);
-  assert.equal(up.length, 12);
+  assert.equal(up.length, 15);
   assert.equal(up[0].s, 'S14');
   const dn = listOf(st, -1);
   assert.equal(dn[0].s, 'S0');

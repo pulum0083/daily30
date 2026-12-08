@@ -4,7 +4,7 @@
 // 보안주가 다 같이 +3% 오르는데 '기술' 칸(애플·MS가 정하는 평균 +0.3%) 안에 묻혀 안 보였다 — 그래서
 //   · 테마(반도체·빅테크·소프트웨어·보안·AI 인프라)를 THEMES 종목 목록으로 먼저 떼어 내고, 나머지는 GICS 영역에 남긴다.
 //   · 쏠림(hot) — 묶음 평균이 ±1% 넘고, 같은 방향으로 2% 넘게 움직인 종목이 3개 이상이면서 묶음의 40% 이상.
-//   · 칸 안 종목 대신 band(소속 종목 지금 등락, 큰 순)와 list(펼칠 때 보일 종목 12개, 묶음 방향으로 큰 순 + 툴팁 정보)를 내린다.
+//   · 칸 안 종목 대신 band(소속 종목 지금 등락, 큰 순)와 list(펼칠 때 보일 종목 전부, 묶음 방향으로 큰 순 + 툴팁 정보)를 내린다.
 // 미국은 개인·기관·외국인 매매를 공개하지 않는다. 그래서 '수급'은 최근 정규장 거래대금이 어느 영역에 몰렸는지로 본다.
 // 원천은 로빈후드 공개 시세(quotes)·종목 정보(fundamentals) — 공식 API가 아니라 막히면 이 영역만 빠진다(§0).
 //   · 칸 크기 = 영역 거래대금(거래량 × 직전 종가) ÷ 전체. 거래량은 fundamentals의 최근 정규장 값이다.
@@ -19,7 +19,6 @@ import { SP500_MEMBERS, SP500_NAMES } from './_sp500-sectors.mjs';
 
 const RH = 'https://api.robinhood.com/marketdata';
 export const SURGE_MIN = 1.5;           // '거래 급증' 기준 — 평소(30일 평균) 거래량의 몇 배 이상
-export const LIST_N = 12;               // 칸을 누르면 펼칠 종목 수
 // 테마 — 종목 목록을 손으로 관리한다(S&P 500 종목만). 한 종목은 한 묶음에만 든다(먼저 적힌 테마가 이긴다).
 export const THEMES = {
   semi: { name: '반도체', syms: ['AMAT', 'LRCX', 'KLAC', 'TER', 'SNDK', 'STX', 'WDC'] },   // + 업종 Semiconductors
@@ -90,10 +89,11 @@ export function hotOf(now, nows) {
   const k = nows.filter((v) => (now > 0 ? v >= 2 : v <= -2)).length;
   return Math.abs(now) >= 1 && k >= 3 && k / nows.length >= 0.4 ? k : 0;
 }
-// 펼칠 종목 — 묶음 방향으로 크게 움직인 순(오르는 묶음은 많이 오른 순, 내리는 묶음은 많이 내린 순)
+// 펼칠 종목 — 묶음 방향으로 크게 움직인 순(오르는 묶음은 많이 오른 순, 내리는 묶음은 많이 내린 순).
+// 지금 가격이 있는 종목을 모두 내린다 — 화면이 앞 12개만 보이고 '외 N종목'을 누르면 나머지를 펼친다(2026-12-08 사용자 결정 — 브로드컴·엔비디아가 12위 밖이라 안 보였다).
 export function listOf(st, now) {
   const up = !(typeof now === 'number' && now < 0);
-  return st.filter((x) => typeof x.now === 'number').sort((a, b) => (up ? b.now - a.now : a.now - b.now)).slice(0, LIST_N)
+  return st.filter((x) => typeof x.now === 'number').sort((a, b) => (up ? b.now - a.now : a.now - b.now))
     .map((x) => Object.assign({ s: x.s, now: x.now }, x.vr >= SURGE_MIN ? { vr: Math.round(x.vr * 10) / 10 } : {}, x.t ? { t: x.t } : {}));
 }
 const r1 = (v) => Math.round(v * 10) / 10;

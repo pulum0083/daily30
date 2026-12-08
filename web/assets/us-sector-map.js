@@ -151,8 +151,8 @@
     return pcB+moA;
   }
   // 누른 칸 옆 말풍선(2026-12-08 사용자 결정 B안, docs/prototypes/2026-12-08-sector-map-drilldown.html) — 자리는 그린 뒤 placePop이 정한다
-  function popHtml(g){
-    var l=listHtml(g); if(!l) return '';
+  function popHtml(g,all){
+    var l=listHtml(g,all); if(!l) return '';
     return '<div class="usm-pop" role="dialog" aria-label="'+esc(g.name)+' 종목"><button type="button" class="usm-px" aria-label="닫기">×</button>'+l+'</div>';
   }
   // 0선 기준 막대(P2안, 2026-12-08) — 가운데가 0, 오른쪽 빨강·왼쪽 파랑. 값이 없으면 빈 막대
@@ -160,13 +160,20 @@
     var ok=typeof v==='number'&&isFinite(v), w=ok?Math.min(50,Math.abs(v)/mx*50):0;
     return '<span class="usm-bw"><i class="'+cls(v,1)+'" style="'+(ok&&v<0?'right':'left')+':50%;width:'+w.toFixed(1)+'%"></i></span>';
   }
-  function listHtml(g){
+  // 처음엔 앞 LIST_N개만, '외 N종목'을 누르면 나머지를 펼친다(2026-12-08 사용자 결정 — 브로드컴·엔비디아가 12위 밖이라 안 보였다)
+  var LIST_N=12;
+  function listHtml(g,all){
     if(!g||!(g.list||[]).length) return '';
-    var more=(g.n||0)-g.list.length;
-    var mx=Math.max.apply(null,g.list.map(function(x){ return typeof x.now==='number'&&isFinite(x.now)?Math.abs(x.now):0; }).concat([0.5]));   // 막대 끝 = 가장 크게 움직인 종목(최소 0.5%)
-    return '<div class="usm-lst" data-g="'+esc(g.key)+'">'+headHtml(g)+'<div class="usm-lgr">'
-      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+(x.t&&x.t.md?md(x.t.md)+' ':'')+'거래 '+x.vr.toFixed(1)+'배</em>':'')+'</span>'+bar(x.now,mx)+'<b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
-      +(more>0?'<div class="usm-li more"><span>외 '+more+'종목</span></div>':'')+'</div></div>';
+    var rows=all?g.list:g.list.slice(0,LIST_N), rest=g.list.length-rows.length;
+    var more=(g.n||0)-rows.length;
+    var mx=Math.max.apply(null,g.list.map(function(x){ return typeof x.now==='number'&&isFinite(x.now)?Math.abs(x.now):0; }).concat([0.5]));   // 막대 끝 = 묶음에서 가장 크게 움직인 종목(최소 0.5%) — 펼쳐도 눈금이 바뀌지 않게 전부로 잰다
+    var tail='';
+    if(rest>0) tail='<button type="button" class="usm-li more usm-more" data-ga="더 보기 · '+esc(g.name)+'"><span>외 '+more+'종목 더 보기 ›</span></button>';
+    else if(all&&g.list.length>LIST_N) tail='<button type="button" class="usm-li more usm-more" data-ga="접기 · '+esc(g.name)+'"><span>접기 ‹</span></button>';
+    else if(more>0) tail='<div class="usm-li more"><span>외 '+more+'종목</span></div>';   // 옛 응답(앞 12개만 온 것) — 펼칠 종목이 없다
+    return '<div class="usm-lst" data-g="'+esc(g.key)+'">'+headHtml(g)+'<div class="usm-lgr'+(all&&g.list.length>LIST_N?' all':'')+'">'
+      +rows.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+(x.t&&x.t.md?md(x.t.md)+' ':'')+'거래 '+x.vr.toFixed(1)+'배</em>':'')+'</span>'+bar(x.now,mx)+'<b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
+      +tail+'</div></div>';
   }
   // ── 종목 툴팁 ── 숫자는 API가 준 그대로(받은 값이 없으면 그 줄을 뺀다)
   function nyMin(ms){
@@ -219,7 +226,7 @@
     return out.join('');
   }
   var LEGEND='<div class="usm-lg"><span>지금 등락</span><span class="lt">−1.5%</span><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="t0"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i><span class="lt">+1.5%</span></div>';
-  function html(data,W,sel){
+  function html(data,W,sel,all){
     if(!data||!Array.isArray(data.groups)||data.groups.length<4) return '';
     var mob=W<=560, H=mob?400:380, dl=dateLabel(data.date), ses=sessionName(data.latestAt,Date.now()), pills=hotPills(data.groups), line=pills?'':say(data.groups);
     var g=sel&&data.groups.filter(function(x){ return x.key===sel; })[0];
@@ -227,12 +234,12 @@
     return '<div class="ue-st"><h4>지금 돈은 어디로<a class="help-q" href="/glossary/#us-sector-map" data-tip-title="지금 돈은 어디로 읽는 법" data-tip="칸 하나가 S&amp;P 500의 한 묶음(테마나 영역)이에요.&lt;br&gt;&lt;br&gt;· &lt;b&gt;칸 크기&lt;/b&gt; — 최근 정규장 거래대금 몫. 클수록 돈이 많이 오간 곳이에요.&lt;br&gt;· &lt;b&gt;색·큰 숫자&lt;/b&gt; — 묶음 평균 등락(시가총액 가중). 빨강은 오름, 파랑은 내림.&lt;br&gt;· &lt;b&gt;칸 아래 점&lt;/b&gt; — 소속 종목 하나하나. 가운데 선이 0%, 왼쪽 끝 −6%·오른쪽 끝 +6%예요. 점이 한쪽에 몰려 있으면 다 같이 움직인 거고, 흩어져 있으면 종목마다 갈린 거예요. 검은 막대는 묶음 평균.&lt;br&gt;· &lt;b&gt;주황 &#39;쏠림&#39; 딱지&lt;/b&gt; — 여러 종목이 같은 방향으로 2% 넘게 움직인 묶음이에요.&lt;br&gt;&lt;br&gt;칸을 누르면 그 묶음 종목과 대표 ETF가 펼쳐져요.">?</a></h4>'+(lab?'<span class="usm-lab">'+lab+'</span>':'')+'</div>'
       +'<p class="ue-sd">칸 크기는 거래대금, 색은 등락. 누르면 종목이 보여요.</p>'
       +pills+(line?'<p class="usm-say">'+line+'</p>':'')
-      +'<div class="usm-stage"><div class="usm-map'+(g?' dim':'')+'" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+popHtml(g)+'</div>'+LEGEND
+      +'<div class="usm-stage"><div class="usm-map'+(g?' dim':'')+'" style="height:'+H+'px">'+mapHtml(data.groups,W,H,mob)+'</div>'+(mob?etcWide(data.groups):'')+popHtml(g,all)+'</div>'+LEGEND
       +'<details class="usm-ftd"'+(ftOpen?' open':'')+'><summary>이 지도는 이렇게 만들었어요</summary><p class="usm-ft">S&amp;P 500을 테마와 영역으로 나눴어요. 칸 크기는 최근 정규장 거래대금 몫, 칸 아래 점은 소속 종목 하나하나로, −6%~+6% 축 위 위치가 그 종목 등락이고 검은 막대는 묶음 평균이에요(축 밖 종목은 끝에 ‹ ›). 테마(반도체·빅테크·소프트웨어·보안·AI 인프라)는 종목을 골라 묶었고, 나머지는 원래 영역에 남겼어요. 주황 \'쏠림\' 딱지는 여러 종목이 함께 2% 넘게 움직인 묶음이고, 작아도 보이게 칸을 키웠어요. 미국은 개인·기관·외국인 매매를 공개하지 않아 \'수급\'은 거래대금이 어디에 몰렸는지로 봐요. 묶음 등락은 시가총액 가중 평균, 직전 종가 뒤 체결이 없는 종목은 빼요. 시세는 로빈후드 기준이에요.</p></details>';
   }
 
   var ftOpen=false;   // 맨 아래 설명은 기본 접힘(2026-12-07) — 펼쳐 두면 2분마다 다시 그려도 펼친 채로 둔다
-  var last=null, lastW=0, pollId=null, curPoll=0, openS=null, sel=null;
+  var last=null, lastW=0, pollId=null, curPoll=0, openS=null, sel=null, allOpen=false;   // allOpen — 고른 묶음 종목을 전부 펼쳤는지(2분마다 다시 그려도 유지, 다른 묶음을 고르면 접는다)
   function item(s){
     var r=null;
     (last&&last.groups||[]).forEach(function(g){ (g.list||[]).forEach(function(t){ if(t.s===s) r=t; }); });
@@ -283,10 +290,11 @@
     el.addEventListener('click',function(e){
       if(e.target.closest('.usm-tip .ut-x')){ openSheet(el,null); return; }
       if(e.target.closest('.usm-px')){ closePop(); return; }
+      if(e.target.closest('.usm-more')){ allOpen=!allOpen; openS=null; render(); return; }
       // 칸·쏠림 단추·'그 밖' 줄 — 그 묶음 종목을 펼친다(같은 것을 다시 누르면 닫는다)
       var gEl=e.target.closest('.usm-g[data-g], .usm-pill[data-g], .usm-er[data-g]');
       if(gEl){
-        var k=gEl.getAttribute('data-g'); sel=sel===k?null:k; openS=null; render();
+        var k=gEl.getAttribute('data-g'); sel=sel===k?null:k; openS=null; allOpen=false; render();
         return;
       }
       var row=e.target.closest('.usm-li[data-s]'); if(!row) return;
@@ -308,7 +316,7 @@
     function upd(){ c.classList.toggle('more', c.scrollTop+c.clientHeight<c.scrollHeight-2); }
     upd(); c.addEventListener('scroll',upd,{passive:true});
   }
-  function closePop(){ sel=null; openS=null; render(); }
+  function closePop(){ sel=null; openS=null; allOpen=false; render(); }
   // 말풍선 자리 — PC는 누른 칸 오른쪽(자리가 없으면 왼쪽, 그래도 없으면 칸 아래), 휴대폰은 누른 칸 바로 아래 전체 폭. 화살표가 누른 칸을 가리킨다.
   function placePop(el){
     var p=el.querySelector('.usm-pop'), st=el.querySelector('.usm-stage'); if(!p||!st) return;
@@ -337,7 +345,7 @@
     var W=el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0;
     if(!W){ if(last) setTimeout(render,1000); return; }   // 박스가 아직 숨어 있으면(시간대 판정 전) 잠시 뒤 다시
     if(sel&&!(last&&last.groups.some(function(g){ return g.key===sel; }))) sel=null;
-    var h=html(last,W,sel);
+    var h=html(last,W,sel,allOpen);
     el.hidden=!h;
     if(h){
       el.innerHTML=h; lastW=W; bindTip(el);
@@ -345,6 +353,9 @@
       etcFade(el);   // 제목 옆 ?(다시 그릴 때마다 새로 붙인다)
       if(sel){ el.querySelectorAll('.usm-g[data-g="'+sel+'"], .usm-er[data-g="'+sel+'"]').forEach(function(on){ on.classList.add('on'); }); }
       placePop(el);
+      // 펼친 목록(PC)은 말풍선 안에서 스크롤한다 — 옆 카드는 누른 줄 높이에 붙어 있어 스크롤하면 닫는다
+      var lg=el.querySelector('.usm-pop .usm-lgr.all');
+      if(lg) lg.addEventListener('scroll',function(){ if(openS&&el.querySelector('.usm-tip.side')) openSheet(el,null); },{passive:true});
       if(openS) openSheet(el,openS);
     }
   }
@@ -358,7 +369,7 @@
   function off(){
     var el=document.getElementById('us-sector-map');
     if(el){ el.hidden=true; el.innerHTML=''; }
-    last=null; lastW=0; openS=null; sel=null;
+    last=null; lastW=0; openS=null; sel=null; allOpen=false;
     setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 08:00이 되면 다시 부른다
   }
   function load(){

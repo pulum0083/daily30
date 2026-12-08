@@ -113,6 +113,25 @@ test('펼친 목록 — 고른 묶음 종목, 거래 배수, 나머지 종목 �
   assert.equal(m.listHtml(null), '');
 });
 
+test('펼친 목록 — 앞 12개만 먼저, 외 N종목 더 보기를 누르면 전부·접기', () => {
+  const list = Array.from({ length: 23 }, (_, i) => ({ s: 'S' + i, now: 5 - i * 0.2 }));
+  list[19] = { s: 'AVGO', now: 1.2, t: { ko: '브로드컴' } };
+  const g = { key: 'semi', name: '반도체', now: 2, n: 23, members: 23, list };
+  const a = m.listHtml(g);
+  assert.equal((a.match(/class="usm-li" data-s=/g) || []).length, 12);
+  assert.doesNotMatch(a, /AVGO/);
+  assert.match(a, /<button type="button" class="usm-li more usm-more" data-ga="더 보기 · 반도체"><span>외 11종목 더 보기 ›<\/span><\/button>/);
+  const b = m.listHtml(g, true);
+  assert.equal((b.match(/class="usm-li" data-s=/g) || []).length, 23);
+  assert.match(b, /data-s="AVGO"><span><b>AVGO<\/b> 브로드컴/);
+  assert.match(b, /class="usm-lgr all"/);
+  assert.match(b, /data-ga="접기 · 반도체"><span>접기 ‹/);
+  // 막대 눈금은 펼쳐도 같다(묶음 전체로 잰다)
+  assert.equal(a.match(/data-s="S0">[\s\S]*?width:([\d.]+)%/)[1], b.match(/data-s="S0">[\s\S]*?width:([\d.]+)%/)[1]);
+  // 12개 이하면 버튼이 없다
+  assert.doesNotMatch(m.listHtml({ key: 'sec', name: '보안', now: 1, n: 3, list: list.slice(0, 3) }), /usm-more/);
+});
+
 test('종목 줄 막대(P2안) — 0선 기준, 가장 크게 움직인 종목이 끝까지', () => {
   const l = m.listHtml({ key: 'semi', name: '반도체', now: -1, n: 3, list: [{ s: 'MU', now: -4 }, { s: 'AMD', now: 2 }, { s: 'TXN', now: null }] });
   assert.match(l, /data-s="MU">[\s\S]*?<span class="usm-bw"><i class="dn" style="right:50%;width:50\.0%"><\/i><\/span><b class="dn">-4\.0%<\/b>/);
