@@ -101,7 +101,7 @@ def fix_event_day_words(analysis, calendar, corrections) -> int:
     try:
         from datetime import datetime as _dt
         import pytz
-        from event_when import fix_day_words, us_events
+        from event_when import fix_day_words, fix_week_words, us_events
     except Exception as e:
         print(f"[validate] 이벤트 시각 표기 검사 생략: {e}", file=sys.stderr)
         return 0
@@ -109,9 +109,9 @@ def fix_event_day_words(analysis, calendar, corrections) -> int:
     if not evs:
         return 0
     today = _dt.now(pytz.timezone("Asia/Seoul")).date()
-    n = _walk_strings(analysis, lambda t: fix_day_words(t, evs, today))
+    n = _walk_strings(analysis, lambda t: fix_week_words(fix_day_words(t, evs, today), evs, today))   # 주 표현도(2026-12-08)
     if n:
-        corrections.append(f"미국 이벤트 시각 표기 {n}건을 한국 시간 기준(오늘/내일)으로 교정")
+        corrections.append(f"미국 이벤트 시각 표기 {n}건을 한국 시간 기준(오늘/내일·이번 주/다음 주)으로 교정")
     return n
 
 

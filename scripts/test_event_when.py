@@ -97,3 +97,56 @@ def test_minutes_gate_and_directive(monkeypatch):
     d = cc._event_when_directive("2026-11-18", {"economic_calendar": MIN_CAL})
     assert "FOMC Meeting Minutes (2026-11-19 04:00 KST) → '내일 새벽 4시' — 10월 회의 의사록이다" in d
     assert "'11월 의사록'이라 쓰지 않는다" in d
+
+
+# ── '이번 주/다음 주'도 KST 주로 판정한다(2026-12-08 실사고) ────────────────────────
+# 12/7(월) 21:15 미국 브리핑이 "다음 주 FOMC·CPI를 앞두고"라고 썼다 — 실제는 12/10(목) 04:00·22:30 KST, 이번 주.
+WK_CAL = {"today": [], "upcoming": [
+    {"title": "FOMC Statement", "country": "USD", "date_kst": "2026-12-10 04:00 KST"},
+    {"title": "Federal Funds Rate", "country": "USD", "date_kst": "2026-12-10 04:00 KST"},
+    {"title": "CPI m/m", "country": "USD", "date_kst": "2026-12-10 22:30 KST"},
+]}
+WK_EVS = ew.us_events(WK_CAL)
+WK_INCIDENT = "VIX는 다시 들썩이고, 20일선 아래로 밀린 S&P500은 다음 주 <b>FOMC·CPI</b>를 앞두고 체력을 시험받고 있어요."
+
+
+def test_week_word_kst_weeks():
+    mon = date(2026, 12, 7)
+    from datetime import datetime as _dt
+    assert ew.week_word(_dt(2026, 12, 10, 4), mon) == "이번 주"
+    assert ew.week_word(_dt(2026, 12, 13, 22), mon) == "이번 주"        # 일요일까지 이번 주
+    assert ew.week_word(_dt(2026, 12, 14, 4), mon) == "다음 주"
+    assert ew.week_word(_dt(2026, 12, 14, 4), date(2026, 12, 11)) == "다음 주"   # 금요일 기준 다음 월요일
+    assert ew.week_word(_dt(2026, 12, 22, 4), mon) is None
+
+
+def test_week_incident_replay():
+    out = ew.fix_week_words(WK_INCIDENT, WK_EVS, date(2026, 12, 7))
+    assert "이번 주 <b>FOMC·CPI</b>" in out and "다음 주" not in out
+
+
+def test_week_words_kept_when_right_or_unrelated():
+    today = date(2026, 12, 7)
+    ok = "이번 주 FOMC를 앞두고 관망 심리가 짙어요."
+    assert ew.fix_week_words(ok, WK_EVS, today) == ok
+    other = "다음 주에는 엔비디아 실적이 기다리고 있어요. FOMC는 목요일 새벽이에요."   # 주 표현이 이벤트에 붙지 않았다
+    assert ew.fix_week_words(other, WK_EVS, today) == other
+    nxt = "다음 주 PPI도 남아 있어요."   # 캘린더(이번 주치)에 없는 이벤트 — 판단하지 않는다
+    assert ew.fix_week_words(nxt, WK_EVS, today) == nxt
+
+
+def test_week_gate_and_directive(monkeypatch):
+    import datetime as _d
+
+    class _Fixed(_d.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 7, 21, 15, tzinfo=tz)
+    monkeypatch.setattr(_d, "datetime", _Fixed)
+    a = {"todays_view": {"dek": WK_INCIDENT}}
+    corrections = []
+    assert va.fix_event_day_words(a, WK_CAL, corrections) == 1
+    assert "이번 주 <b>FOMC·CPI</b>" in a["todays_view"]["dek"]
+    d = cc._event_when_directive("2026-12-07", {"economic_calendar": WK_CAL})
+    assert "FOMC Statement (2026-12-10 04:00 KST) → '12/10(목) 새벽 4시' — 이번 주" in d
+    assert "CPI m/m (2026-12-10 22:30 KST) → '12/10(목) 밤 10시 30분' — 이번 주" in d

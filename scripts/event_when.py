@@ -78,6 +78,54 @@ def keywords(title: str) -> set:
     return kws
 
 
+# '이번 주/다음 주'도 한국 시간 주(월~일)로 판정한다(2026-12-08 실사고: 12/7(월) 미국 브리핑이
+# 12/10(목) 04:00 KST FOMC·22:30 CPI를 "다음 주 FOMC·CPI를 앞두고"라고 썼다). 프롬프트 지시는 이틀 안
+# 이벤트만 주고 있었고, 주 표현은 발행 직전 교정도 보지 않았다.
+_WEEK_WORDS = ("이번 주", "다음 주")
+_WEEK_RE = re.compile(r"(이번|다음)(\s?)주(?!말|식|가|간)")
+_WEEK_AFTER, _WEEK_BEFORE = 20, 12   # 주 표현과 이벤트 이름 사이 최대 거리(글자) — 그보다 멀면 다른 얘기일 수 있다
+
+
+def week_word(dt: datetime, today: date):
+    """브리핑 날짜 기준 그 이벤트가 '이번 주'인지 '다음 주'인지(한국 시간, 월요일 시작). 그 밖이면 None."""
+    diff = (dt.date() - timedelta(days=dt.weekday()) - (today - timedelta(days=today.weekday()))).days // 7
+    return _WEEK_WORDS[diff] if 0 <= diff < len(_WEEK_WORDS) else None
+
+
+def fix_week_words(text: str, events: list, today: date) -> str:
+    """'다음 주 FOMC'처럼 미국 이벤트 바로 앞(뒤)에 붙은 주 표현이 실제 KST 주와 다르면 고친다.
+
+    같은 문장 안에서 이벤트 이름이 주 표현 뒤 20자·앞 12자 안에 있을 때만 본다. 그 안에 든 이벤트들의
+    실제 주가 서로 다르거나, 캘린더(이번 주치)에 없는 이벤트면 판단하지 않는다.
+    """
+    if not text or not events or "주" not in text:
+        return text
+
+    def fix_sentence(sent):
+        hits = []
+        for ev in events:
+            for k in ev["kws"]:
+                for km in re.finditer(re.escape(k), sent):
+                    hits.append((km.start(), km.end(), ev))
+        if not hits:
+            return sent
+
+        def repl(m):
+            near = [ev for st, en, ev in hits
+                    if 0 <= st - m.end() <= _WEEK_AFTER or 0 <= m.start() - en <= _WEEK_BEFORE]
+            rights = {week_word(ev["dt"], today) for ev in near}
+            if len(rights) != 1:
+                return m.group(0)
+            right = rights.pop()
+            if not right or right.startswith(m.group(1)):
+                return m.group(0)
+            return right.replace(" ", m.group(2))
+        return _WEEK_RE.sub(repl, sent)
+
+    parts = _SENT_SPLIT.split(text)
+    return "".join(fix_sentence(p) if i % 2 == 0 else p for i, p in enumerate(parts))
+
+
 # FOMC 의사록은 회의 3주 뒤에 공개된다 — 공개되는 달로 'N월 의사록'이라 부르면 틀린다(2026-11-18 실사고:
 # 10/27~28 회의 의사록을 11/19 04:00 KST 공개라 "FOMC 11월 의사록"이라고 썼다).
 MINUTES_LAG_DAYS = 21

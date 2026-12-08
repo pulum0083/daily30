@@ -277,19 +277,21 @@ def _event_when_directive(date_str: str, analysis_data: dict | None) -> str:
     사흘 안 미국 이벤트가 없으면 아무것도 넣지 않는다.
     """
     try:
-        from event_when import is_minutes, minutes_meeting_month, us_events, when_label
+        from event_when import day_word, is_minutes, minutes_meeting_month, us_events, week_word, when_label
         today = datetime.strptime(date_str, "%Y-%m-%d").date()
     except Exception:
         return ""
     evs = [e for e in us_events((analysis_data or {}).get("economic_calendar"))
-           if 0 <= (e["dt"].date() - today).days <= 2]
+           if 0 <= (e["dt"].date() - today).days <= 6]   # 이틀 안만 주던 것을 한 주로 넓혔다 — 사흘 뒤 FOMC를 '다음 주'로 썼다(2026-12-08)
     if not evs:
         return ""
     lines = ["## 미국 이벤트 시각 (한국 시간 — 반드시 지킬 것)", "",
              "미국 이벤트는 아래 한국 시간 표기를 그대로 쓴다. 미국 날짜(ET)로 '오늘'이라 쓰지 않는다 — "
-             "예를 들어 미국 시간 오늘 오후 2시 FOMC는 한국 시간 '내일 새벽 3시'다."]
+             "예를 들어 미국 시간 오늘 오후 2시 FOMC는 한국 시간 '내일 새벽 3시'다. "
+             "'이번 주'·'다음 주'도 아래 한국 시간 주(월~일) 표기를 따른다."]
     for e in evs:
-        line = f"- {e['title']} ({e['date_kst']}) → '{when_label(e['date_kst'], today)}'"
+        wk = None if day_word(e["dt"], today) else week_word(e["dt"], today)   # 오늘·내일·모레면 주 표기는 군더더기
+        line = f"- {e['title']} ({e['date_kst']}) → '{when_label(e['date_kst'], today)}'" + (f" — {wk}" if wk else "")
         if is_minutes(e["title"]):   # 공개 달이 아니라 회의 달로 부른다(2026-11-18 실사고)
             line += (f" — {minutes_meeting_month(e['dt'])}월 회의 의사록이다(의사록은 회의 약 3주 뒤 공개). "
                      f"공개되는 달로 '{e['dt'].month}월 의사록'이라 쓰지 않는다")
