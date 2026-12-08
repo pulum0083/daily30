@@ -192,21 +192,29 @@
     var r=(p-lo)/(hi-lo);
     return r<1/3?'52주 범위 아래쪽':r<2/3?'52주 범위 중간':'52주 범위 위쪽';
   }
+  // 종목 상세(툴팁·휴대폰 카드) — 다듬은 T2+T3안(2026-12-08 사용자 결정, docs/prototypes/2026-12-08-sector-map-stock-card.html).
+  // 가격·등락 배지를 크게 → 무엇 대비인지 한 줄 → 칸 셋(거래 배수 · 52주 최고보다 · 최저보다) → 52주 막대. 받은 값이 없으면 그 칸·줄을 뺀다.
   function tipHtml(it,sheet,nowMs){
     if(nowMs==null) nowMs=Date.now();
     var t=(it&&it.t)||{}, out=[], name=t.ko||t.en||'';
     out.push((sheet?'<button type="button" class="ut-x" aria-label="닫기">×</button>':'')+'<div class="ut-nm"><b>'+esc(it.s)+'</b>'+(name?'<span>'+esc(name)+'</span>':'')+'</div>'+(t.ko&&t.en?'<div class="ut-en">'+esc(t.en)+'</div>':''));
-    var at=Date.parse(t.at||'');
-    if(t.px&&typeof it.now==='number'&&isFinite(at)) out.push('<div class="ut-px"><b>'+usd(t.px)+'</b><span class="ut-pct '+cls(it.now)+'">'+pc(it.now)+'</span><span class="ut-when">· '+sesOf(at)+' '+kst(at)+'</span></div>');
-    else if(t.cl) out.push('<div class="ut-px"><b>'+usd(t.cl)+'</b><span class="ut-when">'+(t.cd?md(t.cd)+' ':'')+'종가 · 그 뒤 체결 없음</span></div>');
+    var at=Date.parse(t.at||''), cl=t.cl?(t.cd?md(t.cd)+' ':'')+'종가 '+usd(t.cl):'';
+    if(t.px&&typeof it.now==='number'&&isFinite(at))
+      out.push('<div class="ut-px"><b>'+usd(t.px)+'</b><span class="ut-pill '+cls(it.now)+'">'+pc(it.now)+'</span></div><div class="ut-when">'+sesOf(at)+' '+kst(at)+' 체결'+(cl?' · '+cl+' 대비':'')+'</div>');
+    else if(t.cl) out.push('<div class="ut-px"><b>'+usd(t.cl)+'</b></div><div class="ut-when">'+(t.cd?md(t.cd)+' ':'')+'종가 · 그 뒤 체결 없음</div>');
+    var p=t.px||t.cl, rng=t.hi>t.lo&&p>0, tiles=[];
     if(t.vol){
       var vr=t.avg?t.vol/t.avg:null;
-      out.push('<div class="ut-row"><span class="ut-lbl">'+(t.md?md(t.md)+' ':'')+'정규장 거래</span> '+shares(t.vol)+(vr?' · '+(vr>=1.5?'<em>평소의 '+vr.toFixed(1)+'배</em>':'평소의 '+vr.toFixed(1)+'배'):'')+'</div>');
+      tiles.push('<div class="ut-tl'+(vr>=1.5?' ut-hot':'')+'"><span>'+(t.md?md(t.md)+' ':'')+'거래</span><b>'+(vr?vr.toFixed(1)+'배':shares(t.vol))+'</b>'+(vr?'<small>'+shares(t.vol)+'</small>':'')+'</div>');
     }
-    var p=t.px||t.cl;
-    if(t.hi>t.lo&&p>0){
+    if(rng){
+      tiles.push('<div class="ut-tl"><span>최고보다</span><b>'+pc((p/t.hi-1)*100,1)+'</b><small>'+usd(t.hi)+'</small></div>');
+      tiles.push('<div class="ut-tl"><span>최저보다</span><b>'+pc((p/t.lo-1)*100,1)+'</b><small>'+usd(t.lo)+'</small></div>');
+    }
+    if(tiles.length) out.push('<div class="ut-tiles">'+tiles.join('')+'</div>');
+    if(rng){
       var x=Math.max(0,Math.min(100,(p-t.lo)/(t.hi-t.lo)*100));
-      out.push('<div class="ut-rng"><div class="ut-rt"><span>'+where(p,t.lo,t.hi)+'</span><span class="ut-lbl">최고보다 '+pc((p/t.hi-1)*100,1)+'</span></div><div class="ut-bar"><i style="left:'+x.toFixed(1)+'%"></i></div><div class="ut-ends"><span>최저 '+usd(t.lo)+(t.lod?' ('+mdY(t.lod,nowMs)+')':'')+'</span><span>최고 '+usd(t.hi)+(t.hid?' ('+mdY(t.hid,nowMs)+')':'')+'</span></div></div>');
+      out.push('<div class="ut-rng"><div class="ut-rt"><span>52주 범위</span><b>'+where(p,t.lo,t.hi).replace('52주 ','').replace('범위 ','')+'</b></div><div class="ut-bar"><i style="left:'+x.toFixed(1)+'%"></i></div><div class="ut-ends"><span>'+usd(t.lo)+(t.lod?' ('+mdY(t.lod,nowMs)+')':'')+'</span><span>'+usd(t.hi)+(t.hid?' ('+mdY(t.hid,nowMs)+')':'')+'</span></div></div>');
     }
     return out.join('');
   }

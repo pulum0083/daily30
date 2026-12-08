@@ -149,19 +149,20 @@ test('종목 툴팁 — 이름·지금 체결가·거래 배수·52주 위치, �
   const h = m.tipHtml(it, false, NOW);
   assert.match(h, /<b>ORCL<\/b><span>오라클<\/span>/);
   assert.match(h, /Oracle Corporation/);
-  assert.match(h, /\$97\.07.*-0\.46%.*프리장 19:06/);   // 05:06 ET = 프리장, 한국 19:06
-  assert.match(h, /12\/4 정규장 거래<\/span> 5,680만 주 · <em>평소의 1\.8배<\/em>/);
-  assert.match(h, /52주 최저 근처.*최고보다 -61\.2%/);
-  assert.match(h, /최저 \$96\.66 \(12\/4\).*최고 \$250\.25 \(6\/1\)/);
+  assert.match(h, /\$97\.07<\/b><span class="ut-pill dn">-0\.46%.*프리장 19:06 체결/);   // 05:06 ET = 프리장, 한국 19:06
+  assert.match(h, /<div class="ut-tl ut-hot"><span>12\/4 거래<\/span><b>1\.8배<\/b><small>5,680만 주<\/small>/);   // 평소의 1.5배 이상이면 주황 칸
+  assert.match(h, /최고보다<\/span><b>-61\.2%/);
+  assert.match(h, /52주 범위<\/span><b>최저 근처<\/b>/);
+  assert.match(h, /\$96\.66 \(12\/4\).*\$250\.25 \(6\/1\)/);
   assert.doesNotMatch(h, /class="ut-x"/);
   assert.match(m.tipHtml(it, true, NOW), /class="ut-x"/);
   // 지난해 날짜엔 연도를 붙인다
-  assert.match(m.tipHtml({ ...it, t: { ...it.t, lod: '2025-12-17' } }, false, NOW), /최저 \$96\.66 \(2025\/12\/17\)/);   // 휴대폰 카드엔 닫기 단추
+  assert.match(m.tipHtml({ ...it, t: { ...it.t, lod: '2025-12-17' } }, false, NOW), /\$96\.66 \(2025\/12\/17\)/);
   // 종가 뒤 체결이 없으면 직전 종가, 한글명이 없으면 영문명, 거래·52주가 없으면 그 줄이 없다
   const h2 = m.tipHtml({ s: 'AES', now: null, t: { en: 'AES Corporation', cl: 12.3, cd: '2026-12-04' } }, false, NOW);
   assert.match(h2, /<span>AES Corporation<\/span>/);
   assert.match(h2, /\$12\.30.*12\/4 종가 · 그 뒤 체결 없음/);
-  assert.doesNotMatch(h2, /정규장 거래|52주/);
+  assert.doesNotMatch(h2, /ut-tiles|52주/);
   assert.equal(m.shares(3.5e8), '3.5억 주');
   assert.equal(m.where(260, 96, 250), '52주 최고보다 위');
   assert.equal(m.where(140, 100, 250), '52주 범위 아래쪽');
