@@ -107,7 +107,8 @@ test('펼친 목록 — 고른 묶음 종목, 거래 배수, 나머지 종목 �
   assert.match(h, /class="usm-map dim"/);                                   // 나머지 칸은 흐리게
   assert.match(h, /data-s="NVDA"><span><b>NVDA<\/b> 엔비디아<\/span>/);
   const l = m.listHtml({ key: 'sec', name: '보안', now: 3, n: 15, members: 15, list: [{ s: 'FFIV', now: 4.1, vr: 2.3 }] });
-  assert.match(l, /🔥 거래 2\.3배/);
+  assert.match(l, /🔥 거래 2\.3배/);   // 정규장 날짜를 모르면 날짜 없이
+  assert.match(m.listHtml({ key: 'fin', name: '금융', now: 0, n: 1, list: [{ s: 'KEY', now: 1.05, vr: 1.7, t: { md: '2026-12-07' } }] }), /🔥 12\/7 거래 1\.7배/);   // 거래 배수는 그 정규장 하루치(실시간 아님)
   assert.match(l, /외 14종목/);
   assert.equal(m.listHtml(null), '');
 });
