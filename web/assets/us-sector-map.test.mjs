@@ -172,6 +172,8 @@ test('종목 툴팁 — 이름·지금 체결가·거래 배수·52주 위치, �
   assert.match(h, /<div class="ut-tl ut-hot"><span>12\/4 거래<\/span><b>1\.8배<\/b><small>5,680만 주<\/small>/);   // 평소의 1.5배 이상이면 주황 칸
   assert.match(h, /최고보다<\/span><b>-61\.2%/);
   assert.match(h, /52주 범위<\/span><b>최저 근처<\/b>/);
+  assert.match(h, /<em>최저<\/em>\$[\d.,]+/);
+  assert.match(h, /<em>최고<\/em>\$[\d.,]+/);
   assert.match(h, /\$96\.66 \(12\/4\).*\$250\.25 \(6\/1\)/);
   assert.doesNotMatch(h, /class="ut-x"/);
   assert.match(m.tipHtml(it, true, NOW), /class="ut-x"/);

@@ -221,7 +221,7 @@
     if(tiles.length) out.push('<div class="ut-tiles">'+tiles.join('')+'</div>');
     if(rng){
       var x=Math.max(0,Math.min(100,(p-t.lo)/(t.hi-t.lo)*100));
-      out.push('<div class="ut-rng"><div class="ut-rt"><span>52주 범위</span><b>'+where(p,t.lo,t.hi).replace('52주 ','').replace('범위 ','')+'</b></div><div class="ut-bar"><i style="left:'+x.toFixed(1)+'%"></i></div><div class="ut-ends"><span>'+usd(t.lo)+(t.lod?' ('+mdY(t.lod,nowMs)+')':'')+'</span><span>'+usd(t.hi)+(t.hid?' ('+mdY(t.hid,nowMs)+')':'')+'</span></div></div>');
+      out.push('<div class="ut-rng"><div class="ut-rt"><span>52주 범위</span><b>'+where(p,t.lo,t.hi).replace('52주 ','').replace('범위 ','')+'</b></div><div class="ut-bar"><i style="left:'+x.toFixed(1)+'%"></i></div><div class="ut-ends"><span><em>최저</em>'+usd(t.lo)+(t.lod?' ('+mdY(t.lod,nowMs)+')':'')+'</span><span><em>최고</em>'+usd(t.hi)+(t.hid?' ('+mdY(t.hid,nowMs)+')':'')+'</span></div></div>');
     }
     return out.join('');
   }
