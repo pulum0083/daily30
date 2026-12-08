@@ -155,11 +155,17 @@
     var l=listHtml(g); if(!l) return '';
     return '<div class="usm-pop" role="dialog" aria-label="'+esc(g.name)+' 종목"><button type="button" class="usm-px" aria-label="닫기">×</button>'+l+'</div>';
   }
+  // 0선 기준 막대(P2안, 2026-12-08) — 가운데가 0, 오른쪽 빨강·왼쪽 파랑. 값이 없으면 빈 막대
+  function bar(v,mx){
+    var ok=typeof v==='number'&&isFinite(v), w=ok?Math.min(50,Math.abs(v)/mx*50):0;
+    return '<span class="usm-bw"><i class="'+cls(v,1)+'" style="'+(ok&&v<0?'right':'left')+':50%;width:'+w.toFixed(1)+'%"></i></span>';
+  }
   function listHtml(g){
     if(!g||!(g.list||[]).length) return '';
     var more=(g.n||0)-g.list.length;
+    var mx=Math.max.apply(null,g.list.map(function(x){ return typeof x.now==='number'&&isFinite(x.now)?Math.abs(x.now):0; }).concat([0.5]));   // 막대 끝 = 가장 크게 움직인 종목(최소 0.5%)
     return '<div class="usm-lst" data-g="'+esc(g.key)+'">'+headHtml(g)+'<div class="usm-lgr">'
-      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+x.vr.toFixed(1)+'배</em>':'')+'</span><b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
+      +g.list.map(function(x){ var nm=(x.t&&(x.t.ko||x.t.en))||''; return '<div class="usm-li" data-s="'+esc(x.s)+'"><span><b>'+esc(x.s)+'</b> '+esc(nm)+(typeof x.vr==='number'?' <em>🔥 '+x.vr.toFixed(1)+'배</em>':'')+'</span>'+bar(x.now,mx)+'<b class="'+cls(x.now,1)+'">'+pc(x.now,1)+'</b></div>'; }).join('')
       +(more>0?'<div class="usm-li more"><span>외 '+more+'종목</span></div>':'')+'</div></div>';
   }
   // ── 종목 툴팁 ── 숫자는 API가 준 그대로(받은 값이 없으면 그 줄을 뺀다)
@@ -294,7 +300,7 @@
     var p=el.querySelector('.usm-pop'), st=el.querySelector('.usm-stage'); if(!p||!st) return;
     var t=st.querySelector('.usm-g.on')||st.querySelector('.usm-er.on');
     if(!t){ p.remove(); return; }
-    var s=st.getBoundingClientRect(), r=t.getBoundingClientRect(), pw=Math.min(400,s.width), gap=10;
+    var s=st.getBoundingClientRect(), r=t.getBoundingClientRect(), pw=Math.min(440,s.width), gap=10;
     var tl=r.left-s.left, tt=r.top-s.top, tr=tl+r.width, tb=tt+r.height;
     p.style.width=pw+'px';
     var side=s.width>560&&tr+gap+pw<=s.width?'r':s.width>560&&tl-gap-pw>=0?'l':'b';

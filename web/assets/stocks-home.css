@@ -1133,17 +1133,31 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-stage{position:relative}
 .usm-map.dim .usm-t:not(.on){opacity:.4}
 .usm-map .usm-t{transition:opacity .15s}
-.usm-pop{position:absolute;z-index:8;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px 14px}
+.usm-pop{position:absolute;z-index:8;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:16px 18px}
 .usm-pop:before{content:'';position:absolute;width:12px;height:12px;background:#fff;border-left:1px solid #E5E8EB;border-bottom:1px solid #E5E8EB}
 .usm-pop.at-r:before{left:-7px;top:var(--ay,24px);margin-top:-6px;transform:rotate(45deg)}
 .usm-pop.at-l:before{right:-7px;top:var(--ay,24px);margin-top:-6px;transform:rotate(-135deg)}
 .usm-pop.at-b:before{top:-7px;left:var(--ax,40px);margin-left:-6px;transform:rotate(135deg)}
-.usm-pop .usm-px{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;line-height:1;color:#94A3B8;cursor:pointer;padding:2px 4px}
+.usm-pop .usm-px{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1;color:#94A3B8;cursor:pointer;padding:2px 4px}
 .usm-pop .usm-lst{margin:0;border:0;padding:0;background:none}
 .usm-pop .usm-lst .usm-pc{display:none}
-.usm-pop .usm-lst .usm-lh.usm-mo{display:flex;padding-right:22px}
+.usm-pop .usm-lst .usm-lh.usm-mo{display:flex;padding-right:22px;font-size:15px;margin-bottom:10px}
+.usm-pop .usm-lh .ue-v{font-size:17px}
 .usm-pop .usm-lst .usm-etf.usm-mo{display:flex}
-.usm-pop .usm-lgr{grid-template-columns:1fr 1fr;gap:1px 12px}
-.usm-pop .usm-li{min-width:0}
-@media (max-width:560px){.usm-pop .usm-lgr{grid-template-columns:1fr 1fr;gap:1px 10px;font-size:12px}.usm-pop{padding:12px}}   /* 휴대폰도 2열(2026-12-08 사용자 요청) — 이름은 넘치면 말줄임 */
-.usm-pop .usm-etf{background:#F8FAFC}
+.usm-pop .usm-etf{background:#F8FAFC;padding:9px 11px;margin-bottom:10px;font-size:13px}
+/* P2안 — 한 줄에 한 종목 + 0선 기준 막대(2026-12-08 사용자 결정, docs/prototypes/2026-12-08-sector-map-popover.html).
+   줄 높이를 키워 마우스를 올릴 때 옆 줄로 어긋나지 않게 했다. 막대 길이는 목록 안 가장 크게 움직인 종목 기준(us-sector-map.js listHtml) */
+.usm-pop .usm-lgr{grid-template-columns:1fr;gap:0;font-size:13.5px}
+.usm-pop .usm-li{display:grid;grid-template-columns:minmax(0,1fr) 96px 58px;gap:10px;align-items:center;min-width:0;padding:7px 8px;border-radius:8px}
+.usm-pop .usm-li:nth-child(odd):not(.more){background:#F9FAFB}
+.usm-pop .usm-li[data-s]:hover,.usm-pop .usm-li.on{background:#EEF2F6}
+.usm-pop .usm-li span b{font-size:13.5px;margin-right:3px}
+.usm-pop .usm-li>b{font-size:14px;text-align:right}
+.usm-pop .usm-li.more{display:block}
+.usm-bw{position:relative;height:8px;background:#F1F3F5;border-radius:4px}
+.usm-bw:before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#CBD2DA}
+.usm-bw i{position:absolute;top:0;bottom:0;border-radius:4px}
+.usm-bw i.up{background:#E86464}.usm-bw i.dn{background:#5D97F1}.usm-bw i.z{background:#CBD2DA}
+@media (max-width:560px){.usm-pop{padding:14px}.usm-pop .usm-li{grid-template-columns:minmax(0,1fr) 60px 52px;gap:8px}}
+/* '외 N종목' 줄 — 페이지 공용 .more(전체 보기 링크) 규칙이 겹쳐 가운데 정렬·윗선·회색 바탕이 붙던 것을 끈다(2026-12-08) */
+.usm-li.more{border-top:0;background:none;text-align:left;font-weight:500;padding:10px 8px 0;font-size:12.5px;color:inherit}

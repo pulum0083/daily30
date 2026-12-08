@@ -112,6 +112,13 @@ test('펼친 목록 — 고른 묶음 종목, 거래 배수, 나머지 종목 �
   assert.equal(m.listHtml(null), '');
 });
 
+test('종목 줄 막대(P2안) — 0선 기준, 가장 크게 움직인 종목이 끝까지', () => {
+  const l = m.listHtml({ key: 'semi', name: '반도체', now: -1, n: 3, list: [{ s: 'MU', now: -4 }, { s: 'AMD', now: 2 }, { s: 'TXN', now: null }] });
+  assert.match(l, /data-s="MU">[\s\S]*?<span class="usm-bw"><i class="dn" style="right:50%;width:50\.0%"><\/i><\/span><b class="dn">-4\.0%<\/b>/);
+  assert.match(l, /data-s="AMD">[\s\S]*?<i class="up" style="left:50%;width:25\.0%">/);
+  assert.match(l, /data-s="TXN">[\s\S]*?<i class="z" style="left:50%;width:0\.0%">/);   // 값이 없으면 빈 막대
+});
+
 test('보이는 시간 — 한국 08:00 ~ 다음 날 01:00', () => {
   const kst = (h) => Date.parse(`2026-12-08T${String(h).padStart(2, '0')}:00:00+09:00`);
   assert.equal(m.shownAt(kst(0)), true);
