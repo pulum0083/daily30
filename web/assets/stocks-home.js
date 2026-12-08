@@ -620,15 +620,44 @@ function dsTrackEvent(name,params){
 }
 // 메인 페이지 클릭·스크롤 계측(2026-11-19 사용자 요청) — 이탈한 사람이 어디까지 보고 무엇을 눌렀는지 보려고.
 // home_click: 링크·버튼을 누르면 그 블록 이름(section)과 이동 경로(link_url, 주소만)를 보낸다.
+//   link_text는 GA에서 읽히는 짧은 이름(labelOf) — 숫자·날짜가 섞인 화면 글자를 그대로 보내면 같은 링크가
+//   매일 다른 값으로 쪼개진다(2026-12-08 점검). 영역 지도 칸·종목 줄, 접기 칸(summary)도 센다.
 // home_scroll: 홈 화면에서 25·50·75·90%까지 내려가면 한 번씩. 텔레그램 클릭은 main.js가 따로 보낸다.
 (function(){
   var SECTIONS=[['#home-hero','hero'],['#idx-card','live_index'],['#vs-root','vs_yesterday'],
-    ['#us-evening','us_now'],['#us-linked-widget','kospi_leaders'],['#struct-sig','longterm'],['#earn-sig','earnings'],
+    ['#us-sector-map','us_sector_map'],['#us-evening','us_now'],['#us-linked-widget','kospi_leaders'],['#struct-sig','longterm'],['#earn-sig','earnings'],
     ['.sbx-block','sector_bars'],['#sig-block','signals'],['#recent-briefings','recent_briefings'],['#ds-subnav','subnav']];
   function sectionOf(el){
     if(!el||!el.closest)return null;
     for(var i=0;i<SECTIONS.length;i++){if(el.closest(SECTIONS[i][0]))return SECTIONS[i][1];}
     return null;
+  }
+  var CLICK='a[href],button,[onclick],summary,.usm-g[data-g],.usm-er[data-g],.usm-li[data-s]';
+  function txt(el,drop){
+    if(!el)return '';
+    var c=el.cloneNode(true);
+    if(drop)[].forEach.call(c.querySelectorAll(drop),function(x){x.remove();});
+    return (c.textContent||'').replace(/\s+/g,' ').trim();
+  }
+  // GA에서 보일 클릭 이름 — 무엇을 눌렀는지만 짧게. 바뀌는 숫자(등락률·가격·날짜 뒤 값)는 넣지 않는다.
+  function labelOf(t){
+    if(t.getAttribute('data-ga'))return t.getAttribute('data-ga');
+    var m=function(sel){return t.matches&&t.matches(sel);};
+    if(m('.help-q'))return '도움말 · '+(t.getAttribute('data-tip-title')||(t.getAttribute('href')||'').split('#')[1]||'');
+    if(m('.usm-px,.ut-x'))return '닫기';
+    if(m('.usm-g'))return '칸 · '+txt(t.querySelector('.usm-n'));
+    if(m('.usm-pill'))return '쏠림 단추 · '+((t.firstChild&&t.firstChild.textContent)||'').trim();
+    if(m('.usm-er'))return '거래 적은 영역 · '+txt(t.querySelector('span'));
+    if(m('.usm-li'))return '종목 · '+txt(t.querySelector('span'),'em');
+    if(t.tagName==='SUMMARY'){
+      var nm=txt(t.querySelector('.vs-lbl'))||txt(t).replace(/[\d+−-].*$/,'').trim();
+      return (t.parentElement&&t.parentElement.open?'접음 · ':'펼침 · ')+nm;   // capture 단계라 아직 바뀌기 전 상태
+    }
+    var chip=t.querySelector('.nh .chip');
+    if(chip)return '뉴스 · '+txt(chip);
+    var k=t.querySelector('.lt-k,.rb-meta,.sig-hnm,.sig-rnm,.sb-n');
+    if(k)return txt(k,'em,small');
+    return txt(t).slice(0,40);
   }
   function scrollMarks(y,vh,h,sent){
     if(!(h>0))return [];
@@ -636,15 +665,15 @@ function dsTrackEvent(name,params){
     [25,50,75,90].forEach(function(m){if(pct>=m&&!sent[m])out.push(m);});
     return out;
   }
-  window.__homeTrack={sectionOf:sectionOf,scrollMarks:scrollMarks};
+  window.__homeTrack={sectionOf:sectionOf,scrollMarks:scrollMarks,labelOf:labelOf};
   document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('a[href],button,[onclick]'):null;
+    var t=e.target&&e.target.closest?e.target.closest(CLICK):null;
     if(!t||t.closest('#tg-sub'))return;
     var sec=sectionOf(t);if(!sec)return;
     var href=t.getAttribute&&t.getAttribute('href');
     var path='';
     if(href&&href.charAt(0)!=='#'){try{var u=new URL(href,location.href);path=u.origin===location.origin?u.pathname:u.hostname;}catch(_){}}
-    dsTrackEvent('home_click',{section:sec,link_url:path||(href||''),link_text:(t.textContent||'').trim().slice(0,40)});
+    dsTrackEvent('home_click',{section:sec,link_url:path||(href||''),link_text:labelOf(t).slice(0,60)});
   },true);
   var sent={},ticking=false;
   window.addEventListener('scroll',function(){

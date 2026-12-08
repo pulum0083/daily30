@@ -628,12 +628,42 @@ test('home 계측: 클릭하면 home_click을 블록·주소와 함께 보낸다
   const sent = [];
   w.gtag = (...a) => sent.push(a);
   assert.ok(clickHandler, '문서 click 리스너가 없다');
-  const link = { closest: (sel) => (sel === 'a[href],button,[onclick]' ? link : sel === '#home-hero' ? {} : null),
-    getAttribute: () => '/briefings/2026-11-19/us/', textContent: ' 미국 브리핑 보기 → ' };
+  const isClick = (sel) => sel.startsWith('a[href],button,[onclick]');
+  const link = fakeNode({ closest: (sel) => (isClick(sel) ? link : sel === '#home-hero' ? {} : null), attrs: { href: '/briefings/2026-11-19/us/' }, text: ' 미국 브리핑 보기 → ' });
   clickHandler({ target: { closest: link.closest } });
   assert.deepEqual(JSON.parse(JSON.stringify(sent.at(-1))), ['event', 'home_click', { section: 'hero', link_url: '/briefings/2026-11-19/us/', link_text: '미국 브리핑 보기 →' }]);
-  const tg = { closest: (sel) => (sel === 'a[href],button,[onclick]' ? tg : sel === '#tg-sub' ? {} : null), getAttribute: () => 'https://t.me/x' };
+  const tg = { closest: (sel) => (isClick(sel) ? tg : sel === '#tg-sub' ? {} : null), getAttribute: () => 'https://t.me/x' };
   const n = sent.length;
   clickHandler({ target: { closest: tg.closest } });
   assert.equal(sent.length, n);
+});
+
+// labelOf용 가짜 노드 — matches·querySelector는 넘긴 표대로, cloneNode는 글자만
+function fakeNode({ closest = () => null, attrs = {}, text = '', is = [], kids = {}, tag = 'A', parent = null } = {}) {
+  return { closest, tagName: tag, textContent: text, parentElement: parent,
+    getAttribute: (k) => attrs[k] ?? null, matches: (sel) => sel.split(',').some((x) => is.includes(x.trim())),
+    querySelector: (sel) => sel.split(',').map((x) => kids[x.trim()]).find(Boolean) || null,
+    cloneNode() { return { textContent: text, querySelectorAll: () => [] }; } };
+}
+
+test('home 계측: GA 클릭 이름은 바뀌는 숫자 없이 무엇을 눌렀는지만(2026-12-08)', () => {
+  const { labelOf, sectionOf } = loadWindow().__homeTrack;
+  const k = (text) => fakeNode({ text });
+  // 장기 신호 줄 — 날짜·값(em·뒤 칸)은 빼고 이름만
+  assert.equal(labelOf(fakeNode({ text: '나스닥 체크+41.1%', kids: { '.lt-k': k('나스닥 체크 · 60개월선 대비 월봉 고점') } })), '나스닥 체크 · 60개월선 대비 월봉 고점');
+  assert.equal(labelOf(fakeNode({ kids: { '.nh .chip': k('삼성전자') } })), '뉴스 · 삼성전자');
+  assert.equal(labelOf(fakeNode({ kids: { '.rb-meta': k('12/8(화) · 코스피 예측') } })), '12/8(화) · 코스피 예측');
+  assert.equal(labelOf(fakeNode({ is: ['.help-q'], attrs: { 'data-tip-title': '지금 돈은 어디로 읽는 법' } })), '도움말 · 지금 돈은 어디로 읽는 법');
+  // 영역 지도 — 칸·종목 줄·쏠림 단추·닫기
+  assert.equal(labelOf(fakeNode({ tag: 'DIV', is: ['.usm-g'], kids: { '.usm-n': k('반도체') } })), '칸 · 반도체');
+  assert.equal(labelOf(fakeNode({ tag: 'DIV', is: ['.usm-li'], kids: { span: k('NVDA 엔비디아') } })), '종목 · NVDA 엔비디아');
+  assert.equal(labelOf(fakeNode({ is: ['.usm-px'] })), '닫기');
+  // 접기 칸 — 누르기 전 상태로 펼침/접음
+  const sum = (open) => fakeNode({ tag: 'SUMMARY', parent: { open }, kids: { '.vs-lbl': k('기관 안에서는') } });
+  assert.equal(labelOf(sum(false)), '펼침 · 기관 안에서는');
+  assert.equal(labelOf(sum(true)), '접음 · 기관 안에서는');
+  assert.equal(labelOf(fakeNode({ attrs: { 'data-ga': '직접 이름' } })), '직접 이름');
+  // 영역 지도는 '지금 미국'과 따로 센다
+  assert.equal(sectionOf(fakeEl(['#us-sector-map', '#us-evening'])), 'us_sector_map');
+  assert.equal(sectionOf(fakeEl(['#us-evening'])), 'us_now');
 });
