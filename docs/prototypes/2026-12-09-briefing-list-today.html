@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- 브리핑 목록 '오늘' 카드 시안 3개 — 타임라인 · 지난 장과 같은 모양 · 다음 브리핑 강조 (2026-12-09) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>브리핑 목록 오늘 카드 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--canvas:#FFFFFF;--surface-soft:#F9FAFB;--surface-inset:#EEF1F5;--hairline:#E5E7EB;--ink:#13151A;--muted:#6B7280;
+  --primary:#006EFF;--primary-bg:#E8F4FF;--up:#F33942;--up-bg:#FFF5F7;--dn:#006EFF;--dn-bg:#EFF6FF;--ok:#16A34A;
+  --s1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--s2:0 4px 8px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:#F6F7F9;color:var(--ink)}
+.top{max-width:1500px;margin:0 auto;padding:22px 20px 4px}
+h1{font-size:20px;font-weight:800;margin:0 0 4px}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--hairline);background:#fff;color:var(--muted);cursor:pointer}
+.sw button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cols{max-width:1500px;margin:0 auto;padding:16px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,460px));gap:28px}
+.lbl{font-size:13px;font-weight:800;margin:0 0 2px}
+.sub{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.div{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-top:2px solid var(--hairline)}
+.div b{font-size:13px;color:var(--muted)} .div i{flex:1;height:1px;background:var(--hairline)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+a{color:inherit;text-decoration:none}
+
+/* 지난 장 카드(지금 그대로) — 비교용 */
+.bl-month{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding:18px 0 8px}
+.bl-day{background:var(--canvas);border:1px solid var(--hairline);border-radius:14px;padding:14px 16px 6px;margin-bottom:10px}
+.bl-day__h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.bl-day__h b{font-size:15px;letter-spacing:-.3px}.bl-day__h span{font-size:12px;color:var(--muted)}
+.bl-day__kc{margin-left:auto;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.bl-day__i{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--hairline)}
+.bl-day__tg{font-size:11.5px;font-weight:600;color:var(--muted)}
+.bl-day__hl{font-size:14px;font-weight:600;line-height:1.45}
+.bl-day__rs{font-size:12px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.bl-ok{color:var(--ok);font-weight:800}.bl-ng{color:#9AA1AC;font-weight:800}
+
+/* A — 타임라인 */
+.ta{background:var(--canvas);border:1.5px solid rgba(0,110,255,.3);border-radius:16px;box-shadow:var(--s2);padding:14px 16px 6px;margin-bottom:12px}
+.ta-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.ta-h .t{font-size:11px;font-weight:800;color:var(--primary);background:var(--primary-bg);padding:2px 8px;border-radius:999px;align-self:center}
+.ta-h b{font-size:15px;letter-spacing:-.3px}.ta-h span{font-size:12px;color:var(--muted)}
+.ta-h em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.ta-l{position:relative;padding-left:22px}
+.ta-l:before{content:"";position:absolute;left:6px;top:8px;bottom:18px;width:2px;background:var(--hairline)}
+.ta-i{position:relative;display:block;padding:2px 0 14px}
+.ta-i:before{content:"";position:absolute;left:-22px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px #fff}
+.ta-i.p:before{background:#fff;border:2px solid #C9CED6}
+.ta-i.c:before{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--primary-bg)}
+.ta-m{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600}
+.ta-m .tm{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:800}
+.ta-hl{font-size:14.5px;font-weight:700;line-height:1.45;margin-top:3px}
+a.ta-i:hover .ta-hl{text-decoration:underline}
+.ta-i.c .ta-hl{color:var(--primary)}
+.ta-p{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px}
+.ta-p.up{background:var(--up-bg)}.ta-p.dn{background:var(--dn-bg)}
+.ta-now{font-size:11px;font-weight:800;color:var(--primary)}
+.ta-wait{font-size:13.5px;color:#9AA1AC;font-weight:600;margin-top:3px}
+
+/* B — 지난 장과 같은 모양 */
+.tb{border:1.5px solid rgba(0,110,255,.3);box-shadow:var(--s2)}
+.tb .bl-day__h .t{font-size:11px;font-weight:800;color:var(--primary);background:var(--primary-bg);padding:2px 8px;border-radius:999px;align-self:center}
+.tb .is-cur .bl-day__hl{color:var(--primary)}
+.tb .w .bl-day__hl{color:#A3A9B3;font-weight:500}
+.tb .w .bl-day__rs{color:#A3A9B3}
+.tb .w .bl-day__tg{color:#A3A9B3}
+
+/* C — 다음 브리핑 강조 */
+.tc{background:var(--canvas);border:1.5px solid rgba(0,110,255,.3);border-radius:16px;box-shadow:var(--s2);overflow:hidden;margin-bottom:12px}
+.tc-h{display:flex;align-items:baseline;gap:8px;padding:14px 16px 8px}
+.tc-h b{font-size:15px;letter-spacing:-.3px}.tc-h span{font-size:12px;color:var(--muted)}
+.tc-h em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:var(--primary)}
+.tc-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 16px}
+.tc-bar i{height:5px;border-radius:3px;background:var(--surface-inset)}
+.tc-bar i.on{background:var(--primary)}
+.tc-bl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px 16px 0;font-size:11px;font-weight:700;color:#A3A9B3}
+.tc-bl span.on{color:var(--ink)}
+.tc-main{display:block;padding:14px 16px 12px}
+.tc-main .k{font-size:11.5px;font-weight:700;color:var(--muted)}
+.tc-main .hl{font-size:17px;font-weight:800;line-height:1.4;margin-top:4px;letter-spacing:-.3px}
+a.tc-main:hover .hl{text-decoration:underline}
+.tc-main .rs{font-size:12.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.tc-o{border-top:1px solid var(--hairline);padding:0 16px}
+.tc-o a,.tc-o div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0}
+.tc-o a+a,.tc-o a+div,.tc-o div+a,.tc-o div+div{border-top:1px solid var(--hairline)}
+.tc-o .tg{font-size:11.5px;font-weight:600;color:var(--muted)}
+.tc-o .h{font-size:13.5px;font-weight:600;line-height:1.45}
+.tc-o .r{font-size:12px;color:var(--muted);white-space:nowrap}
+.tc-nx{display:flex;align-items:center;gap:8px;background:var(--surface-soft);border-top:1px solid var(--hairline);padding:11px 16px;font-size:13px}
+.tc-nx .d{width:7px;height:7px;border-radius:50%;background:var(--primary);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+.tc-nx b{font-weight:800}.tc-nx .cd{margin-left:auto;color:var(--primary);font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>브리핑 목록 · 오늘 카드 시안</h1>
+  <p class="note">위 버튼으로 시각을 바꿔 보세요. 오늘 세 브리핑이 하나씩 나오는 모습이에요.<br>
+  예시 내용은 12월 8일 실제 브리핑이고, 보고 있는 페이지는 코스피 예측이라고 가정했어요. 아래 '12월 5일'은 지금 지난 장 카드 그대로예요(비교용).</p>
+  <div class="sw" id="sw">
+    <button data-t="0740" class="on">07:40 · 예측만</button>
+    <button data-t="1720">17:20 · 마감까지</button>
+    <button data-t="2230">22:30 · 셋 다</button>
+  </div>
+</div>
+<div class="cols">
+  <div><p class="lbl">A · 타임라인</p><p class="sub">세 브리핑을 시각 순서대로 세로 선에 꿰어요. 아직 안 나온 건 빈 동그라미와 '몇 시간 뒤'.</p><div class="div"><b>브리핑 목록</b><i></i></div><div id="A"></div><div class="past"></div></div>
+  <div><p class="lbl">B · 지난 장 카드와 같은 모양</p><p class="sub">아래 지난 날 카드와 똑같이 헤드라인 줄로 보여요. 오늘만 테두리와 '오늘' 표시, 안 나온 줄은 흐리게.</p><div class="div"><b>브리핑 목록</b><i></i></div><div id="B"></div><div class="past"></div></div>
+  <div><p class="lbl">C · 최신 브리핑 + 다음 브리핑</p><p class="sub">가장 최근에 나온 브리핑을 크게, 나머지는 작게. 맨 아래 다음 브리핑까지 남은 시간.</p><div class="div"><b>브리핑 목록</b><i></i></div><div id="C"></div><div class="past"></div></div>
+</div>
+
+<script>
+(function(){
+  var CUR='kospi';
+  var DAY={
+    kospi:{lbl:'코스피 예측',at:'07:25',sch:'07:30',time:'07:28',hl:'메타는 웃었는데 반도체는 또 울었다',pill:'▼ 하락 우위',cls:'dn'},
+    close:{lbl:'코스피 마감',at:'16:25',sch:'16:30',time:'16:32',hl:'외국인 1조원 팔아도, 2차전지가 코스피를 +2%로 돌려세웠다',price:'5,328.41',chg:2.0},
+    us:{lbl:'미국 시장',at:'21:15',sch:'21:20',time:'21:18',hl:'반도체가 쓸려나간 자리, 선물은 다시 고개를 든다',pill:'▲ 상승 우위',cls:'up'}
+  };
+  var ORDER=['kospi','close','us'];
+  var now='0740';
+  function mins(t){return +t.slice(0,2)*60+ +t.slice(2);}
+  function hm(s){return mins(s.replace(':',''));}
+  function ready(k){return mins(now)>=hm(DAY[k].time);}
+  function left(k){var d=hm(DAY[k].sch)-mins(now);var h=Math.floor(d/60),m=d%60;return (h?h+'시간 ':'')+(m?m+'분':'')+' 뒤';}
+  function res(k){var s=DAY[k];return k==='close'?'<span class="'+(s.chg>0?'up':'dn')+'">'+s.price+'</span>':'<span class="'+s.cls+'">'+s.pill+'</span>';}
+  function cnt(){return ORDER.filter(ready).length;}
+
+  function A(){
+    var h='<div class="ta"><div class="ta-h"><span class="t">오늘</span><b>12월 8일</b><span>화요일</span><em>'+cnt()+'/3 나왔어요</em></div><div class="ta-l">';
+    ORDER.forEach(function(k){var s=DAY[k];
+      if(ready(k)){
+        var c=k===CUR;
+        h+='<'+(c?'div':'a href="#"')+' class="ta-i'+(c?' c':'')+'"><div class="ta-m"><span class="tm">'+s.time+'</span>'+s.lbl+' '+(k==='close'?'<span class="ta-p '+(s.chg>0?'up':'dn')+'">'+res(k)+'</span>':'<span class="ta-p '+s.cls+'">'+res(k)+'</span>')+(c?' <span class="ta-now">· 지금 보는 중</span>':'')+'</div><div class="ta-hl">'+s.hl+'</div></'+(c?'div':'a')+'>';
+      } else {
+        h+='<div class="ta-i p"><div class="ta-m"><span class="tm" style="color:#9AA1AC">'+s.sch+'</span>'+s.lbl+'</div><div class="ta-wait">'+left(k)+' 나와요</div></div>';
+      }
+    });
+    return h+'</div></div>';
+  }
+  function B(){
+    var kc=ready('close')?'<span class="bl-day__kc up">코스피 +2.00%</span>':'';
+    var h='<div class="bl-day tb"><div class="bl-day__h"><span class="t">오늘</span><b>12월 8일</b><span>화요일</span>'+kc+'</div>';
+    ORDER.forEach(function(k){var s=DAY[k];
+      if(ready(k)){var c=k===CUR;
+        h+='<'+(c?'div':'a href="#"')+' class="bl-day__i'+(c?' is-cur':'')+'"><span class="bl-day__tg">'+s.lbl+'</span><span class="bl-day__hl">'+s.hl+'</span><span class="bl-day__rs">'+res(k)+'</span></'+(c?'div':'a')+'>';
+      } else {
+        h+='<div class="bl-day__i w"><span class="bl-day__tg">'+s.lbl+'</span><span class="bl-day__hl">'+s.sch+'에 나와요</span><span class="bl-day__rs">'+left(k)+'</span></div>';
+      }
+    });
+    return h+'</div>';
+  }
+  function C(){
+    var r=ORDER.filter(ready), last=r[r.length-1], nx=ORDER.filter(function(k){return !ready(k);})[0];
+    var h='<div class="tc"><div class="tc-h"><b>오늘 · 12월 8일</b><span>화요일</span><em>'+r.length+'/3</em></div>';
+    h+='<div class="tc-bar">'+ORDER.map(function(k){return '<i class="'+(ready(k)?'on':'')+'"></i>';}).join('')+'</div>';
+    h+='<div class="tc-bl">'+ORDER.map(function(k){return '<span class="'+(ready(k)?'on':'')+'">'+DAY[k].lbl+'</span>';}).join('')+'</div>';
+    var s=DAY[last], cur=last===CUR;
+    h+='<'+(cur?'div':'a href="#"')+' class="tc-main"><div class="k">'+s.lbl+' · '+s.time+(cur?' · <span style="color:var(--primary)">지금 보는 중</span>':'')+'</div><div class="hl">'+s.hl+'</div><div class="rs">'+res(last)+(last==='close'?' <span class="up">+2.00%</span>':'')+'</div></'+(cur?'div':'a')+'>';
+    var others=r.slice(0,-1).reverse();
+    if(others.length){h+='<div class="tc-o">'+others.map(function(k){var o=DAY[k],c=k===CUR;return '<'+(c?'div':'a href="#"')+'><span class="tg">'+o.lbl+'</span><span class="h"'+(c?' style="color:var(--primary)"':'')+'>'+o.hl+'</span><span class="r">'+res(k)+'</span></'+(c?'div':'a')+'>';}).join('')+'</div>';}
+    h+='<div class="tc-nx">'+(nx?'<span class="d"></span>다음 · <b>'+DAY[nx].lbl+'</b> '+DAY[nx].sch+'<span class="cd">'+left(nx)+'</span>':'오늘 브리핑은 다 나왔어요 · 내일 <b>07:30</b> 코스피 예측')+'</div>';
+    return h+'</div>';
+  }
+  var PAST='<div class="bl-month">2026년 12월</div><div class="bl-day"><div class="bl-day__h"><b>12월 5일</b><span>금요일</span><span class="bl-day__kc up">코스피 +1.12%</span></div>'+
+    '<a href="#" class="bl-day__i"><span class="bl-day__tg">코스피 예측</span><span class="bl-day__hl">오픈AI 충격 뒤 첫 아침, 선물은 반등 쪽으로 기울었다</span><span class="bl-day__rs"><span class="up">▲</span> <span class="bl-ok">✓</span></span></a>'+
+    '<a href="#" class="bl-day__i"><span class="bl-day__tg">코스피 마감</span><span class="bl-day__hl">하루 만에 돌아선 외국인, 반도체부터 다시 담았다</span><span class="bl-day__rs">5,300.21</span></a>'+
+    '<a href="#" class="bl-day__i"><span class="bl-day__tg">미국 시장</span><span class="bl-day__hl">금요일 밤, 고용지표가 금리 인하 기대를 다시 키웠다</span><span class="bl-day__rs"><span class="up">▲</span> <span class="bl-ok">✓</span></span></a></div>';
+  function draw(){document.getElementById('A').innerHTML=A();document.getElementById('B').innerHTML=B();document.getElementById('C').innerHTML=C();
+    document.querySelectorAll('.past').forEach(function(e){e.innerHTML=PAST;});}
+  document.getElementById('sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;now=b.dataset.t;
+    document.querySelectorAll('#sw button').forEach(function(x){x.classList.toggle('on',x===b);});draw();});
+  draw();
+})();
+</script>
+</body>
+</html>
