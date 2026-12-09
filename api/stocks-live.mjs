@@ -236,7 +236,7 @@ export default async function handler(req, res) {
       .split(',').map(s => s.trim()).filter(s => /^[A-Za-z]{1,6}(\.[A-Za-z])?$/.test(s)).slice(0, 20);
     // sectors=1 — 지금 미국 박스 '지금 돈은 어디로'(_us-sector-flow.mjs). 따로 부르는 요청이라 따로 캐시한다.
     if (String(req.query?.sectors || '') === '1') {
-      if (!sectorWindowOpen()) {   // 01:00~08:00 KST — 로빈후드를 부르지 않는다
+      if (!sectorWindowOpen()) {   // 01:30~05:30 KST — 로빈후드를 부르지 않는다
         res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=60');
         return res.status(200).json({ sectors: null });
       }

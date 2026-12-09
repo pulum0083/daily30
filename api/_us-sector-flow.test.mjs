@@ -56,12 +56,13 @@ test('캐시 — 10분 안 체결이 있으면 60+50초, 아니면 5분', () => 
   assert.equal(sectorCacheControl(null, now), 's-maxage=300, stale-while-revalidate=60');
 });
 
-test('수집 시간 — 한국 08:00 ~ 다음 날 01:00, 01:00~08:00엔 하지 않는다', () => {
+test('수집 시간 — 한국 05:30 ~ 다음 날 01:30, 01:30~05:30엔 하지 않는다', () => {
   const kst = (h, m) => Date.parse(`2026-12-08T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00+09:00`);
-  assert.equal(sectorWindowOpen(kst(0, 59)), true);
-  assert.equal(sectorWindowOpen(kst(1, 0)), false);
-  assert.equal(sectorWindowOpen(kst(7, 59)), false);
-  assert.equal(sectorWindowOpen(kst(8, 0)), true);
+  assert.equal(sectorWindowOpen(kst(1, 29)), true);
+  assert.equal(sectorWindowOpen(kst(1, 30)), false);
+  assert.equal(sectorWindowOpen(kst(5, 29)), false);
+  assert.equal(sectorWindowOpen(kst(5, 30)), true);
+  assert.equal(sectorWindowOpen(kst(12, 0)), true);
   assert.equal(sectorWindowOpen(kst(23, 40)), true);
 });
 

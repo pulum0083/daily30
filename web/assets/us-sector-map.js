@@ -364,13 +364,13 @@
     if(pollId) clearInterval(pollId);
     curPoll=ms; pollId=setInterval(load,ms);
   }
-  // 보이는 시간 — 한국 시각 08:00 ~ 다음 날 01:00(미국 정규장 시작 뒤 1시간 반까지). 01:00~08:00엔 영역을 빼고 부르지도 않는다(2026-12-07 사용자 결정).
-  function shownAt(ms){ var h=new Date(ms+9*3600e3).getUTCHours(); return h>=8||h<1; }
+  // 보이는 시간 — 한국 시각 05:30 ~ 다음 날 01:30. 01:30~05:30엔 영역을 빼고 부르지도 않는다(2026-12-09 사용자 결정, API sectorWindowOpen과 같은 규칙).
+  function shownAt(ms){ var d=new Date(ms+9*3600e3), m=d.getUTCHours()*60+d.getUTCMinutes(); return m>=330||m<90; }
   function off(){
     var el=document.getElementById('us-sector-map');
     if(el){ el.hidden=true; el.innerHTML=''; }
     last=null; lastW=0; openS=null; sel=null; allOpen=false;
-    setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 08:00이 되면 다시 부른다
+    setPoll(POLL_IDLE);   // 5분마다 시각만 보고, 05:30이 되면 다시 부른다
   }
   function load(){
     if(!shownAt(Date.now())){ off(); return; }

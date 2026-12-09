@@ -139,12 +139,12 @@ test('종목 줄 막대(P2안) — 0선 기준, 가장 크게 움직인 종목�
   assert.match(l, /data-s="TXN">[\s\S]*?<i class="z" style="left:50%;width:0\.0%">/);   // 값이 없으면 빈 막대
 });
 
-test('보이는 시간 — 한국 08:00 ~ 다음 날 01:00', () => {
-  const kst = (h) => Date.parse(`2026-12-08T${String(h).padStart(2, '0')}:00:00+09:00`);
-  assert.equal(m.shownAt(kst(0)), true);
-  assert.equal(m.shownAt(kst(1)), false);
-  assert.equal(m.shownAt(kst(7)), false);
-  assert.equal(m.shownAt(kst(8)), true);
+test('보이는 시간 — 한국 05:30 ~ 다음 날 01:30', () => {
+  const kst = (h, mi = 0) => Date.parse(`2026-12-08T${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}:00+09:00`);
+  assert.equal(m.shownAt(kst(1, 29)), true);
+  assert.equal(m.shownAt(kst(1, 30)), false);
+  assert.equal(m.shownAt(kst(5, 29)), false);
+  assert.equal(m.shownAt(kst(5, 30)), true);
   assert.equal(m.shownAt(kst(23)), true);
 });
 

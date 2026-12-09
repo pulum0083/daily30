@@ -164,10 +164,11 @@ export function buildSectorFlow(members, quotes, funds, names = {}, etfQuotes = 
   return { date, latestAt: latest ? new Date(latest).toISOString() : null, groups, themes: Object.fromEntries(Object.entries(THEMES).map(([k, t]) => [k, t.syms])) };
 }
 
-// 보이는 시간 — 한국 시각 08:00 ~ 다음 날 01:00. 01:00~08:00엔 수집하지 않는다(2026-12-07 사용자 결정, 화면 us-sector-map.js와 같은 규칙).
+// 보이는 시간 — 한국 시각 05:30 ~ 다음 날 01:30. 01:30~05:30엔 수집하지 않는다(2026-12-09 사용자 결정, 화면 us-sector-map.js와 같은 규칙).
 export function sectorWindowOpen(nowMs = Date.now()) {
-  const h = new Date(nowMs + 9 * 3600e3).getUTCHours();
-  return h >= 8 || h < 1;
+  const d = new Date(nowMs + 9 * 3600e3);
+  const m = d.getUTCHours() * 60 + d.getUTCMinutes();
+  return m >= 330 || m < 90;
 }
 
 async function rhGet(path, fetchFn) {
