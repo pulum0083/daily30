@@ -57,14 +57,13 @@ def build_list_context(target_date: str, active_type: str) -> dict:
         else:
             base["state"] = "empty"
             return base
-        # ready/current 공통 표시
-        if not today_card:
-            # 지난 장 목록(2026-11-12 A안): 헤드라인·예측 채점·마감 등락
-            base["headline"] = _archive_headline(d, btype)
-            if btype == "close":
-                base.update(close_map.get(d) or {})
-            elif match and match.get("is_correct") in (True, False):
-                base["hit"] = bool(match["is_correct"])
+        # ready/current 공통 표시 — 헤드라인·마감 종가·등락(오늘 카드 2026-12-09 A안도 같다)
+        base["headline"] = _archive_headline(d, btype)
+        if btype == "close":
+            base.setdefault("chg", None)
+            base.update(close_map.get(d) or {})
+        elif not today_card and match and match.get("is_correct") in (True, False):
+            base["hit"] = bool(match["is_correct"])
         if match:
             direction = match.get("predicted_direction") or match.get("direction", "")
             if btype == "close":
@@ -80,17 +79,23 @@ def build_list_context(target_date: str, active_type: str) -> dict:
             base["time"] = fmt_time(match.get("generated_at", ""))
         else:
             base["title"] = "—"
-            base["time"] = ""
+            base["time"] = _snapshot_time(d, btype)   # 마감은 briefings.json에 없다 — 발행본 스냅샷의 생성 시각
         return base
 
     types = ["kospi", "close", "us"]
-    close_map = {}
+    past_dates = sorted({b["date"] for b in briefings if b.get("date") and b["date"] != today}, reverse=True)[:20]
+    close_map = _close_changes(past_dates + [today])
+    tdt = date.fromisoformat(today)
+    today_slots = [cell_for(today, t, True) for t in types]
+    if tdt.weekday() >= 5:   # 주말 — 생성 예정을 보이지 않는다(§4)
+        today_slots = [c if c["state"] in ("ready", "current") else {**c, "state": "empty"} for c in today_slots]
     today_card = {
         "date": today, "day_label": day_label(today, full=True),
-        "slots": [cell_for(today, t, True) for t in types],
+        "date_long": f"{tdt.month}월 {tdt.day}일",
+        "slots": today_slots,
+        "ready": sum(c["state"] in ("ready", "current") for c in today_slots),
+        "total": sum(c["state"] in ("ready", "current", "pending") for c in today_slots),
     }
-    past_dates = sorted({b["date"] for b in briefings if b.get("date") and b["date"] != today}, reverse=True)[:20]
-    close_map = _close_changes(past_dates)
     past_rows, prev_month = [], None
     for d in past_dates:
         if not any((BRIEFINGS_DIR / d / t / "index.html").exists() for t in types):
@@ -218,7 +223,7 @@ def write_briefings_list_json():
                     price = _parse_close_price(new_path)
                     entry["title"] = price or "마감"
                     entry["price"] = price or ""
-                    entry["time"] = fmt_time(match.get("generated_at", "")) if match else ""
+                    entry["time"] = fmt_time(match.get("generated_at", "")) if match else _snapshot_time(d, btype)
                 elif match:
                     direction = match.get("predicted_direction") or match.get("direction", "")
                     up = "상승" in direction
@@ -263,6 +268,17 @@ def write_briefings_list_json():
 # ⚠️ build_list_context의 types(사이드바 3열 목록)와는 별개다. 그쪽은 가로 배치라 발행
 #    순서대로 두는 게 자연스러우므로 함께 뒤집지 말 것.
 ARCHIVE_TYPES = ["us", "close", "kospi"]
+
+
+def _snapshot_time(date_str: str, btype: str) -> str:
+    """발행본 스냅샷의 생성 시각(HH:MM). 없으면 빈 문자열 — 마감 브리핑은 briefings.json에 기록이 없어 여기서 읽는다."""
+    snap = BRIEFINGS_DIR / date_str / btype / "analysis_snapshot.json"
+    if not snap.exists():
+        return ""
+    try:
+        return fmt_time(load_json(snap).get("generated_at", "") or "")
+    except Exception:
+        return ""
 
 
 def _archive_headline(date_str: str, btype: str) -> str:

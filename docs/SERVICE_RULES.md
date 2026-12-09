@@ -312,10 +312,11 @@ python3 scripts/generate_html.py --write-list-only
 
 `web/assets/main.js`의 `patchBriefingList()`가 페이지 로드 시 `/data/briefings-list.json`을 fetch해 목록 전체를 재구성한다.
 - **현재 KST 날짜**를 오늘 카드로 잡는다 (DOM에 박힌 날짜를 쓰지 않는다).
+- **오늘 카드는 타임라인**(2026-12-09 사용자 결정 A안, 시안 `docs/prototypes/2026-12-09-briefing-list-today.html`) — 세 브리핑을 시각 순서대로 세로 선에 꿴다. 나온 건 발행 시각·방향(마감은 종가·등락)·헤드라인, 안 나온 건 빈 동그라미와 '7시간 21분 뒤 나와요'(예정 시각이 지났는데 안 나왔으면 '곧 나와요'), 머리에 '1/3 나왔어요'. 남은 시간은 `main.js _blTodayCard()`가 붙이고, 정적 템플릿(`briefing_list.html`)은 '아직 안 나왔어요'만 둔다. 예정 시각은 `html_common.SCHEDULED_TIMES`(main.js `BL_SCHEDULE`도 같게). 마감 브리핑은 briefings.json에 기록이 없어 발행 시각을 스냅샷 `generated_at`에서 읽는다(`_snapshot_time`). 예전엔 '상승 우위'·'생성 예정'만 보여 무슨 날인지 알 수 없었다.
 - 오늘 카드 + 과거 행(최근 10일, ready 1개 이상) 전체를 JSON에서 재구성.
 - 현재 보고 있는 브리핑만 `is-current`로 강조.
 - **지난 장은 날짜마다 카드 하나**(2026-11-12 사용자 결정 A안, 시안 `docs/prototypes/2026-11-12-close-leaders-past-list.html`) — 세 브리핑의 헤드라인(아카이브와 같은 `_archive_headline`, view_title 우선), 코스피 예측·미국 예측의 방향 ▲▼과 채점 ✓✗(`briefings.json` `is_correct`, 채점 전이면 비움), 카드 머리에 그날 코스피 등락(직전 마감 발행본 종가 대비 `_close_changes`, 직전 발행본이 없으면 비움). 정적 템플릿(`briefing_list.html`)과 `main.js _blDayCard()`가 같은 마크업을 쓴다. 예전엔 칸마다 ▲▼와 발행 시각뿐이라 무슨 날이었는지 알 수 없었다.
-- 주말(토·일): 모든 슬롯 `state: 'empty'`(`—`). "생성 예정" 문구 절대 표시 금지.
+- 주말(토·일): 나온 브리핑이 없으면 오늘 카드에 '오늘은 브리핑이 쉬어요.' 한 줄만. '생성 예정'·'나와요' 같은 예정 문구는 절대 표시하지 않는다.
 
 **`/briefings/` 는 정적 아카이브다 — 리다이렉트하지 않는다 (2026-09-02 변경).**
 

@@ -387,7 +387,7 @@
      실제 현재 KST 날짜를 기준으로 목록 전체를 다시 그려 모든 페이지가 동일·최신 상태를 갖게 한다. */
   var BL_LABELS   = { kospi: '코스피 예측', close: '코스피 마감', us: '미국 시장' };
   var BL_TYPES    = ['kospi', 'close', 'us'];
-  var BL_SCHEDULE = { kospi: '07:30', close: '16:00', us: '21:45' };
+  var BL_SCHEDULE = { kospi: '07:30', close: '16:30', us: '21:20' };   // html_common.SCHEDULED_TIMES와 같다
   var BL_DAYS     = ['일', '월', '화', '수', '목', '금', '토'];
 
   function _blKstToday() {
@@ -412,22 +412,48 @@
     return null;
   }
 
-  function _blSlot(s, lbl, isCurrent) {
-    s = s || { state: 'empty' };
-    if (s.state === 'pending') {
-      return '<div class="bl-slot is-pending"><div class="bl-slot__label">' + lbl + '</div>' +
-        '<div class="bl-slot__title">생성 예정</div>' +
-        '<div class="bl-slot__meta"><span class="bl-slot__time"><span class="bl-dot"></span> ' + s.scheduled_time + ' 예정</span></div></div>';
-    }
-    if (s.state === 'ready') {
-      var pill = s.pill_text ? '<span class="bl-pill ' + s.pill_cls + '">' + s.pill_text + '</span>' : '';
-      var inner = '<div class="bl-slot__label">' + lbl + '</div><div class="bl-slot__title">' + s.title + '</div>' +
-        '<div class="bl-slot__meta">' + pill + '<span class="bl-slot__time">' + s.time + '</span></div>';
-      return isCurrent
-        ? '<div class="bl-slot is-current">' + inner + '</div>'
-        : '<a class="bl-slot is-ready" href="' + s.url + '">' + inner + '</a>';
-    }
-    return '<div class="bl-slot"><div class="bl-slot__label">' + lbl + '</div><div class="bl-slot__title">—</div></div>';
+  // 오늘 카드(2026-12-09 사용자 결정 A안, 시안 docs/prototypes/2026-12-09-briefing-list-today.html) — 세 브리핑을 시각 순서대로 세로 선에 꿴다.
+  // 나온 건 시각·방향·헤드라인, 안 나온 건 빈 동그라미와 남은 시간. 정적 템플릿 briefing_list.html과 같은 마크업.
+  function _blLeft(hm) {
+    var kst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+    var p = String(hm || '').split(':');
+    var d = (+p[0]) * 60 + (+p[1]) - (kst.getHours() * 60 + kst.getMinutes());
+    if (!(d > 0)) return '곧 나와요';
+    var h = Math.floor(d / 60), m = d % 60;
+    return (h ? h + '시간 ' : '') + (m ? m + '분 ' : '') + '뒤 나와요';
+  }
+  function _blTodayCard(today, ts, cur) {
+    var p = today.split('-'), weekend = _blIsWeekend(today), ready = 0, total = 0;
+    var items = BL_TYPES.map(function(t) {
+      var s = ts[t] || { state: 'pending', scheduled_time: BL_SCHEDULE[t] };
+      if (weekend && s.state !== 'ready') s = { state: 'empty' };   // 주말엔 '나와요'를 보이지 않는다(§4)
+      var lbl = BL_LABELS[t];
+      if (s.state === 'ready') {
+        ready++; total++;
+        var res = '';
+        if (t === 'close') {
+          var chg = typeof s.chg === 'number' ? s.chg : null, cls = chg === null ? '' : chg > 0 ? 'up' : chg < 0 ? 'dn' : '';
+          if (s.price) res = '<span class="bl-tl__p ' + cls + '">' + s.price + (chg === null ? '' : ' ' + (chg > 0 ? '+' : '') + chg.toFixed(2) + '%') + '</span>';
+        } else if (s.pill_text) {
+          res = '<span class="bl-tl__p ' + s.pill_cls + '">' + s.pill_text + ' ' + _blEsc(s.title || '') + '</span>';
+        }
+        var isCur = cur && cur.date === today && cur.type === t;
+        var inner = '<div class="bl-tl__m">' + (s.time ? '<b>' + s.time + '</b>' : '') + lbl + res +
+          (isCur ? '<span class="bl-tl__now">지금 보는 중</span>' : '') + '</div>' +
+          '<div class="bl-tl__hl">' + _blEsc(s.headline || '브리핑 보기') + '</div>';
+        return isCur ? '<div class="bl-tl__i is-current">' + inner + '</div>'
+          : '<a class="bl-tl__i" href="' + s.url + '">' + inner + '</a>';
+      }
+      if (s.state === 'pending') {
+        total++;
+        return '<div class="bl-tl__i is-wait"><div class="bl-tl__m"><b>' + s.scheduled_time + '</b>' + lbl + '</div>' +
+          '<div class="bl-tl__w">' + _blLeft(s.scheduled_time) + '</div></div>';
+      }
+      return '';
+    }).join('');
+    var body = total ? '<div class="bl-tl__l">' + items + '</div>' : '<p class="bl-tl__off">오늘은 브리핑이 쉬어요.</p>';
+    return '<div class="bl-tl"><div class="bl-tl__h"><span class="bl-tl__t">오늘</span><b>' + (+p[1]) + '월 ' + (+p[2]) + '일</b>' +
+      '<span>' + _blDay(today, true) + '</span>' + (total ? '<em>' + ready + '/' + total + ' 나왔어요</em>' : '') + '</div>' + body + '</div>';
   }
   // 지난 장 한 날(2026-11-12 A안) — 세 브리핑의 헤드라인 + 예측 방향·채점. 정적 템플릿 briefing_list.html과 같은 마크업.
   function _blEsc(t) { return String(t).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -461,17 +487,7 @@
         var cur = _blCurrentPage();
 
         // 오늘 카드 — 현재 KST 날짜 기준 (JSON에 없으면 스케줄 기반 pending)
-        var todaySlots = slots[today] || {};
-        var todayHtml =
-          '<div class="bl-today"><div class="bl-today__head">' +
-          '<span class="bl-today__date">' + today + '</span>' +
-          '<span class="bl-today__day">' + _blDay(today, true) + '</span></div>' +
-          '<div class="bl-today__body">' +
-          BL_TYPES.map(function(t) {
-            var s = todaySlots[t] || (_blIsWeekend(today) ? { state: 'empty' } : { state: 'pending', scheduled_time: BL_SCHEDULE[t] });
-            return _blSlot(s, BL_LABELS[t], cur && cur.date === today && cur.type === t);
-          }).join('') +
-          '</div></div>';
+        var todayHtml = _blTodayCard(today, slots[today] || {}, cur);
 
         // 과거 행 — 오늘 이전 + ready 1개 이상, 최근 10일, 월별 그룹
         var pastDates = Object.keys(slots).filter(function(d) {

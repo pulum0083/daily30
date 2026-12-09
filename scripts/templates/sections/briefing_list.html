@@ -1,39 +1,28 @@
-{# 하단 브리핑 목록 — TODAY 카드 + 최근 30일 날짜 1행 목록 (모든 페이지 공유) #}
+{# 하단 브리핑 목록 — 오늘 카드 + 최근 10일 날짜 카드 (모든 페이지 공유) #}
 <section class="bottom-list">
   <div class="bl-divider">
     <span class="bl-divider__label">브리핑 목록</span>
     <div class="bl-divider__line"></div>
   </div>
 
+  {# 오늘(2026-12-09 A안) — 세 브리핑을 시각 순서대로 세로 선에 꿴다. main.js _blTodayCard()와 같은 마크업(남은 시간은 JS가 붙인다) #}
   {% if today_card %}
-  <div class="bl-today">
-    <div class="bl-today__head">
-      <span class="bl-today__date">{{ today_card.date }}</span>
-      <span class="bl-today__day">{{ today_card.day_label }}</span>
-    </div>
-    <div class="bl-today__body">
+  <div class="bl-tl">
+    <div class="bl-tl__h"><span class="bl-tl__t">오늘</span><b>{{ today_card.date_long }}</b><span>{{ today_card.day_label }}</span>{% if today_card.total %}<em>{{ today_card.ready }}/{{ today_card.total }} 나왔어요</em>{% endif %}</div>
+    {% if today_card.total %}
+    <div class="bl-tl__l">
       {% for slot in today_card.slots %}
       {% if slot.state == 'pending' %}
-      <div class="bl-slot is-pending">
-        <div class="bl-slot__label">{{ slot.label }}</div>
-        <div class="bl-slot__title">생성 예정</div>
-        <div class="bl-slot__meta"><span class="bl-slot__time"><span class="bl-dot"></span> {{ slot.scheduled_time }} 예정</span></div>
-      </div>
-      {% elif slot.state == 'current' %}
-      <div class="bl-slot is-current">
-        <div class="bl-slot__label">{{ slot.label }}</div>
-        <div class="bl-slot__title">{{ slot.title }}</div>
-        <div class="bl-slot__meta">{% if slot.pill_text %}<span class="bl-pill {{ slot.pill_cls }}">{{ slot.pill_text }}</span>{% endif %}<span class="bl-slot__time">{{ slot.time }}</span></div>
-      </div>
-      {% else %}
-      <a class="bl-slot is-ready" href="{{ slot.url }}">
-        <div class="bl-slot__label">{{ slot.label }}</div>
-        <div class="bl-slot__title">{{ slot.title }}</div>
-        <div class="bl-slot__meta">{% if slot.pill_text %}<span class="bl-pill {{ slot.pill_cls }}">{{ slot.pill_text }}</span>{% endif %}<span class="bl-slot__time">{{ slot.time }}</span></div>
-      </a>
+      <div class="bl-tl__i is-wait"><div class="bl-tl__m"><b>{{ slot.scheduled_time }}</b>{{ slot.label }}</div><div class="bl-tl__w">아직 안 나왔어요</div></div>
+      {% elif slot.state in ('ready', 'current') %}
+      {% set inner %}<div class="bl-tl__m">{% if slot.time %}<b>{{ slot.time }}</b>{% endif %}{{ slot.label }}{% if slot.type == 'close' %}{% if slot.price %}<span class="bl-tl__p {{ 'up' if (slot.chg or 0) > 0 else ('dn' if (slot.chg or 0) < 0 else '') }}">{{ slot.price }}{% if slot.chg is not none %} {{ '%+.2f' % slot.chg }}%{% endif %}</span>{% endif %}{% elif slot.pill_text %}<span class="bl-tl__p {{ slot.pill_cls }}">{{ slot.pill_text }} {{ slot.title }}</span>{% endif %}{% if slot.state == 'current' %}<span class="bl-tl__now">지금 보는 중</span>{% endif %}</div><div class="bl-tl__hl">{{ slot.headline or '브리핑 보기' }}</div>{% endset %}
+      {% if slot.state == 'current' %}<div class="bl-tl__i is-current">{{ inner }}</div>{% else %}<a class="bl-tl__i" href="{{ slot.url }}">{{ inner }}</a>{% endif %}
       {% endif %}
       {% endfor %}
     </div>
+    {% else %}
+    <p class="bl-tl__off">오늘은 브리핑이 쉬어요.</p>
+    {% endif %}
   </div>
   {% endif %}
 
