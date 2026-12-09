@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T14:31:29.096269+09:00",
+  "generated_at": "2026-12-09T15:01:29.408993+09:00",
   "date": "2026-12-09",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -2.94,
-      "surge": 0.5,
+      "changePct": -2.91,
+      "surge": 0.57,
       "events": [
         {
           "time": "09:35",
@@ -31,18 +31,9 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -2.76,
-      "surge": 0.44,
+      "changePct": -2.83,
+      "surge": 0.47,
       "events": [
-        {
-          "time": "09:49",
-          "headline": "삼성전자·SK하이닉스, 美 반도체주 약세.. 동반 '하락'",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNTdRWWVuR2FiaDdNUjFlZ244Z3FSODNDQnUyTnV3anlkT0hfNzA4WFpZbU9CMFd1aFlZUTJHT0ROYUVENHVlX3VlWktsWG5mbGJTazNkS2ZMaWpzc2xmMWlPd1dGTEpOMHFTQUpidzB4d1ZXWWgzd3BiNEtyOFlTY096bU8?oc=5",
-          "source": "글로벌이코노믹",
-          "why": "미국 반도체주 약세에 따라 삼성전자와 SK하이닉스가 동반 하락했다.",
-          "tier": "why",
-          "sentiment": "neg"
-        },
         {
           "time": "08:09",
           "headline": "美 FOMC 경계감에 'S7' 프리마켓 약세",
@@ -51,30 +42,39 @@
           "why": "美 FOMC 경계감에 'S7' 프리마켓 약세",
           "tier": "why",
           "sentiment": "neg"
+        },
+        {
+          "time": "09:09",
+          "headline": "SK하이닉스 주가 하락 중",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE42ZUVHME9ORDk4RzdaNjNsT3M5bGJQMUhnOXlEcjV4d3VXMkZZMHFYNmVhckx2WGJxT0xSYzZrcWUzSUxnRTR4TkZmT25uLTFEZ3VnbVV0dVg5Ui1VdDlYelVZNHQtajlKZ01vNnpQb2ZELW91?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "SK하이닉스 주가 하락 중",
+          "tier": "why",
+          "sentiment": "neg"
         }
       ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.11,
-      "surge": 1.02,
+      "changePct": 1.29,
+      "surge": 1.09,
       "events": [
         {
           "time": "09:31",
           "headline": "사진 보자마자 \"와!\" 탄성…확 달라진 싼타페에 주가도 들썩",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ndkduU2pKdlpBZ1FaQ3RfWFY3cGFabGZ3V2pNSzFuSEV6RTMxaU9mZEd4R0JXV2ZyaW1GdW1BWld2aTFhNG1BMkl4WkJKRldGLVRQVGU2QWRUQQ?oc=5",
           "source": "한국경제",
-          "why": "새롭게 디자인된 싼타페의 공개 소식에 현대차 주가가 상승세를 보였다. (개별 인과 단정 안 함)",
+          "why": "확 달라진 '더 뉴 싼타페' 디자인 공개에 현대차 주가가 상승세를 보였다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "pos"
         },
         {
-          "time": "09:21",
-          "headline": "현대차, '더 뉴 싼타페' 디자인 최초 공개…3년 만에 부분변경",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nUGtsZjRwWjVBcXl4YlNpWEpJWFg1SVNWck93cjFwWG9uTVNoQzE4THRqX29GMXpkdEVXT0Z3Mm1QRlJhOXB0OVNRa0V1LWU0aG1JZ3NaSHVRcXRY?oc=5",
+          "time": "14:22",
+          "headline": "현대차 넥쏘, 1회 충전으로 1469km 주행…기네스 세계기록 경신",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE83Wno3aXBNeEdKSU15MW9neE14VXh6Ulo4bUZXd0RRRFhkd2lLRHI4cWlpWHRjd1lHQ0tSbGgxUlJYSmVrSEVRLW4wbVpYQ1JUQ1k2UUpUWUFZWWV1?oc=5",
           "source": "뉴스핌",
-          "why": "현대차, '더 뉴 싼타페' 디자인 최초 공개…3년 만에 부분변경 (개별 인과 단정 안 함)",
+          "why": "현대차 넥쏘, 1회 충전으로 1469km 주행…기네스 세계기록 경신 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         }
