@@ -40,14 +40,15 @@ export const GROUP_NAMES = {
 };
 
 // 묶음마다 대표 ETF 1개 — 펼친 목록 맨 위 한 줄(2026-12-07 사용자 결정 A안, docs/prototypes/2026-12-07-sector-map-etf.html).
-// 묶음 평균과 범위가 다를 수 있다(DTCR은 전력·냉각이 없고, XLK·XLC·XLY는 테마로 떼어 낸 종목까지 담는다) — 그래서 화면이 평균과의 차이를 함께 적는다.
+// 2026-12-09 사용자 결정: 보안 BUG · 반도체 SOXX · IT VGT · 부동산 VNQ · 빅테크 MAGS · AI 인프라 DTCR(테마 대표, 가장 큰 ETF 기준이 아니다).
+// 묶음 평균과 범위가 다를 수 있다(DTCR은 전력·냉각이 없고, VGT·XLC·XLY는 테마로 떼어 낸 종목까지 담는다) — 그래서 화면이 평균과의 차이를 함께 적는다.
 export const GROUP_ETF = {
   semi: ['SOXX', 'iShares 반도체 ETF'], big: ['MAGS', '라운드힐 매그니피센트 7 ETF'], sw: ['IGV', 'iShares 소프트웨어 ETF'],
   sec: ['BUG', '글로벌X 사이버보안 ETF'], ai: ['DTCR', '글로벌X 데이터센터·디지털 인프라 ETF'],
-  tech: ['XLK', 'SPDR 기술 섹터 ETF'], comm: ['XLC', 'SPDR 커뮤니케이션 섹터 ETF'], disc: ['XLY', 'SPDR 경기소비재 섹터 ETF'],
+  tech: ['VGT', '뱅가드 정보기술 ETF'], comm: ['XLC', 'SPDR 커뮤니케이션 섹터 ETF'], disc: ['XLY', 'SPDR 경기소비재 섹터 ETF'],
   stap: ['XLP', 'SPDR 필수소비재 섹터 ETF'], health: ['XLV', 'SPDR 헬스케어 섹터 ETF'], fin: ['XLF', 'SPDR 금융 섹터 ETF'],
   ind: ['XLI', 'SPDR 산업재 섹터 ETF'], energy: ['XLE', 'SPDR 에너지 섹터 ETF'], mat: ['XLB', 'SPDR 소재 섹터 ETF'],
-  re: ['XLRE', 'SPDR 부동산 섹터 ETF'], util: ['XLU', 'SPDR 유틸리티 섹터 ETF'],
+  re: ['VNQ', '뱅가드 부동산 ETF'], util: ['XLU', 'SPDR 유틸리티 섹터 ETF'],
 };
 
 // 뉴욕 현지 날짜(YYYY-MM-DD) h시의 실제 시각(ms) — 서머타임 자동

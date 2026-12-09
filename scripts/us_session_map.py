@@ -15,10 +15,10 @@ INDICES = [("^GSPC", "S&P500"), ("^IXIC", "나스닥"), ("^DJI", "다우"), ("^S
 AI_CHIPS = [("NVDA", "엔비디아"), ("AMD", "AMD"), ("AVGO", "브로드컴"), ("MU", "마이크론"), ("TSM", "TSMC"), ("ORCL", "오라클")]
 BIGTECH = [("AAPL", "애플"), ("MSFT", "MS"), ("AMZN", "아마존"), ("META", "메타"), ("GOOGL", "알파벳"),
            ("TSLA", "테슬라")]
-# 미국 섹터 ETF 11개 + 테마 2개(보안 CIBR · 소프트웨어 IGV)
-SECTORS = [("XLK", "기술"), ("XLC", "커뮤니케이션"), ("XLY", "경기소비재"), ("XLP", "필수소비재"), ("XLE", "에너지"),
-           ("XLF", "금융"), ("XLV", "헬스케어"), ("XLI", "산업재"), ("XLB", "소재"), ("XLRE", "부동산"),
-           ("XLU", "유틸리티"), ("CIBR", "보안"), ("IGV", "소프트웨어")]
+# 미국 섹터 ETF 11개 + 테마 2개(보안 BUG · 소프트웨어 IGV) — 기술 VGT·부동산 VNQ는 영역 지도 대표 ETF와 같다(2026-12-09)
+SECTORS = [("VGT", "기술"), ("XLC", "커뮤니케이션"), ("XLY", "경기소비재"), ("XLP", "필수소비재"), ("XLE", "에너지"),
+           ("XLF", "금융"), ("XLV", "헬스케어"), ("XLI", "산업재"), ("XLB", "소재"), ("VNQ", "부동산"),
+           ("XLU", "유틸리티"), ("BUG", "보안"), ("IGV", "소프트웨어")]
 GROUPS = (("indices", INDICES), ("ai", AI_CHIPS), ("bigtech", BIGTECH), ("sectors", SECTORS))
 BIG_MOVE = 1.0     # 문장에 이름을 올리는 최소 등락(%)
 SECTOR_SHOW = 3    # 오른·내린 섹터 칩을 몇 개까지

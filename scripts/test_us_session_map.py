@@ -10,8 +10,8 @@ import us_session_map as usm  # noqa: E402
 PCT = {"^GSPC": -0.23, "^IXIC": 0.42, "^DJI": -1.11, "^SOX": 0.10,
        "NVDA": -2.89, "AMD": 5.31, "AVGO": 3.64, "MU": -1.00, "TSM": 0.81, "ORCL": -0.97,
        "AAPL": 0.15, "MSFT": 0.40, "AMZN": 3.82, "META": -0.40, "GOOGL": 0.80, "TSLA": 0.95,
-       "XLK": 0.34, "XLC": 0.30, "XLY": 1.79, "XLP": -0.31, "XLE": -3.27, "XLF": -1.14, "XLV": -2.20,
-       "XLI": -0.05, "XLB": -0.75, "XLRE": 0.07, "XLU": 0.30, "CIBR": 4.72, "IGV": 1.25}
+       "VGT": 0.34, "XLC": 0.30, "XLY": 1.79, "XLP": -0.31, "XLE": -3.27, "XLF": -1.14, "XLV": -2.20,
+       "XLI": -0.05, "XLB": -0.75, "VNQ": 0.07, "XLU": 0.30, "BUG": 4.72, "IGV": 1.25}
 
 
 def _changes(tickers, day="2026-11-18", stale=()):
