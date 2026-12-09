@@ -1169,7 +1169,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-pop .usm-li>b{font-size:14px;text-align:right}
 .usm-pop .usm-li.more{display:block}
 .usm-more{display:block;width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.usm-pop .usm-more span{color:var(--primary,#2775ED);font-weight:700}.usm-pop .usm-more:hover{background:#EEF2F6}   /* '외 N종목 더 보기'(2026-12-08) */
-@media(min-width:561px){.usm-pop .usm-lgr.all{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain}}   /* PC 펼친 목록은 말풍선 안에서 스크롤 */
+@media(min-width:561px){.usm-pop .usm-lgr.all{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.usm-pop .usm-lgr.all::-webkit-scrollbar{display:none}}   /* PC 펼친 목록은 말풍선 안에서 스크롤 — 스크롤바는 숨긴다(2026-12-09) */
 .usm-bw{position:relative;height:8px;background:#F1F3F5;border-radius:4px}
 .usm-bw:before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#CBD2DA}
 .usm-bw i{position:absolute;top:0;bottom:0;border-radius:4px}
