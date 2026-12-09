@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-09T11:01:37.877361+09:00",
+  "generated_at": "2026-12-09T11:31:17.279832+09:00",
   "date": "2026-12-09",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -1.87,
-      "surge": 0.27,
+      "changePct": -2.19,
+      "surge": 0.31,
       "events": [
-        {
-          "time": "07:59",
-          "headline": "삼성전자, 美 냉각업체 모덱서스 19조원에 인수…역대 최대 M&A",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1DeVk0aDcwcWxwN094Y1BpYWZSUXFXUGJKQ1FLb0hmeDJLWktBMUs0S3dCTlpteDRiLVdFRHpvUjRTMXVLdnlIZ3pxNlRpaWhPb0RSQS1xVUJMbFU3?oc=5",
-          "source": "뉴스핌",
-          "why": "삼성전자가 역대 최대 규모인 19조 원에 미국 냉각업체 모덱서스를 인수했다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        },
         {
           "time": "09:35",
           "headline": "삼성전자 주가 하락 중",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4tQUhtak12Mzl2Q0lRc0lVMm40bzJ6dzRjQXNsWTEwVGFxMFlZRUV2ZmFHTEozVk9TZW1ydWNJU0tjV2JpYnBfOWItT0FhQ0dBNW85c2syZE1EcjRn?oc=5",
           "source": "아시아뉴스통신",
-          "why": "삼성전자 주가 하락 중 (개별 인과 단정 안 함)",
-          "tier": "related",
+          "why": "삼성전자 주가 하락 중",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:27",
+          "headline": "삼성전자, 모덱서스 인수에 주가 하락…19조 빅딜에 엇갈린 희비",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FT1FRd3NDUEVyYXpxYXBNWThhaXMzM2lRU0F6dVdrclg5STdPSXQwM2hsV2RnSTdmczhTNVg3S2FVWnJxWWhJdlhvS29xcjUzS014bUNpLTZsME5UR3E3TEp1QUExTWVqQ3c?oc=5",
+          "source": "OBC 뉴스",
+          "why": "삼성전자, 모덱서스 인수에 주가 하락…19조 빅딜에 엇갈린 희비",
+          "tier": "why",
           "sentiment": "neg"
         }
       ]
@@ -31,22 +31,41 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -1.57,
-      "surge": 0.2,
-      "events": []
+      "changePct": -2.28,
+      "surge": 0.24,
+      "events": [
+        {
+          "time": "00:10",
+          "headline": "“폭락해도 사라더니”…월가, 삼성전자·SK하이닉스·코스피 목표치 40% 넘게 낮췄다",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZXZWTGhPaTJBZkhTUUwyQ1ltSjM5V2R1WjE1UzYwYkJqN1MzVV92YVk2dEphdDJqZmZYdDBPXzdIVU9UalBpOVRZVDAyUDZ5WGpEZXpsdWhRQWQ0UDJydktVV1dmNm5wU1BpMA?oc=5",
+          "source": "데일리25",
+          "why": "월가에서 삼성전자, SK하이닉스, 코스피 목표치를 40% 이상 하향 조정했다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:49",
+          "headline": "삼성전자·SK하이닉스, 美 반도체주 약세.. 동반 '하락'",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNTdRWWVuR2FiaDdNUjFlZ244Z3FSODNDQnUyTnV3anlkT0hfNzA4WFpZbU9CMFd1aFlZUTJHT0ROYUVENHVlX3VlWktsWG5mbGJTazNkS2ZMaWpzc2xmMWlPd1dGTEpOMHFTQUpidzB4d1ZXWWgzd3BiNEtyOFlTY096bU8?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "삼성전자·SK하이닉스, 美 반도체주 약세.. 동반 '하락'",
+          "tier": "why",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
       "changePct": 1.66,
-      "surge": 0.66,
+      "surge": 0.72,
       "events": [
         {
           "time": "09:31",
-          "headline": "사진 보자마자 \"와!\" 감탄…확 달라진 싼타페에 주가도 들썩",
+          "headline": "사진 보자마자 \"와!\" 탄성…확 달라진 싼타페에 주가도 들썩",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ndkduU2pKdlpBZ1FaQ3RfWFY3cGFabGZ3V2pNSzFuSEV6RTMxaU9mZEd4R0JXV2ZyaW1GdW1BWld2aTFhNG1BMkl4WkJKRldGLVRQVGU2QWRUQQ?oc=5",
           "source": "한국경제",
-          "why": "새롭게 공개된 싼타페 디자인에 대한 긍정적인 반응이 현대차 주가 상승에 영향을 미쳤다. (개별 인과 단정 안 함)",
+          "why": "새롭게 디자인된 싼타페에 대한 긍정적인 반응이 현대차 주가 상승으로 이어졌다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "pos"
         },
