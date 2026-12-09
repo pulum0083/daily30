@@ -126,3 +126,34 @@ test('대표 ETF — 같은 기준 날짜이고 종가 뒤 체결이 있을 때�
   assert.equal(by.energy.etf, undefined);   // 기준 날짜가 다르면 붙이지 않는다
   assert.equal(buildSectorFlow(members, quotes, funds).groups.find((g) => g.key === 'semi').etf, undefined);
 });
+
+// ── 애프터장 기준일 밀림(2026-12-09 점검: 지도 '12/7 종가 대비' vs 박스 12/8 종가 대비) ──
+import { rollDate, rollQuotes, _resetCloseMemo } from './_us-sector-flow.mjs';
+
+test('정규장이 끝났는데 기준일이 전날이면 그날로 넘긴다 — 장중 15:59는 넘기지 않는다', () => {
+  const q = { previous_close_date: '2026-12-07', venue_last_trade_time: '2026-12-08T20:59:59Z' };   // 15:59:59 ET
+  assert.equal(rollDate(q, Date.parse('2026-12-08T22:00:00Z')), '2026-12-08');        // 17:00 ET
+  assert.equal(rollDate(q, Date.parse('2026-12-08T20:59:59Z')), null);                // 아직 장중
+  assert.equal(rollDate({ previous_close_date: '2026-12-08', venue_last_trade_time: '2026-12-08T20:59:59Z' },
+    Date.parse('2026-12-09T01:30:00Z')), null);                                          // 이미 넘어감
+});
+
+test('야후 공식 종가로 기준을 바꾸고, 못 구하면 기준을 비운다', async () => {
+  _resetCloseMemo();
+  const quotes = {
+    MU: { symbol: 'MU', previous_close: '678.12', previous_close_date: '2026-12-07', venue_last_trade_time: '2026-12-08T20:59:59Z' },
+    'BRK.B': { symbol: 'BRK.B', previous_close: '500', previous_close_date: '2026-12-07', venue_last_trade_time: '2026-12-08T20:59:58Z' },
+    AAPL: { symbol: 'AAPL', previous_close: '349.46', previous_close_date: '2026-12-08', venue_last_trade_time: '2026-12-09T01:00:00Z' },
+  };
+  const ts = Math.floor(Date.parse('2026-12-08T21:00:00Z') / 1000);
+  const fake = async (url) => {
+    assert.ok(url.includes('spark') && url.includes('MU') && url.includes('BRK-B') && !url.includes('AAPL'));
+    return { ok: true, json: async () => ({ MU: { timestamp: [ts], close: [665.15] } }) };
+  };
+  const n = await rollQuotes(quotes, Date.parse('2026-12-08T22:00:00Z'), fake);
+  assert.equal(n, 2);
+  assert.equal(quotes.MU.previous_close, '665.15');
+  assert.equal(quotes.MU.previous_close_date, '2026-12-08');
+  assert.equal(quotes['BRK.B'].previous_close, null);
+  assert.equal(quotes.AAPL.previous_close, '349.46');
+});

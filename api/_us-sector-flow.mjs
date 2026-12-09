@@ -165,6 +165,69 @@ export function buildSectorFlow(members, quotes, funds, names = {}, etfQuotes = 
   return { date, latestAt: latest ? new Date(latest).toISOString() : null, groups, themes: Object.fromEntries(Object.entries(THEMES).map(([k, t]) => [k, t.syms])) };
 }
 
+// 로빈후드는 미국 애프터장(16:00~20:00 ET) 동안 previous_close_date를 넘기지 않는다 — 그 4시간(한국 06:00~10:00)
+// 지도는 '그 전날 종가 대비'(정규장 등락 + 애프터장)를, 바로 위 '지금 미국' 박스는 오늘 종가 대비 애프터장만 보여
+// 한 카드에 기준이 둘이었다(2026-12-09 점검 — MU 지도 −2.91% vs 박스 −0.91%).
+// 그 시간에만 오늘 정규장이 끝난 종목을 골라 야후 공식 종가로 기준을 넘긴다(박스와 같은 원천, §30).
+export function nyDate(ms) {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(new Date(ms));
+  return p;   // YYYY-MM-DD
+}
+
+export function rollDate(q, nowMs = Date.now()) {
+  const d0 = q?.previous_close_date, t = Date.parse(q?.venue_last_trade_time || '');
+  if (!d0 || !isFinite(t)) return null;
+  const d1 = nyDate(t);
+  if (!(d1 > d0)) return null;
+  const close = nyMs(d1, 16);
+  // 그날 정규장 마지막 체결(15:58 뒤)이고, 지금이 16:01을 넘었을 때만 — 장중의 15:58~16:00을 마감으로 보지 않는다
+  return t >= close - 120e3 && nowMs >= close + 60e3 ? d1 : null;
+}
+
+const yfSym = (s) => s.replace(/\./g, '-');
+let closeMemo = { date: null, map: {} };
+export function _resetCloseMemo() { closeMemo = { date: null, map: {} }; }
+
+// 야후 spark — 한 번에 20종목, 그날(뉴욕 날짜) 봉의 종가만 쓴다. 실패한 묶음은 빼고 나머지로 간다.
+export async function yahooCloses(date, syms, fetchFn = fetch) {
+  if (closeMemo.date !== date) closeMemo = { date, map: {} };
+  const need = syms.filter((s) => !(s in closeMemo.map));
+  const chunks = [];
+  for (let i = 0; i < need.length; i += 20) chunks.push(need.slice(i, i + 20));
+  await Promise.all(chunks.map(async (c) => {
+    try {
+      const r = await fetchFn(`https://query1.finance.yahoo.com/v8/finance/spark?range=1d&interval=1d&symbols=${c.map((x) => encodeURIComponent(yfSym(x))).join(',')}`,
+        { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(6000) });
+      if (!r.ok) return;
+      const j = await r.json();
+      for (const s of c) {
+        const e = j?.[yfSym(s)];
+        const ts = e?.timestamp?.at(-1), cl = e?.close?.at(-1);
+        closeMemo.map[s] = ts && cl > 0 && nyDate(ts * 1000) === date ? cl : null;
+      }
+    } catch { /* 이 묶음은 기준을 못 넘긴다 */ }
+  }));
+  return closeMemo.map;
+}
+
+// 밀린 기준을 오늘 공식 종가로 넘긴다. 종가를 못 구한 종목은 기준을 비워(지도에서 빠진다) 두 날짜가 섞이지 않게 한다.
+export async function rollQuotes(quotes, nowMs = Date.now(), fetchFn = fetch) {
+  const stale = Object.entries(quotes).map(([s, q]) => [s, rollDate(q, nowMs)]).filter(([, d]) => d);
+  if (!stale.length) return 0;
+  const byDate = {};
+  for (const [s, d] of stale) (byDate[d] ||= []).push(s);
+  const date = Object.entries(byDate).sort((a, b) => b[1].length - a[1].length)[0][0];
+  const closes = await yahooCloses(date, byDate[date], fetchFn);
+  for (const [s, d] of stale) {
+    const c = d === date ? closes[s] : null;
+    quotes[s] = c > 0
+      ? { ...quotes[s], previous_close: String(c), adjusted_previous_close: String(c), previous_close_date: d }
+      : { ...quotes[s], previous_close: null, adjusted_previous_close: null, previous_close_date: d };
+  }
+  return stale.length;
+}
+
 // 보이는 시간 — 한국 시각 05:30 ~ 다음 날 01:30. 01:30~05:30엔 수집하지 않는다(2026-12-09 사용자 결정, 화면 us-sector-map.js와 같은 규칙).
 export function sectorWindowOpen(nowMs = Date.now()) {
   const d = new Date(nowMs + 9 * 3600e3);
@@ -205,11 +268,13 @@ export async function fetchSectorFlow(fetchFn = fetch, nowMs = Date.now()) {
     fundMemo = { at: nowMs, data: funds };
   }
   if (Object.keys(quotes).length < 400) throw new Error('quotes too few');
+  await rollQuotes(quotes, nowMs, fetchFn);
   // 대표 ETF — 실패해도 지도는 그대로 낸다(ETF 줄만 빠진다)
   const etfQuotes = {};
   try {
     const ej = await rhGet(`quotes/?bounds=24_5&symbols=${Object.values(GROUP_ETF).map((e) => e[0]).join(',')}`, fetchFn);
     for (const q of ej?.results || []) if (q?.symbol) etfQuotes[q.symbol] = q;
+    await rollQuotes(etfQuotes, nowMs, fetchFn);
   } catch { /* ETF 없이 */ }
   return buildSectorFlow(SP500_MEMBERS, quotes, fundMemo.data, SP500_NAMES, etfQuotes);
 }
