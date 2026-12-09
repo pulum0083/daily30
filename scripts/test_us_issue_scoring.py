@@ -248,6 +248,16 @@ def test_title_indices_measured_for_index_label():
     assert "내렸어요" in card["check_line"]          # VIX 상승은 '올랐어요' 판정에 넣지 않는다
 
 
+def test_vix_only_title_judges_by_sp500():
+    """2026-12-09 실사고 — 제목에 VIX만 있으면 VIX 등락으로 '지수 전반은 내렸어요'가 나갔다."""
+    issue = {"title": "VIX는 꺾였지만 지수는 여전히 20일선 아래", "down": {"label": "지수 전반", "tickers": []}}
+    pct = {"^GSPC": 0.48, "^VIX": -6.15}
+    card = S.build_cards([issue], lambda t: pct.get(t))[0]
+    side = card["sides"][0]
+    assert [m["ticker"] for m in side["marks"]] == ["^GSPC", "^VIX"]
+    assert "올랐어요" in card["check_line"]
+
+
 def test_index_label_without_index_in_title_keeps_sp500():
     issue = {"title": "고용지표 대기", "down": {"label": "지수 전반", "tickers": []}}
     card = S.build_cards([issue], lambda t: {"^GSPC": -0.5}.get(t))[0]

@@ -198,6 +198,10 @@ def build_cards(issues: list, measure, session_label: str = "") -> list:
                 if not hit:
                     continue          # 티커도 프록시도 없으면 채점하지 않는다
                 pairs = title_indices(title) or [hit]
+                if all(sym in _FEAR for sym, _ in pairs):
+                    # 제목에 VIX만 있으면 '지수 전반'을 VIX로 판정하게 된다 — 판정에서 빼는
+                    # 지표라 결국 VIX 등락으로 '내렸어요'가 나갔다(2026-12-09 실사고: S&P500 +0.48%).
+                    pairs = [hit] + [pr for pr in pairs if pr[0] != hit[0]]
                 proxy_sym = pairs[0][0]
                 tickers = [sym for sym, _ in pairs]
                 names = dict(pairs)
