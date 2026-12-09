@@ -150,3 +150,21 @@ def test_week_gate_and_directive(monkeypatch):
     d = cc._event_when_directive("2026-12-07", {"economic_calendar": WK_CAL})
     assert "FOMC Statement (2026-12-10 04:00 KST) → '12/10(목) 새벽 4시' — 이번 주" in d
     assert "CPI m/m (2026-12-10 22:30 KST) → '12/10(목) 밤 10시 30분' — 이번 주" in d
+
+
+# ── 기업 실적(2026-12-09 점검: '브로드컴이 오늘 실적 발표' — 미국 장 마감 뒤라 한국은 내일 새벽) ──
+def _earn():
+    return ew.earnings_events([{"name": "브로드컴", "ticker": "AVGO", "us_date": "2026-12-09"}])
+
+
+def test_earnings_today_becomes_tomorrow_dawn():
+    out = ew.fix_earnings_day_words("브로드컴이 오늘 실적 발표를 앞두고 있어요 — AI 반도체 수요.", _earn(), date(2026, 12, 9))
+    assert out.startswith("브로드컴이 내일 새벽 실적 발표를")
+
+
+def test_earnings_right_or_natural_words_kept():
+    ev = _earn()
+    for t in ("내일 새벽 브로드컴 실적이 나와요.", "오늘 밤 브로드컴 실적이 나와요.",
+              "오늘 코스피는 브로드컴 실적을 기다리며 관망했어요."):
+        assert ew.fix_earnings_day_words(t, ev, date(2026, 12, 9)) == t
+    assert ew.fix_earnings_day_words("오늘 새벽 브로드컴 실적이 나왔어요.", ev, date(2026, 12, 10)) == "오늘 새벽 브로드컴 실적이 나왔어요."

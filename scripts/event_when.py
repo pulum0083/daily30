@@ -208,3 +208,69 @@ def fix_day_words(text: str, events: list, today: date) -> str:
 
     parts = _SENT_SPLIT.split(text)   # 짝수 칸이 문장, 홀수 칸이 경계
     return "".join(fix_sentence(p) if i % 2 == 0 else p for i, p in enumerate(parts))
+
+
+# 기업 실적 — 2026-12-09 점검: 07:25 코스피 브리핑이 "브로드컴이 오늘 실적 발표를 앞두고 있어요"라고 썼다.
+# 브로드컴은 미국 12/9 장 마감 뒤(한국 12/10 새벽) 발표다. 실적 이벤트 설정(scripts/config/earnings_events.json)은
+# 회사 공지로 확인한 미국 날짜만 두고 "모두 미국 장 마감 뒤 발표"다 — 한국 시각은 다음 날 새벽 6시 무렵이다.
+_EARN_DAY = re.compile(r"(오늘|금일|내일|모레)(\s*)(새벽|아침|오전|오후|저녁|밤)?(\s*)")
+
+
+def earnings_events(events: list) -> list:
+    """실적 이벤트 설정 → [{title, dt(KST), date_kst, kws}]. 미국 장 마감(16:00 ET) 뒤라 한국 시각은 다음 날 새벽이다."""
+    try:
+        import pytz
+        ny, seoul = pytz.timezone("America/New_York"), pytz.timezone("Asia/Seoul")
+    except Exception:
+        return []
+    out = []
+    for e in events or []:
+        try:
+            d = datetime.strptime(e["us_date"], "%Y-%m-%d")
+        except (KeyError, TypeError, ValueError):
+            continue
+        dt = ny.localize(d.replace(hour=16)).astimezone(seoul).replace(tzinfo=None)
+        kws = {k for k in (e.get("name"), e.get("ticker")) if k}
+        if kws:
+            out.append({"title": f"{e.get('name') or e.get('ticker')} 실적", "dt": dt,
+                        "date_kst": dt.strftime("%Y-%m-%d %H:%M KST"), "kws": kws, "earnings": True})
+    return out
+
+
+def fix_earnings_day_words(text: str, events: list, today: date) -> str:
+    """'브로드컴이 오늘 실적 발표'처럼 같은 문장에 회사 이름·'실적'과 함께 나온 오늘/내일/모레가
+    실제 한국 날짜와 다르면 '내일 새벽'처럼 고친다. '오늘 밤'(= 내일 새벽)은 자연스러운 말투라 둔다."""
+    if not text or not events or "실적" not in text:
+        return text
+
+    def fix_sentence(sent):
+        if "실적" not in sent:
+            return sent
+        hits = [(km.start(), ev) for ev in events for k in ev["kws"] for km in re.finditer(re.escape(k), sent)]
+        if not hits:
+            return sent
+
+        def repl(m):
+            pos, ev = min(hits, key=lambda h: abs(h[0] - m.start()))
+            # '오늘 코스피는 브로드컴 실적을 기다리며'처럼 날짜 말이 다른 일을 가리킬 수 있다 —
+            # 회사 이름 가까이(12자)·'실적'이 바로 뒤(10자 안)일 때만 실적 날짜로 본다
+            if abs(pos - m.start()) > 12 or "실적" not in sent[m.end():m.end() + 10]:
+                return m.group(0)
+            word = "오늘" if m.group(1) == "금일" else m.group(1)
+            right = day_word(ev["dt"], today)
+            if not right or right == word:
+                return m.group(0)
+            tw = m.group(3)
+            if tw in ("밤", "저녁") and _DAY_WORDS.index(right) == _DAY_WORDS.index(word) + 1:
+                return m.group(0)
+            return f"{right} 새벽" + (m.group(4) or " ")   # 장 마감 뒤 발표 = 한국 새벽 5~6시
+        return _EARN_DAY.sub(repl, sent)
+
+    parts = _SENT_SPLIT.split(text)
+    return "".join(fix_sentence(p) if i % 2 == 0 else p for i, p in enumerate(parts))
+
+
+def earnings_label(dt: datetime, today: date) -> str:
+    """실적 발표 한국 시각 표기 — 발표 시각이 정확하지 않아 '내일 새벽(미국 장 마감 뒤)'까지만 쓴다."""
+    head = day_word(dt, today) or f"{dt.month}/{dt.day}({_WD[dt.weekday()]})"
+    return f"{head} 새벽(미국 장 마감 뒤 발표)"

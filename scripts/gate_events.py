@@ -91,6 +91,17 @@ def validate_event_tense(analysis, calendar, corrections, warnings, blocks):
             blocks.append(f"이미 끝난 경제 이벤트를 예고형으로 서술 ({hits}): {strip_tags(val)[:80]}")
 
 
+def _earnings_events() -> list:
+    """실적 이벤트 설정(scripts/config/earnings_events.json)의 회사 실적 발표 한국 시각. 못 읽으면 []."""
+    try:
+        from event_when import earnings_events
+        cfg = Path(__file__).resolve().parent / "config" / "earnings_events.json"
+        return earnings_events(json.loads(cfg.read_text(encoding="utf-8")).get("events"))
+    except Exception as e:
+        print(f"[validate] 실적 일정 읽기 실패: {e}", file=sys.stderr)
+        return []
+
+
 def fix_event_day_words(analysis, calendar, corrections) -> int:
     """미국 이벤트를 가리키는 '오늘/내일 새벽·밤'을 실제 KST 날짜로 고친다(2026-10-28 실사고).
 
@@ -101,17 +112,19 @@ def fix_event_day_words(analysis, calendar, corrections) -> int:
     try:
         from datetime import datetime as _dt
         import pytz
-        from event_when import fix_day_words, fix_week_words, us_events
+        from event_when import fix_day_words, fix_earnings_day_words, fix_week_words, us_events
     except Exception as e:
         print(f"[validate] 이벤트 시각 표기 검사 생략: {e}", file=sys.stderr)
         return 0
     evs = us_events(calendar)
-    if not evs:
+    earn = _earnings_events()   # 기업 실적도(2026-12-09 점검: '브로드컴이 오늘 실적 발표' — 실제는 내일 새벽)
+    if not evs and not earn:
         return 0
     today = _dt.now(pytz.timezone("Asia/Seoul")).date()
-    n = _walk_strings(analysis, lambda t: fix_week_words(fix_day_words(t, evs, today), evs, today))   # 주 표현도(2026-12-08)
+    n = _walk_strings(analysis, lambda t: fix_earnings_day_words(
+        fix_week_words(fix_day_words(t, evs, today), evs, today), earn, today))   # 주 표현도(2026-12-08)
     if n:
-        corrections.append(f"미국 이벤트 시각 표기 {n}건을 한국 시간 기준(오늘/내일·이번 주/다음 주)으로 교정")
+        corrections.append(f"미국 이벤트·실적 시각 표기 {n}건을 한국 시간 기준(오늘/내일·이번 주/다음 주)으로 교정")
     return n
 
 
