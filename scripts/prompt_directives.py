@@ -219,6 +219,15 @@ def _after_hours_directive(analysis_data: dict | None) -> str:
                 reg = d.get("regular_change_pct")
                 reg_txt = f"정규장 {reg:+.2f}% 마감 → " if isinstance(reg, (int, float)) else ""
                 rows.append((abs(pct), f"- {_AFTER_HOURS_NAMES.get(t, t)}({t}): {reg_txt}마감 뒤 시간외 {pct:+.2f}%"))
+    etf = []   # EWY·DRAM ETF는 크기와 상관없이 늘 나눠 적는다 — 07:25 시간외 값을 정규장 등락으로 쓰지 않게(2026-12-09 점검: EWY -2.82% vs 정규장 -2.65%)
+    for key, name in (("ewy", "EWY(한국 ETF)"), ("dram_etf", "DRAM ETF")):
+        d = (analysis_data or {}).get(key) or {}
+        reg, pct = d.get("regular_change_pct"), d.get("since_close_pct")
+        if isinstance(reg, (int, float)) and isinstance(pct, (int, float)):
+            etf.append(f"- {name}: 정규장 {reg:+.2f}% 마감 → 마감 뒤 시간외 {pct:+.2f}% (시장 데이터의 change_pct {d.get('change_pct', 0):+.2f}%는 둘을 합친 값)")
+    if etf:
+        near_txt += ("## ETF 정규장 등락과 시간외를 나눠 쓴다\n" + "\n".join(etf) +
+                     "\n본문에 이 ETF의 등락을 쓸 땐 정규장 등락을 쓰고, 시간외 움직임은 따로 '시간외에서'라고 적는다.\n\n")
     if not rows:
         return near_txt
     rows.sort(reverse=True)

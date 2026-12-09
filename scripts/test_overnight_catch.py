@@ -191,3 +191,11 @@ def test_ai_event_queries_in_both_briefings():
     assert ("앤트로픽", "kr") in nr._KOSPI_RSS_QUERIES and ("Anthropic", "en") in nr._KOSPI_RSS_QUERIES
     assert ("오픈AI", "kr") in nr._US_RSS_QUERIES
     assert "AI 산업 큰 사건" in nr._KOSPI_RSS_SELECT_PROMPT and "AI 산업 큰 사건" in nr._RSS_SELECT_PROMPT
+
+
+def test_after_hours_directive_splits_ewy_regular_and_after_hours():
+    """EWY는 07:25 시간외 값이 섞인 change_pct를 정규장 등락처럼 썼다(2026-12-08 -2.82% vs 정규장 -2.65%)."""
+    from prompt_directives import _after_hours_directive
+    txt = _after_hours_directive({"ewy": {"change_pct": -2.82, "regular_change_pct": -2.65, "since_close_pct": -0.17}})
+    assert "EWY(한국 ETF): 정규장 -2.65% 마감 → 마감 뒤 시간외 -0.17%" in txt
+    assert _after_hours_directive({"ewy": {"change_pct": -2.65}}) == ""
