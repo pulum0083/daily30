@@ -36,7 +36,7 @@ async function _fetchForexToss() {
   const body = d.result || d;
   const price = parseFloat(body.midRate);
   if (!price) throw new Error('Toss forex: no midRate');
-  return { price: Math.round(price * 100) / 100, changePct: 0 };
+  return { price: Math.round(price * 100) / 100, changePct: null };   // 전일 값이 없어 등락은 모른다
 }
 
 async function fetchBasicIndex(url, headers = HDR) {
@@ -58,12 +58,10 @@ function fetchVix() {
   });
 }
 
-async function fetchForex() {
-  // 1순위: Toss Open API (공식)
-  try { return await _fetchForexToss(); } catch (e) {
-    console.error('[market] Toss forex failed:', e.message);
-  }
-  // 2순위: 네이버 폴백
+// 네이버 하나은행 고시가 1순위다 — 지금 값과 전일 값이 함께 와 등락을 낼 수 있다.
+// 토스(midRate)는 전일 값을 주지 않아 등락을 0으로 고정해 보내고 있었다(2026-12-09 점검 — 실제와 무관한 '0.00%').
+// 그래서 토스는 2순위로 두고 등락은 비운다(null — 화면이 등락 칸을 비운다, §0).
+async function fetchForexNaver() {
   const r = await fetch(
     'https://m.stock.naver.com/front-api/marketIndex/prices?reutersCode=FX_USDKRW&category=exchange&pageSize=10&page=1',
     { headers: HDR, signal: AbortSignal.timeout(6000) },
@@ -74,10 +72,18 @@ async function fetchForex() {
   if (rows.length < 2) throw new Error('forex rows < 2');
   const price = parseFloat(rows[0].closePrice.replace(/,/g, ''));
   const prev  = parseFloat(rows[1].closePrice.replace(/,/g, ''));
+  if (!price) throw new Error('forex naver: no price');
   return {
     price,
-    changePct: prev ? Math.round((price - prev) / prev * 10000) / 100 : 0,
+    changePct: prev ? Math.round((price - prev) / prev * 10000) / 100 : null,
   };
+}
+
+export async function fetchForex(naver = fetchForexNaver, toss = _fetchForexToss) {
+  try { return await naver(); } catch (e) {
+    console.error('[market] Naver forex failed:', e.message);
+  }
+  return toss();
 }
 
 async function fetchKospiHistory() {

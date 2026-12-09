@@ -1117,7 +1117,7 @@
       return n.toLocaleString('ko-KR', { minimumFractionDigits: dp, maximumFractionDigits: dp });
     }
     function chgClass(pct) { return pct > 0 ? 'up' : pct < 0 ? 'down' : ''; }
-    function chgText(pct)  { return (pct > 0 ? '+' : '') + pct.toFixed(2) + '%'; }
+    function chgText(pct)  { return pct == null ? '—' : (pct > 0 ? '+' : '') + pct.toFixed(2) + '%'; }   // 등락을 모르면 비운다(토스 환율)
     function supplyBarPct(val, maxAbs) { return Math.min(48, Math.abs(val) / maxAbs * 48); }
 
     function updateStatusLabel() {
