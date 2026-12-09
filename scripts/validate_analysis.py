@@ -120,7 +120,7 @@ def validate(analysis, latest, btype):
     validate_todays_view_recap(a, btype, corrections, warnings)
     validate_todays_view_outlook(a, btype, corrections, warnings)
     validate_key_drivers(a, btype, corrections, warnings)
-    fix_view_title_figures(a, btype, corrections)
+    fix_view_title_figures(a, btype, corrections, latest)
 
     # 2-d-2) 이슈 세션 오표기 — 프리장 미거래 지수를 '프리마켓에서'로 서술 (us 전용)
     if btype == "us":
