@@ -64,8 +64,20 @@ def _sorted(rows, reverse=True):
     return sorted(rows, key=lambda r: r["pct"], reverse=reverse)
 
 
+def _is_semi(r) -> bool:
+    return r.get("ticker") == "^SOX" or r.get("name") == "반도체"
+
+
 def title_of(m: dict) -> str:
-    signs = {r["pct"] > 0 for r in m["indices"] if r["pct"] != 0}
+    # 방향은 대표 지수(S&P500·나스닥·다우)로만 정한다. 반도체 지수(SOX)까지 세면 세 지수가 다 오르고 SOX만 내린 날이
+    # '혼조'가 됐다(2026-12-09 점검 — 같은 페이지 보조 문장은 '동반 반등'). SOX가 반대로 움직이면 그걸 따로 말한다.
+    broad = [r for r in m["indices"] if not _is_semi(r)] or m["indices"]
+    semi = next((r for r in m["indices"] if _is_semi(r)), None)
+    signs = {r["pct"] > 0 for r in broad if r["pct"] != 0}
+    if signs == {True} and semi and semi["pct"] < 0:
+        return "지수는 올랐지만 반도체는 내렸어요"
+    if signs == {False} and semi and semi["pct"] > 0:
+        return "지수는 내렸지만 반도체는 올랐어요"
     if len(signs) == 2:
         inner = m["ai"] + m["sectors"]
         split = any(r["pct"] >= BIG_MOVE for r in inner) and any(r["pct"] <= -BIG_MOVE for r in inner)

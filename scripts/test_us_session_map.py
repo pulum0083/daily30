@@ -73,3 +73,13 @@ def test_template_uses_existing_card_format():
     assert "간밤 미국 · 실측" in html and "ET 2026-11-18 정규장 종가" in html
     assert '<div class="ic-row"><span>엔비디아</span><b class="dn">−2.89%</b></div>' in html
     json.dumps(c, ensure_ascii=False)                                   # 스냅샷에 저장할 수 있어야 한다
+
+
+def test_semis_against_broad_indices():
+    """2026-12-09 점검 — S&P500·나스닥·다우가 다 오르고 SOX만 내렸는데 '지수는 혼조'로 나갔다."""
+    m = {"indices": [{"ticker": "^GSPC", "name": "S&P500", "pct": 0.48}, {"ticker": "^IXIC", "name": "나스닥", "pct": 0.84},
+                     {"ticker": "^DJI", "name": "다우", "pct": 0.63}, {"ticker": "^SOX", "name": "반도체", "pct": -0.65}],
+         "ai": [], "bigtech": [], "sectors": []}
+    assert usm.title_of(m) == "지수는 올랐지만 반도체는 내렸어요"
+    m["indices"][3]["pct"] = 1.2
+    assert usm.title_of(m) == "지수가 나란히 올랐어요"
