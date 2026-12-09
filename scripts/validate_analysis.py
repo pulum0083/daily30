@@ -129,6 +129,8 @@ def validate(analysis, latest, btype):
         drop_stale_earnings_issues(a, corrections) # 실적 이슈의 티커가 최근 발표가 아니면 뺀다(2026-11-10)
         trim_issue_bodies(a, corrections)          # 이슈 본문은 한 문장
         fix_issue_premarket_contradictions(a, latest, corrections)   # 지금 일처럼 쓴 방향이 프리마켓 실측과 반대면 교정
+        import us_premarket_flow   # '프리마켓에서 반등'이 흐름 표 프리마켓 칸(18:00 뒤)과 반대면 '밤사이'로(2026-12-09)
+        us_premarket_flow.fix_premarket_words(a, us_premarket_flow.load(str(a.get("generated_at") or "")[:10]), corrections)
         _sess = _prev_us_session_str(a)
         if _sess:
             fix_issue_side_tickers(a, latest, corrections, _sess)    # 지난 장 일로 쓴 칩을 직전 정규장 실측과 대조

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from datetime import date, datetime, time, timedelta, timezone
@@ -180,6 +181,86 @@ def yahoo_base_now(sym, prev_session: date):
             base = c
     bars = yahoo_bars(sym)
     return base, (bars[-1][1] if bars else None)
+
+
+def load(d: str):
+    """그날(KST) 흐름 파일 — 날짜가 다르거나 없으면 None(다른 날 표로 판정하지 않는다, §45)."""
+    try:
+        f = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return f if isinstance(f, dict) and f.get("date") == d and f.get("rows") else None
+
+
+def directive(flow) -> str:
+    """분석 프롬프트에 두 구간을 나눠 준다 — '프리마켓'이 어느 구간인지 섞이지 않게(2026-12-09 점검)."""
+    if not flow:
+        return ""
+    cut = flow.get("cut") or "18:00"
+    lines = [f"- {r['k'] or r['t']}({r['t']}): 한국 낮 주간거래 {r['ovn']:+.2f}% → {cut} 뒤 프리마켓 {r['pre']:+.2f}%"
+             f" (직전 종가 대비 합계 {r['tot']:+.2f}%)" for r in flow["rows"]]
+    return (f"## 정규장 전 흐름 (직전 종가 → 한국 {cut} → 지금 {flow.get('asof', '')})\n" + "\n".join(lines) +
+            f"\n'프리마켓에서'는 한국 {cut} 뒤(뉴욕 04:00 뒤) 움직임만 가리킨다. 직전 종가 대비 합계를 말할 땐 '밤사이'라고 쓴다"
+            " — 같은 페이지 '정규장 전 흐름' 표가 두 구간을 나눠 보여준다.\n\n")
+
+
+_PRE_CLAIM = re.compile(r"프리마켓(에서도|에서는|에선|에서)")
+_UP = re.compile(r"반등|오르|올랐|상승|강세|뛰|웃")
+_DOWN = re.compile(r"내리|내렸|밀리|밀렸|하락|약세|빠지|빠졌|눌리|눌렸|반납")
+_SWAP = {"에서도": "밤사이에도", "에서는": "밤사이에는", "에선": "밤사이엔", "에서": "밤사이"}
+
+
+def _sentence_fix(sent: str, rows) -> str:
+    """'프리마켓에서 X가 올랐다'가 표의 프리마켓 칸과는 반대이고 합계와는 맞으면 '밤사이'로 바꾼다."""
+    m = _PRE_CLAIM.search(sent)
+    if not m:
+        return sent
+    claim = 1 if _UP.search(sent[m.end():]) else (-1 if _DOWN.search(sent[m.end():]) else 0)
+    if not claim:
+        return sent
+    named = [r for r in rows if r["t"] in sent or (r["k"] and r["k"] in sent)]
+    if not named:
+        return sent
+    pre_opp = sum(1 for r in named if _dir(r["pre"]) == -claim)
+    tot_ok = sum(1 for r in named if _dir(r["tot"]) == claim)
+    if pre_opp * 3 < len(named) * 2 or tot_ok * 3 < len(named) * 2:
+        return sent
+    head = re.sub(r"(오늘|지금)\s*$", "", sent[:m.start()])   # '오늘 밤사이'는 어색하다
+    return head + _SWAP[m.group(1)] + sent[m.end():]
+
+
+def fix_premarket_words(analysis: dict, flow, corrections: list) -> int:
+    """미국 브리핑 산문의 '프리마켓에서 반등'이 같은 페이지 흐름 표의 프리마켓 칸(18:00 뒤)과 반대면 '밤사이'로 고친다.
+
+    2026-12-08 실사고 — 이슈 1번 "오늘 프리마켓에서는 NVDA·AMD·마이크론 등이 일제히 반등"은 직전 종가 대비로는 맞았지만
+    표의 프리마켓 칸은 세 종목 모두 마이너스였다(한국 낮 주간거래에서 오르고 18:00 뒤엔 반납). 숫자는 손대지 않는다.
+    """
+    if not flow:
+        return 0
+    rows = [r for r in flow.get("rows") or [] if r.get("g") != "지수 선물"]
+    fixed = 0
+
+    def fix(text):
+        nonlocal fixed
+        if not isinstance(text, str) or "프리마켓" not in text:
+            return text
+        parts = re.split(r"(?<=[.!?요다])(\s+)", text)
+        out = "".join(_sentence_fix(p, rows) for p in parts)
+        if out != text:
+            fixed += 1
+            corrections.append(f"'프리마켓에서' → '밤사이'(흐름 표 프리마켓 칸과 반대): {text[:40]}")
+        return out
+
+    tv = analysis.get("todays_view") or {}
+    for k in ("view_title", "dek"):
+        if k in tv:
+            tv[k] = fix(tv[k])
+    for it in analysis.get("issues") or []:
+        if isinstance(it, dict):
+            for k in ("title", "body"):
+                if k in it:
+                    it[k] = fix(it[k])
+    return fixed
 
 
 def main():

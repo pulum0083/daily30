@@ -198,6 +198,9 @@ def call_claude(briefing_type: str, date_str: str, force_direction: str | None =
         user_content += _us_session_log_directive(date_str, analysis_data)
         user_content += _after_hours_directive(analysis_data)
         user_content += us_session_map.directive((analysis_data or {}).get("us_session_map"))   # 지수 뒤 자금 이동(2026-11-19)
+    if briefing_type == "us":   # 정규장 전 흐름 두 구간 — '프리마켓'이 어느 구간인지 섞지 않게(2026-12-09)
+        import us_premarket_flow
+        user_content += us_premarket_flow.directive(us_premarket_flow.load(date_str))
     user_content += f"시장 데이터:\n{json.dumps(analysis_data, ensure_ascii=False, indent=2)}\n\n"
     if news_summary:
         user_content += f"뉴스 요약:\n{json.dumps(news_summary, ensure_ascii=False, indent=2)}\n"

@@ -79,3 +79,42 @@ def test_섹션은_스냅샷_우선_날짜가_다르면_뺀다(tmp_path, monkeyp
     monkeypatch.setattr(sections_us, "DATA_DIR", tmp_path)
     (tmp_path / "us_premarket_flow.json").write_text('{"date": "2026-12-05", "rows": []}', encoding="utf-8")
     assert sections_us.build_premarket_flow({}, "2026-12-08") == {}
+
+
+# ── '프리마켓에서 반등'이 흐름 표 프리마켓 칸과 반대일 때(2026-12-08 실사고) ──
+FLOW_1208 = {"date": "2026-12-08", "asof": "21:16", "cut": "18:00", "rows": [
+    {"g": "지수 선물", "sym": "NQ=F", "t": "나스닥", "k": "선물", "ovn": 0.81, "pre": -0.17, "tot": 0.64},
+    {"g": "메모리·AI 칩", "sym": "MU", "t": "MU", "k": "마이크론", "ovn": 2.45, "pre": -0.56, "tot": 1.89},
+    {"g": "메모리·AI 칩", "sym": "NVDA", "t": "NVDA", "k": "엔비디아", "ovn": 1.85, "pre": -0.18, "tot": 1.67},
+    {"g": "메모리·AI 칩", "sym": "AMD", "t": "AMD", "k": "", "ovn": 3.24, "pre": -0.87, "tot": 2.37},
+    {"g": "빅테크", "sym": "META", "t": "META", "k": "메타", "ovn": 0.85, "pre": 0.83, "tot": 1.67}]}
+
+
+def _fix(text, flow=FLOW_1208):
+    a = {"issues": [{"title": "t", "body": text}]}
+    corr = []
+    pf.fix_premarket_words(a, flow, corr)
+    return a["issues"][0]["body"], corr
+
+
+def test_premarket_rebound_opposite_to_pre_column_becomes_overnight():
+    body, corr = _fix("직전 정규장에서 반도체가 크게 밀렸는데 오늘 프리마켓에서는 NVDA·AMD·마이크론 등이 일제히 반등을 시도하고 있어요.")
+    assert "밀렸는데 밤사이에는 NVDA·AMD·마이크론" in body and corr
+
+
+def test_premarket_matches_pre_column_untouched():
+    t = "메타는 프리마켓에서도 오르고 있어요."
+    assert _fix(t) == (t, [])
+
+
+def test_no_flow_or_no_named_ticker_untouched():
+    t = "오늘 프리마켓에서는 반도체가 반등하고 있어요."
+    assert _fix(t) == (t, [])
+    t2 = "오늘 프리마켓에서는 NVDA가 반등하고 있어요."
+    assert _fix(t2, None) == (t2, [])
+
+
+def test_directive_splits_two_sessions():
+    txt = pf.directive(FLOW_1208)
+    assert "한국 낮 주간거래 +2.45%" in txt and "18:00 뒤 프리마켓 -0.56%" in txt and "밤사이" in txt
+    assert pf.directive(None) == ""
