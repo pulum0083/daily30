@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-10": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-10/kospi/",
+        "headline": "금리는 올랐는데 메모리가 다 이겼다",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:30"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-09": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "사이드카까지 뜬 날, 반도체·자동차가 코스피를 끌어내렸다",
         "title": "5,730.74",
         "price": "5,730.74",
-        "time": "16:30",
-        "chg": -3.48
+        "time": "16:30"
       },
       "us": {
         "state": "ready",
@@ -889,36 +907,6 @@
         "pill_text": "▼",
         "title": "하락 우위",
         "time": "21:16"
-      }
-    },
-    "2026-10-29": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-29/kospi/",
-        "headline": "SK하이닉스 영업이익 83조, 숫자가 말하는 HBM 슈퍼사이클",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-29/close/",
-        "headline": "어제 +6.63% 잔치 끝나자 기관이 4,473억 던졌다, 코스피 -1.24%",
-        "title": "5,937.66",
-        "price": "5,937.66",
-        "time": "16:30"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-29/us/",
-        "headline": "구글이 10% 수직낙하 — 과매도인가, 경고음인가",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "21:17"
       }
     }
   }

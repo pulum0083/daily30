@@ -1,67 +1,91 @@
 {
-  "key_indicators": [],
-  "catalysts": [
-    "엔비디아 '반토막' → 반도체 빠진 기술주 반등, MS 4%↑·시스코 5%↑ → 국내 반도체 관련주에 부정적 영향 예상",
-    "오픈AI·엔비디아·마이크로소프트, AI 에이전트 통합 생태계 구축 → AI 산업 전반의 투자 심리 및 HBM 수요 기대감에 긍정적 영향",
-    "앤트로픽, 클로드 AI 모델의 암호 해독 활용 제한 → AI 보안 강화 움직임으로 관련 기술주에 단기적 영향 가능성",
-    "OpenAI, 캐나다 총격 사건 용의자가 Grok을 사용하여 ChatGPT 안전 장치 회피 → AI 윤리 및 안전 규제 강화 논의 촉발 가능성",
-    "미국 금리 결정 앞두고 일제히 상승, 소프트웨어주 강세 → 국내 금리 결정 관련 불확실성 해소 및 소프트웨어 관련주에 긍정적 영향 기대",
-    "코스피 5,300선 회복했지만 외국인 1조원 매도, 오늘 밤 미국 금리 결정 주목 → 미국 금리 결정 결과에 따른 코스피 변동성 확대 예상"
+  "key_indicators": [
+    "미국 연방준비제도(Fed)는 12월 9일(현지시간) 기준금리를 0.25%포인트 인상했으며, 2027년까지 최소 두 차례 추가 금리 인상을 시사했습니다. 이에 따라 미국 기준금리는 4.00~4.25%로 높아졌습니다.",
+    "AMD는 인공지능(AI) 수요가 공급을 앞지르고 있다고 밝혔으며, 2027년 생산 확대가 장기 매출 전망의 핵심이라고 언급했습니다. 또한, 2027년 데이터센터 사업 매출은 두 배 이상 늘어날 것으로 예상했습니다.",
+    "한국은행은 12월 9일 2026년 3분기 국민소득 잠정치를 발표했으며, 실질 국내총생산(GDP)은 직전 분기 대비 1.1% 증가했습니다. 이는 기존 발표치보다 0.1%포인트 높아진 수치입니다.",
+    "삼성전자는 미국 법인을 통해 19조 원에 모덱서스 지분 100%를 취득하는 결정을 내렸습니다.",
+    "한화오션은 미주 지역 선주로부터 3조 2222억 원 규모의 액화천연가스운반선(LNGC) 10척 수주 계약을 체결했습니다."
   ],
-  "headlines": [],
+  "catalysts": [
+    "브로드컴, AI 수요에 실적·전망 모두 예상 상회하며 시간외 1% 상승 → 삼성전자, SK하이닉스 등 국내 AI 반도체 기업에 긍정적 영향 예상",
+    "구글, 기업용 AI 에이전트 정식 출시하며 오픈AI·앤트로픽 모델 지원 → 국내 AI 기업 경쟁 심화 및 관련 기술 발전 가속화",
+    "OpenAI 성장 둔화 가능성에도 AI 칩 대여 가격 상승 → AI 인프라 투자 심리 및 HBM 수요 기대감 유지",
+    "뉴욕증시, 장 막판 낙폭 만회하며 나스닥 1.5% 하락 딛고 상승 마감 → 국내 증시 개장 시 투자 심리 안정화 기대",
+    "금리 인상에도 뉴욕증시, 반도체주 반등에 상승 마감 → 국내 반도체 관련주에 긍정적 영향",
+    "앤트로픽, 12월 21일 나스닥-100 지수 편입 예정 → 관련 기업 주가 변동성 및 투자 심리 영향",
+    "미국 연준, 기준금리 0.25%p 인상 및 2027년까지 추가 긴축 시사 → 고금리 장기화 우려로 미국 증시 혼조 마감 및 국내 증시 투자심리 위축 가능성.",
+    "AMD, AI 수요 강세 및 2027년 데이터센터 매출 두 배 이상 성장 전망 → 국내 반도체 관련주 투자심리 일부 개선 기대.",
+    "한국은행, 3분기 실질 GDP 성장률 1.1% 발표 (기존 전망치 상회) → 반도체 수출 호조 등에 힘입은 긍정적 경제 지표 발표.",
+    "삼성전자, 모덱서스 19조 원에 인수 결정 → 데이터센터 냉각 사업 강화 및 관련 기술주 관심 증대.",
+    "한화오션, 3.2조 원 규모 LNG 운반선 10척 수주 계약 체결 → 조선업종 수주 모멘텀 강화."
+  ],
+  "headlines": [
+    "미국 FOMC 금리 결정 및 2027년 점도표 주목…코스피 방향성 결정될 듯",
+    "AMD, AI 수요 강세 속 2027년 데이터센터 매출 두 배 성장 전망…반도체주 투자심리 영향",
+    "삼성전자, 19조 원에 모덱서스 인수…데이터센터 냉각 사업 강화",
+    "한국은행, 3분기 GDP 성장률 1.1% 발표…반도체 수출 호조 영향",
+    "외국인 4거래일 연속 순매도…FOMC 앞두고 경계감 지속"
+  ],
   "market_sentiment": "neutral",
-  "grounding_failure": [
-    "empty_search_stage"
+  "grounding_sources": [
+    "newspim.com",
+    "tradingkey.com",
+    "yna.co.kr",
+    "investing.com",
+    "vegannews.co.kr",
+    "jemin.com",
+    "mk.co.kr",
+    "sedaily.com"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-09",
-      "text": "엔비디아 '반토막' → 반도체 빠진 기술주 반등, MS 4%↑·시스코 5%↑ → 국내 반도체 관련주에 부정적 영향 예상",
-      "ticker": "NVDA",
-      "url": "https://www.seoulfn.com/news/articleView.html?idxno=645294",
-      "source": "서울파이낸스",
-      "published_at": "2026-12-09T06:59:29+09:00"
+      "date": "2026-12-10",
+      "text": "브로드컴, AI 수요에 실적·전망 모두 예상 상회하며 시간외 1% 상승 → 삼성전자, SK하이닉스 등 국내 AI 반도체 기업에 긍정적 영향 예상",
+      "ticker": "AVGO",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=01489126645677208&mediaCodeNo=257",
+      "source": "이데일리",
+      "published_at": "2026-12-10T06:32:21+08:00"
     },
     {
-      "date": "2026-12-08",
-      "text": "오픈AI·엔비디아·마이크로소프트, AI 에이전트 통합 생태계 구축 → AI 산업 전반의 투자 심리 및 HBM 수요 기대감에 긍정적 영향",
-      "ticker": "MSFT",
-      "url": "http://www.jemin.com/news/articleView.html?idxno=850860",
-      "source": "제민일보",
-      "published_at": "2026-12-08T20:12:27+09:00"
+      "date": "2026-12-10",
+      "text": "구글, 기업용 AI 에이전트 정식 출시하며 오픈AI·앤트로픽 모델 지원 → 국내 AI 기업 경쟁 심화 및 관련 기술 발전 가속화",
+      "ticker": "",
+      "url": "https://www.etnews.com/20261210000026",
+      "source": "전자신문",
+      "published_at": "2026-12-10T07:22:46+09:00"
     },
     {
-      "date": "2026-12-09",
-      "text": "앤트로픽, 클로드 AI 모델의 암호 해독 활용 제한 → AI 보안 강화 움직임으로 관련 기술주에 단기적 영향 가능성",
-      "ticker": "ANTH",
-      "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
-      "source": "CNBC",
-      "published_at": "2026-12-08T18:19:17+00:00"
-    },
-    {
-      "date": "2026-12-09",
-      "text": "OpenAI, 캐나다 총격 사건 용의자가 Grok을 사용하여 ChatGPT 안전 장치 회피 → AI 윤리 및 안전 규제 강화 논의 촉발 가능성",
+      "date": "2026-12-10",
+      "text": "OpenAI 성장 둔화 가능성에도 AI 칩 대여 가격 상승 → AI 인프라 투자 심리 및 HBM 수요 기대감 유지",
       "ticker": "OPENAI",
-      "url": "https://www.latimes.com/business/story/2026-12-08/openai-says-canada-school-shooting-suspect-used-grok-to-evade-chatgpt-safeguards",
-      "source": "Los Angeles Times",
-      "published_at": "2026-12-08T18:29:19.634000+00:00"
+      "url": "https://finance.yahoo.com/video/openais-growth-may-be-stalling-but-ai-chip-rental-prices-keep-climbing-214342929.html",
+      "source": "Yahoo Finance",
+      "published_at": "2026-12-09T21:43:42+00:00"
     },
     {
-      "date": "2026-12-09",
-      "text": "미국 금리 결정 앞두고 일제히 상승, 소프트웨어주 강세 → 국내 금리 결정 관련 불확실성 해소 및 소프트웨어 관련주에 긍정적 영향 기대",
+      "date": "2026-12-10",
+      "text": "뉴욕증시, 장 막판 낙폭 만회하며 나스닥 1.5% 하락 딛고 상승 마감 → 국내 증시 개장 시 투자 심리 안정화 기대",
       "ticker": "",
-      "url": "https://www.ajunews.com/view/20261209071546162",
-      "source": "아주경제",
-      "published_at": "2026-12-09T07:18:12+09:00"
+      "url": "https://www.chosun.com/economy/int_economy/2026/12/10/CPOX6SAKW5AJ3J4H4R6WU5RIBE/",
+      "source": "조선일보",
+      "published_at": "2026-12-09T21:52:24.376000+00:00"
     },
     {
-      "date": "2026-12-09",
-      "text": "코스피 5,300선 회복했지만 외국인 1조원 매도, 오늘 밤 미국 금리 결정 주목 → 미국 금리 결정 결과에 따른 코스피 변동성 확대 예상",
+      "date": "2026-12-10",
+      "text": "금리 인상에도 뉴욕증시, 반도체주 반등에 상승 마감 → 국내 반도체 관련주에 긍정적 영향",
       "ticker": "",
-      "url": "https://www.upkoreanews.kr/news/articleView.html?idxno=101613",
-      "source": "업코리아",
-      "published_at": "2026-12-09T07:17:41+09:00"
+      "url": "https://bloomingbit.io/feed/news/126301",
+      "source": "블루밍비트",
+      "published_at": "2026-12-09T16:36:05-05:00"
+    },
+    {
+      "date": "2026-12-10",
+      "text": "앤트로픽, 12월 21일 나스닥-100 지수 편입 예정 → 관련 기업 주가 변동성 및 투자 심리 영향",
+      "ticker": "ANTH",
+      "url": "https://www.fool.com/investing/2026/12/09/anthropic-will-join-the-nasdaq-100-on-dec-21-history-says-this-is-what-happens-to-stocks-before-index-inclusion/",
+      "source": "The Motley Fool",
+      "published_at": "2026-12-09T16:00:02+00:00"
     }
   ],
-  "generated_at": "2026-12-09T07:28:34.581362+09:00"
+  "generated_at": "2026-12-10T07:28:38.313923+09:00"
 }
