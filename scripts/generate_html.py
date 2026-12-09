@@ -131,6 +131,8 @@ def render_briefing(internal_type: str, target_date: str, market_data: dict, for
         "date_str": target_date,
         "generated_at": generated_at,
         "generated_time": gen_time,
+        # 요약 카드 '생성' 시각은 분석·발행 시각 — 브리핑 목록·아카이브와 같은 값(시장 지표 패널은 수집 시각 그대로)
+        "published_time": fmt_time(analysis.get("generated_at") or generated_at),
         "gnb_date": f"{target_date} KST {gen_time}",
         "index_name": index_name,
         "prev_url": prev_url, "next_url": next_url,

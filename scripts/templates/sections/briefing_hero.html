@@ -1,7 +1,7 @@
 {# 30초 요약 카드 — 시초가 방향·확률, 헤드라인(view_title), 보조 문장(dek), 어제 예측 칩, 정의 한 줄. 코스피 아침 전용(3단 구조, 2026-10-26).
    적중률 칩·위로 한 줄은 넣지 않는다(사용자 결정). 어제 예측 칩은 채점값이 있을 때만(§16). #}
 <div class="bx-hero {{ dir_cls }}">
-  <div class="bx-k"><span>{{ hero_date_label }} {{ '시초가 방향 예측' if pred_basis == 'open' else '방향 예측' }}</span><span class="bx-k-t">{{ generated_time }} 생성</span></div>
+  <div class="bx-k"><span>{{ hero_date_label }} {{ '시초가 방향 예측' if pred_basis == 'open' else '방향 예측' }}</span><span class="bx-k-t">{{ published_time or generated_time }} 생성</span></div>
   <div class="bx-main">
     <div class="bx-dir"><span class="bx-arrow">{{ dir_arrow }}</span>{{ direction }}</div>
     <div class="bx-prob"><b class="num">{{ hero_prob if hero_prob is not none else readout_pct }}%</b><span>{% if hero_prob_caption %}{{ hero_prob_caption }} · {% endif %}신뢰도 {{ confidence }}%</span></div>
