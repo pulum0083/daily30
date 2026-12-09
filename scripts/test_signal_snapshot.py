@@ -68,3 +68,12 @@ def test_missing_file_is_silent(tmp_path):
         assert cc._signal_snapshot("kospi") == {}
     finally:
         analysis_history.DATA_DIR = orig
+
+
+def test_snapshot_records_ai_after_hours(tmp_path):
+    """AI 반도체 시간외(ai_ah)도 점수에 들어가므로 함께 남긴다 — 없으면 기록으로 점수를 다시 계산할 수 없다."""
+    latest = {**LATEST,
+              "bigtech": {"NVDA": {"price": 100, "since_close_pct": 2.0}},
+              "ai_infra": {"MU": {"price": 50, "since_close_pct": 1.0}}}
+    snap = _with_latest(tmp_path, latest)
+    assert snap["signals"]["ai_ah"] == 1.5

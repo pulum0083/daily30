@@ -188,7 +188,8 @@ def _signal_snapshot(briefing_type: str, date_str: str = "") -> dict:
             "prior_up_pct": prior.get("up_pct"),     # score → 시초가 상승 확률 환산값(사후 검증용)
             "signals": {k: sig.get(k) for k in
                         ("sox", "nasdaq", "nq", "es", "ym", "ewy", "ewy_resid",
-                         "kospi", "usdkrw", "vix")},
+                         "kospi", "usdkrw", "vix", "ai_ah")},
+            **({"stale_keys": sig["stale_keys"]} if sig.get("stale_keys") else {}),
             **_hl_snapshot(date_str),
         }
     except Exception as e:
