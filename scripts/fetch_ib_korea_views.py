@@ -284,6 +284,8 @@ _SUMMARY_PROMPT = """다음은 외국계 증권사(글로벌 IB)의 한국 시�
 - 반드시 해요체(예: ~했어요, ~봤어요)로 끝내세요. '~다', '~습니다'체 금지.
 - 제목·요약에 없는 내용을 생성하지 마세요. 목표가·지수 레벨 등 숫자는 제목·요약에 실제로
   있으면 그대로 써도 되지만, 없으면 절대 만들지 마세요.
+- '2000p 뚝'·'2000포인트 하향'처럼 p·포인트 뒤에 낮춤·올림·뚝이 붙으면 지수 수준이 아니라
+  목표치를 바꾼 폭이에요. '코스피 2000선'처럼 지수 수준으로 바꿔 쓰지 마세요.
 - sentiment: 상승/비중확대/매수 견해면 "bull", 하락/비중축소/매도 견해면 "bear", 중립·혼조면 "neu".
 
 [제목] {title}
@@ -321,6 +323,24 @@ def _summarize_and_classify(title: str, desc: str) -> dict | None:
     return {"summary": summary, "sentiment": _normalize_sentiment(obj.get("sentiment", "neu"))}
 
 
+_NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _summary_misread(summary: str, title: str, desc: str, kospi_ref: float | None) -> str:
+    """요약이 기사를 잘못 옮겼으면 그 이유, 아니면 "".
+
+    2026-12-08 실사고 — 제목 '목표치 2000p 뚝'(9000 → 7000 하향)을 '코스피 2000선까지 하락 전망'으로 요약했다.
+    ① 요약의 지수 수준이 실제 코스피와 ±30% 넘게 벌어지면(후보 단계와 같은 판정) ② 요약의 숫자가 제목·요약에 없으면 버린다.
+    """
+    if kospi_ref and _is_stale_index_level(summary, kospi_ref):
+        return f"요약의 지수 수준이 실제 코스피({kospi_ref:.0f})와 너무 달라요"
+    src = (title + " " + desc).replace(",", "")
+    for n in _NUM_RE.findall(summary):
+        if n.replace(",", "") not in src:
+            return f"요약의 숫자 {n}가 기사에 없어요"
+    return ""
+
+
 def build_views(now: datetime) -> list[dict]:
     kospi_ref = _get_kospi_ref()
     if kospi_ref:
@@ -331,6 +351,10 @@ def build_views(now: datetime) -> list[dict]:
         sc = _summarize_and_classify(c["title"], c["desc"])
         if not sc:
             print(f"[ib_views] SKIP(요약 실패): {c['title'][:40]}", file=sys.stderr)
+            continue
+        why = _summary_misread(sc["summary"], c["title"], c["desc"], kospi_ref)
+        if why:
+            print(f"[ib_views] SKIP({why}): {sc['summary'][:60]}", file=sys.stderr)
             continue
         views.append({
             "house": c["house"],
