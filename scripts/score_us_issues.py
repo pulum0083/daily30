@@ -164,8 +164,29 @@ def mood(marks: list) -> str:
     return "보합이었어요"
 
 
+# 미국 브리핑 라벨에 붙은 세션·방향 말 — 카드는 정규장 종가로 재는데 라벨이 '반도체 프리마켓 반등'이면
+# "반도체 프리마켓 반등은 나란히 내렸어요"처럼 모순으로 읽혔다(2026-12-09 점검). 보여 줄 때만 떼어 낸다.
+_DIR_WORDS = r"(?:반등|반락|급등|급락|강세|약세|상승|하락|랠리)"
+_LABEL_PAREN = re.compile(r"\s*\([^)]*(?:" + _DIR_WORDS[3:-1] + r"|프리마켓|프리장|시간외|선물)[^)]*\)")
+_LABEL_SESSION = re.compile(r"\s*(?:프리마켓|프리장|시간\s*외|장\s*전)\s*")
+_LABEL_TAIL = re.compile(r"\s+(?:단독\s+)?" + _DIR_WORDS + r"$")
+_LABEL_HEAD = re.compile(r"^(?:강세|약세)\s+")
+
+
+def display_label(label: str) -> str:
+    """'반도체 프리마켓 반등' → '반도체', '지수 전반(선물 반등)' → '지수 전반', '약세 빅테크' → '빅테크'.
+    '금리 하락 수혜 성장주'처럼 방향 말이 꾸밈말로 가운데 있으면 둔다. 떼어 내고 두 글자도 안 남으면 원래 라벨."""
+    t = _LABEL_PAREN.sub("", label or "")
+    t = _LABEL_SESSION.sub(" ", t).strip()
+    while _LABEL_TAIL.search(t):
+        t = _LABEL_TAIL.sub("", t).strip()
+    t = _LABEL_HEAD.sub("", t).strip()
+    return t if len(t) >= 2 else (label or "")
+
+
 def check_line(label: str, marks: list) -> str:
     """카드 한 줄. 실측 움직임만 말하고 판정하지 않는다."""
+    label = display_label(label)
     return f"{label}{_eun_neun(label)} <b>{mood(marks)}</b>"
 
 

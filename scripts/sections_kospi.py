@@ -263,6 +263,7 @@ def _issue_title(title: str) -> str:
 def build_issue_check(us_cards: list) -> dict:
     """오늘의 이슈 점검 — 간밤 미국 카드(us_issue_results 실측)를 화면용으로 펼친다.
     숫자는 실측 그대로, 판정·코스피 영향은 붙이지 않는다(§45, 사용자 결정 2026-10-26)."""
+    from score_us_issues import display_label
     out = []
     for i, c in enumerate(us_cards or [], 1):
         title = c.get("title", "")
@@ -278,7 +279,12 @@ def build_issue_check(us_cards: list) -> dict:
         for s in sides:
             marks = [m for m in (s.get("marks") or []) if isinstance(m.get("pct"), (int, float))]
             if marks:
-                groups.append({"label": s.get("label", ""), "marks": marks})
+                groups.append({"label": display_label(s.get("label", "")), "marks": marks})   # '프리마켓 반등' 같은 말은 뗀다(2026-12-09)
+        if len(groups) == 2 and groups[0]["label"] == groups[1]["label"]:
+            # '반도체 프리마켓 반등'·'반도체'처럼 떼어 낸 뒤 이름이 같아지면 한 묶음으로 합친다(2026-12-09)
+            seen = {m.get("ticker") or m.get("name") for m in groups[0]["marks"]}
+            groups[0]["marks"] += [m for m in groups[1]["marks"] if (m.get("ticker") or m.get("name")) not in seen]
+            groups = groups[:1]
         if len(groups) < 2:                       # 한쪽뿐이면 라벨이 문장과 겹친다
             for g in groups:
                 g["label"] = ""

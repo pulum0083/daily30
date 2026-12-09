@@ -262,3 +262,12 @@ def test_index_label_without_index_in_title_keeps_sp500():
     issue = {"title": "고용지표 대기", "down": {"label": "지수 전반", "tickers": []}}
     card = S.build_cards([issue], lambda t: {"^GSPC": -0.5}.get(t))[0]
     assert card["sides"][0]["proxy"] == "S&P500" and card["sides"][0]["marks"][0]["ticker"] == "^GSPC"
+
+
+def test_display_label_drops_session_and_direction_words():
+    """2026-12-09 점검 — '반도체 프리마켓 반등은 나란히 내렸어요'가 모순으로 읽혔다(정규장 종가로 잰 결과)."""
+    assert S.display_label("반도체 프리마켓 반등") == "반도체"
+    assert S.display_label("지수 전반(선물 반등)") == "지수 전반"
+    assert S.display_label("약세 빅테크") == "빅테크"
+    assert S.display_label("금리 하락 수혜 성장주") == "금리 하락 수혜 성장주"     # 꾸밈말은 둔다
+    assert S.check_line("반도체 프리마켓 반등", [{"pct": -0.77}, {"pct": -2.27}]).startswith("반도체는 ")
