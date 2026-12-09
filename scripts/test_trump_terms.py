@@ -47,6 +47,21 @@ def test_asset_dropped_when_stale():
     assert "금" not in [a["k"] for a in d["assets"]]
 
 
+def test_asset_dropped_when_session_close_missing():
+    """2026-12-09 점검 — 야후가 그 미국장 종가를 비워 주면 직전 봉이 '지금'으로 나갔다. 미국 자산은 그날 값이어야 한다."""
+    s = _all()
+    s["^IXIC"] = [r for r in s["^IXIC"] if r[0] < "2026-11-20"]
+    d = tt.build(s, "2026-11-20")
+    assert "나스닥" not in [a["k"] for a in d["assets"]]
+    assert "코스피" in [a["k"] for a in d["assets"]]
+
+
+def test_naver_tail_fills_kospi_close():
+    rows = [("2026-12-04", 5241.55), ("2026-12-07", 5223.94)]
+    out = tt.merge_tail(rows, [("2026-12-07", 5223.94), ("2026-12-08", 5328.41)])
+    assert out[-1] == ("2026-12-08", 5328.41) and len(out) == 3
+
+
 def test_year_ends_completed_years_only():
     t = [[d, d / 10, ""] for d in range(0, 1462)]
     assert lp.year_ends(t) == [36.5, 73.0, 109.6, 146.1]

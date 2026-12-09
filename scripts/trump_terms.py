@@ -60,7 +60,11 @@ def asset_rows(series: dict, same_d: str, session: str) -> list:
     for sym, name, group in ASSETS:
         rows = [r for r in series.get(sym) or [] if r[0] <= session]
         b1, b2, a1, e = _before(rows, s1), _before(rows, s2), _upto(rows, same_d), _upto(rows, e1)
-        if not (rows and b1 and b2 and a1 and e) or rows[-1][0] < (date.fromisoformat(session) - timedelta(days=4)).isoformat():
+        # 코스피는 한국 거래일이라 4일 안이면 받는다. 나머지(미국 지수·환율·금·유가)는 그 미국장 날짜
+        # 값이어야 한다 — 야후가 그날 종가를 비워 주면 직전 봉이 '지금'으로 나갔다(2026-12-09 점검).
+        stale = (rows[-1][0] < (date.fromisoformat(session) - timedelta(days=4)).isoformat() if sym == "^KS11"
+                 else rows[-1][0] != session) if rows else True
+        if not (rows and b1 and b2 and a1 and e) or stale:
             print(f"[trump] {name} 값 없음 — 뺀다", file=sys.stderr)
             continue
         out.append({"k": name, "sym": sym, "group": group, "t1": _pct(a1[1], b1[1]),
@@ -109,6 +113,38 @@ def build(series: dict, session: str) -> dict | None:
             "fwd": forward_after(spx, terms["same"]["date"])}
 
 
+def naver_kospi_tail(session: str, days: int = 40) -> list:
+    """네이버 코스피 지수 일봉 [(날짜, 종가)] — 최근 days일. 야후 ^KS11은 최근 봉 종가를 비워 줄 때가 있다
+    (2026-12-09 점검: 12/8 close=None → 표가 12/7 값으로 '지금'을 냈다). 실패하면 []."""
+    import urllib.request
+    t = date.fromisoformat(session) + timedelta(days=1)
+    url = ("https://api.stock.naver.com/chart/domestic/index/KOSPI/day"
+           f"?startDateTime={(t - timedelta(days=days)).strftime('%Y%m%d')}0000&endDateTime={t.strftime('%Y%m%d')}2359")
+    try:
+        rows = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}),
+                                                 timeout=15).read())
+    except Exception as e:
+        print(f"[trump] 네이버 코스피 일봉 실패({e})", file=sys.stderr)
+        return []
+    out = []
+    for r in rows:
+        try:
+            d = r["localDate"]
+            out.append((f"{d[:4]}-{d[4:6]}-{d[6:8]}", float(r["closePrice"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return sorted(out)
+
+
+def merge_tail(rows: list, tail: list) -> list:
+    """[(날짜, 값)] 오래된→최신에 tail을 덮어쓴다 — 같은 날짜는 tail 값, 없던 날짜는 더한다."""
+    if not tail:
+        return rows
+    m = dict(rows)
+    m.update(dict(tail))
+    return sorted(m.items())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="KST 날짜(YYYY-MM-DD). 직전 미국장 종가를 쓴다")
@@ -123,6 +159,8 @@ def main() -> int:
             series[sym] = [(d, c) for d, _h, _l, c in mc.fetch_daily(sym)]
         except Exception as e:
             print(f"[trump] {sym} 받기 실패({e})", file=sys.stderr)
+    if series.get("^KS11"):
+        series["^KS11"] = merge_tail(series["^KS11"], naver_kospi_tail(session))
     data = build(series, session)
     if not data:
         return 1
