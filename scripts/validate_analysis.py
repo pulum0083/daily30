@@ -142,6 +142,11 @@ def validate(analysis, latest, btype):
     validate_index_superlatives(a, corrections, warnings, blocks)
     fix_fx_extreme_claims(a, corrections, blocks)   # 환율 '26개월 최고' 같은 주장 — 반대면 주어를 원화 가치로(2026-12-04)
     fix_dollar_direction_claims(a, corrections, blocks)   # '달러 강세·약세'를 달러 인덱스 방향과 대조(2026-12-04)
+    try:   # 연준 금리 방향 전망은 그날 뉴스에 같은 방향 근거가 있을 때만(2026-12-09 점검 — 'FOMC 금리 인하 폭')
+        import gate_fed
+        gate_fed.drop_unsourced_fed_direction(a, gate_fed.load_news_text(btype), corrections, blocks)
+    except Exception as e:
+        warnings.append(f"연준 방향 전망 검사 생략: {e}")
 
     # 2-d-2) 이미 끝난 경제 이벤트를 예고형으로 쓴 서술 차단 (§29)
     validate_event_tense(a, (latest or {}).get("economic_calendar"), corrections, warnings, blocks)

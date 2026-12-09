@@ -189,6 +189,11 @@ def call_claude(briefing_type: str, date_str: str, force_direction: str | None =
     user_content += _event_when_directive(date_str, analysis_data)
     user_content += _index_position_directive(analysis_data)
     user_content += _officeholder_directive()
+    try:   # 실제 기준금리·마지막 결정 방향 — 'FOMC 금리 인하 폭' 같은 지어낸 방향을 막는다(2026-12-09 점검)
+        import gate_fed
+        user_content += gate_fed.fed_directive(gate_fed.fed_state())
+    except Exception as e:
+        print(f"[call_claude] 기준금리 지시 생략: {e}", file=sys.stderr)
     if briefing_type == "kospi":
         user_content += _us_session_log_directive(date_str, analysis_data)
         user_content += _after_hours_directive(analysis_data)
