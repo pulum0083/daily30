@@ -43,7 +43,7 @@ export const GROUP_NAMES = {
 // 묶음 평균과 범위가 다를 수 있다(DTCR은 전력·냉각이 없고, XLK·XLC·XLY는 테마로 떼어 낸 종목까지 담는다) — 그래서 화면이 평균과의 차이를 함께 적는다.
 export const GROUP_ETF = {
   semi: ['SOXX', 'iShares 반도체 ETF'], big: ['MAGS', '라운드힐 매그니피센트 7 ETF'], sw: ['IGV', 'iShares 소프트웨어 ETF'],
-  sec: ['CIBR', '퍼스트트러스트 사이버보안 ETF'], ai: ['DTCR', '글로벌X 데이터센터·디지털 인프라 ETF'],
+  sec: ['BUG', '글로벌X 사이버보안 ETF'], ai: ['DTCR', '글로벌X 데이터센터·디지털 인프라 ETF'],
   tech: ['XLK', 'SPDR 기술 섹터 ETF'], comm: ['XLC', 'SPDR 커뮤니케이션 섹터 ETF'], disc: ['XLY', 'SPDR 경기소비재 섹터 ETF'],
   stap: ['XLP', 'SPDR 필수소비재 섹터 ETF'], health: ['XLV', 'SPDR 헬스케어 섹터 ETF'], fin: ['XLF', 'SPDR 금융 섹터 ETF'],
   ind: ['XLI', 'SPDR 산업재 섹터 ETF'], energy: ['XLE', 'SPDR 에너지 섹터 ETF'], mat: ['XLB', 'SPDR 소재 섹터 ETF'],
