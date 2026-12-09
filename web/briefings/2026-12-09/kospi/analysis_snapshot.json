@@ -34,7 +34,7 @@
     "outlook": [
       {
         "tag": "event",
-        "text": "브로드컴이 오늘 실적 발표를 앞두고 있어요 — AI 반도체 수요 가이던스가 나오면 국내 반도체 밸류에이션에 영향을 줄 수 있어요.",
+        "text": "브로드컴이 내일 새벽 실적을 발표해요 — AI 반도체 수요 가이던스가 나오면 국내 반도체 밸류에이션에 영향을 줄 수 있어요.",
         "source": "news"
       },
       {
@@ -182,18 +182,23 @@
             "label": "지수 전반",
             "marks": [
               {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": 0.48
+              },
+              {
                 "ticker": "^VIX",
                 "name": "VIX",
                 "pct": -6.15
               }
             ],
-            "proxy": "VIX"
+            "proxy": "S&P500·VIX"
           }
         ],
-        "check_line": "지수 전반은 <b>내렸어요</b>"
+        "check_line": "지수 전반은 <b>올랐어요</b>"
       },
       {
-        "title": "FOMC, 금리 인하 폭이 최대 변수",
+        "title": "FOMC, 금리 인상 폭이 최대 변수",
         "sides": [
           {
             "side": "down",
