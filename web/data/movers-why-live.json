@@ -1,71 +1,80 @@
 {
-  "generated_at": "2026-12-09T09:31:39.845282+09:00",
+  "generated_at": "2026-12-09T10:01:27.603625+09:00",
   "date": "2026-12-09",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -2.19,
-      "surge": 0.13,
+      "changePct": -1.98,
+      "surge": 0.19,
       "events": [
-        {
-          "time": "08:08",
-          "headline": "삼성전자, 美 모덱서스 19조에 인수…프리마켓서 하락 출발",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ybVdQa19iVlBNekpoaE1sSlkwUUI2LUYxNVZ4QzBjM05nMzF1dEdtVHZRTFB5WGlUSjI3N2hxcWs4c0c0UjlmUnJ4Qk9WMTJhNFVPblNZc2tYUQ?oc=5",
-          "source": "한국경제",
-          "why": "삼성전자가 미국 냉각업체 모덱서스를 19조원에 인수했으나, 프리마켓에서 주가가 하락 출발했다.",
-          "tier": "why",
-          "sentiment": "neg"
-        },
         {
           "time": "07:59",
           "headline": "삼성전자, 美 냉각업체 모덱서스 19조원에 인수…역대 최대 M&A",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1DeVk0aDcwcWxwN094Y1BpYWZSUXFXUGJKQ1FLb0hmeDJLWktBMUs0S3dCTlpteDRiLVdFRHpvUjRTMXVLdnlIZ3pxNlRpaWhPb0RSQS1xVUJMbFU3?oc=5",
           "source": "뉴스핌",
-          "why": "삼성전자, 美 냉각업체 모덱서스 19조원에 인수…역대 최대 M&A (개별 인과 단정 안 함)",
+          "why": "삼성전자가 미국 냉각업체 모덱서스를 역대 최대 규모인 19조 원에 인수했다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
+        },
+        {
+          "time": "09:35",
+          "headline": "삼성전자 주가 하락 중",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4tQUhtak12Mzl2Q0lRc0lVMm40bzJ6dzRjQXNsWTEwVGFxMFlZRUV2ZmFHTEozVk9TZW1ydWNJU0tjV2JpYnBfOWItT0FhQ0dBNW85c2syZE1EcjRn?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "삼성전자 주가 하락 중 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
         }
       ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -2.2,
-      "surge": 0.09,
+      "changePct": -1.89,
+      "surge": 0.13,
       "events": [
         {
-          "time": "00:10",
-          "headline": "“폭락해도 사라더니”…월가, 삼성전자·SK하이닉스·코스피 목표치 40% 넘게 낮췄다",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZXZWTGhPaTJBZkhTUUwyQ1ltSjM5V2R1WjE1UzYwYkJqN1MzVV92YVk2dEphdDJqZmZYdDBPXzdIVU9UalBpOVRZVDAyUDZ5WGpEZXpsdWhRQWQ0UDJydktVV1dmNm5wU1BpMA?oc=5",
-          "source": "데일리25",
-          "why": "월가에서 삼성전자, SK하이닉스, 코스피의 목표치를 40% 이상 낮추면서 주가 하락에 대한 우려가 커지고 있습니다.",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "07:59",
+          "headline": "SK하이닉스 ADR, 127.75달러 마감…미국 나스닥서 2.47% 반등",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1VZkxuWktKdmVPdndBNzJleENoczB0ZjJfSTdNR08tMHNwRnRsME5vaXc4NlJkU2UtaTdlYi0zWklLNEdVUXRvX0dObzFvaXRUZHJwbVI1STZvVmF2RlRCYWJwYU81UQ?oc=5",
+          "source": "제민일보",
+          "why": "SK하이닉스 미국 주식예탁증권(ADR)이 나스닥 시장에서 2.47% 반등하며 127.75달러에 마감했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
         },
         {
-          "time": "09:09",
-          "headline": "SK하이닉스 주가 하락 중",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE42ZUVHME9ORDk4RzdaNjNsT3M5bGJQMUhnOXlEcjV4d3VXMkZZMHFYNmVhckx2WGJxT0xSYzZrcWUzSUxnRTR4TkZmT25uLTFEZ3VnbVV0dVg5Ui1VdDlYelVZNHQtajlKZ01vNnpQb2ZELW91?oc=5",
-          "source": "아시아뉴스통신",
-          "why": "SK하이닉스 주가 하락 중",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "09:34",
+          "headline": "AI주식상승확률분석 : SK하이닉스 주가 전망과 상승확률 분석",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBTd0tlQVhYZG93OWFQRnFVa3NFbEtyV1lZdUc5RnZESUJBMHg3OEFwblM5OTRseG5CdGU1WFFabjBUZXJPclJIRGpIaUtjczZSLUxwX0hFTU9rekRWZlVCMQ?oc=5",
+          "source": "Investing.com 한국어",
+          "why": "AI주식상승확률분석 : SK하이닉스 주가 전망과 상승확률 분석 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
         }
       ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 4.07,
-      "surge": 0.36,
+      "changePct": 2.22,
+      "surge": 0.53,
       "events": [
+        {
+          "time": "09:31",
+          "headline": "사진 보자마자 \"와!\" 감탄…확 달라진 싼타페에 주가도 들썩",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ndkduU2pKdlpBZ1FaQ3RfWFY3cGFabGZ3V2pNSzFuSEV6RTMxaU9mZEd4R0JXV2ZyaW1GdW1BWld2aTFhNG1BMkl4WkJKRldGLVRQVGU2QWRUQQ?oc=5",
+          "source": "한국경제",
+          "why": "확 달라진 싼타페 디자인 공개에 현대차 주가가 상승세를 보였다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
         {
           "time": "09:21",
           "headline": "현대차, '더 뉴 싼타페' 디자인 최초 공개…3년 만에 부분변경",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nUGtsZjRwWjVBcXl4YlNpWEpJWFg1SVNWck93cjFwWG9uTVNoQzE4THRqX29GMXpkdEVXT0Z3Mm1QRlJhOXB0OVNRa0V1LWU0aG1JZ3NaSHVRcXRY?oc=5",
           "source": "뉴스핌",
-          "why": "현대차가 3년 만에 부분 변경된 '더 뉴 싼타페'의 디자인을 최초 공개했다. (개별 인과 단정 안 함)",
+          "why": "현대차, '더 뉴 싼타페' 디자인 최초 공개…3년 만에 부분변경 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         }
