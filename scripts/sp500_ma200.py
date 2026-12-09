@@ -169,16 +169,23 @@ def history_rows(gap, start: int) -> list:
     return out
 
 
-def upsert_history(rows: list, path: Path = None) -> list:
-    """누적 기록에 rows를 날짜 기준으로 덮어쓰고(새 날은 추가) 날짜순으로 저장한다. 저장한 전체 기록을 돌려준다."""
+def upsert_history(rows: list, path: Path = None, overwrite_all: bool = False) -> list:
+    """누적 기록에 rows를 날짜 기준으로 넣고 날짜순으로 저장한다. 저장한 전체 기록을 돌려준다.
+
+    이미 있는 날은 **가장 최근 날만** 다시 쓴다(아침 갱신이 5분봉으로 채운 그날 값을 저녁에 바로잡는 경우).
+    그보다 앞선 날은 굳힌다 — 매일 60일을 다시 계산해 덮으면 배당 반영 가격이 바뀌어 지난 값이 0.1~0.2%p씩 움직였고,
+    이미 발행된 주간 리포트(12/4 62.4%)와 누적 기록(62.6%)이 갈렸다(2026-12-09 점검). overwrite_all은 --backfill용.
+    """
     path = path or HISTORY_PATH
     try:
         cur = json.loads(path.read_text(encoding="utf-8")).get("rows", [])
     except (OSError, ValueError):
         cur = []
     by = {r[0]: r for r in cur}
+    last = max(by) if by else ""
     for r in rows:
-        by[r[0]] = r
+        if overwrite_all or r[0] not in by or r[0] >= last:
+            by[r[0]] = r
     merged = [by[k] for k in sorted(by)]
     path.write_text(json.dumps({"cols": ["date", "above_pct", "median_gap", "hot", "deep", "n"], "rows": merged},
                                separators=(",", ":")) + "\n", encoding="utf-8")
@@ -284,7 +291,7 @@ def main() -> int:
     if args.backfill:
         df = raw[[d.date() <= session for d in raw.index]]
         gap = (df / df.rolling(MA_DAYS, min_periods=MA_DAYS).mean() - 1) * 100
-        merged = upsert_history(history_rows(gap, 0))
+        merged = upsert_history(history_rows(gap, 0), overwrite_all=True)
         print(f"[sp500_ma200] 누적 기록 백필 — {len(merged)}일({merged[0][0]} ~ {merged[-1][0]})")
         return 0
     result = compute(raw, names, session)

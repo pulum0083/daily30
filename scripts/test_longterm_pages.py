@@ -29,6 +29,17 @@ def test_upsert_history_overwrites_by_date(tmp_path):
     assert [r[:2] for r in out] == [["2026-01-02", 50.0], ["2026-01-05", 52.0], ["2026-01-06", 53.0]]
 
 
+def test_upsert_history_freezes_older_days(tmp_path):
+    """가장 최근 날 앞의 기록은 굳힌다 — 다시 계산한 값이 발행된 주간 리포트 값을 덮지 않게(2026-12-09 점검)."""
+    p = tmp_path / "h.json"
+    sp.upsert_history([["2026-12-04", 62.4, 1, 1, 1, 500], ["2026-12-07", 60.0, 1, 1, 1, 500]], p)
+    out = sp.upsert_history([["2026-12-04", 62.6, 1, 1, 1, 500], ["2026-12-07", 60.5, 1, 1, 1, 500],
+                             ["2026-12-08", 59.0, 1, 1, 1, 500]], p)
+    assert [r[:2] for r in out] == [["2026-12-04", 62.4], ["2026-12-07", 60.5], ["2026-12-08", 59.0]]
+    out = sp.upsert_history([["2026-12-04", 62.6, 1, 1, 1, 500]], p, overwrite_all=True)
+    assert out[0][:2] == ["2026-12-04", 62.6]
+
+
 def test_history_rows_from_gap_frame():
     idx = pd.to_datetime(["2026-01-02", "2026-01-05"])
     gap = pd.DataFrame([[1.0] * 450 + [-1.0] * 50, [45.0] * 10 + [-30.0] * 490], index=idx)
