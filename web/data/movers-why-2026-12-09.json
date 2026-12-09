@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T15:01:29.408993+09:00",
+  "generated_at": "2026-12-09T15:31:22.016342+09:00",
   "date": "2026-12-09",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -2.91,
-      "surge": 0.57,
+      "changePct": -2.46,
+      "surge": 0.69,
       "events": [
         {
           "time": "09:35",
@@ -31,9 +31,18 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -2.83,
-      "surge": 0.47,
+      "changePct": -3.23,
+      "surge": 0.56,
       "events": [
+        {
+          "time": "09:49",
+          "headline": "삼성전자·SK하이닉스, 美 반도체주 약세.. 동반 '하락'",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNTdRWWVuR2FiaDdNUjFlZ244Z3FSODNDQnUyTnV3anlkT0hfNzA4WFpZbU9CMFd1aFlZUTJHT0ROYUVENHVlX3VlWktsWG5mbGJTazNkS2ZMaWpzc2xmMWlPd1dGTEpOMHFTQUpidzB4d1ZXWWgzd3BiNEtyOFlTY096bU8?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "미국 반도체주의 약세와 함께 삼성전자와 SK하이닉스 주가가 동반 하락했다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
         {
           "time": "08:09",
           "headline": "美 FOMC 경계감에 'S7' 프리마켓 약세",
@@ -42,30 +51,21 @@
           "why": "美 FOMC 경계감에 'S7' 프리마켓 약세",
           "tier": "why",
           "sentiment": "neg"
-        },
-        {
-          "time": "09:09",
-          "headline": "SK하이닉스 주가 하락 중",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE42ZUVHME9ORDk4RzdaNjNsT3M5bGJQMUhnOXlEcjV4d3VXMkZZMHFYNmVhckx2WGJxT0xSYzZrcWUzSUxnRTR4TkZmT25uLTFEZ3VnbVV0dVg5Ui1VdDlYelVZNHQtajlKZ01vNnpQb2ZELW91?oc=5",
-          "source": "아시아뉴스통신",
-          "why": "SK하이닉스 주가 하락 중",
-          "tier": "why",
-          "sentiment": "neg"
         }
       ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.29,
-      "surge": 1.09,
+      "changePct": 1.48,
+      "surge": 1.27,
       "events": [
         {
           "time": "09:31",
           "headline": "사진 보자마자 \"와!\" 탄성…확 달라진 싼타페에 주가도 들썩",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ndkduU2pKdlpBZ1FaQ3RfWFY3cGFabGZ3V2pNSzFuSEV6RTMxaU9mZEd4R0JXV2ZyaW1GdW1BWld2aTFhNG1BMkl4WkJKRldGLVRQVGU2QWRUQQ?oc=5",
           "source": "한국경제",
-          "why": "확 달라진 '더 뉴 싼타페' 디자인 공개에 현대차 주가가 상승세를 보였다. (개별 인과 단정 안 함)",
+          "why": "확 달라진 '더 뉴 싼타페' 디자인 공개 소식에 현대차 주가가 상승세를 보였다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "pos"
         },
