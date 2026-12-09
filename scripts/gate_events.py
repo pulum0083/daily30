@@ -340,7 +340,10 @@ def drop_stale_earnings_issues(analysis, corrections, age_fn=None, max_age_days=
 
 
 def fix_issue_side_tickers(analysis, latest, corrections, session_date) -> int:
-    """지난 장 일로 쓴 이슈의 ▲▼ 칩에서 직전 정규장에 반대로 0.5% 넘게 움직인 종목을 뺀다(2026-11-05 실사고).
+    """이슈의 ▲▼ 칩에서 실측과 반대로 움직인 종목을 뺀다(2026-11-05 실사고, 2026-12-09 앞으로의 일로 쓴 이슈까지).
+
+    지난 장 일로 쓴 이슈는 직전 정규장에 반대로 0.5% 넘게 움직인 종목, 앞으로의 일로 쓴 이슈는 직전 정규장과
+    발행 시점 프리마켓 둘 다 반대로 0.5% 넘게 움직인 종목을 뺀다.
 
     11/5 1번 이슈가 CVX(−3.69%)·XOM(−4.62%)을 ▲에, AMD(+1.01%)·QCOM(+5.33%)을 ▼에 넣었다. 칩은 고칠 수 있지만
     문장은 고칠 수 없다 — "에너지가 웃었다" 같은 문장은 프롬프트의 us_sector_session 규칙이 막는다.
@@ -350,6 +353,7 @@ def fix_issue_side_tickers(analysis, latest, corrections, session_date) -> int:
         for s in (c.get("recent_sessions") or []) if isinstance(c, dict) else []:
             if s.get("date") == session_date and isinstance(s.get("pct"), (int, float)):
                 moved[c.get("ticker")] = s["pct"]
+    now = {c.get("ticker"): c.get("change_pct") for c in (latest.get("us_candidates") or []) if isinstance(c, dict)}
     dropped = 0
     for it in analysis.get("issues") or []:
         if not isinstance(it, dict):
@@ -357,10 +361,18 @@ def fix_issue_side_tickers(analysis, latest, corrections, session_date) -> int:
         text = f"{it.get('title') or ''} {it.get('body') or ''}"
         for key, sign, past in (("down", 1, _ISSUE_FELL_PAST), ("up", -1, _ISSUE_ROSE_PAST)):
             side = it.get(key)
-            if not isinstance(side, dict) or not past.search(text):
+            if not isinstance(side, dict):
                 continue
             tickers = side.get("tickers") or []
-            kept = [t for t in tickers if not (isinstance(moved.get(t), (int, float)) and moved[t] * sign >= _ISSUE_MIN_MOVE)]
+            if past.search(text):
+                kept = [t for t in tickers if not (isinstance(moved.get(t), (int, float)) and moved[t] * sign >= _ISSUE_MIN_MOVE)]
+            else:
+                # 앞으로의 일('~될 수 있어요')로 쓴 이슈 — 직전 정규장과 발행 시점 프리마켓 둘 다 반대로 0.5% 넘게
+                # 움직인 종목만 뺀다(2026-12-09 점검: 'AI 챗봇 오남용·NSA 경고'의 ▼ 칩 MSFT·GOOGL·META가
+                # 직전 정규장 +1.90·+0.83·+3.98%, 프리마켓 +0.75·+1.25·+1.89%였다).
+                kept = [t for t in tickers if not (
+                    isinstance(moved.get(t), (int, float)) and moved[t] * sign >= _ISSUE_MIN_MOVE
+                    and isinstance(now.get(t), (int, float)) and now[t] * sign >= _ISSUE_MIN_MOVE)]
             if len(kept) != len(tickers):
                 dropped += len(tickers) - len(kept)
                 corrections.append(f"이슈 칩 제외 — 직전 정규장 반대로 움직임: {sorted(set(tickers) - set(kept))}")

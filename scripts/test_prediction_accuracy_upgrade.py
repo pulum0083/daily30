@@ -270,3 +270,16 @@ def test_extended_price_ignored_when_far_from_close():
     assert fd._extended_hours_price(df, 450.41, now=now) == 450.41        # 11/5 SOXX
     df = pd.DataFrame({"Close": [855.0]}, index=[now])
     assert fd._extended_hours_price(df, 833.59, now=now) == 855.0
+
+
+def test_forward_issue_chips_need_both_sessions_opposite():
+    """2026-12-09 점검 — 'AI 챗봇 오남용·NSA 경고'(앞으로의 일)의 ▼ 칩이 직전 정규장·프리마켓 모두 오른 종목이었다."""
+    def c(t, prev, now):
+        return {"ticker": t, "change_pct": now, "recent_sessions": [{"date": "2026-12-07", "pct": prev}]}
+    latest = {"us_candidates": [c("MSFT", 1.90, 0.75), c("GOOGL", 0.83, 1.25), c("META", 3.98, 1.89), c("NVDA", -5.72, 1.20)]}
+    a = {"issues": [{"title": "오픈AI 챗봇 오남용 논란에 NSA 보안 경고까지 겹쳐",
+                     "body": "AI 플랫폼 규제 우려가 커질 수 있어요.",
+                     "down": {"label": "AI 플랫폼·챗봇", "tickers": ["MSFT", "GOOGL", "META", "NVDA"]}}]}
+    corr = []
+    assert va.fix_issue_side_tickers(a, latest, corr, "2026-12-07") == 3
+    assert a["issues"][0]["down"]["tickers"] == ["NVDA"] and corr     # 직전 정규장은 내렸으니 둔다
