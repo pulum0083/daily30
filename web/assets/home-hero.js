@@ -252,7 +252,7 @@
   }
 
   // ── 장기 신호(2026-11-09 §68 ⑤ 개정, 시안 docs/prototypes/2026-11-09-home-longterm-entry.html) ──
-  //   줄마다 이름·큰 숫자·한 줄 설명·작은 그래프 — 깊은 그래프는 상세 페이지에 있다. 순서: 나스닥 100 베어 마켓 → 나스닥 체크 → 중간선거 해 비교 → 트럼프 1기 vs 2기(사용자 결정). 코스피 체크는 2026-11-15, S&P 500 200일선은 2026-12-01에 뺐다.
+  //   줄마다 이름·큰 숫자·한 줄 설명·작은 그래프 — 깊은 그래프는 상세 페이지에 있다. 순서: 나스닥 100 베어 마켓 → 나스닥 체크 → 중간선거 해 비교 → 월봉 5개월선(사용자 결정). 코스피 체크는 2026-11-15, S&P 500 200일선은 2026-12-01, 트럼프 1기 vs 2기는 2026-12-10에 뺐다.
   //   하루 종일 보인다(장중·마감엔 맨 아래). 값이 없거나 오래된 줄만 빠진다.
   function sg1(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1); }
   function ltRow(href, k, d, v, desc, graph) {
@@ -337,40 +337,6 @@
       sg1(mt.now) + '%' + (same == null ? '' : '<small>' + y0 + '년 같은 날 ' + sg1(same) + '%</small>'), desc, midSpark(mt.a, mt.b));
   }
 
-  // 트럼프 1기 vs 2기 S&P500 비교(2026-11-21, /stocks/trump-terms/) — 취임 직전 종가 대비, 2기 지금과 1기 같은 날.
-  //   작은 그래프는 C3안 — 1·2·3·4년 칸마다 1기 그해 끝 값(분홍)과 2기 그해 끝 값(검정), 진행 중인 해는 2기 지금(빗금 검정).
-  //   중간선거 줄(선 두 개)과 헷갈리지 않게 막대로 그린다. 원천은 미국 장기 지표 아침 갱신이 쓰는 /data/trump-home.json.
-  function trumpBars(y1, y2, now) {
-    var cols = [1, 2, 3, 4].map(function (k) {
-      var a = typeof y1[k - 1] === 'number' ? y1[k - 1] : null;
-      var b = typeof y2[k - 1] === 'number' ? y2[k - 1] : (k === y2.length + 1 ? now : null);
-      return { k: k, a: a, b: b, cur: typeof y2[k - 1] !== 'number' && k === y2.length + 1 };
-    });
-    var vals = [0];
-    cols.forEach(function (c) { if (c.a != null) vals.push(c.a); if (c.b != null) vals.push(c.b); });
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    if (hi === lo) hi = lo + 1;
-    var Y = function (v) { return (hi - v) / (hi - lo) * 100; };
-    var bar = function (v, cls, tip) {
-      if (v == null) return '';
-      var t = Math.min(Y(v), Y(0)), h = Math.max(Math.abs(Y(v) - Y(0)), 3);
-      return '<i class="' + cls + '" style="top:' + t.toFixed(1) + '%;height:' + h.toFixed(1) + '%" title="' + tip + '"></i>';
-    };
-    return '<span class="lt-g tb4">' + cols.map(function (c) {
-      return '<span class="c">' + bar(c.a, 'p1', '1기 ' + c.k + '년 끝 ' + sg1(c.a) + '%') +
-        bar(c.b, 'p2' + (c.cur ? ' cur' : ''), '2기 ' + (c.cur ? '지금' : c.k + '년 끝') + ' ' + sg1(c.b) + '%') +
-        '<small>' + c.k + '년</small></span>';
-    }).join('') + '</span>';
-  }
-  function trumpRow(tr, today) {
-    if (!tr || typeof tr.now !== 'number' || !/^\d{4}-\d{2}-\d{2}$/.test(tr.asof || '') || !Array.isArray(tr.y1) || !Array.isArray(tr.y2)) return '';
-    if (daysBetween(tr.asof, today) > STRUCT_MAX_AGE) return '';   // 수집이 멈췄으면 옛 값을 보여주지 않는다(§20)
-    var same = tr.same && typeof tr.same.pct === 'number' ? tr.same.pct : null;
-    var desc = '취임 뒤 ' + tr.days + '일' + (typeof tr.end1 === 'number' ? ' · 1기는 4년 끝에 ' + sg1(tr.end1) + '%로 마쳤어요' : '');
-    return ltRow('/stocks/trump-terms/', '트럼프 1기 vs 2기 S&amp;P500 비교', md(tr.asof) + '(' + dowOf(tr.asof) + ') 종가',
-      sg1(tr.now) + '%' + (same == null ? '' : '<small>1기 같은 날 ' + sg1(same) + '%</small>'), desc, trumpBars(tr.y1, tr.y2, tr.now));
-  }
-
   // 월봉 5개월선 안착(2026-12-02 A안, /stocks/monthly-ma5/) — 가장 최근 달 명단 + 최근 석 달 칸(칸 하나가 종목 하나).
   //   하루 종일 보인다. 원천은 코스피 아침 브리핑 렌더 때 상세 페이지와 함께 쓰는 /data/ma5-home.json. 10일 넘게 멈췄으면 뺀다(§20).
   //   이름은 상세 페이지 제목과 같고, 휴대폰에선 '석 달 넘게 5개월 평균 위'로 줄인다(사용자 결정).
@@ -393,8 +359,8 @@
   var HELP_EARN = '<a class="help-q" href="/glossary/#earnings" data-tip-title="실적 발표란?" data-tip="한국 반도체주에 영향을 주는 미국 회사의 실적 발표 일정이에요. 날짜는 한국 시간(발표가 나오는 새벽)으로 적어요.<br><br>작은 막대는 지난 발표 다음 날 그 회사 주가 등락이에요. 누르면 지난 분기 숫자·시장 예상·한국 반응을 모은 페이지로 가요.">?</a>';
   function bindHelp(el) { if (el && typeof window.__bindHelpQ === 'function') window.__bindHelpQ(el); }
 
-  function structHtml(nq, nb, m5, today, mt, tr) {
-    var rows = ndxRow(nb, today) + nasdaqRow(nq, today) + midtermRow(mt, today) + trumpRow(tr, today) + ma5Row(m5, today);
+  function structHtml(nq, nb, m5, today, mt) {
+    var rows = ndxRow(nb, today) + nasdaqRow(nq, today) + midtermRow(mt, today) + ma5Row(m5, today);
     // 제목 줄 = 아이콘·이름·?, 오른쪽엔 배지 하나(2026-12-07 가안 — 종목 홈 블록 제목 줄 통일)
     return rows ? '<div class="block__h"><span class="block__t"><span class="ic">📐</span>장기 신호' + HELP_LT + '</span><span class="upd-badge closed"><span class="dot"></span>07:30 갱신</span></div>' +
       rows + '<div class="lt-f"><span>매주 토요일 한 주 정리</span><a href="/weekly/">주간 장기 리포트 ›</a></div>' : '';
@@ -444,8 +410,8 @@
     var usD = latestReady(slots, 'us', today);
     var snap = function (d, t) { return d ? json('/briefings/' + d + '/' + t + '/analysis_snapshot.json') : Promise.resolve(null); };
     return Promise.all([snap(usD, 'us'), json('/data/ma5-home.json'), json('/data/ndx-bear-home.json'),
-                        json('/data/nasdaq-home.json'), json('/data/midterm-home.json'), json('/data/trump-home.json')]).then(function (r) {
-      var html = structHtml(pickNasdaq(r[3], r[0] && r[0].nasdaq_overheat), r[2], r[1], today, r[4], r[5]);
+                        json('/data/nasdaq-home.json'), json('/data/midterm-home.json')]).then(function (r) {
+      var html = structHtml(pickNasdaq(r[3], r[0] && r[0].nasdaq_overheat), r[2], r[1], today, r[4]);
       structEl.innerHTML = html;
       structEl.hidden = !html;
       bindHelp(structEl);
@@ -538,7 +504,7 @@
 
   window.__homeHero = { homeSlot: homeSlot, cardMorning: cardMorning, cardClose: cardClose, cardEvening: cardEvening,
                         morningChip: morningChip, nasdaqChip: nasdaqChip, dekHtml: dekHtml, dayLabel: dayLabel,
-                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, trumpRow: trumpRow, structHtml: structHtml, earnRow: earnRow, earnHtml: earnHtml };
+                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, earnRow: earnRow, earnHtml: earnHtml };
   if (!root) return;
   load();
   setInterval(load, 5 * 60 * 1000);

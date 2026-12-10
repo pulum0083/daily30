@@ -791,13 +791,6 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 :is(#struct-sig,#earn-sig) .lt-g.nb>i{right:auto;margin-left:-3.5px}
 :is(#struct-sig,#earn-sig) .lt-g.nb .bzl{position:absolute;right:0;transform:translateY(-120%);font-size:10px;font-weight:700;color:#C92A2A}
 /* 트럼프 1기 vs 2기(2026-11-21, C3안) — 막대 클래스는 p1·p2(.lt-g .a는 S&P 줄 면 채우기라 겹친다) — 1·2·3·4년 칸마다 1기 끝 값(분홍)·2기 끝 값(검정), 진행 중인 해의 2기 지금은 빗금 */
-:is(#struct-sig,#earn-sig) .lt-g.tb4{display:flex;gap:6px;height:34px;margin-bottom:12px}
-:is(#struct-sig,#earn-sig) .tb4 .c{position:relative;flex:1}
-:is(#struct-sig,#earn-sig) .tb4 .c i{position:absolute;width:42%;border-radius:2px 2px 0 0}
-:is(#struct-sig,#earn-sig) .tb4 .c i.p1{left:6%;background:#E8909A}
-:is(#struct-sig,#earn-sig) .tb4 .c i.p2{right:6%;background:#0F172A}
-:is(#struct-sig,#earn-sig) .tb4 .c i.p2.cur{background:repeating-linear-gradient(135deg,#0F172A 0 2px,#64748B 2px 4px)}
-:is(#struct-sig,#earn-sig) .tb4 small{position:absolute;left:-4px;right:-4px;bottom:-13px;text-align:center;font-size:10px;color:var(--muted)}
 :is(#struct-sig,#earn-sig) .lt-gg{display:flex;flex-direction:column;justify-content:center}
 :is(#struct-sig,#earn-sig) .lt-gg .t{position:relative;display:block;height:6px;background:#F1F5F9;border-radius:3px}
 :is(#struct-sig,#earn-sig) .lt-gg .t i{position:absolute;top:0;bottom:0}

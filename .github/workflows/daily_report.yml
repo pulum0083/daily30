@@ -272,8 +272,6 @@ jobs:
           if python3 scripts/sp500_ma200.py --date "$today" && python3 scripts/generate_html.py --sp500-page --date "$today"; then ok=true; fi
           # 중간선거 해 비교(2026-11-15) — 2027년 말까지. 실패해도 다른 두 지표는 그대로 커밋한다.
           if python3 scripts/midterm_compare.py --date "$today" && python3 scripts/generate_html.py --midterm-page --date "$today"; then ok=true; fi
-          # 트럼프 1기 vs 2기 S&P500 비교(2026-11-21) — 실패해도 다른 지표는 그대로 커밋한다.
-          if python3 scripts/trump_terms.py --date "$today" && python3 scripts/generate_html.py --trump-page --date "$today"; then ok=true; fi
           # 나스닥 100 베어 마켓 비교(2026-12-01) — 종목 홈 장기 신호 둘째 줄. 실패해도 다른 지표는 그대로 커밋한다.
           if python3 scripts/ndx_bear.py --date "$today" && python3 scripts/generate_html.py --ndx-page --date "$today"; then ok=true; fi
           # 실적 이벤트 페이지(2026-12-06) — 시장 예상·시간외(한국 07시)·코스피 시초가 전날 값·미국 다음 날 종가. 실패해도 다른 지표는 그대로 커밋한다.
@@ -285,7 +283,7 @@ jobs:
         run: |
           git config user.email "dailyb-bot@users.noreply.github.com"
           git config user.name "DailyB Bot"
-          git add web/stocks/nasdaq-check web/stocks/sp500-200 web/stocks/midterm-2018 web/stocks/trump-terms web/stocks/ndx-bear web/data/nasdaq-home.json web/data/sp500-home.json web/data/midterm-home.json web/data/trump-home.json web/data/ndx-bear-home.json web/earnings web/data/earnings-home.json data/sp500_breadth_history.json
+          git add web/stocks/nasdaq-check web/stocks/sp500-200 web/stocks/midterm-2018 web/stocks/ndx-bear web/data/nasdaq-home.json web/data/sp500-home.json web/data/midterm-home.json web/data/ndx-bear-home.json web/earnings web/data/earnings-home.json data/sp500_breadth_history.json
           if git diff --staged --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git commit -m "📐 미국 장기 지표 아침 갱신: $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST')"
           git stash --include-untracked -q || true

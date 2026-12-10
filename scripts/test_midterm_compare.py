@@ -121,47 +121,6 @@ def test_no_live_column_before_election_day():
     assert "midterm_live" not in d
 
 
-# ── 트럼프 1기 vs 2기 — 취임 뒤 날수를 맞춰 겹친다(2026-11-19) ──────────────────────────────
-
-def _spx_terms():
-    from datetime import date, timedelta
-    out, d, v = [], date(2016, 12, 1), 100.0
-    while d <= date(2026, 11, 18):
-        if d.weekday() < 5 and d.isoformat() != "2025-01-20":       # 2025-01-20 휴장(MLK)
-            v *= 1.0003
-            out.append((d.isoformat(), round(v, 4)))
-        d += timedelta(days=1)
-    return out
-
-
-def test_term_path_base_is_close_before_inauguration():
-    spx = [("2025-01-16", 99.0), ("2025-01-17", 100.0), ("2025-01-21", 101.0), ("2025-01-22", 102.0)]
-    p = mc.term_path(spx, "2025-01-20", "2025-12-31")
-    assert p[0] == [1, 1.0, "2025-01-21"] and p[1] == [2, 2.0, "2025-01-22"]
-
-
-def test_build_terms_same_day_and_context():
-    t = mc.build_terms(_spx_terms(), "2026-11-18")
-    assert t["t1"][-1][2] == "2021-01-19" and t["t2"][-1][2] == "2026-11-18"
-    assert t["same"]["day"] <= t["t2"][-1][0] and t["same"]["date"][:4] == "2018"
-    c = lp.terms_context(t, "2026-11-18")["tt"]
-    assert "취임 뒤 667일" in c["say"] and [r["key"] for r in c["ranges"]] == ["same", "y1", "y2", "y3", "y4", "all"]
-    g18 = [e for e in c["events"] if e["g"] == 18]
-    g26 = [e for e in c["events"] if e["g"] == 26]
-    assert g18[0]["n"] == 1 and g26[0]["n"] == len(g18) + 1                 # 1기 먼저 번호
-    assert all(e["d"] >= "2025-01-20" for e in g26) and all(e["d"] < "2021-01-20" for e in g18)
-    y1 = next(r for r in c["ranges"] if r["key"] == "y1")
-    assert [m["label"] for m in y1["months"]] == ["취임", "2개월", "4개월", "6개월", "8개월", "10개월", "1년"]
-    y2 = next(r for r in c["ranges"] if r["key"] == "y2")
-    assert y2["s"] == 365 and y2["now"] and y2["months"][0]["label"] == "1년"
-    # 탭마다 그 기간 사건만(2026-11-21) — 3·4년차는 2기가 아직이라 안내 문장이 붙는다
-    for r in c["ranges"]:
-        assert all(r["s"] <= e["day"] <= r["e"] for e in r["events"])
-    y3 = next(r for r in c["ranges"] if r["key"] == "y3")
-    assert "2027-01-20부터" in y3["ahead"] and not y2["ahead"]
-    assert lp.terms_context(None, "2026-11-18") == {}
-
-
 def test_zoomed_tabs_show_more_events_and_2y_keeps_base():
     """2년 탭은 tabs 없는 기본 사건만, 선거 해·선거 전후는 그 창의 사건을 더 자세히(2026-11-20 사용자 요청)."""
     c = lp.midterm_context(_data())["mt"]
