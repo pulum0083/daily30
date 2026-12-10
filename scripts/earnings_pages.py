@@ -209,6 +209,15 @@ def kr_date(us_day):
     return (date.fromisoformat(us_day) + timedelta(days=1)).isoformat()
 
 
+def kr_closed(kr_day, now=None):
+    """한국 반응일 kr_day의 정규장이 끝나 종가가 확정됐는가(15:40 KST 뒤). 날짜가 없으면 False."""
+    if not kr_day:
+        return False
+    now = now or datetime.now(KST)
+    today = now.date().isoformat()
+    return kr_day < today or (kr_day == today and now.strftime("%H:%M") >= "15:40")
+
+
 # ---------------------------------------------------------------- 조립
 
 def collect(ev, today: date, prev: dict | None):
@@ -234,6 +243,9 @@ def collect(ev, today: date, prev: dict | None):
         res = reaction(ev["us_date"], daily, hourly, kr, kospi)
         eps_act = next((a for d, _, a in earnings_history(t) if d == ev["us_date"]), None)
         res["eps_act"] = eps_act
+        if not kr_closed(res.get("kr_day")):
+            for _, _, key in KR_READ:     # 반응일 장중엔 야후 오늘 봉이 진행 중 값이라 종가로 쓰지 않는다(§0)
+                res[key] = None
         result = res
     last = sorted(daily)[-1]
     return {"id": ev["id"], "asof": last, "close": round(daily[last]["close"], 2),
@@ -372,6 +384,8 @@ def home_row(ev, data, today: date):
     res, cons, st = c["res"], data.get("consensus") or {}, c["st"]
     if res and res.get("ah") is not None:
         desc = f"시간외(한국 07시) {sg(res['ah'], 2)}"
+        if res.get("eps_act") is not None and cons.get("eps"):
+            desc += f" · EPS {res['eps_act']:.2f}달러(예상 {cons['eps']:.2f})"
         if res.get("hynix") is not None:
             desc += f" · SK하이닉스 {sg(res['hynix'], 2)}"
     else:

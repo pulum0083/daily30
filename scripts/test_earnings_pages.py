@@ -154,3 +154,19 @@ def test_EPS_세로막대_발표_뒤엔_실제와_마이너스():
 
 def test_EPS_세로막대_기록이_적으면_뺀다():
     assert ep.eps_chart({"past": _past([(1, 1.1), (1, 1.2)]), "consensus": {"eps": 1.3}}) is None
+
+
+def test_반응일_장중엔_한국_종가를_쓰지_않는다():
+    kst = ep.KST
+    assert not ep.kr_closed("2026-12-10", datetime(2026, 12, 10, 12, 0, tzinfo=kst))
+    assert ep.kr_closed("2026-12-10", datetime(2026, 12, 10, 15, 40, tzinfo=kst))
+    assert ep.kr_closed("2026-12-09", datetime(2026, 12, 10, 7, 30, tzinfo=kst))
+    assert not ep.kr_closed(None)
+
+
+def test_홈_줄_발표_뒤_EPS_실제와_예상():
+    ev = {"id": "avgo", "name": "브로드컴", "us_date": "2026-12-09", "title_pre": "타이틀"}
+    data = {"past": [], "consensus": {"eps": 3.83},
+            "result": {"ah": 1.23, "hynix": None, "eps_act": 3.91, "kr_day": "2026-12-10"}}
+    row = ep.home_row(ev, data, date(2026, 12, 10))
+    assert row["desc"] == "시간외(한국 07시) +1.23% · EPS 3.91달러(예상 3.83)"
