@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-11": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-11/kospi/",
+        "headline": "어제 1.71% 웃던 코스피, 간밤 나스닥 -3%에 뒤통수 맞았다",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-10": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "美 반도체 패닉은 패스, 기관 1.2조에 코스피 2.24% 급반등",
         "title": "5,859.08",
         "price": "5,859.08",
-        "time": "16:31",
-        "chg": 2.24
+        "time": "16:31"
       },
       "us": {
         "state": "ready",
@@ -889,36 +907,6 @@
         "pill_text": "▲",
         "title": "상승 우위",
         "time": "21:17"
-      }
-    },
-    "2026-10-30": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-10-30/kospi/",
-        "headline": "삼성전자는 106조 벌었는데, 시장은 구글만 쳐다봐요",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-10-30/close/",
-        "headline": "사이드카까지 뜬 날, 반도체·자동차가 코스피를 끌어내렸다",
-        "title": "5,730.74",
-        "price": "5,730.74",
-        "time": "16:30"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-10-30/us/",
-        "headline": "인텔이 꺼뜨린 실적 랠리, 아마존까지 끌고 내려갔다",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "21:16"
       }
     }
   }
