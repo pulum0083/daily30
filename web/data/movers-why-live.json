@@ -1,19 +1,38 @@
 {
-  "generated_at": "2026-12-10T09:01:23.811189+09:00",
+  "generated_at": "2026-12-10T09:31:25.641037+09:00",
   "date": "2026-12-10",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 4.22,
-      "surge": 0.03,
-      "events": []
+      "changePct": 3.89,
+      "surge": 0.18,
+      "events": [
+        {
+          "time": "07:24",
+          "headline": "모덱서스 주가 23% 폭등…삼성전자 145억 달러 인수에 매수세 집중",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB5UnlkM2R5MEl1WnQ0ZmgzQXJHRDUtbzdGS2RBazBvNE5VcVdyaDhCZnVvaHRGRjdqeEFkUzIyVXRHQnlGV0thU3AzVl9kX3ZKRl9JOFFMd255ZHVTU1Z3M2VWbVlEUQ?oc=5",
+          "source": "싱글리스트",
+          "why": "모덱서스 주가 23% 폭등은 삼성전자의 145억 달러 인수 소식에 따른 매수세 집중 때문이다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:30",
+          "headline": "삼성전자, 'AI 인프라 주도권 확장' Not Rated - KB증권",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8wZUJFengtRzJiMmdxLWdUTmhhQzhZWEJMaFNYOEFldWJwZXRsa2tkREktMWxVMjZYUGxVUFZ3c21WSENhcXlqVFpEMW5wak1rSUZCalBhWi00SkZz?oc=5",
+          "source": "뉴스핌",
+          "why": "삼성전자, 'AI 인프라 주도권 확장' Not Rated - KB증권 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 5.7,
-      "surge": 0.02,
+      "changePct": 4.8,
+      "surge": 0.13,
       "events": [
         {
           "time": "00:04",
@@ -39,7 +58,7 @@
       "code": "005380",
       "name": "현대차",
       "changePct": 2.0,
-      "surge": 0.02,
+      "surge": 0.15,
       "events": []
     }
   ]
