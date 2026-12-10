@@ -1,38 +1,19 @@
 {
-  "generated_at": "2026-12-10T09:31:25.641037+09:00",
+  "generated_at": "2026-12-10T10:01:21.340653+09:00",
   "date": "2026-12-10",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 3.89,
-      "surge": 0.18,
-      "events": [
-        {
-          "time": "07:24",
-          "headline": "모덱서스 주가 23% 폭등…삼성전자 145억 달러 인수에 매수세 집중",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB5UnlkM2R5MEl1WnQ0ZmgzQXJHRDUtbzdGS2RBazBvNE5VcVdyaDhCZnVvaHRGRjdqeEFkUzIyVXRHQnlGV0thU3AzVl9kX3ZKRl9JOFFMd255ZHVTU1Z3M2VWbVlEUQ?oc=5",
-          "source": "싱글리스트",
-          "why": "모덱서스 주가 23% 폭등은 삼성전자의 145억 달러 인수 소식에 따른 매수세 집중 때문이다.",
-          "tier": "why",
-          "sentiment": "pos"
-        },
-        {
-          "time": "08:30",
-          "headline": "삼성전자, 'AI 인프라 주도권 확장' Not Rated - KB증권",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8wZUJFengtRzJiMmdxLWdUTmhhQzhZWEJMaFNYOEFldWJwZXRsa2tkREktMWxVMjZYUGxVUFZ3c21WSENhcXlqVFpEMW5wak1rSUZCalBhWi00SkZz?oc=5",
-          "source": "뉴스핌",
-          "why": "삼성전자, 'AI 인프라 주도권 확장' Not Rated - KB증권 (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "changePct": 2.85,
+      "surge": 0.26,
+      "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 4.8,
-      "surge": 0.13,
+      "changePct": 3.66,
+      "surge": 0.18,
       "events": [
         {
           "time": "00:04",
@@ -44,11 +25,11 @@
           "sentiment": "pos"
         },
         {
-          "time": "08:26",
-          "headline": "美 반도체株 랠리에 'S7' 강세…삼전 4%·하이닉스 5%↑",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9JZ1lMY1NjU204Y05vTW9tX1dGVTUzS1ZVNm0tT3FWLTU1ZTJXbUtlM1cycEM4YThuRkUxNzVDdXd0NWxUSDNTcENpMVR1Rmg1bC1QRXVmRUp3LU5D?oc=5",
-          "source": "뉴스핌",
-          "why": "美 반도체株 랠리에 'S7' 강세…삼전 4%·하이닉스 5%↑",
+          "time": "09:45",
+          "headline": "금리 인상에도 삼성전자·SK하이닉스 동반 급등...증권가 전망은?",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBValpUamxZd2czczBTY0d0WWxiVlptb0JkMXBVMXN6ZTloYThLdDZMWGoxQlhqZHFGWEUybVNNcXdHRnF5Sk42dXdSaTIxMHdDMDVXZnBpcDNNR1BQSEVUd2tfZERVdW13OHRxcDJzME0wbEdS?oc=5",
+          "source": "조세일보",
+          "why": "금리 인상에도 삼성전자·SK하이닉스 동반 급등...증권가 전망은?",
           "tier": "why",
           "sentiment": "pos"
         }
@@ -57,9 +38,19 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.0,
-      "surge": 0.15,
-      "events": []
+      "changePct": 0.91,
+      "surge": 0.23,
+      "events": [
+        {
+          "time": "09:03",
+          "headline": "현대차증권 \"CJ제일제당, 내년 영업이익 16% 증가\"…목표주가 24만원 유지",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ham1SYWI4VE9UVUN4anVJLWtnYTBJNTZiT19YcEszdlJka0ZHdzdQTDdRaHNWX09yZ2ZQUGNzVEI1bm8yUWRPY1hfNjNKNzNmWmYteG5vYW9rUQ?oc=5",
+          "source": "파이낸셜뉴스",
+          "why": "현대차증권은 CJ제일제당의 내년 영업이익이 16% 증가할 것으로 전망하며 목표주가를 24만원으로 유지했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
