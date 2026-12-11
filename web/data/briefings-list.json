@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-11/close/",
+        "headline": "AI 거품론에 반도체가 무너지며, 코스피 하루 만에 5.36% 증발했다",
+        "title": "5,064.32",
+        "price": "5,064.32",
+        "time": "16:29",
+        "chg": -5.36
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-10/kospi/",
         "headline": "금리는 올랐는데 메모리가 다 이겼다",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-10/us/",
         "headline": "브로드컴이 실적 잔치 열었는데, 선물은 숙취에 시달린다",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
