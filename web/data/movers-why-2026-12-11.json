@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T09:01:57.147389+09:00",
+  "generated_at": "2026-12-11T09:31:26.654488+09:00",
   "date": "2026-12-11",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -4.65,
-      "surge": 0.04,
+      "changePct": -4.87,
+      "surge": 0.18,
       "events": [
         {
           "time": "03:00",
@@ -31,8 +31,8 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -6.31,
-      "surge": 0.03,
+      "changePct": -6.78,
+      "surge": 0.14,
       "events": [
         {
           "time": "07:40",
@@ -44,22 +44,41 @@
           "sentiment": "neg"
         },
         {
-          "time": "07:24",
-          "headline": "삼성전자·SK하이닉스 주가 전망, 미국증시 3% 급락에 코스피 야간선물 2.54%↓",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pMHd2UkN0LURwSlhYeDNTUG9qTTdyUE95U0Q3LU9zZDJqdGZkSjJqY0pGTUN1cUFjWHZyN0IzSTNXOFZfOUp0UXVSOXdqUFhkRjJ2UWdJSENSQl9pSDl0YzNiZF9fOEVkYWFxM2hLbFRDQQ?oc=5",
-          "source": "톱스타뉴스",
-          "why": "삼성전자·SK하이닉스 주가 전망, 미국증시 3% 급락에 코스피 야간선물 2.54%↓",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "08:51",
+          "headline": "SK하이닉스, 자사주 매입 조기 종료 전망에 주가 촉각",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE16dmFiN3E2YTlTR243TkFXSnFmazNQcHFqcDZXNk8tTThhS1dhSFlab3l2V3BHYy1wb0xFa09JNlVWdUJpRGtaOFRvR25QYjZ1RG9GRld5YnkyMGFzOUs0cFE3d1Q0QQ?oc=5",
+          "source": "싱글리스트",
+          "why": "SK하이닉스, 자사주 매입 조기 종료 전망에 주가 촉각 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
         }
       ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -4.32,
-      "surge": 0.02,
-      "events": []
+      "changePct": -3.42,
+      "surge": 0.12,
+      "events": [
+        {
+          "time": "08:47",
+          "headline": "현대차證, 한국금융지주 목표가 하향…“바닥 다지는 구간”",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15OHdTREx0MzJvY080NG9VNkF5UEpsU051S01LblhyRnJHeS1FN1pFUDEtbUdBUjR6dFVFbEZUXzNQMERiTDJkbGhXSUlpS0xDMVHSAVNBVV95cUxPWnVfSk02UTgybVlwNHljYm1FYjFQV25GMFZJeC05U09MUDNpUEFyaTR6djVVaUhMODhMY0RVbXItOGJUdmVTaGtqSVVuX3FhbWs0Yw?oc=5",
+          "source": "서울경제",
+          "why": "현대차증권이 한국금융지주의 목표가를 하향 조정하며 바닥을 다지는 구간이라고 분석했습니다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "00:01",
+          "headline": "한 달 새 9% 오른 현대모비스…로봇 기대감 어디까지",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSlA5MUY5bmh3UEtOLWN5ODZIOE9IVFVvTWxoTWdabGV4ZjVGNF9HYlg4aVJ6aGFMUnpJQUlpb1B1M0lRZTE1d0ttWE80eHY0X1AxVlNkbXhQMmpDYm95T191eTh3cmp0eG9ackpoVGRQSUJBUXZSUXhmd2pDRHp2Mw?oc=5",
+          "source": "이데일리",
+          "why": "한 달 새 9% 오른 현대모비스…로봇 기대감 어디까지 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
