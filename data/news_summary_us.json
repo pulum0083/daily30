@@ -1,59 +1,68 @@
 {
   "key_indicators": [],
   "catalysts": [
-    "브로드컴 4분기 실적, 월가 예상 웃돌아… AI 반도체 매출 245% 급증 → 브로드컴 주가 상승 및 AI 반도체 시장 성장 기대감 증폭",
-    "아부다비 국부펀드, 화웨이 AI 서버 스핀오프 상장으로 막대한 수익 기대 → AI 스핀오프 기업 상장 및 투자 동향 주목",
-    "DeepSeek, 2500억 달러 IPO 가치 평가 검토… 2월 초 상장 추진 → 중국 AI 기업의 미국 상장 추진 및 시장 영향 주시",
-    "오픈AI, AI 에이전트 16개로 자동차 설계 개선… 공기저항 9.3% 감소 → AI 기술의 실제 산업 적용 사례 및 효율성 증대",
-    "가온전선, 美 AI 데이터센터에 1340억원 공급… 북미 전력설비 시장 확대 → AI 인프라 구축 관련 기업의 수주 및 시장 확대"
+    "엔비디아·앤트로픽 얽힌 엔스케일 ‘60조 데이터센터’ 중단 → AI 자금난 우려로 시장 출렁",
+    "엔비디아 투자한 엔스케일, 446억달러 데이터센터 공사 멈춤 → AI 자금난 현실화에 뉴욕 반도체 4.7% 급락",
+    "Broadcom Q4 Earnings Beat → AVGO의 다음 AI 주식 승자 여부 주목",
+    "앤트로픽, 오픈AI EU 질문에 회신 완료 → EU 집행위 대변인 발언",
+    "오픈AI, 중국 본토 첫 자회사 설립 → 사업 확장 움직임",
+    "Costco Earnings Beat Revenue Estimates at $75.77 Billion → 실적 발표"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-10",
-      "text": "브로드컴 4분기 실적, 월가 예상 웃돌아… AI 반도체 매출 245% 급증 → 브로드컴 주가 상승 및 AI 반도체 시장 성장 기대감 증폭",
+      "date": "2026-12-11",
+      "text": "엔비디아·앤트로픽 얽힌 엔스케일 ‘60조 데이터센터’ 중단 → AI 자금난 우려로 시장 출렁",
+      "ticker": "NVDA",
+      "url": "https://www.hani.co.kr/arti/economy/global/1291567.html",
+      "source": "한겨레",
+      "published_at": "2026-12-11T10:56:00+09:00"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "엔비디아 투자한 엔스케일, 446억달러 데이터센터 공사 멈춤 → AI 자금난 현실화에 뉴욕 반도체 4.7% 급락",
+      "ticker": "NVDA",
+      "url": "https://www.issueon.co.kr/news/articleView.html?idxno=14598",
+      "source": "ISSUE ON (이슈온)",
+      "published_at": "2026-12-11T08:40:27+09:00"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "Broadcom Q4 Earnings Beat → AVGO의 다음 AI 주식 승자 여부 주목",
       "ticker": "AVGO",
-      "url": "https://www.chosun.com/economy/int_economy/2026/12/10/TSGRZWRJARA7LGSR5QVODQZPRY/",
-      "source": "조선일보",
-      "published_at": "2026-12-09T21:38:25.327000+00:00"
+      "url": "https://fr.tradingview.com/news/zacks:0f86c8833094b:0-broadcom-q4-earnings-beat-is-avgo-the-next-big-ai-stock-winner/",
+      "source": "TradingView",
+      "published_at": "2026-12-10T19:00:00+00:00"
     },
     {
-      "date": "2026-12-10",
-      "text": "아부다비 국부펀드, 화웨이 AI 서버 스핀오프 상장으로 막대한 수익 기대 → AI 스핀오프 기업 상장 및 투자 동향 주목",
-      "ticker": "",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-10/abu-dhabi-fund-set-for-windfall-on-ipo-of-huawei-s-12-billion-ai-server-spinoff",
-      "source": "Bloomberg.com",
-      "published_at": "2026-12-10T12:00:00+00:00"
+      "date": "2026-12-11",
+      "text": "앤트로픽, 오픈AI EU 질문에 회신 완료 → EU 집행위 대변인 발언",
+      "ticker": "ANTH",
+      "url": "https://www.yahoo.com/news/politics/articles/anthropic-openai-filed-replies-eus-114439943.html",
+      "source": "Yahoo",
+      "published_at": "2026-12-11T12:12:36+00:00"
     },
     {
-      "date": "2026-12-10",
-      "text": "DeepSeek, 2500억 달러 IPO 가치 평가 검토… 2월 초 상장 추진 → 중국 AI 기업의 미국 상장 추진 및 시장 영향 주시",
-      "ticker": "",
-      "url": "https://www.straitstimes.com/asia/east-asia/deepseek-weighs-us250-billion-ipo-valuation-filing-by-early-february-people-say",
-      "source": "The Straits Times",
-      "published_at": "2026-12-10T17:57:00+08:00"
+      "date": "2026-12-11",
+      "text": "오픈AI, 중국 본토 첫 자회사 설립 → 사업 확장 움직임",
+      "ticker": "OPENAI",
+      "url": "https://www.reuters.com/world/china/openai-sets-up-first-mainland-china-subsidiary-2026-12-11/",
+      "source": "Reuters",
+      "published_at": "2026-12-11T12:00:00+00:00"
     },
     {
-      "date": "2026-12-10",
-      "text": "오픈AI, AI 에이전트 16개로 자동차 설계 개선… 공기저항 9.3% 감소 → AI 기술의 실제 산업 적용 사례 및 효율성 증대",
-      "ticker": "",
-      "url": "https://www.aitimes.com/news/articleView.html?idxno=218296",
-      "source": "AI타임스",
-      "published_at": "2026-12-10T18:12:02+09:00"
-    },
-    {
-      "date": "2026-12-10",
-      "text": "가온전선, 美 AI 데이터센터에 1340억원 공급… 북미 전력설비 시장 확대 → AI 인프라 구축 관련 기업의 수주 및 시장 확대",
-      "ticker": "",
-      "url": "https://www.polinews.co.kr/news/articleView.html?idxno=750403",
-      "source": "폴리뉴스 Polinews",
-      "published_at": "2026-12-10T16:46:03+09:00"
+      "date": "2026-12-11",
+      "text": "Costco Earnings Beat Revenue Estimates at $75.77 Billion → 실적 발표",
+      "ticker": "COST",
+      "url": "https://www.heygotrade.com/en/news/costco-earnings-beat-revenue-estimates/",
+      "source": "Gotrade",
+      "published_at": "2026-12-11T06:03:00+00:00"
     }
   ],
   "headlines": [],
   "market_sentiment": "neutral",
   "news_session": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "label": "직전 정규장"
   },
-  "generated_at": "2026-12-10T21:17:47.636850+09:00"
+  "generated_at": "2026-12-11T21:17:56.028166+09:00"
 }
