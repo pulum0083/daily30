@@ -1,65 +1,46 @@
 {
-  "generated_at": "2026-12-11T11:31:24.153800+09:00",
+  "generated_at": "2026-12-11T12:01:28.858923+09:00",
   "date": "2026-12-11",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -5.4,
-      "surge": 0.47,
-      "events": [
-        {
-          "time": "09:48",
-          "headline": "삼성전자·SK하이닉스, 美 긴축·AI 자금난.. 동반 '약세'",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdC1aRWdaLVBMMWtaVFIwSHVZV0V6UU5LSFh3djRmaVJOcmRDdkkxcGo4MHB3Yk1qVXV2LU9yTU1tRXZUMXNuT181UF96M1c2NXhIU1pJLU1FSEpFZ3pmWWI5azJpcVJVYUV1Y3BhekUtSnhMMmpzeFFDRGVzQkRMcjJZdlA?oc=5",
-          "source": "글로벌이코노믹",
-          "why": "미국의 긴축 정책과 AI 자금난 우려로 삼성전자와 SK하이닉스가 동반 약세를 보이고 있다.",
-          "tier": "why",
-          "sentiment": "neg"
-        },
-        {
-          "time": "08:58",
-          "headline": "삼성전자는 샀지만, 하락장에 베팅...1% 초고수의 선택",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ISzFHcjBqRTg5ZFNuWW40YVpHODRJUHA1ZjIyUEpROHl4cnZYbWlZb2hkVGdON2dzejdXRWNWUWtyQWllSVU4VzN0WWkzZ2FyZHExRVoxaWVuUQ?oc=5",
-          "source": "한국경제",
-          "why": "삼성전자는 샀지만, 하락장에 베팅...1% 초고수의 선택",
-          "tier": "why",
-          "sentiment": "neg"
-        }
-      ]
+      "changePct": -5.56,
+      "surge": 0.51,
+      "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -7.18,
-      "surge": 0.37,
-      "events": [
-        {
-          "time": "07:40",
-          "headline": "SK Hynix Sinks 7%, GE Vernova Down 7% as AI Financing Fears and YMTC Expansion Hit Memory",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaXFNY1RzNGFES1NQSzRmNzFMUmZOOGFkU1dDMmJST2NxX1VoMkZCQkg3ZVdudWZaWlVoY0ZlMS1KaHVfeTh0REMzS3liUmtiQ0EzWURJS25SSWhKWkh1bFlXUlZxUXRrZjBfdWVTb1NJWVlIR3Y1emZxRzVzdnZ0R2w2ckg5enlkZmlSYVZkTkM0X2R4TE1UQk53RlNzSWctbkdJUFU4cVdFdUh6ejFxUDF3WUxpdw?oc=5",
-          "source": "TIKR.com",
-          "why": "AI 자금 조달 우려와 YMTC 확장으로 인해 SK하이닉스 주가가 7% 하락했다.",
-          "tier": "why",
-          "sentiment": "neg"
-        },
-        {
-          "time": "10:36",
-          "headline": "SK하이닉스, 영업이익률 70%에도 공모가 밑돈 나스닥 주가…미국 집단소송의 속내",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNa0p6NUhFN2p3LVczQmt3QjlpYTNaTXZacDdaR3c1WXVISVFXX3ZMcHJyUlBIcElrMXFlVk9yNmNzd2h5cDR0aGh5TGptVkxBWXlIVFZ5VUc4TlhRYV83RDZGNnkySzJOc1lzLUN2Q0tWSzdGbG10R3B1cEgzSTI3dGFR?oc=5",
-          "source": "글로벌이코노믹",
-          "why": "SK하이닉스, 영업이익률 70%에도 공모가 밑돈 나스닥 주가…미국 집단소송의 속내 (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "changePct": -7.49,
+      "surge": 0.4,
+      "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -1.98,
-      "surge": 0.41,
-      "events": []
+      "changePct": -2.52,
+      "surge": 0.46,
+      "events": [
+        {
+          "time": "00:01",
+          "headline": "한 달 새 9% 오른 현대모비스…로봇 기대감 어디까지",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSlA5MUY5bmh3UEtOLWN5ODZIOE9IVFVvTWxoTWdabGV4ZjVGNF9HYlg4aVJ6aGFMUnpJQUlpb1B1M0lRZTE1d0ttWE80eHY0X1AxVlNkbXhQMmpDYm95T191eTh3cmp0eG9ackpoVGRQSUJBUXZSUXhmd2pDRHp2Mw?oc=5",
+          "source": "이데일리",
+          "why": "현대모비스 주가가 로봇 관련 기대감으로 한 달 새 9% 상승했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:47",
+          "headline": "현대차證, 한국금융지주 목표가 하향…“바닥 다지는 구간”",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15OHdTREx0MzJvY080NG9VNkF5UEpsU051S01LblhyRnJHeS1FN1pFUDEtbUdBUjR6dFVFbEZUXzNQMERiTDJkbGhXSUlpS0xDMVHSAVNBVV95cUxPWnVfSk02UTgybVlwNHljYm1FYjFQV25GMFZJeC05U09MUDNpUEFyaTR6djVVaUhMODhMY0RVbXItOGJUdmVTaGtqSVVuX3FhbWs0Yw?oc=5",
+          "source": "서울경제",
+          "why": "현대차證, 한국금융지주 목표가 하향…“바닥 다지는 구간” (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
