@@ -1,19 +1,38 @@
 {
-  "generated_at": "2026-12-11T14:31:27.035638+09:00",
+  "generated_at": "2026-12-11T15:01:21.579728+09:00",
   "date": "2026-12-11",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -5.35,
-      "surge": 0.7,
-      "events": []
+      "changePct": -5.46,
+      "surge": 0.74,
+      "events": [
+        {
+          "time": "09:48",
+          "headline": "삼성전자·SK하이닉스, 美 긴축·AI 자금난.. 동반 '약세'",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdC1aRWdaLVBMMWtaVFIwSHVZV0V6UU5LSFh3djRmaVJOcmRDdkkxcGo4MHB3Yk1qVXV2LU9yTU1tRXZUMXNuT181UF96M1c2NXhIU1pJLU1FSEpFZ3pmWWI5azJpcVJVYUV1Y3BhekUtSnhMMmpzeFFDRGVzQkRMcjJZdlA?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "미국의 긴축 정책과 AI 자금난 우려로 삼성전자와 SK하이닉스 주가가 동반 약세를 보이고 있다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "11:15",
+          "headline": "삼성전자·SK하이닉스 주가 동반 급락…美 금리 인상에 반도체주 '휘청'",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBPQTBqbEpUanRPVUhsVmlEbnpjbWxOMkhtblNIdE1ZdnU3cHY3TFJHcGJKVkFQbnlCYkV0NHVUbUNLT1RGMWFEQnpfU0hqOVY4VXptRzlSa3VkYUdma2dONnBDNFVtVjlQ?oc=5",
+          "source": "CBC뉴스",
+          "why": "삼성전자·SK하이닉스 주가 동반 급락…美 금리 인상에 반도체주 '휘청'",
+          "tier": "why",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
       "changePct": -7.65,
-      "surge": 0.61,
+      "surge": 0.66,
       "events": [
         {
           "time": "12:59",
@@ -38,28 +57,9 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -2.88,
-      "surge": 0.79,
-      "events": [
-        {
-          "time": "00:01",
-          "headline": "한 달 새 9% 오른 현대모비스…로봇 기대감 어디까지",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSlA5MUY5bmh3UEtOLWN5ODZIOE9IVFVvTWxoTWdabGV4ZjVGNF9HYlg4aVJ6aGFMUnpJQUlpb1B1M0lRZTE1d0ttWE80eHY0X1AxVlNkbXhQMmpDYm95T191eTh3cmp0eG9ackpoVGRQSUJBUXZSUXhmd2pDRHp2Mw?oc=5",
-          "source": "이데일리",
-          "why": "현대모비스 주가가 로봇 관련 기대감으로 한 달 새 9% 상승했다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "pos"
-        },
-        {
-          "time": "08:47",
-          "headline": "현대차證, 한국금융지주 목표가 하향…“바닥 다지는 구간”",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15OHdTREx0MzJvY080NG9VNkF5UEpsU051S01LblhyRnJHeS1FN1pFUDEtbUdBUjR6dFVFbEZUXzNQMERiTDJkbGhXSUlpS0xDMVHSAVNBVV95cUxPWnVfSk02UTgybVlwNHljYm1FYjFQV25GMFZJeC05U09MUDNpUEFyaTR6djVVaUhMODhMY0RVbXItOGJUdmVTaGtqSVVuX3FhbWs0Yw?oc=5",
-          "source": "서울경제",
-          "why": "현대차證, 한국금융지주 목표가 하향…“바닥 다지는 구간” (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "changePct": -1.98,
+      "surge": 0.92,
+      "events": []
     }
   ]
 }
