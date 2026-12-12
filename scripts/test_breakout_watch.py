@@ -151,12 +151,13 @@ def test_us_template_includes_section_after_sp500():
 
 def test_order_by_cap_sorts_all_lists_and_trims():
     r = {"today": [{"t": "S"}, {"t": "B"}],
-         "wait": [{"t": f"W{i}"} for i in range(8)],
+         "wait": [{"t": f"W{i}", "close": 96.0 + i / 2, "stop": 95.0, "pivot": 100.0} for i in range(8)],
          "track": [{"t": "X"}, {"t": "Y"}, {"t": "Z"}]}
+    # 기다리는 중은 시총이 아니라 막대가 많이 찬 순(2026-12-12) — 개수도 그 순서로 자른다
     caps = {"B": 3e12, "S": 1e10, "W7": 9e11, "W3": 5e11, "Y": 2e11, "Z": 1e11}
     bw.order_by_cap(r, caps)
     assert [x["t"] for x in r["today"]] == ["B", "S"]
-    assert [x["t"] for x in r["wait"]][:2] == ["W7", "W3"] and len(r["wait"]) == 6 and r["wait_more"] == 2
+    assert [x["t"] for x in r["wait"]][:2] == ["W7", "W6"] and len(r["wait"]) == 6 and r["wait_more"] == 2
     assert [x["t"] for x in r["track"]] == ["Y", "Z", "X"]          # 시총을 못 읽은 X는 뒤로
     assert r["track"][2]["cap"] is None and r["today"][0]["cap"] == 3e12
 
@@ -174,10 +175,10 @@ def test_render_closed_below_entry_1124():
     assert b["summary"] == ("오늘 6종목이 장중에 최근 고점을 넘었고, 그중 리제네론·펜테어만 종가까지 그 위를 지켰어요. "
                             "앞서 돌파한 종목 중 2개는 아직 이어지고(평균 +5.7%), 3개는 끝났어요(평균 −6.4%).")
     html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
-    assert "REGN · 기준선 $980.55 위" in html and "손절까지<br>6.5%" in html     # REGN 종가 987.09
-    assert "장중만 · 기준선보다 3.6% 아래" in html                              # GEN 29.95
-    assert "장중만 · 기준선 바로 아래" in html                                   # TSCO 39.45
-    assert html.count('<tr class="weak">') == 4 + 3                              # 장중만 4 + 끝난 결과 3
+    assert "기준선 $980.55" in html and "손절까지 6.5%" in html     # REGN 종가 987.09
+    assert "장중만 · 종가가 기준선보다 3.6% 아래" in html                              # GEN 29.95
+    assert "장중만 · 종가가 기준선 바로 아래" in html                                   # TSCO 39.45
+    assert html.count(' weak">') == 4 + 3                              # 장중만 4 + 끝난 결과 3
 
 
 def test_summary_sentences():
@@ -269,7 +270,7 @@ def test_live_result_shows_distance_to_nearer_exit_line():
         {"t": "OLD", "name": "옛", "from": "2026-12-02", "state": "live", "days": 6, "pct": 1.0}]}
     ctx = gh.build_breakout_watch({"breakout_watch": d})
     html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
-    assert "<small>손절까지 0.7%</small>" in html and "<small>20일 최저가까지 5.0%</small>" in html
+    assert "· 손절까지 0.7%" in html and "· 20일 최저가까지 5.0%" in html
     assert [bool(r["left"]) for r in ctx["bw"]["track"]] == [True, True, False, False]       # 옛 스냅샷·끝난 종목은 뺀다
 
 
@@ -289,8 +290,18 @@ def test_meter_says_above_or_below_in_words():
     d = {"asof": "2026-12-10", "wait": [], "track": [],
          "today": [dict(r, t="A", name="에이", close=103.0), dict(r, t="B", name="비", close=99.0)]}
     html = gh.make_env().get_template("sections/breakout_watch.html").render(**gh.build_breakout_watch({"breakout_watch": d}))
-    assert html.count(">기준선 위</small>") == 1 and html.count(">기준선 아래</small>") == 1
+    assert html.count("종가가 기준선 위") == 1 and html.count("종가가 기준선보다 1.0% 아래") == 1
     assert 'class="abv"' in html and 'class="over"' not in html
+
+
+def test_wait_sorted_by_fill_with_past_ratio():
+    """기다리는 중은 막대가 많이 찬 순, 과거 비율은 성적 파일의 near에서만 읽는다(2026-12-12)."""
+    w = lambda t, c: {"t": t, "name": t, "close": c, "pivot": 100.0, "stop": 90.0, "to_pivot": round(100 / c * 100 - 100, 1)}
+    d = {"asof": "2026-12-10", "today": [], "track": [], "wait": [w("LOW", 91.0), w("HIGH", 99.0)]}
+    ctx = gh.build_breakout_watch({"breakout_watch": d})
+    assert [(r["t"], r["near"]) for r in ctx["bw"]["wait"]] == [("HIGH", 82), ("LOW", 23)]
+    html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
+    assert "과거 5일 안에 넘은 비율 82%" in html and "넘은 뒤 이긴 비율은 막대 위치에 따라" in html
 
 
 def test_tail_loss_sentence_from_backtest_file():

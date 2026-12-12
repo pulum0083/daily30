@@ -175,13 +175,19 @@ def compute(O, H, L, C, session: date) -> dict | None:
     return {"asof": days[I], "n": int(C.iloc[-1].notna().sum()), "today": today, "wait": wait, "track": track}
 
 
+def fill_of(r: dict) -> float:
+    """손절선(0)에서 기준선(1)까지 지금 가격의 위치 — 화면 막대와 같은 값."""
+    return max(0.0, min(1.0, (r["close"] - r["stop"]) / (r["pivot"] - r["stop"]))) if r["pivot"] > r["stop"] else 0.0
+
+
 def order_by_cap(result: dict, caps: dict) -> dict:
-    """세 목록을 시가총액 큰 순으로(2026-11-16 사용자 결정) 세우고 개수를 자른다. 시총을 못 읽은 종목은 뒤로, 그 안에선 원래 순서."""
+    """오늘 돌파·결과는 시가총액 큰 순(2026-11-16 사용자 결정), 기다리는 중은 막대가 많이 찬 순(2026-12-12 사용자 결정 —
+    과거에 5거래일 안에 기준선을 넘은 비율이 높았던 순). 세운 뒤 개수를 자른다. 시총을 못 읽은 종목은 뒤로, 그 안에선 원래 순서."""
     key = lambda r: -(caps.get(r["t"]) or 0)
     for k in ("today", "wait", "track"):
         for r in result[k]:
             r["cap"] = caps.get(r["t"])
-        result[k].sort(key=key)
+        result[k].sort(key=(lambda r: -fill_of(r)) if k == "wait" else key)
     result["wait_more"] = max(len(result["wait"]) - MAX_WAIT, 0)
     result["wait"] = result["wait"][:MAX_WAIT]
     result["track"] = result["track"][:MAX_TRACK]

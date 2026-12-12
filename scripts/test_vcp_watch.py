@@ -73,8 +73,8 @@ def test_render_tabs_and_guide():
     assert html.count("data-bw-tab=") == 2 and 'data-bw-pane="q" hidden' in html          # VCP가 앞 탭(2026-12-02)
     assert html.index('data-bw-tab="v"') < html.index('data-bw-tab="q"') and html.index('data-bw-pane="v"') < html.index('data-bw-pane="q"')
     assert 'data-modal-open="bw-guide"' in html and "bw2-how" not in html
-    assert "흔들림 18 → 8 → 4%" in html and "(−6.4%)" in html                 # TRGP 흔들림·CVX 손절폭
-    assert "흔들림 18 → 8 → 4% · 돌파한 날 거래량 평소의 1.0배" in html                                       # 돌파한 날 거래량은 보여주기만(2026-12-04)
+    assert "흔들림 18 → 8 → 4%" in html and "손절선 $204.31" in html              # TRGP 흔들림·CVX 손절선
+    assert "흔들림 18 → 8 → 4%</span> · 거래량 평소의 1.0배" in html                                       # 돌파한 날 거래량은 보여주기만(2026-12-04)
     assert "(+0.10R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.05R로 아무 날(+0.07R)과 거의 같았어요" in html
     modal = env.get_template("sections/_modals.html").render(**ctx)
     assert 'id="bw-guide"' in modal and "흔들림 줄어든 종목(VCP)" in modal

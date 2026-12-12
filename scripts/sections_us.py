@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from breakout_watch import fill_of
 from briefing_data import read_dated_payload, read_snapshot_payload
 from nasdaq_charts import _nasdaq_chart
 from html_common import CONFIG_DIR, DATA_DIR, _dow, _market_data_is_for, _md
@@ -243,11 +244,9 @@ def _bw_summary(today: list, track: list) -> str:
     return s1 + s2
 
 
-def _bw_ctr(dep: list) -> dict:
-    """VCP 흔들림 작은 막대 — 가장 큰 흔들림을 14px로 두고 비율로 줄인다(최소 3px). 마지막 막대만 진하게."""
-    top = max(dep) if dep else 0
-    bars = [{"h": max(3, round(x / top * 14)) if top else 3, "last": k == len(dep) - 1} for k, x in enumerate(dep)]
-    return {"bars": bars, "text": " → ".join(f"{round(x)}" for x in dep) + "%"}
+def _bw_ctr(dep: list) -> str:
+    """VCP 흔들림 — '18 → 8 → 4%'."""
+    return " → ".join(f"{round(x)}" for x in dep) + "%"
 
 
 def _bw_left(r: dict):
@@ -260,7 +259,7 @@ def _bw_left(r: dict):
             "pct": round(max(1 - line / r["close"], 0) * 100, 1)}
 
 
-def _bw_rule(d: dict) -> dict:
+def _bw_rule(d: dict, near=None) -> dict:
     """한 규칙(쿨라매기 또는 VCP)의 오늘 돌파·기다림·결과를 표 한 장에 그릴 모양으로. 숫자는 수집기가 만든 그대로다."""
     today, wait, track = d.get("today") or [], d.get("wait") or [], d.get("track") or []
     today, wait, track = ([dict(r, cap_label=_cap_label(r.get("cap"))) for r in x] for x in (today, wait, track))
@@ -274,7 +273,10 @@ def _bw_rule(d: dict) -> dict:
               for r in today]
     # 종가까지 지킨 종목을 먼저 — 장중에만 넘은 종목이 눈에 먼저 띄지 않게(2026-11-26 사용자 지적)
     tcards = [r for r in tcards if r["below"] is None] + [r for r in tcards if r["below"] is not None]
-    wcards = [dict(r, meter=_bw_meter(r["stop"], r["pivot"], r["close"]), ctr=_bw_ctr(r["dep"]) if r.get("dep") else None)
+    # 기다리는 중 = 막대가 많이 찬 순(2026-12-12). near = 그 위치에서 5거래일 안에 넘은 과거 비율(성적 파일에서만 읽는다)
+    wait.sort(key=lambda r: -fill_of(r))
+    wcards = [dict(r, meter=_bw_meter(r["stop"], r["pivot"], r["close"]), ctr=_bw_ctr(r["dep"]) if r.get("dep") else None,
+                   near=near[min(int(fill_of(r) * 5), 4)] if near and len(near) == 5 else None)
               for r in wait]
     lab = {"live": "{}거래일째 진행", "stop": "손절로 끝 · {}거래일", "exit": "추세 끝 · {}거래일"}
     rows = [dict(r, label=lab.get(r["state"], "{}").format(r["days"]), from_md=_md(r["from"]), left=_bw_left(r)) for r in track]
@@ -354,8 +356,8 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
         bt = json.loads(BREAKOUT_BACKTEST_PATH.read_text(encoding="utf-8"))
     except Exception:
         return {}
-    main = _bw_rule(d)
-    vcp = _bw_rule(d["vcp"]) if isinstance(d.get("vcp"), dict) and bt.get("vcp") else None
+    main = _bw_rule(d, bt.get("near"))
+    vcp = _bw_rule(d["vcp"], bt["vcp"].get("near")) if isinstance(d.get("vcp"), dict) and bt.get("vcp") else None
     if vcp is not None:
         vcp["bt"] = bt["vcp"]
         vcp["market"] = _bw_market(d["vcp"].get("market"))

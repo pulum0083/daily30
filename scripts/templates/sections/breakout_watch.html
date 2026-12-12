@@ -1,12 +1,12 @@
 {# 돌파 관찰 목록 — 쿨라매기·VCP 두 규칙 종목의 고점 돌파와 그 뒤 결과(결정론, SERVICE_RULES §88).
-   요약 두 문장 → 표 한 장(오늘 돌파 · 기다리는 중 · 그 뒤 결과를 묶음 줄로 나눈다). 프리마켓 띠와 같은 흰 테두리 상자
-   (2026-11-26 사용자 결정 P2). 두 규칙은 한 상자 안의 탭(2026-11-29 사용자 결정 A안) — VCP가 앞 탭(2026-12-02, 이긴 비율이 더 높다). VCP 데이터가 없으면 탭 없이 쿨라매기만.
+   요약 두 문장 → 오늘 돌파 · 기다리는 중 · 그 뒤 결과 세 상자. 종목마다 가로로 긴 막대(2026-12-12 사용자 결정 A안,
+   시안 docs/prototypes/2026-12-12-breakout-watch-ui.html). 넓은 화면은 이름 | 막대 | 숫자 한 줄이라 종목이 하나여도 비지 않는다. 두 규칙은 한 상자 안의 탭(2026-11-29 사용자 결정 A안) — VCP가 앞 탭(2026-12-02, 이긴 비율이 더 높다). VCP 데이터가 없으면 탭 없이 쿨라매기만.
    읽는 법은 제목 옆 ? 설명 창(_modals.html bw-guide), 과거 성적은 탭마다 맨 아래 '근거와 면책 고지'에 접어 둔다.
    텔레그램에는 넣지 않는다. #}
 {% set b = bw %}
 {% set v = b.vcp %}
-{% macro meter(m) -%}
-<span class="bw2-m" aria-hidden="true"><i style="width:{{ m.fill }}%" class="{{ 'abv' if m.over else '' }}"></i><s style="left:{{ m.mark }}%"></s></span><small class="bw2-ml">기준선 {{ '위' if m.over else '아래' }}</small>
+{% macro meter(m, stop, line) -%}
+<div class="bar"><span class="bw2-m" aria-hidden="true"><i style="width:{{ m.fill }}%" class="{{ 'abv' if m.over else '' }}"></i><s style="left:{{ m.mark }}%"></s></span><div class="ax"><span>손절선 ${{ '%.2f'|format(stop) }}</span><span>기준선 ${{ '%.2f'|format(line) }}</span></div></div>
 {%- endmacro %}
 {% macro sg(v) %}{{ ('%+.1f'|format(v))|replace('-', '−') if v|round(1) != 0 else '0.0' }}%{% endmacro %}
 {% macro cls(v) %}{{ 'up' if v|round(1) > 0 else 'dn' if v|round(1) < 0 else '' }}{% endmacro %}
@@ -14,53 +14,51 @@
 {% macro vs(a, b, wa='와') %}{% if a - b >= 0.05 %}보다 나았어요{% elif b - a >= 0.05 %}보다 못했어요{% else %}{{ wa }} 거의 같았어요{% endif %}{% endmacro %}
 {# 손절선보다 크게 잃은 기록(2026-12-12 사용자 결정) — 숫자는 성적 파일의 tail에서만 읽는다. 없으면 문장을 뺀다. #}
 {% macro tail(t) %}{% if t %}<p><b>손절선보다 더 잃은 때도 있어요.</b> 밤사이 크게 내려 손절선 아래에서 장이 열리면 그 가격에 팔리기 때문이에요. 같은 시험에서 100번 중 {{ t.over_pct|round|int }}번쯤은 정해 둔 손실보다 10% 넘게 더 잃었고, 가장 컸던 손실은 정해 둔 손실의 {{ t.worst_r }}배였어요. 산 날짜순으로 손실이 {{ t.streak }}번 이어진 적도 있어요.</p>{% endif %}{% endmacro %}
-{% macro ctr(c, weak=False, volx=None) -%}
-<tr class="cx{{ ' weak' if weak else '' }}"><td colspan="4"><span class="bw-ctr"><span class="bars" aria-hidden="true">{% for x in c.bars %}<i style="height:{{ x.h }}px"{% if x.last %} class="last"{% endif %}></i>{% endfor %}</span>흔들림 {{ c.text }}{% if volx %} · 돌파한 날 거래량 평소의 {{ '%.1f'|format(volx) }}배{% endif %}</span></td></tr>
-{%- endmacro %}
 {% macro table(r, vcp=False) %}
   <p class="bw2-say">{{ r.summary }}</p>
   {% if r.empty %}
   <p class="bw-empty">지금 이 조건에 맞는 종목이 없어요.</p>
   {% else %}
-  <div class="bw2-box"><table class="bw2-tbl">
-    <tbody>
-    {% if r.today %}
-    <tr class="g"><td colspan="4"><span class="ic-tag fact">오늘 돌파</span><span class="pm-asof">돌파한 가격 대비 · 종가도 넘음 {{ r.n_held }} · 장중만 {{ r.today|length - r.n_held }}</span></td></tr>
+  {% if r.today %}
+  <div class="bw3-gh">오늘 돌파 <em>{{ r.today|length }}</em><span>돌파한 가격 대비 · 종가도 넘음 {{ r.n_held }} · 장중만 {{ r.today|length - r.n_held }}</span></div>
+  <div class="bw3-box">
     {% for x in r.today %}
-    <tr class="{{ 'weak' if x.below is not none else '' }}{{ ' hasx' if x.ctr else '' }}">
-      <td><b>{{ x.name }}</b><small>{{ x.t }} · {% if x.below is none %}기준선 ${{ '%.2f'|format(x.line) }} 위{% elif x.below >= 0.1 %}장중만 · 기준선보다 {{ '%.1f'|format(x.below) }}% 아래{% else %}장중만 · 기준선 바로 아래{% endif %}</small></td>
-      <td class="{{ cls(x.gain) }}">{{ sg(x.gain) }}</td>
-      <td>{{ meter(x.meter) }}</td>
-      <td class="mu">손절까지<br>{{ '%.1f'|format(x.to_stop) }}%</td>
-    </tr>
-    {% if x.ctr %}{{ ctr(x.ctr, x.below is not none, x.volx) }}{% endif %}
+    <div class="bw3-r{{ ' weak' if x.below is not none else '' }}">
+      <div class="nm"><b>{{ x.name }}</b><span>{{ x.t }}</span></div>
+      <div class="v"><b class="{{ cls(x.gain) }}">{{ sg(x.gain) }}</b><small>손절까지 {{ '%.1f'|format(x.to_stop) }}%</small></div>
+      {{ meter(x.meter, x.stop, x.line) }}
+      <div class="sub">{% if x.below is none %}종가가 기준선 위{% elif x.below >= 0.1 %}장중만 · 종가가 기준선보다 {{ '%.1f'|format(x.below) }}% 아래{% else %}장중만 · 종가가 기준선 바로 아래{% endif %}{% if x.ctr %} · <span>흔들림 {{ x.ctr }}</span>{% endif %}{% if x.ctr and x.volx %} · 거래량 평소의 {{ '%.1f'|format(x.volx) }}배{% endif %}</div>
+    </div>
     {% endfor %}
-    {% endif %}
-    {% if r.wait %}
-    <tr class="g"><td colspan="4"><span class="ic-tag fact">기다리는 중</span><span class="pm-asof">{{ '마지막 고점까지' if vcp else '고점까지' }} 남은 % · 넘으면 손절선{{ '(마지막 바닥 아래)' if vcp else '' }}{% if r.wait_more %} · 이 밖에 {{ r.wait_more }}종목{% endif %}</span></td></tr>
+  </div>
+  {% endif %}
+  {% if r.wait %}
+  <div class="bw3-gh">기다리는 중 <em>{{ r.n_wait }}</em><span>기준선에 가까운 순{% if r.wait_more %} · 가까운 {{ r.wait|length }}종목만{% endif %}</span></div>
+  <div class="bw3-box">
     {% for x in r.wait %}
-    <tr{% if x.ctr %} class="hasx"{% endif %}>
-      <td><b>{{ x.name }}</b><small>{{ x.t }} · 고점 ${{ '%.2f'|format(x.pivot) }}</small></td>
-      <td class="mu">{{ '%.1f'|format(x.to_pivot) }}%<small>남음</small></td>
-      <td>{{ meter(x.meter) }}</td>
-      <td class="mu">넘으면 손절<br>${{ '%.2f'|format(x.stop) }}{% if x.stop_pct is defined and x.stop_pct is not none %} (−{{ '%.1f'|format(x.stop_pct) }}%){% endif %}</td>
-    </tr>
-    {% if x.ctr %}{{ ctr(x.ctr) }}{% endif %}
+    <div class="bw3-r">
+      <div class="nm"><b>{{ x.name }}</b><span>{{ x.t }}</span></div>
+      <div class="v"><b>{{ '%.1f'|format(x.to_pivot) }}%</b><small>남음</small></div>
+      {{ meter(x.meter, x.stop, x.pivot) }}
+      <div class="sub">기준선 아래{% if x.near is not none %} · 과거 5일 안에 넘은 비율 {{ x.near }}%{% endif %}{% if x.ctr %} · <span>흔들림 {{ x.ctr }}</span>{% endif %}</div>
+    </div>
     {% endfor %}
-    {% endif %}
-    {% if r.track %}
-    <tr class="g"><td colspan="4"><span class="ic-tag fact">그 뒤 결과</span><span class="pm-asof">돌파한 가격 대비 · 진행 {{ r.n_live }} · 끝 {{ r.n_done }}</span></td></tr>
+  </div>
+  {% if r.wait[0].near is not none %}<p class="bw3-note">'과거'는 막대가 비슷하게 찬 종목이 5거래일 안에 기준선을 넘은 비율이에요. 넘은 뒤 이긴 비율은 막대 위치에 따라 뚜렷이 다르지 않았어요.</p>{% endif %}
+  {% endif %}
+  {% if r.track %}
+  <div class="bw3-gh">그 뒤 결과 <em>{{ r.track|length }}</em><span>돌파한 가격 대비 · 진행 {{ r.n_live }} · 끝 {{ r.n_done }}</span></div>
+  <div class="bw3-box">
     {% for x in r.track %}
-    <tr class="{{ '' if x.state == 'live' else 'weak' }}">
-      <td><b>{{ x.name }}</b><small>{{ x.t }} · {{ x.from_md }} 돌파</small></td>
-      <td class="{{ cls(x.pct) }}">{{ sg(x.pct) }}</td>
-      <td colspan="2" class="mu end">{{ x.label }}{% if x.left %}<small>{{ x.left.name }} {{ '%.1f'|format(x.left.pct) }}%</small>{% endif %}</td>
-    </tr>
+    <div class="bw3-r res{{ '' if x.state == 'live' else ' weak' }}">
+      <div class="nm"><b>{{ x.name }}</b><span>{{ x.t }}</span></div>
+      <div class="v"><b class="{{ cls(x.pct) }}">{{ sg(x.pct) }}</b></div>
+      <div class="sub">{{ x.from_md }} 돌파 · {{ x.label }}{% if x.left %} · {{ x.left.name }} {{ '%.1f'|format(x.left.pct) }}%{% endif %}</div>
+    </div>
     {% endfor %}
-    {% endif %}
-    </tbody>
-  </table></div>
-  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치.{% if vcp %} 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터, 진한 막대가 마지막).{% endif %} 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
+  </div>
+  {% endif %}
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치.{% if vcp %} 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터).{% endif %} 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
   {% endif %}
 {% endmacro %}
 <div class="open-section bw-section">
