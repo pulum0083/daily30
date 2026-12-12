@@ -6199,11 +6199,11 @@
       "down_pct": 90,
       "confidence": 80,
       "basis": "open",
-      "actual_direction": null,
-      "actual_change_pct": null,
-      "is_correct": null,
+      "actual_direction": "하락",
+      "actual_change_pct": -5.36,
+      "is_correct": true,
       "generated_at": "2026-12-11T07:29:48.055642+09:00",
-      "checked_at": null,
+      "checked_at": "2026-12-12T09:11:19.305943+09:00",
       "prior_direction": "하락",
       "prior_score": -16.662,
       "prior_strength": "strong",
@@ -6226,7 +6226,8 @@
         "SMSN": -3.667,
         "SKHX": -4.233,
         "EWY": -3.19
-      }
+      },
+      "actual_open_pct": -3.95
     },
     {
       "date": "2026-12-11",
@@ -6235,11 +6236,11 @@
       "up_pct": 68,
       "down_pct": 32,
       "confidence": 0,
-      "actual_direction": null,
-      "actual_change_pct": null,
-      "is_correct": null,
+      "actual_direction": "상승",
+      "actual_change_pct": 0.28,
+      "is_correct": true,
       "generated_at": "2026-12-11T21:18:38.946146+09:00",
-      "checked_at": null,
+      "checked_at": "2026-12-12T09:11:20.132375+09:00",
       "prior_direction": "상승",
       "prior_up_pct": 72,
       "signals": {
