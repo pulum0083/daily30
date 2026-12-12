@@ -14,7 +14,7 @@
   돌파한 날 저가가 손절선 아래면 그날 손절로 본다(백테스트와 같은 불리한 가정).
 
 VCP 탭(2026-11-29 사용자 결정 A안): 같은 일봉(거래량 포함)으로 vcp_watch.compute()를 돌려 결과의 "vcp" 키에 담는다.
-  VCP 계산이 실패해도 쿨라매기 쪽은 그대로 쓴다(그 탭만 빠진다).
+  2026-12-12부터 화면엔 VCP만 보인다(사용자 결정 — 쿨라매기는 과거 성적이 아무 날 매수보다 나빴다). 쿨라매기는 계산해 기록만 남긴다.
 
 출력: data/breakout_watch.json(gitignore — generate_html이 analysis에 넣어 스냅샷에 남는다, §45).
 직전 정규장 봉이 없거나 종목이 450개 밑이면 파일을 쓰지 않고 실패한다 — 섹션만 빠진다(§0).
@@ -284,8 +284,7 @@ def main() -> int:
     for x in lists:
         order_by_cap(x, caps)
         add_names(x, names)
-    if vcp:
-        result["vcp"] = vcp
+    result["vcp"] = vcp                           # 실패하면 None — 화면은 VCP만 보이므로(2026-12-12) 섹션째 빠진다
     result["date"] = brief.isoformat()
     OUT_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"[breakout_watch] {result['asof']} 돌파 {[r['t'] for r in result['today']]} · 기다림 "

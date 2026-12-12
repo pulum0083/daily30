@@ -345,9 +345,9 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
     """미국 브리핑 '돌파 관찰 목록' 섹션(2026-11-16 사용자 결정, 시안 2026-11-16-breakout-watch-clear.html, §88).
 
     요약 두 문장 → 표 한 장(오늘 돌파 · 기다리는 중 · 그 뒤 결과). 숫자는 breakout_watch.py가 만든 그대로 — 새 숫자를 만들지 않는다.
-    탭 두 개(2026-11-29 사용자 결정 A안, 시안 docs/prototypes/2026-11-29-vcp-watch.html) — 쿨라매기(급등 뒤 쉬는 종목)와
-    VCP(흔들림 줄어든 종목). VCP 탭은 수집 결과에 "vcp"가 있고 과거 성적 파일에 "vcp"가 있을 때만 붙는다.
-    과거 성적 파일이 없으면 섹션째 뺀다(성적 없이 종목만 보이면 '사라'로 읽힌다). 두 규칙이 모두 비어도 뺀다.
+    화면은 VCP(흔들림 줄어든 종목) 하나다(2026-12-12 사용자 결정). 쿨라매기(급등 뒤 쉬는 종목)는 스냅샷에 기록만 남고,
+    "vcp" 키가 없는 예전 스냅샷(2026-11-29 이전)을 다시 그릴 때만 쓴다.
+    과거 성적 파일이 없으면 섹션째 뺀다(성적 없이 종목만 보이면 '사라'로 읽힌다). 보여줄 종목이 없어도 뺀다.
     """
     d = read_breakout_watch(analysis, target_date)
     if not d or not d.get("asof"):
@@ -356,12 +356,14 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
         bt = json.loads(BREAKOUT_BACKTEST_PATH.read_text(encoding="utf-8"))
     except Exception:
         return {}
+    if "vcp" in d and not (isinstance(d["vcp"], dict) and bt.get("vcp")):
+        return {}                                 # VCP 계산 실패·성적 없음 — 내린 쿨라매기 목록으로 대신하지 않는다
     main = _bw_rule(d, bt.get("near"))
     vcp = _bw_rule(d["vcp"], bt["vcp"].get("near")) if isinstance(d.get("vcp"), dict) and bt.get("vcp") else None
     if vcp is not None:
         vcp["bt"] = bt["vcp"]
         vcp["market"] = _bw_market(d["vcp"].get("market"))
-    if main["empty"] and (vcp is None or vcp["empty"]):
+    if (vcp or main)["empty"]:
         return {}
     asof = d["asof"]
     return {"bw": dict(main, asof_label=f"{_md(asof)}({_dow(asof)}) 종가 기준", bt=bt, vcp=vcp)}

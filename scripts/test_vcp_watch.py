@@ -64,43 +64,36 @@ def _payload():
     return dict(snap, vcp=json.loads(json.dumps(v, default=float)))
 
 
-def test_render_tabs_and_guide():
+def test_render_vcp_only_and_guide():
     ctx = gh.build_breakout_watch({"breakout_watch": _payload()})
     b = ctx["bw"]
     assert b["vcp"] and b["vcp"]["bt"]["trades"] == 1190
     env = gh.make_env()
     html = env.get_template("sections/breakout_watch.html").render(**ctx)
-    assert html.count("data-bw-tab=") == 2 and 'data-bw-pane="q" hidden' in html          # VCP가 앞 탭(2026-12-02)
-    assert html.index('data-bw-tab="v"') < html.index('data-bw-tab="q"') and html.index('data-bw-pane="v"') < html.index('data-bw-pane="q"')
+    assert "data-bw-tab" not in html and "급등 뒤 쉬는 종목" not in html and html.count("근거와 면책 고지") == 1   # VCP만(2026-12-12)
     assert 'data-modal-open="bw-guide"' in html and "bw2-how" not in html
     assert "흔들림 18 → 8 → 4%" in html and "손절선 $204.31" in html              # TRGP 흔들림·CVX 손절선
     assert "흔들림 18 → 8 → 4%</span> · 거래량 평소의 1.0배" in html                                       # 돌파한 날 거래량은 보여주기만(2026-12-04)
     assert "(+0.10R, 29%)보다 나았어요" in html and "2021년 이후만 보면 +0.05R로 아무 날(+0.07R)과 거의 같았어요" in html
     modal = env.get_template("sections/_modals.html").render(**ctx)
-    assert 'id="bw-guide"' in modal and "흔들림 줄어든 종목(VCP)" in modal
+    assert 'id="bw-guide"' in modal and "흔들림 줄어든 종목(VCP)" in modal and "쿨라매기" not in modal
 
 
-def test_no_vcp_without_backtest_numbers(tmp_path, monkeypatch):
-    """과거 성적 파일에 vcp가 없으면 VCP 탭을 붙이지 않는다(성적 없이 종목만 보이면 '사라'로 읽힌다)."""
+def test_section_absent_without_vcp_numbers_or_data(tmp_path, monkeypatch):
+    """VCP 계산이 실패했거나 과거 성적이 없으면 섹션째 뺀다 — 화면에서 내린 쿨라매기로 대신하지 않는다(2026-12-12)."""
+    assert gh.build_breakout_watch({"breakout_watch": dict(_payload(), vcp=None)}) == {}
     bt = json.loads(gh.BREAKOUT_BACKTEST_PATH.read_text())
     bt.pop("vcp")
     p = tmp_path / "bt.json"
     p.write_text(json.dumps(bt))
     gen_patch(monkeypatch, "BREAKOUT_BACKTEST_PATH", p)
-    ctx = gh.build_breakout_watch({"breakout_watch": _payload()})
-    assert ctx["bw"]["vcp"] is None
-    html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
-    assert "data-bw-tab" not in html and 'data-modal-open="bw-guide"' in html
-    modal = gh.make_env().get_template("sections/_modals.html").render(**ctx)
-    assert "VCP" not in modal
+    assert gh.build_breakout_watch({"breakout_watch": _payload()}) == {}
 
 
-def test_section_kept_when_only_vcp_has_rows():
+def test_section_absent_when_vcp_empty():
     d = _payload()
-    d.update(today=[], wait=[], track=[])
-    ctx = gh.build_breakout_watch({"breakout_watch": d})
-    html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
-    assert "지금 이 조건에 맞는 종목이 없어요." in html and "흔들림 18 → 8 → 4%" in html
+    d["vcp"].update(today=[], wait=[], track=[])
+    assert d["track"] and gh.build_breakout_watch({"breakout_watch": d}) == {}
 
 
 def test_modal_absent_without_section():
@@ -111,9 +104,9 @@ def test_comparison_words_follow_numbers():
     """고지의 '나았어요·거의 같았어요·못했어요'는 숫자에서 정해진다(±0.05R 안이면 거의 같음)."""
     ctx = gh.build_breakout_watch({"breakout_watch": _payload()})
     for a, b, word in ((0.20, 0.09, "나았어요"), (0.10, 0.12, "거의 같았어요"), (-0.02, 0.17, "못했어요")):
-        ctx["bw"]["bt"] = dict(ctx["bw"]["bt"], avg_r_ex2025=a, random_r_ex2025=b)
+        ctx["bw"]["vcp"]["bt"] = dict(ctx["bw"]["vcp"]["bt"], avg_r_ex2025=a, random_r_ex2025=b)
         html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
-        assert word in html.split("근거와 면책 고지")[2].split("</div>")[0]              # 쿨라매기 고지는 둘째(VCP가 앞 탭)
+        assert word in html.split("근거와 면책 고지")[1].split("하지만")[0]
 
 
 def test_wait_drops_stop_beyond_cap(monkeypatch):
