@@ -161,8 +161,10 @@ def compute(O, H, L, C, session: date) -> dict | None:
         if i < I - LOOKBACK:     # 앞쪽은 겹침을 가리려고만 훑었다 — 결과 칸엔 최근 LOOKBACK 거래일 돌파만
             continue
         cur = ex if ex is not None else float(C[t].iloc[I])
+        # stop·low20·close — 진행 중인 종목이 끝나는 선까지 남은 거리(2026-12-12). low20은 다음 거래일에 볼 20일 최저가
         track.append({"t": t, "from": days[i], "state": state, "days": (ex_i if ex_i is not None else I) - i,
-                      "pct": round((cur / ent - 1) * 100, 1)})
+                      "pct": round((cur / ent - 1) * 100, 1), "entry": round(ent, 2), "stop": round(stop, 2),
+                      "low20": round(float(L[t].iloc[max(I - 19, 0):I + 1].min()), 2), "close": round(float(C[t].iloc[I]), 2)})
     wait = []
     for t, k in pending(kq, H, C, pv10, ind.get("s10"), I, live, free_from).items():
         c, piv, n = float(C[t].iloc[I]), float(pv10[t].iloc[k]), float(N[t].iloc[I])

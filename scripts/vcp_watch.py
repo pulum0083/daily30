@@ -175,7 +175,9 @@ def compute(O, H, L, C, V, session) -> dict | None:
             elif r["j"] >= I - LOOKBACK and (r["state"] == "live" or I - r["ex_i"] <= SHOW_ENDED):
                 track.append(dict(row, **{"from": days[r["j"]], "state": r["state"],
                                           "days": (r["ex_i"] if r["ex_i"] is not None else I) - r["j"],
-                                          "pct": round((cur / r["entry"] - 1) * 100, 1)}))
+                                          "pct": round((cur / r["entry"] - 1) * 100, 1),
+                                          # 진행 중인 종목이 끝나는 선까지 남은 거리용(2026-12-12) — 다음 거래일에 볼 20일 최저가
+                                          "low20": round(float(np.nanmin(l[max(I - 19, 0):I + 1])), 2), "close": round(c[I], 2)}))
         if pending and (1 - pending["floor"] * STOP_PAD / pending["pivot"]) > MAX_STOP:
             pending = None                            # 넘어도 손절선이 너무 멀어 사지 않을 종목은 기다림에 두지 않는다
         if pending:

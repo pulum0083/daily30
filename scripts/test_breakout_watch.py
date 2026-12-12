@@ -257,3 +257,36 @@ def test_wait_lists_every_later_breakout_on_the_eve(monkeypatch):
     C = H - 1; s10 = C.rolling(10, min_periods=1).mean() - 0.5
     for t, i, k in bw.find_breakouts(kq, H, pv, 10, n - 1, C, s10):
         assert t in bw.pending(kq, H, C, pv, s10, i - 1, set(), {}), (t, i, k)
+
+
+def test_live_result_shows_distance_to_nearer_exit_line():
+    """진행 중인 종목은 손절선과 20일 최저가 중 가까운(높은) 쪽까지 남은 거리를 보인다(2026-12-12)."""
+    base = {"from": "2026-12-02", "days": 6, "pct": -2.8, "entry": 460.54, "close": 447.6}
+    d = {"asof": "2026-12-10", "today": [], "wait": [], "track": [
+        dict(base, t="CPAY", name="콜페이", state="live", stop=444.45, low20=430.0),
+        dict(base, t="LLY", name="릴리", state="live", stop=400.0, low20=425.22),
+        dict(base, t="END", name="끝", state="stop", stop=444.45, low20=430.0),
+        {"t": "OLD", "name": "옛", "from": "2026-12-02", "state": "live", "days": 6, "pct": 1.0}]}
+    ctx = gh.build_breakout_watch({"breakout_watch": d})
+    html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
+    assert "<small>손절까지 0.7%</small>" in html and "<small>20일 최저가까지 5.0%</small>" in html
+    assert [bool(r["left"]) for r in ctx["bw"]["track"]] == [True, True, False, False]       # 옛 스냅샷·끝난 종목은 뺀다
+
+
+def test_result_rows_carry_exit_lines(monkeypatch):
+    n = 60
+    C, O, H, L = _series(n, [104.0] * n)
+    H.iloc[50, 0] = 106
+    kq = frame({"A": [i == 48 for i in range(n)]})
+    _fake(monkeypatch, O, H, L, C, kq, frame({"A": [105.0] * n}), frame({"A": [2.0] * n}), frame({"A": [50.0] * n}))
+    r = bw.compute(O, H, L, C, DAYS[n - 1].date())["track"][0]
+    assert (r["state"], r["entry"], r["stop"], r["low20"], r["close"]) == ("live", 105.0, 101.0, 103.0, 104.0)
+
+
+def test_tail_loss_sentence_from_backtest_file():
+    """손절선보다 더 잃은 기록은 성적 파일 값으로만 쓰고, 값이 없으면 문장을 뺀다(2026-12-12)."""
+    ctx = gh.build_breakout_watch({"breakout_watch": json.loads(FIX.read_text())})
+    t = gh.make_env().get_template("sections/breakout_watch.html")
+    assert "100번 중 5번쯤" in t.render(**ctx) and "2.4배" in t.render(**ctx)
+    ctx["bw"]["bt"] = {k: v for k, v in ctx["bw"]["bt"].items() if k != "tail"}
+    assert "손절선보다 더 잃은" not in t.render(**ctx)

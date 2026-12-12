@@ -250,6 +250,16 @@ def _bw_ctr(dep: list) -> dict:
     return {"bars": bars, "text": " → ".join(f"{round(x)}" for x in dep) + "%"}
 
 
+def _bw_left(r: dict):
+    """진행 중인 종목이 끝나는 선까지 남은 거리 — 손절선과 20일 최저가 중 가까운(높은) 쪽(2026-12-12 사용자 결정).
+    많이 오른 종목은 손절선이 아니라 20일 최저가에서 먼저 끝난다. 값이 없으면(예전 스냅샷) None — 그 줄을 뺀다."""
+    if r.get("state") != "live" or not all(isinstance(r.get(k), (int, float)) for k in ("stop", "low20", "close")):
+        return None
+    line = max(r["stop"], r["low20"])
+    return {"name": "손절까지" if r["stop"] >= r["low20"] else "20일 최저가까지",
+            "pct": round(max(1 - line / r["close"], 0) * 100, 1)}
+
+
 def _bw_rule(d: dict) -> dict:
     """한 규칙(쿨라매기 또는 VCP)의 오늘 돌파·기다림·결과를 표 한 장에 그릴 모양으로. 숫자는 수집기가 만든 그대로다."""
     today, wait, track = d.get("today") or [], d.get("wait") or [], d.get("track") or []
@@ -267,7 +277,7 @@ def _bw_rule(d: dict) -> dict:
     wcards = [dict(r, meter=_bw_meter(r["stop"], r["pivot"], r["close"]), ctr=_bw_ctr(r["dep"]) if r.get("dep") else None)
               for r in wait]
     lab = {"live": "{}거래일째 진행", "stop": "손절로 끝 · {}거래일", "exit": "추세 끝 · {}거래일"}
-    rows = [dict(r, label=lab.get(r["state"], "{}").format(r["days"]), from_md=_md(r["from"])) for r in track]
+    rows = [dict(r, label=lab.get(r["state"], "{}").format(r["days"]), from_md=_md(r["from"]), left=_bw_left(r)) for r in track]
     rows = [r for r in rows if r["state"] == "live"] + [r for r in rows if r["state"] != "live"]
     done = [r for r in track if r["state"] != "live"]
     return {"today": tcards, "wait": wcards, "wait_more": d.get("wait_more") or 0, "track": rows,
