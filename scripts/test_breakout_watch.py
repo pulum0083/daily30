@@ -283,6 +283,16 @@ def test_result_rows_carry_exit_lines(monkeypatch):
     assert (r["state"], r["entry"], r["stop"], r["low20"], r["close"]) == ("live", 105.0, 101.0, 103.0, 104.0)
 
 
+def test_meter_says_above_or_below_in_words():
+    """초록이 '오를 종목'으로 읽혀 중립색 + 글자로 바꿨다(2026-12-12)."""
+    r = {"chg": 1.0, "pivot": 100.0, "entry": 100.0, "stop": 95.0}
+    d = {"asof": "2026-12-10", "wait": [], "track": [],
+         "today": [dict(r, t="A", name="에이", close=103.0), dict(r, t="B", name="비", close=99.0)]}
+    html = gh.make_env().get_template("sections/breakout_watch.html").render(**gh.build_breakout_watch({"breakout_watch": d}))
+    assert html.count(">기준선 위</small>") == 1 and html.count(">기준선 아래</small>") == 1
+    assert 'class="abv"' in html and 'class="over"' not in html
+
+
 def test_tail_loss_sentence_from_backtest_file():
     """손절선보다 더 잃은 기록은 성적 파일 값으로만 쓰고, 값이 없으면 문장을 뺀다(2026-12-12)."""
     ctx = gh.build_breakout_watch({"breakout_watch": json.loads(FIX.read_text())})

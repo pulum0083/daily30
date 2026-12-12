@@ -1841,6 +1841,9 @@ a.ssig-r:hover .ssig-go{text-decoration:underline;}
 .bw2-m{position:relative;display:block;height:7px;min-width:60px;background:var(--surface-inset);border-radius:4px}
 .bw2-m i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#F5A524}
 .bw2-m i.over{background:var(--ok);opacity:1}
+/* 2026-12-12 — 초록이 '오를 종목'으로 읽혀 기준선 위는 중립색으로, 막대 아래에 위·아래를 글자로. .over는 이전 발행본이 쓴다(§33) */
+.bw2-m i.abv{background:#64748B}
+.bw2-tbl td small.bw2-ml{margin-top:7px;font-size:11px}
 .bw2-m s{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
 /* 돌파 관찰 목록 탭 — 쿨라매기 / VCP(2026-11-29 사용자 결정 A안) */
 .bw-seg{display:flex;gap:4px;background:var(--surface-inset);border-radius:12px;padding:4px;margin:0 0 12px}

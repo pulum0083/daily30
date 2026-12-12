@@ -6,7 +6,7 @@
 {% set b = bw %}
 {% set v = b.vcp %}
 {% macro meter(m) -%}
-<span class="bw2-m" aria-hidden="true"><i style="width:{{ m.fill }}%" class="{{ 'over' if m.over else '' }}"></i><s style="left:{{ m.mark }}%"></s></span>
+<span class="bw2-m" aria-hidden="true"><i style="width:{{ m.fill }}%" class="{{ 'abv' if m.over else '' }}"></i><s style="left:{{ m.mark }}%"></s></span><small class="bw2-ml">기준선 {{ '위' if m.over else '아래' }}</small>
 {%- endmacro %}
 {% macro sg(v) %}{{ ('%+.1f'|format(v))|replace('-', '−') if v|round(1) != 0 else '0.0' }}%{% endmacro %}
 {% macro cls(v) %}{{ 'up' if v|round(1) > 0 else 'dn' if v|round(1) < 0 else '' }}{% endmacro %}
