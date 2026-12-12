@@ -1,11 +1,9 @@
 {# 돌파 관찰 목록 — VCP 종목의 고점 돌파와 그 뒤 결과(결정론, SERVICE_RULES §88).
    요약 두 문장 → 오늘 돌파 · 기다리는 중 · 그 뒤 결과 세 상자. 종목마다 가로로 긴 막대(2026-12-12 사용자 결정 A안,
    시안 docs/prototypes/2026-12-12-breakout-watch-ui.html). 넓은 화면은 이름 | 막대 | 숫자 한 줄이라 종목이 하나여도 비지 않는다. VCP(흔들림 줄어든 종목) 하나만 보인다(2026-12-12 사용자 결정).
-   vcp 키가 없는 예전 스냅샷만 쿨라매기로 그린다.
    읽는 법은 제목 옆 ? 설명 창(_modals.html bw-guide), 과거 성적은 맨 아래 '근거와 면책 고지'에 접어 둔다.
    텔레그램에는 넣지 않는다. #}
-{% set b = bw %}
-{% set v = b.vcp %}
+{% set v = bw %}
 {% macro meter(m, stop, line) -%}
 <div class="bar"><span class="bw2-m" aria-hidden="true"><i style="width:{{ m.fill }}%" class="{{ 'abv' if m.over else '' }}"></i><s style="left:{{ m.mark }}%"></s></span><div class="ax"><span>손절선 ${{ '%.2f'|format(stop) }}</span><span>기준선 ${{ '%.2f'|format(line) }}</span></div></div>
 {%- endmacro %}
@@ -15,11 +13,8 @@
 {% macro vs(a, b, wa='와') %}{% if a - b >= 0.05 %}보다 나았어요{% elif b - a >= 0.05 %}보다 못했어요{% else %}{{ wa }} 거의 같았어요{% endif %}{% endmacro %}
 {# 손절선보다 크게 잃은 기록(2026-12-12 사용자 결정) — 숫자는 성적 파일의 tail에서만 읽는다. 없으면 문장을 뺀다. #}
 {% macro tail(t) %}{% if t %}<p><b>손절선보다 더 잃은 때도 있어요.</b> 밤사이 크게 내려 손절선 아래에서 장이 열리면 그 가격에 팔리기 때문이에요. 같은 시험에서 100번 중 {{ t.over_pct|round|int }}번쯤은 정해 둔 손실보다 10% 넘게 더 잃었고, 가장 컸던 손실은 정해 둔 손실의 {{ t.worst_r }}배였어요. 산 날짜순으로 손실이 {{ t.streak }}번 이어진 적도 있어요.</p>{% endif %}{% endmacro %}
-{% macro table(r, vcp=False) %}
+{% macro table(r) %}
   <p class="bw2-say">{{ r.summary }}</p>
-  {% if r.empty %}
-  <p class="bw-empty">지금 이 조건에 맞는 종목이 없어요.</p>
-  {% else %}
   {% if r.today %}
   <div class="bw3-gh">오늘 돌파 <em>{{ r.today|length }}</em><span>돌파한 가격 대비 · 종가도 넘음 {{ r.n_held }} · 장중만 {{ r.today|length - r.n_held }}</span></div>
   <div class="bw3-box">
@@ -59,22 +54,12 @@
     {% endfor %}
   </div>
   {% endif %}
-  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치.{% if vcp %} 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터).{% endif %} 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
-  {% endif %}
+  <details class="bw-fine bw-how"><summary>막대·숫자 읽는 법</summary><p>막대 = 손절선(왼쪽 끝)에서 기준선(점선)까지 지금 가격의 위치. 흔들림 = 고점에서 다음 바닥까지 내려간 폭(오래된 것부터). 오늘 돌파·그 뒤 결과의 % = 돌파한 가격에서 오늘 종가(끝난 종목은 끝난 가격)까지.</p></details>
 {% endmacro %}
 <div class="open-section bw-section">
-  <div class="open-section__title">🔭 돌파 관찰 목록 <button class="info-icon-btn" data-modal-open="bw-guide" aria-label="돌파 관찰 목록 읽는 법">?</button> <span class="bw-asof">S&amp;P 500 · {{ b.asof_label }}</span></div>
-  <p class="bw-intro">{% if v %}오르던 중 쉴 때마다 흔들림이 줄어든 종목이 최근 고점을 넘는지, 넘은 뒤 어떻게 됐는지 지켜봐요.{% else %}크게 오른 뒤 쉬던 종목이 최근 고점을 넘는지, 넘은 뒤 어떻게 됐는지 지켜봐요.{% endif %}</p>
-  {% if v %}
-  <div class="bw-pane">
+  <div class="open-section__title">🔭 돌파 관찰 목록 <button class="info-icon-btn" data-modal-open="bw-guide" aria-label="돌파 관찰 목록 읽는 법">?</button> <span class="bw-asof">S&amp;P 500 · {{ v.asof_label }}</span></div>
+  <p class="bw-intro">오르던 중 쉴 때마다 흔들림이 줄어든 종목이 최근 고점을 넘는지, 넘은 뒤 어떻게 됐는지 지켜봐요.</p>
   {% if v.market %}<p class="bw-mkt {{ 'up' if v.market.up else 'down' }}"><i aria-hidden="true"></i><b>지금 시장 · {{ '상승 국면' if v.market.up else '상승 국면 아님' }}</b></p>{% endif %}
-  {{ table(v, True) }}
+  {{ table(v) }}
   <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — {{ v.bt.start_year }}년부터 {{ v.bt.universe }}에서 돌파 때 샀다면 {{ '{:,}'.format(v.bt.trades) }}번, 2025년 한 해를 빼면 한 번 평균 {{ rr(v.bt.avg_r_ex2025) }}R, 이긴 비율 {{ v.bt.win_pct }}%로 같은 추세 종목을 아무 날에나 산 경우({{ rr(v.bt.random_r_ex2025) }}R, {{ v.bt.random_win_pct }}%){{ vs(v.bt.avg_r_ex2025, v.bt.random_r_ex2025) }}. 하지만 <b>{{ v.bt.recent_from }}년 이후만 보면 {{ rr(v.bt.recent_avg_r) }}R로 아무 날({{ rr(v.bt.recent_random_r) }}R){{ vs(v.bt.recent_avg_r, v.bt.recent_random_r, '과') }}.</b> 종목을 고르는 힘이 확인된 목록이 아니에요.</div>{{ tail(v.bt.tail) }}<p>종가가 200일선 위, 200일선이 오르는 중, 50일선이 200일선 위, 52주 고점에서 25% 안, 52주 저점에서 30% 넘게 오름. 최근 6개월 안 흔들림이 2번 이상이고 매번 앞보다 15% 넘게 얕아짐(처음 40% 이하·마지막 10% 이하), 최근 10일 평균 거래량이 50일 평균보다 적음(마크 미너비니의 VCP를 일봉 규칙으로 옮긴 것). 돌파한 날 거래량은 보여주기만 하고 거르지 않아요 — 평소의 1.4배 이상만 남기면 과거 시험에서 성적이 나빠졌어요. 넘을 선은 마지막 흔들림의 고점, 손절선은 마지막 바닥 바로 아래(산 가격에서 8%보다 멀면 사지 않음), 추세 끝은 20일 최저가를 깰 때예요. 아무 날 기준선은 손절폭을 VCP 중앙값({{ v.bt.stop_median_pct }}%)으로 맞췄어요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만, 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
-  </div>
-  {% else %}
-  <div class="bw-pane">
-  {{ table(b) }}
-  <details class="bw-fine"><summary>근거와 면책 고지</summary><div class="bw-honest"><b>이 규칙의 과거 성적</b> — {{ b.bt.start_year }}년부터 {{ b.bt.universe }}에서 돌파 때 샀다면 {{ '{:,}'.format(b.bt.trades) }}번, 2025년 한 해를 빼면 한 번 평균 {{ rr(b.bt.avg_r_ex2025) }}R로 같은 종목들을 아무 날에나 산 경우({{ rr(b.bt.random_r_ex2025) }}R){{ vs(b.bt.avg_r_ex2025, b.bt.random_r_ex2025) }}. 이긴 비율은 {{ b.bt.win_pct }}%예요. 종목을 고르는 힘이 확인된 목록이 아니에요.</div>{{ tail(b.bt.tail) }}<p>1·3·6달 상승률 중 하나가 S&amp;P 500 상위 2%, 6달 저점에서 30% 넘게 오름, 종가가 10일·20일 평균선 위, 최근 10거래일 폭이 그 전 20거래일 폭의 60%보다 좁고 저점이 높아짐, 하루 평균 움직임 3% 이상(크리스티안 쿨라매기의 고르기 조건). 넘을 선은 최근 10일 최고가, 손절선은 산 가격에서 하루 평균 움직임의 두 배 아래, 추세 끝은 20일 최저가를 깰 때예요(리처드 데니스의 터틀 규칙). 같은 종목은 앞 돌파가 끝나기 전엔 다시 돌파로 세지 않아요. R은 손익을 손절할 때 잃는 돈으로 나눈 값이에요. 그날 S&amp;P 500에 있던 종목만으로 시험했지만(상승률 순위도 그날 종목끼리), 그 사이 지수에서 빠진 종목은 자료에 없어 실제보다 조금 좋게 나왔을 수 있어요. 매수 권유가 아니에요.</p></details>
-  </div>
-  {% endif %}
 </div>

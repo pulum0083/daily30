@@ -260,7 +260,7 @@ def _bw_left(r: dict):
 
 
 def _bw_rule(d: dict, near=None) -> dict:
-    """한 규칙(쿨라매기 또는 VCP)의 오늘 돌파·기다림·결과를 표 한 장에 그릴 모양으로. 숫자는 수집기가 만든 그대로다."""
+    """오늘 돌파·기다림·결과를 화면에 그릴 모양으로. 숫자는 수집기가 만든 그대로다."""
     today, wait, track = d.get("today") or [], d.get("wait") or [], d.get("track") or []
     today, wait, track = ([dict(r, cap_label=_cap_label(r.get("cap"))) for r in x] for x in (today, wait, track))
     # 장중에 기준선을 넘었다가 그 아래로 끝난 날(2026-11-26) — "넘었어요"라고 쓰면 종가와 어긋난다.
@@ -289,7 +289,7 @@ def _bw_rule(d: dict, near=None) -> dict:
 
 
 def _bw_market(mk):
-    """VCP 탭 맨 위 '지금 시장' 한 줄(2026-12-04 사용자 결정 가안, 같은 날 굵은 제목만 남김) — 직전 정규장 SPY가
+    """맨 위 '지금 시장' 한 줄(2026-12-04 사용자 결정 가안, 같은 날 굵은 제목만 남김) — 직전 정규장 SPY가
     상승 국면(종가 > 200일선 · 50일선 > 200일선)인지. 거르지 않고 보여주기만 한다. 국면이 없으면 줄을 뺀다.
     국면별 과거 성적은 breakout_watch_backtest.json vcp.regime에 기록만 해 둔다."""
     if not isinstance(mk, dict) or "up" not in mk:
@@ -345,8 +345,8 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
     """미국 브리핑 '돌파 관찰 목록' 섹션(2026-11-16 사용자 결정, 시안 2026-11-16-breakout-watch-clear.html, §88).
 
     요약 두 문장 → 표 한 장(오늘 돌파 · 기다리는 중 · 그 뒤 결과). 숫자는 breakout_watch.py가 만든 그대로 — 새 숫자를 만들지 않는다.
-    화면은 VCP(흔들림 줄어든 종목) 하나다(2026-12-12 사용자 결정). 쿨라매기(급등 뒤 쉬는 종목)는 스냅샷에 기록만 남고,
-    "vcp" 키가 없는 예전 스냅샷(2026-11-29 이전)을 다시 그릴 때만 쓴다.
+    흔들림 줄어든 종목(VCP) 하나만 다룬다 — 쿨라매기 규칙은 계산까지 지웠다(2026-12-12 사용자 결정).
+    "vcp"가 없는 예전 스냅샷(2026-11-29 이전)은 다시 그리면 이 섹션이 빠진다(발행본은 다시 만들지 않는다, §33).
     과거 성적 파일이 없으면 섹션째 뺀다(성적 없이 종목만 보이면 '사라'로 읽힌다). 보여줄 종목이 없어도 뺀다.
     """
     d = read_breakout_watch(analysis, target_date)
@@ -356,17 +356,14 @@ def build_breakout_watch(analysis: dict, target_date: str = "") -> dict:
         bt = json.loads(BREAKOUT_BACKTEST_PATH.read_text(encoding="utf-8"))
     except Exception:
         return {}
-    if "vcp" in d and not (isinstance(d["vcp"], dict) and bt.get("vcp")):
-        return {}                                 # VCP 계산 실패·성적 없음 — 내린 쿨라매기 목록으로 대신하지 않는다
-    main = _bw_rule(d, bt.get("near"))
-    vcp = _bw_rule(d["vcp"], bt["vcp"].get("near")) if isinstance(d.get("vcp"), dict) and bt.get("vcp") else None
-    if vcp is not None:
-        vcp["bt"] = bt["vcp"]
-        vcp["market"] = _bw_market(d["vcp"].get("market"))
-    if (vcp or main)["empty"]:
+    if not isinstance(d.get("vcp"), dict) or not bt.get("vcp"):
+        return {}
+    rule = _bw_rule(d["vcp"], bt["vcp"].get("near"))
+    if rule["empty"]:
         return {}
     asof = d["asof"]
-    return {"bw": dict(main, asof_label=f"{_md(asof)}({_dow(asof)}) 종가 기준", bt=bt, vcp=vcp)}
+    return {"bw": dict(rule, asof_label=f"{_md(asof)}({_dow(asof)}) 종가 기준", bt=bt["vcp"],
+                       market=_bw_market(d["vcp"].get("market")))}
 
 
 def build_issues(analysis: dict) -> dict:

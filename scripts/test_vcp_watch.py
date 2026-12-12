@@ -12,7 +12,6 @@ import vcp_watch as vw  # noqa: E402
 from gen_testkit import gen_patch  # noqa: E402
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "vcp_watch_20261125.json"
-SNAP = Path(__file__).resolve().parents[1] / "web/briefings/2026-11-27/us/analysis_snapshot.json"
 
 
 def _frames():
@@ -55,19 +54,18 @@ def test_missing_session_returns_none():
 
 
 def _payload():
-    snap = json.loads(SNAP.read_text())["breakout_watch"]
     v = vw.compute(*_frames(), date(2026, 11, 25))
     for k in ("today", "wait", "track"):
         for x in v[k]:
             x["name"] = x["t"]
     v["wait_more"] = 0
-    return dict(snap, vcp=json.loads(json.dumps(v, default=float)))
+    return {"asof": "2026-11-25", "vcp": json.loads(json.dumps(v, default=float))}
 
 
 def test_render_vcp_only_and_guide():
     ctx = gh.build_breakout_watch({"breakout_watch": _payload()})
     b = ctx["bw"]
-    assert b["vcp"] and b["vcp"]["bt"]["trades"] == 1190
+    assert b["bt"]["trades"] == 1190
     env = gh.make_env()
     html = env.get_template("sections/breakout_watch.html").render(**ctx)
     assert "data-bw-tab" not in html and "급등 뒤 쉬는 종목" not in html and html.count("근거와 면책 고지") == 1   # VCP만(2026-12-12)
@@ -93,7 +91,7 @@ def test_section_absent_without_vcp_numbers_or_data(tmp_path, monkeypatch):
 def test_section_absent_when_vcp_empty():
     d = _payload()
     d["vcp"].update(today=[], wait=[], track=[])
-    assert d["track"] and gh.build_breakout_watch({"breakout_watch": d}) == {}
+    assert gh.build_breakout_watch({"breakout_watch": d}) == {}
 
 
 def test_modal_absent_without_section():
@@ -104,7 +102,7 @@ def test_comparison_words_follow_numbers():
     """고지의 '나았어요·거의 같았어요·못했어요'는 숫자에서 정해진다(±0.05R 안이면 거의 같음)."""
     ctx = gh.build_breakout_watch({"breakout_watch": _payload()})
     for a, b, word in ((0.20, 0.09, "나았어요"), (0.10, 0.12, "거의 같았어요"), (-0.02, 0.17, "못했어요")):
-        ctx["bw"]["vcp"]["bt"] = dict(ctx["bw"]["vcp"]["bt"], avg_r_ex2025=a, random_r_ex2025=b)
+        ctx["bw"]["bt"] = dict(ctx["bw"]["bt"], avg_r_ex2025=a, random_r_ex2025=b)
         html = gh.make_env().get_template("sections/breakout_watch.html").render(**ctx)
         assert word in html.split("근거와 면책 고지")[1].split("하지만")[0]
 
