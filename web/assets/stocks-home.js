@@ -180,7 +180,7 @@
     // 보이지 않는 탭에서는 서버리스 함수를 깨우지 않는다(2026-08-16 Vercel 차단 사고).
     // 복귀 시 아래 visibilitychange가 인터벌을 기다리지 않고 즉시 다시 받는다.
     if(document.hidden) return;
-    var ph=phase(); if(ph!==ST.ph){ ST.ph=ph; ST.cmp={}; ST.now={}; ST.closed={}; ST.closedAt=0; setNewsCycle(ph!=='open'); if(ph==='open'&&ST.vs) onVs(ST.vs); }
+    var ph=phase(); if(ph!==ST.ph){ ST.ph=ph; ST.cmp={}; ST.now={}; ST.closed={}; ST.closedAt=0; ST.nightAt=0; setNewsCycle(ph!=='open'); if(ph==='open'&&ST.vs) onVs(ST.vs); }
     var q='/api/stocks-live?codes='+CODES.join(',');
     if(ph==='open'){
       json(q).then(function(d){
@@ -190,6 +190,9 @@
     } else if(ph==='after'){
       json(q).then(function(d){ applyClosed(d); render(); });
     } else {
+      // 추정가는 2분마다(2026-12-12 Vercel CPU 절약) — 60초 인터벌의 한 번은 건너뛴다.
+      if(Date.now()-(ST.nightAt||0)<110000) return;
+      ST.nightAt=Date.now();
       var closedP=Date.now()-ST.closedAt>30*60000
         ? (ST.closedAt=Date.now(), json(q).then(applyClosed))
         : Promise.resolve();

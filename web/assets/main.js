@@ -724,7 +724,10 @@
         .then(function (d) { if (d && Array.isArray(d.prices)) d.prices.forEach(function (p) { paintTile(p.code, p.price, p.changePct); }); })
         .catch(function () {});
     }
+    var nightAt = 0;
     function pollNight() {
+      if (Date.now() - nightAt < 110000) return;   // 추정가는 2분마다(2026-12-12 Vercel CPU 절약)
+      nightAt = Date.now();
       fetch('/api/hl-night', { cache: 'no-store', signal: AbortSignal.timeout(5000) })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && Array.isArray(d.items)) d.items.forEach(function (it) { paintTile(it.code, it.krw, it.changePct); }); })

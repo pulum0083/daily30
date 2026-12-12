@@ -29,6 +29,21 @@ export function krMarketOpen() {
   return m >= 9 * 60 && m <= 15 * 60 + 30;
 }
 
+// 한국 장이 조용한 시간 — 휴장일, 또는 08:50 전·15:45 뒤. 개장 10분 전부터는 조용하지 않은 것으로 봐
+// 개장 직후 5분 캐시에 남은 어제 값이 나가지 않게 하고, 15:45까지는 종가 확정을 기다린다(2026-12-12).
+export function krQuietHours(now = Date.now()) {
+  const k = new Date(now + 9 * 60 * 60 * 1000);
+  if (isKospiHoliday(k)) return true;
+  const m = k.getUTCHours() * 60 + k.getUTCMinutes();
+  return m < 8 * 60 + 50 || m >= 15 * 60 + 45;
+}
+
+// 장이 끝나면 값이 바뀌지 않는 API(kospi-live·signals)의 캐시 — 조용한 시간엔 5분, 아니면 60초 폴링보다 짧은 20+20초
+// (2026-12-12 Vercel Active CPU 무료 한도 93% — 사용자 결정).
+export function krIndexCacheControl(now = Date.now()) {
+  return krQuietHours(now) ? 's-maxage=300, stale-while-revalidate=60' : 's-maxage=20, stale-while-revalidate=20';
+}
+
 export function kstTodayYmd() { return ymd(kstNow()); }
 
 const SESSION_OPEN = 9 * 60;        // 09:00

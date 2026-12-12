@@ -18,16 +18,18 @@ import assert from 'node:assert/strict';
 // s-maxage가 이 값을 넘으면 화면이 약속한 신선도보다 낡은 값이 나가 표기가 거짓이 된다
 // (운영 규칙 0 · SERVICE_RULES §10 "표기와 스케줄의 1:1 대응").
 // 폴링 주기를 바꾸면 여기도 같이 바꿔야 한다 — 그게 이 테스트의 존재 이유다.
+// kospi-live·signals는 장이 끝나면 일부러 5분 캐시다 — 주기 검사는 장중 헤더로 한다.
+const krOpenCc = async () => (await import('./_market-calendar.mjs')).krIndexCacheControl(Date.parse('2026-12-11T10:00:00+09:00'));
 const POLLED = [
   // stocks-live는 열린 장이 없으면 일부러 5분 캐시다(아래 별도 테스트) — 주기 검사는 '장이 열린 응답' 헤더로 한다.
   { name: 'stocks-live', mod: './stocks-live.mjs', pollSec: 60,  strict: true, req: { query: { codes: '005930', us: '' } },
     liveCc: async () => (await import('./stocks-live.mjs')).liveCacheControl({ codes: 1, krLive: true, us: [] }) },
   { name: 'market',      mod: './market.mjs',      pollSec: 60,  strict: true, req: { query: {} } },   // 밤사이 미국 60초
-  { name: 'kospi-live',  mod: './kospi-live.mjs',  pollSec: 60,  strict: true, req: { query: {} } },   // LIVE 지수 카드 60초
-  { name: 'hl-night',    mod: './hl-night.mjs',    pollSec: 60,  strict: true, req: { query: {} } },
-  { name: 'signals',     mod: './signals.mjs',     pollSec: 60,  strict: true, req: { query: {} } },   // main.js 사이드바가 최단
+  { name: 'kospi-live',  mod: './kospi-live.mjs',  pollSec: 60,  strict: true, req: { query: {} }, liveCc: krOpenCc },   // LIVE 지수 카드 60초
+  { name: 'hl-night',    mod: './hl-night.mjs',    pollSec: 120, strict: true, req: { query: {} } },   // 주도주·사이드바 2분
+  { name: 'signals',     mod: './signals.mjs',     pollSec: 60,  strict: true, req: { query: {} }, liveCc: krOpenCc },
   { name: 'data',        mod: './data.mjs',        pollSec: 300, req: { query: { f: 'briefings-list' } } },
-  { name: 'intraday?vs', mod: './intraday.mjs', pollSec: 60, req: { query: { vs: 'intraday' }, headers: {} } },   // vs-yesterday.js 60초
+  { name: 'intraday?vs', mod: './intraday.mjs', pollSec: 120, req: { query: { vs: 'intraday' }, headers: {} } },   // vs-yesterday.js 2분
 ];
 
 // 상류 fetch를 즉시 실패시켜 네트워크 없이 핸들러를 끝까지 돌린다.
@@ -107,4 +109,11 @@ test('stocks-live: 열린 장이 없으면 5분, 한국 종목을 물으면 20�
     assert.match(cc({ codes: 0, krLive: false, us: [{ state: 'closed' }, { state }] }), /s-maxage=60, stale-while-revalidate=50/);   // 지금 미국 박스 2분 폴링
   }
   assert.match(cc({ codes: 3, krLive: true, us: [] }), /s-maxage=20,/);
+});
+
+test('kospi-live·signals: 장이 조용한 시간에만 5분 캐시 — 개장 10분 전부터 15:45까지는 20초', async () => {
+  const { krIndexCacheControl: cc } = await import('./_market-calendar.mjs');
+  const at = (s) => cc(Date.parse(s + '+09:00'));
+  for (const s of ['2026-12-11T08:50:00', '2026-12-11T09:00:00', '2026-12-11T15:44:00']) assert.match(at(s), /s-maxage=20,/, s);
+  for (const s of ['2026-12-11T08:49:00', '2026-12-11T15:45:00', '2026-12-12T11:00:00', '2026-12-25T11:00:00']) assert.match(at(s), /s-maxage=300,/, s);
 });

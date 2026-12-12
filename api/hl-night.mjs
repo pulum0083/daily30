@@ -110,8 +110,8 @@ const ymdKst = (ts) => new Date(ts + 9 * 3600 * 1000).toISOString().slice(0, 10)
 const hmKst = (ts) => new Date(ts + 9 * 3600 * 1000).toISOString().slice(11, 16).replace(':', '');
 
 export default async function handler(req, res) {
-  // 최단 소비자는 홈 야간 타일(30초). 상세 페이지 야간 추정가는 60초다.
-  res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=20');   // 60초 폴링 — s-maxage+swr을 주기보다 작게(§68 ④, 2026-11-13)
+  // 소비자(홈 주도주·브리핑 사이드바)는 2분마다 부른다 — 합을 그보다 짧게 둬 부를 때마다 새 값이 온다(2026-12-12 Vercel CPU 절약).
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=50');
   res.setHeader('Access-Control-Allow-Origin', '*');
   try {
     const r = await fetch(HL, {

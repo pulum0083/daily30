@@ -1,6 +1,7 @@
 // 네이버 폴링 API로 코스피 실시간 지수를 브라우저에 CORS 없이 전달하는 프록시
 // 장중: polling API (7초 갱신) → 실패 시 basic API
 // 장 마감(15:30~): polling API 건너뛰고 basic API 직행 (polling은 장 후 nv=0 반환)
+import { krIndexCacheControl } from './_market-calendar.mjs';
 import { parseBasicIndex, signedChange, toNum } from './_naver-quote.mjs';
 
 const POLLING_URL = 'https://polling.finance.naver.com/api/realtime?query=SERVICE_INDEX:KOSPI';
@@ -29,7 +30,7 @@ async function fetchBasic() {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=20');   // 60초 폴링 — s-maxage+swr을 주기보다 작게(§68 ④, 2026-11-13)
+  res.setHeader('Cache-Control', krIndexCacheControl());   // 장중 60초 폴링 — s-maxage+swr을 주기보다 작게(§68 ④, 2026-11-13)
 
   // 장 마감 후 → basic API 직행
   if (isAfterMarketKST()) {

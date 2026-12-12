@@ -625,7 +625,7 @@ test('결론 카드 오른쪽에 ? 버튼을 두고, 설명은 보이는 시간�
   const { api, root } = load(kst('2026-09-14T11:00:00'));
   api.render(PAYLOAD, 'open');
   assert.ok(/<p class="vs-eyebrow">[^<]*<button type="button" class="help-q vs-help"/.test(root.innerHTML), '? 버튼이 작은 타이틀 옆에 없음');
-  for (const s of ['직전 거래일 같은 시각', '±0.3%p', '빨간색', '파란색', '회색 막대', '오르내림만', '2분쯤 늦게', '미국 브리핑 발행 전', '섹터별 대표 종목 바로 위', '미국 브리핑 발행 이후']) {
+  for (const s of ['직전 거래일 같은 시각', '±0.3%p', '빨간색', '파란색', '회색 막대', '오르내림만', '2~5분쯤 늦게', '미국 브리핑 발행 전', '섹터별 대표 종목 바로 위', '미국 브리핑 발행 이후']) {
     assert.ok(api.HELP_HTML.includes(s), `설명에 빠짐: ${s}`);
   }
   assert.equal(api.openHelp(), false, '모달이 없는 페이지에서는 아무것도 하지 않는다');

@@ -1,6 +1,6 @@
 // 종목 신호 통합 API — polling(가격·등락·거래량) + 일봉 스냅샷 조합 → 코어 가공
 import { buildSignals, classifySupply, sectorAverages, SIGNAL_META } from './_signals-core.mjs';
-import { krMarketOpen, krSessionProgress, kstTodayYmd, labelFromYmd } from './_market-calendar.mjs';
+import { krIndexCacheControl, krMarketOpen, krSessionProgress, kstTodayYmd, labelFromYmd } from './_market-calendar.mjs';
 import { fetchLastRegularSession, lastClosedSessions } from './_kr-regular-session.mjs';
 
 const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
@@ -58,7 +58,7 @@ async function kospiPct() {
 
 export default async function handler(req, res) {
   // 장중 120초 주기 폴링 — 주기의 절반으로 잡아 신선도 여유를 남긴다.
-  res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=20');   // 60초 폴링 — s-maxage+swr을 주기보다 작게(§68 ④, 2026-11-13)
+  res.setHeader('Cache-Control', krIndexCacheControl());   // 장중 60초 폴링 — s-maxage+swr을 주기보다 작게(§68 ④, 2026-11-13)
   try {
     const snap = await loadSnapshot();
     if (!snap || !snap.stocks) return res.status(502).json({ error: 'snapshot unavailable' });
