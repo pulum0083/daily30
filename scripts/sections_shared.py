@@ -190,7 +190,7 @@ def _chg_cell(chg) -> dict:
 
 
 def build_market_items(market_data: dict, internal_type: str, gen_time: str) -> list:
-    """시장 지표 사이드바 줄 — VIX와 미국 하이일드 스프레드(공포·탐욕은 위 다이얼).
+    """시장 지표 사이드바 줄 — VIX(공포·탐욕은 위 다이얼).
 
     줄마다 큰 숫자·상태 뱃지·구간 막대·뜻 한 줄을 둔다(2026-11-23, 시안
     docs/prototypes/2026-11-23-market-indicators-hy.html). 데이터가 없으면 그 줄을 그리지 않는다(§0).
@@ -204,9 +204,6 @@ def build_market_items(market_data: dict, internal_type: str, gen_time: str) -> 
     vix = _vix_item(mdj.get("vix"))
     if vix:
         items.append(vix)
-    hy = _hy_item(mdj.get("hy"))
-    if hy:
-        items.append(hy)
     return items
 
 
@@ -241,63 +238,6 @@ def _vix_item(vix) -> dict:
         **_prev_mark(prev, max(0.0, min(50.0, prev)) / 50 * 100 if prev is not None else None,
                      p, f"어제 {prev:.2f}" if prev is not None else ""),
         "mean": "S&amp;P 500이 앞으로 30일 얼마나 흔들릴지 옵션 값으로 잰 거예요. <b>30을 넘으면 불안 구간</b>이에요.",
-        "when": "",
-    }
-
-
-HY_WARN_CHG = 0.50    # 10거래일 확대 경고(%p)
-HY_STRONG_LEVEL = 5.0  # 이 수준 위에서 더 벌어지면 강한 경고(%p)
-
-
-def hy_state(value: float, chg10: float) -> tuple:
-    """(라벨, 색) — 10거래일 +0.50%p 이상 경고, 5%p 이상에서 계속 벌어지면 강한 경고."""
-    if value >= HY_STRONG_LEVEL and chg10 > 0:
-        return "강한 경고", "r"
-    if chg10 >= HY_WARN_CHG:
-        return "경고", "y"
-    return "확대 없음", "g"
-
-
-def _hy_is_fresh(hy: dict, max_age_days: int = 7, today=None) -> bool:
-    """FRED는 하루 이틀 늦게 올린다 — 7일 넘게 멈추면 수집이 죽은 것으로 보고 뺀다(§20)."""
-    try:
-        d = datetime.strptime(str(hy.get("asof")), "%Y-%m-%d").date()
-    except ValueError:
-        return False
-    ref = today or datetime.now(timezone(timedelta(hours=9))).date()
-    if (ref - d).days > max_age_days:
-        print(f"[generate_html] ⚠️ 하이일드 스프레드가 {(ref - d).days}일 지났습니다 — 표시 생략.", file=sys.stderr)
-        return False
-    return True
-
-
-def _hy_item(hy) -> dict:
-    if not isinstance(hy, dict) or not isinstance(hy.get("value"), (int, float)) \
-            or not isinstance(hy.get("chg10"), (int, float)) or not _hy_is_fresh(hy):
-        return {}
-    v, c = float(hy["value"]), float(hy["chg10"])
-    lbl, cls = hy_state(v, c)
-    m, d = str(hy["asof"])[5:7], str(hy["asof"])[8:10]
-    when = f"{int(m)}/{int(d)} 기준"
-    if isinstance(hy.get("pct_above"), (int, float)):
-        when += f" · 지난 3년 중 이보다 높았던 날 {hy['pct_above']:.0f}%"
-    return {
-        "key": "hy", "name": "하이일드 스프레드", "info_modal": "hy-modal",
-        "val": f"{v:.2f}%",
-        "chg": (f"전일 {hy['prev_value']:.2f}% · " if isinstance(hy.get("prev_value"), (int, float)) else "")
-               + f"10거래일 {'+' if c >= 0 else '−'}{abs(c):.2f}%p",
-        "badge": lbl, "badge_cls": cls,
-        "zone": [(50, _Z_G), (50, _Z_Y)],
-        "marker": round(max(0.0, min(1.0, c)) * 100, 1),
-        "ticks": [(0, "0"), (50, "+0.50%p 경고"), (100, "+1.0")],
-        **_prev_mark(hy.get("prev_chg10"),
-                     max(0.0, min(1.0, float(hy["prev_chg10"]))) * 100
-                     if isinstance(hy.get("prev_chg10"), (int, float)) else None,
-                     c, (f"전일 {'+' if hy['prev_chg10'] >= 0 else '−'}{abs(hy['prev_chg10']):.2f}%p")
-                     if isinstance(hy.get("prev_chg10"), (int, float)) else ""),
-        "mean": "신용이 낮은 미국 기업이 국채보다 더 얹어 내는 이자예요. "
-                "<b>10거래일에 0.5%p 넘게 벌어지면 돈줄이 마른다는 경고</b>예요.",
-        "when": when,
     }
 
 

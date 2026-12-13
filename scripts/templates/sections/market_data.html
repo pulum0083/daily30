@@ -1,5 +1,5 @@
 {# 시장 지표 사이드바 패널 (코스피·미국 공유).
-   맨 위 공포·탐욕 다이얼(어제 점 → 오늘 점), 아래 VIX·하이일드 스프레드 줄(큰 숫자·뱃지·구간 막대·뜻 한 줄).
+   맨 위 공포·탐욕 다이얼(어제 점 → 오늘 점), 아래 VIX 줄(큰 숫자·뱃지·구간 막대·뜻 한 줄).
    아치 좌표는 sections_shared.build_fng_dial()이 계산한다(중심 110,104 · 반지름 82). #}
 <div class="right-panel" id="market-data-panel">
   <div class="panel-header"><span class="section-title">시장 지표</span><span class="pub-time">{{ generated_time }} KST</span></div>
@@ -32,7 +32,6 @@
     <div class="mk-zw"><div class="mk-zone">{% for w, c in item.zone %}<i style="width:{{ w }}%;background:{{ c }}"></i>{% endfor %}</div>{% if item.prev_pos is not none %}<span class="mk-move{% if item.marker < item.prev_pos %} rev{% endif %}" style="left:{{ [item.prev_pos, item.marker] | min }}%;width:{{ ((item.prev_pos - item.marker) | abs) | round(1) }}%"></span><span class="mk-prev" style="left:{{ item.prev_pos }}%" title="{{ item.prev_label }}"></span>{% endif %}<span class="mk-mk" style="left:{{ item.marker }}%"></span></div>
     <div class="mk-zl">{% for pos, t in item.ticks %}<span class="{% if pos == 0 %}l{% elif pos == 100 %}r{% endif %}" style="left:{{ pos }}%">{{ t }}</span>{% endfor %}</div>
     <p class="mk-mean">{{ item.mean | safe }}</p>
-    {% if item.when %}<p class="mk-when">{{ item.when }}</p>{% endif %}
   </div>
   {% endfor %}
 </div>

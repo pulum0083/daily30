@@ -1,4 +1,4 @@
-# 시장 지표 사이드바(공포·탐욕 다이얼 + VIX·하이일드 스프레드 줄) 구성 테스트.
+# 시장 지표 사이드바(공포·탐욕 다이얼 + VIX 줄) 구성 테스트.
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -6,9 +6,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from generate_html import (build_market_items, build_fng_dial,  # noqa: E402
                            _fng_is_fresh, _fng_label)
-from sections_shared import hy_state, _hy_is_fresh  # noqa: E402
-from fetch_data import parse_hy_csv  # noqa: E402
-from datetime import date
 
 # 실행 시점 기준으로 잡는다. 고정 시각을 쓰면 며칠 뒤 스스로 썩는다 —
 # build_fng_dial()이 내부에서 부르는 _fng_is_fresh()는 now 인자 없이 실제 벽시계와
@@ -30,22 +27,15 @@ def _fresh_fng(**over):
     return d
 
 
-def _fresh_hy(**over):
-    d = {"value": 3.52, "asof": (NOW + timedelta(hours=9)).date().isoformat(), "chg10": 0.04,
-         "pct_above": 8, "prev_value": 3.47, "prev_chg10": 0.15}
-    d.update(over)
-    return d
-
-
-def test_rows_are_vix_then_hy():
-    """지수·선물 행은 데이터가 있어도 그리지 않는다. 줄은 VIX → 하이일드 순."""
+def test_only_vix_row():
+    """지수·선물 행은 데이터가 있어도 그리지 않는다. 하이일드 스프레드 줄은 2026-12-13에 뺐다."""
     md = _md(
         nasdaq={"base": 26541.35, "chg": 1.57, "data": [1, 2]},
         vix={"price": 14.51, "change_pct": -4.6},
-        hy=_fresh_hy(),
+        hy={"value": 3.65, "chg10": -0.12, "asof": NOW.date().isoformat()},
         fng=_fresh_fng(),
     )
-    assert [i["key"] for i in build_market_items(md, "kospi", "07:26")] == ["vix", "hy"]
+    assert [i["key"] for i in build_market_items(md, "kospi", "07:26")] == ["vix"]
     assert build_fng_dial(md, "kospi")["score"] == "54"
 
 
@@ -71,42 +61,6 @@ def test_vix_row():
     assert build_market_items(_md(vix={"price": 14.51, "change_pct": -4.6}), "kospi", "07:26")[0]["badge"] == "안정"
 
 
-def test_hy_row():
-    it = build_market_items(_md(hy=_fresh_hy()), "us", "21:15")[0]
-    assert it["val"] == "3.52%" and it["badge"] == "확대 없음" and it["badge_cls"] == "g"
-    assert it["chg"] == "전일 3.47% · 10거래일 +0.04%p"
-    assert it["marker"] == 4.0 and it["prev_pos"] == 15.0 and it["prev_label"] == "전일 +0.15%p"
-    assert it["when"].endswith("지난 3년 중 이보다 높았던 날 8%")
-    # 줄어든 날은 0에 붙인다(막대는 0~+1.0%p)
-    assert build_market_items(_md(hy=_fresh_hy(chg10=-0.2)), "us", "21:15")[0]["marker"] == 0.0
-
-
-def test_hy_state_rules():
-    assert hy_state(3.5, 0.49) == ("확대 없음", "g")
-    assert hy_state(3.5, 0.50) == ("경고", "y")
-    assert hy_state(5.2, 0.10) == ("강한 경고", "r")   # 5%p 이상에서 계속 벌어짐
-    assert hy_state(5.2, -0.10) == ("확대 없음", "g")  # 5%p 위여도 줄어드는 중이면 아님
-
-
-def test_hy_stale_dropped():
-    today = date(2026, 11, 23)
-    assert _hy_is_fresh({"asof": "2026-11-19"}, today=today) is True
-    assert _hy_is_fresh({"asof": "2026-11-10"}, today=today) is False
-    assert _hy_is_fresh({"asof": "어제"}, today=today) is False
-    old = _fresh_hy(asof="2020-01-01")
-    assert build_market_items(_md(hy=old), "us", "21:15") == []
-
-
-def test_parse_hy_csv():
-    rows = ["observation_date,BAMLH0A0HYM2"] + [f"2026-11-{d:02d},{3.00 + d / 100:.2f}" for d in range(1, 13)]
-    rows.insert(5, "2026-10-31,.")             # 빈 값(.)은 건너뛴다
-    out = parse_hy_csv("\n".join(rows))
-    assert out["value"] == 3.12 and out["asof"] == "2026-11-12"
-    assert out["chg10"] == 0.10 and out["base_date"] == "2026-11-02"
-    assert out["prev_value"] == 3.11 and out["prev_chg10"] == 0.10
-    assert parse_hy_csv("observation_date,BAMLH0A0HYM2\n2026-11-01,3.0") == {}
-
-
 def test_missing_data_omits_row():
     """수집 실패 → 행·다이얼을 그리지 않는다(§0 — 없으면 비운다)."""
     assert build_market_items(_md(), "kospi", "07:26") == []
@@ -114,7 +68,6 @@ def test_missing_data_omits_row():
     # 마감 브리핑은 이 패널 자체를 쓰지 않는다.
     assert build_fng_dial(_md(fng=_fresh_fng()), "close") == {}
     assert build_market_items(_md(vix={"price": 14.51, "change_pct": -4.6}), "close", "16:25") == []
-    assert build_market_items(_md(hy=_fresh_hy()), "close", "16:25") == []
 
 
 def test_stale_fng_dial_dropped():
