@@ -70,9 +70,9 @@ def _data():
 def test_context_sentences_events_and_ranges():
     c = lp.midterm_context(_data())["mt"]
     assert [r["key"] for r in c["ranges"]] == ["2y", "y1", "mid"]
-    assert c["ranges"][2]["months"][0]["label"] == "9월"                        # 선거 전후는 9월부터
+    assert [m["label"] for m in c["ranges"][2]["months"]] == "10월 11월 12월 1월 2월 3월 4월 5월 6월".split()   # 선거 전후는 10월~이듬해 6월
     evs = {e["label"]: e for e in c["events"]}
-    assert evs["FOMC (예정)"]["v_s"] == "아직"                                  # 12/9는 아직 오지 않았다
+    assert evs["FOMC 인상 (예정)"]["v_s"] == "아직"                                  # 12/9는 아직 오지 않았다
     assert "연중 고점" in [e["label"] for e in c["events"] if e["g"] == 26]       # 데이터에서 계산
     assert [e["n"] for e in c["events"]] == list(range(1, len(c["events"]) + 1))
     assert c["rows"][-1]["b"].startswith("4.00% · 9월 인상")
@@ -144,3 +144,21 @@ def test_zoom_events_config_dates_are_real_days():
     for e in cfg:
         date.fromisoformat(e["d"])
         assert set(e.get("tabs") or []) <= {"y1", "mid"}
+
+
+def test_ndx_card_below_spx_with_own_labels():
+    """아래에 나스닥 100 카드 하나 더(2026-12-13). 등락률이 적힌 사건은 나스닥 100 값으로 바뀐다."""
+    import generate_html as gh
+    d = _data()
+    assert len(lp.midterm_context(d)["mt"]["flows"]) == 1                      # 기록이 없으면 카드만 빠진다
+    d["ndx"] = mc.flow(_spx(), "2026-11-13")
+    c = lp.midterm_context(d)["mt"]
+    assert [f["name"] for f in c["flows"]] == ["S&P 500", "나스닥 100"]
+    lab = lambda i, k: [e["label"] for r in c["flows"][i]["ranges"] if r["key"] == k for e in r["events"]]
+    assert "하루 +5.0% 반등" in lab(0, "mid") and "하루 +6.2% 반등" in lab(1, "mid") and "하루 +5.0% 반등" not in lab(1, "mid")
+    assert "사상 최고치(그해 고점)" in lab(0, "y1") and "그해 고점" not in lab(0, "y1")
+    assert "그해 고점" in lab(1, "y1") and "사상 최고치(그해 고점)" not in lab(1, "y1")
+    html = gh.make_env().get_template("pages/midterm_2018.html").render(
+        **lp.midterm_context(d), css_path="/a.css", js_path="/a.js", canonical_url="https://x/", seo_jsonld=[])
+    assert html.index("S&amp;P 500 연초 대비 흐름") < html.index("나스닥 100 연초 대비 흐름") and html.count('class="mtp-r"') == 6
+    assert mc.flow(_spx(), "2030-01-01") is None                               # 기준일 봉이 없으면 만들지 않는다

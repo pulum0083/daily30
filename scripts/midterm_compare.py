@@ -153,7 +153,20 @@ def rate_changes(fed: list, start: str, end: str) -> list:
     return out
 
 
-def build(spx: list, ixic: list, tnx: list, fed: list, session: str) -> dict | None:
+def flow(rows: list, session: str) -> dict | None:
+    """지수 하나의 두 해 연초 대비 흐름 — 나스닥 100 카드용(2026-12-13). 기준일 종가가 없으면 None(카드만 빠진다)."""
+    rows = [(d, c) for d, _h, _l, c in rows if d <= session]
+    if not rows or rows[-1][0] != session:
+        print(f"[midterm] 나스닥 100 {session} 종가 없음 — 그 카드를 뺀다", file=sys.stderr)
+        return None
+    a, b = ytd_path(rows, Y0), ytd_path(rows, Y1, session)
+    same = at_or_before([(p[2], p[1]) for p in a], session.replace(str(int(session[:4])), str(int(session[:4]) - (Y1 - Y0)), 1))
+    if len(b) < 20 or not same:
+        return None
+    return {"a": a, "b": b, "same": {"date": same[0], "pct": same[1]}, "corr": corr([p[1] for p in a], [p[1] for p in b])}
+
+
+def build(spx: list, ixic: list, tnx: list, fed: list, session: str, ndx: list | None = None) -> dict | None:
     spx = [(d, c) for d, _h, _l, c in spx if d <= session]
     if not spx or spx[-1][0] != session:
         print(f"[midterm] S&P 500 {session} 종가 없음(마지막 {spx[-1][0] if spx else '-'}) — 쓰지 않는다", file=sys.stderr)
@@ -191,6 +204,8 @@ def build(spx: list, ixic: list, tnx: list, fed: list, session: str) -> dict | N
                           "after_a": rate_changes(fed, same[0], f"{Y0 + 1}-12-31")}
     for k, s in (("spx", spx), ("ixic", ixic)):
         out["ret"][k] = {str(y): year_ret(s, y) for y in (Y0, Y0 + 1)}
+    if ndx:
+        out["ndx"] = flow(ndx, session)
     out["midterms"], out["base"] = midterm_stats(spx, session)
     # 진행 중인 중간선거(선거일이 지났고 12개월이 안 찬 것) — 선거일 종가 → 지금. 확정 통계(평균·오른 횟수)에는 넣지 않는다.
     ed = midterm_day(Y1).isoformat()
@@ -213,7 +228,12 @@ def main() -> int:
     if session > LAST_DAY:
         print(f"[midterm] {LAST_DAY} 이후 — 비교를 멈춘다")
         return 0
-    data = build(fetch_daily("^GSPC"), nq.fetch_daily("^IXIC"), nq.fetch_daily("^TNX"), fred_upper(), session)
+    try:
+        ndx = fetch_daily("^NDX")
+    except Exception as e:
+        print(f"[midterm] ^NDX 받기 실패({e}) — 나스닥 100 카드를 뺀다", file=sys.stderr)
+        ndx = None
+    data = build(fetch_daily("^GSPC"), nq.fetch_daily("^IXIC"), nq.fetch_daily("^TNX"), fred_upper(), session, ndx)
     if not data:
         return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)

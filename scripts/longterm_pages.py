@@ -368,7 +368,7 @@ def weekly_context(d: dict, prev_url: str = "") -> dict:
 # 시안 docs/prototypes/2026-11-15-midterm-2018.html · 기록 docs/plans/2026-11-15-midterm-2018/
 
 MIDTERM_EVENTS_PATH = Path(__file__).resolve().parent / "config" / "midterm_events.json"
-MT_RANGES = (("2y", "2년", 0, 730), ("y1", "선거 해", 0, 364), ("mid", "선거 전후", 243, 455))   # 1월 1일 = 0일
+MT_RANGES = (("2y", "2년", 0, 730), ("y1", "선거 해", 0, 364), ("mid", "선거 전후", 273, 545))   # 1월 1일 = 0일. 선거 전후 = 10/1~이듬해 6/30(2026-12-13 사용자 요청)
 MONTHS_KO = "1월 2월 3월 4월 5월 6월 7월 8월 9월 10월 11월 12월".split()
 
 
@@ -376,16 +376,18 @@ def _sg(v: float, d: int = 1) -> str:
     return ("+" if v > 0 else "−" if v < 0 else "") + f"{abs(v):.{d}f}"
 
 
-def _mt_events(data: dict, tab: str = "2y", window: tuple | None = None) -> list:
+def _mt_events(data: dict, tab: str = "2y", window: tuple | None = None, idx: str = "spx") -> list:
     """설정 파일 사건 + 2026년 연중 고점(데이터에서 계산). 일(그해 1월 1일 = 0)·그날 값·예정 여부를 붙인다.
     tab — 'tabs'가 있는 사건은 그 탭에서만, 2026년 연중 저점은 확대 탭(2년이 아닌 탭)에서만 넣는다(2026-11-20).
-    window — (S, E)를 주면 그 창 안의 사건만 남기고 번호를 다시 매긴다."""
+    window — (S, E)를 주면 그 창 안의 사건만 남기고 번호를 다시 매긴다.
+    idx — "ndx"면 지수마다 다른 이름(ndx)으로 바꾸고, 다른 지수 전용 사건은 뺀다."""
     y0, y1 = data["years"]
     try:
         evs = json.loads(MIDTERM_EVENTS_PATH.read_text(encoding="utf-8")).get("events") or []
     except Exception:
         evs = []
     evs = [e for e in evs if not e.get("tabs") or tab in e["tabs"]]
+    evs = [dict(e, label=e.get(idx, e.get("label"))) for e in evs if e.get("only", idx) == idx and e.get(idx, "") is not None]
     b_year = [p for p in data["b"] if p[2][:4] == str(y1)]
     if b_year:
         top = max(b_year, key=lambda p: p[1])
@@ -448,7 +450,7 @@ def _mt_chart(data: dict, evs: list, S: int, E: int) -> dict:
             m["row"], last[r] = r, m["x"]
             m["off"] = r * 17 if g == 18 else r * 17 - 8
     months = []
-    every = 3 if W > 400 else 2 if W > 250 else 1
+    every = 3 if W > 400 else 2 if W > 300 else 1
     for k, yr in ((0, 1), (365, 2)):
         for mi in range(12):
             d = (date(2001 + yr, mi + 1, 1) - date(2002, 1, 1)).days
@@ -497,6 +499,15 @@ def _moves_short(moves: list) -> str:
     return ", ".join(out)
 
 
+def _mt_ranges(data: dict, evs: list, idx: str) -> list:
+    """기간 탭 세 개 — 2년 탭은 기본 사건(evs) 그대로, 확대 탭은 그 창의 사건을 더 자세히(2026-11-20)."""
+    out = []
+    for k, l, S, E in MT_RANGES:
+        ev_k = evs if k == "2y" else _mt_events(data, k, (S, E), idx)
+        out.append(dict(_mt_chart(data, ev_k, S, E), key=k, label=l, events=ev_k))
+    return out
+
+
 def midterm_context(data: dict) -> dict:
     """data/midterm_2018.json → /stocks/midterm-2018/ 컨텍스트. 2026년 기록이 없으면 {}. 문장은 정해진 틀(LLM 없음, §0)."""
     if not data or not data.get("b") or not data.get("a") or not data.get("same"):
@@ -506,10 +517,15 @@ def midterm_context(data: dict) -> dict:
     asof = data["asof"]
     same = data["same"]
     evs = _mt_events(data)
-    ranges = []
-    for k, l, S, E in MT_RANGES:   # 2년 탭은 기본 사건 그대로, 확대 탭은 그 창의 사건을 더 자세히(2026-11-20)
-        ev_k = evs if k == "2y" else _mt_events(data, k, (S, E))
-        ranges.append(dict(_mt_chart(data, ev_k, S, E), key=k, label=l, events=ev_k))
+    ranges = _mt_ranges(data, evs, "spx")
+    flows = [{"key": "spx", "name": "S&P 500", "ranges": ranges, "say": ""}]
+    nd = data.get("ndx")
+    if nd:   # 나스닥 100 카드 — 같은 그래프를 아래에 하나 더(2026-12-13 사용자 요청). 기록이 없으면 카드만 빠진다
+        nd = dict(nd, years=data["years"], asof=asof)
+        say = f"지금 <b>{_sg(nd['b'][-1][1])}%</b>, {y0}년 같은 날엔 <b>{_sg(nd['same']['pct'])}%</b>였어요."
+        if nd.get("corr") is not None:
+            say += f" 두 해 곡선이 닮은 정도는 <b>{nd['corr']:.2f}</b>예요."
+        flows.append({"key": "ndx", "name": "나스닥 100", "ranges": _mt_ranges(nd, _mt_events(nd, idx="ndx"), "ndx"), "say": say})
     mid = data.get("midterms") or []
     base = data.get("base") or {}
     ups = sum(1 for _, v in mid if v > 0)
@@ -568,11 +584,11 @@ def midterm_context(data: dict) -> dict:
     return {"mt": {
         "asof": asof, "asof_label": f"{int(asof[5:7])}/{int(asof[8:10])}", "dow": DOW[date.fromisoformat(asof).weekday()],
         "y0": y0, "y1": y1, "now_s": _sg(now[1]), "same_s": _sg(same["pct"]), "same_label": f"{int(sd[5:7])}/{int(sd[8:10])}",
-        "say": say, "ranges": ranges, "events": evs, "rows": rows, "concl": concl,
+        "say": say, "ranges": ranges, "flows": flows, "events": evs, "rows": rows, "concl": concl,
         "bars": bars, "bar_axes": [{"top": f"{by(v):.1f}%", "v": _sg(v, 0) if v else "0"} for v in range(int(BL), BH + 1, 20)],
         "bar_base": {"top": f"{by(base['avg']):.1f}%", "avg": base["avg"], "up": base["up"]} if base else None,
         "live": bars[-1] if live else None,
         "n_mid": len(mid), "ups": ups, "m_avg": m_avg, "worst": worst,
         "first": mid[0][0] if mid else None, "last": mid[-1][0] if mid else None,
-        "data_js": json.dumps({"a": [p[:2] + [p[2]] for p in data["a"]], "b": data["b"]}, ensure_ascii=False, separators=(",", ":")),
+        "data_js": json.dumps({"spx": {"a": data["a"], "b": data["b"]}, **({"ndx": {"a": nd["a"], "b": nd["b"]}} if nd else {})}, ensure_ascii=False, separators=(",", ":")),
     }}

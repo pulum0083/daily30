@@ -23,15 +23,17 @@
     <p class="ltp-say">{{ mt.say | safe }}</p>
   </section>
 
+  {% for fl in mt.flows %}
   <section class="ltp-card">
-    <div class="mtp-h"><h2>연초 대비 흐름</h2><div class="mtp-seg" role="group" aria-label="기간">{% for r in mt.ranges %}<button type="button" data-r="{{ r.key }}" aria-pressed="{{ 'true' if r.key == 'mid' else 'false' }}">{{ r.label }}</button>{% endfor %}</div></div>
+    <div class="mtp-h"><h2>{{ fl.name | e }} 연초 대비 흐름</h2><div class="mtp-seg" role="group" aria-label="기간">{% for r in fl.ranges %}<button type="button" data-r="{{ r.key }}" aria-pressed="{{ 'true' if r.key == 'mid' else 'false' }}">{{ r.label }}</button>{% endfor %}</div></div>
+    {% if fl.say %}<p class="ltp-say">{{ fl.say | safe }}</p>{% endif %}
     <div class="ltp-leg"><span><i class="k18"></i>{{ mt.y0 }}년</span><span><i class="k19"></i>{{ mt.y0 + 1 }}년(그다음 해)</span><span><i class="k26"></i>{{ mt.y1 }}년</span><span><i class="z"></i>0% = 직전 해 말 종가</span></div>
-    {% for r in mt.ranges %}
+    {% for r in fl.ranges %}
     <div class="mtp-r" data-r="{{ r.key }}"{% if r.key != 'mid' %} hidden{% endif %}>
       <div class="mtp-plot">
         {% for t in r.ticks %}<span class="ax" style="top:{{ t.top }}">{{ t.v }}</span>{% endfor %}
-        <div class="mtp-in" data-s="{{ r.s }}" data-e="{{ r.e }}">
-          <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="S&amp;P 500 연초 대비 등락, {{ mt.y0 }}~{{ mt.y0 + 1 }}년과 {{ mt.y1 }}년">
+        <div class="mtp-in" data-i="{{ fl.key }}" data-s="{{ r.s }}" data-e="{{ r.e }}">
+          <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="{{ fl.name | e }} 연초 대비 등락, {{ mt.y0 }}~{{ mt.y0 + 1 }}년과 {{ mt.y1 }}년">
             {% for t in r.ticks %}<line x1="0" x2="1000" y1="{{ t.y }}" y2="{{ t.y }}" class="{{ 'z' if t.zero else 'g' }}"/>{% endfor %}
             {% if r.yr %}<line x1="{{ r.yr }}" x2="{{ r.yr }}" y1="0" y2="200" class="yr"/>{% endif %}
             {% if r.a1 %}<polyline class="a18" points="{{ r.a1 }}"/>{% endif %}{% if r.a2 %}<polyline class="a19" points="{{ r.a2 }}"/>{% endif %}
@@ -51,7 +53,7 @@
     </div>
     {% endfor %}
   </section>
-
+  {% endfor %}
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>같은 날 나란히 · {{ mt.same_label }}</h2><small>닮은 점과 다른 점</small></div>
@@ -78,7 +80,7 @@
 
   <section class="ltp-sec">
     <h2>어떻게 계산하나요</h2>
-    <p>S&amp;P 500 일별 종가(야후 파이낸스, 배당 제외)를 직전 해 마지막 종가와 비교해요. 두 해 곡선이 닮은 정도는 같은 거래일까지의 상관계수예요. 기준금리는 연준 목표 범위 상단(FRED), 10년물 금리는 미국 10년 국채 수익률이에요. 사건 날짜는 실제 기록이고, {{ mt.y1 }}년 사건은 확인된 것만 넣어요. 매일 아침 직전 미국장 종가로 다시 계산해요.</p>
+    <p>S&amp;P 500·나스닥 100 일별 종가(야후 파이낸스, 배당 제외)를 직전 해 마지막 종가와 비교해요. 두 해 곡선이 닮은 정도는 같은 거래일까지의 상관계수예요. 기준금리는 연준 목표 범위 상단(FRED), 10년물 금리는 미국 10년 국채 수익률이에요. 사건 날짜는 실제 기록이고, {{ mt.y1 }}년 사건은 확인된 것만 넣어요. 매일 아침 직전 미국장 종가로 다시 계산해요.</p>
     <p>두 해가 닮았다는 사실이 {{ mt.y1 + 1 }}년 흐름을 알려 주지는 않아요. 투자 권유가 아니에요.</p>
   </section>
   <div class="ltp-links">
@@ -89,7 +91,7 @@
 </main>
 <script>
 (function () {
-  var MT = {{ mt.data_js | safe }};
+  var MTS = {{ mt.data_js | safe }};
   var fmt = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; };
   // 사건 번호 강조 — 지나가는 x에서 14px 안의 가장 가까운 번호(같은 자리에 겹친 번호는 함께)와 그 목록 줄
   function mark(el, x) {
@@ -111,7 +113,7 @@
   }
   var at = function (arr, d) { var b = null; for (var i = 0; i < arr.length; i++) { if (arr[i][0] <= d) b = arr[i]; else break; } return b; };
   [].forEach.call(document.querySelectorAll('.mtp-in:not([data-k])'), function (el) {
-    var cur = el.querySelector('.ltp-cur'), tip = el.querySelector('.ltp-tip'), S = +el.dataset.s, E = +el.dataset.e;
+    var cur = el.querySelector('.ltp-cur'), tip = el.querySelector('.ltp-tip'), S = +el.dataset.s, E = +el.dataset.e, MT = MTS[el.dataset.i];
     function show(x) {
       var r = el.getBoundingClientRect(), f = Math.min(1, Math.max(0, (x - r.left) / r.width)), d = S + f * (E - S);
       var a = at(MT.a, d); if (!a) return;
