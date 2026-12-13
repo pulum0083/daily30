@@ -6250,6 +6250,43 @@
         "sox": -4.69,
         "vix": -4.5368
       }
+    },
+    {
+      "date": "2026-12-14",
+      "type": "kospi",
+      "predicted_direction": "상승 우위",
+      "up_pct": 88,
+      "down_pct": 12,
+      "confidence": 74,
+      "basis": "open",
+      "actual_direction": null,
+      "actual_change_pct": null,
+      "is_correct": null,
+      "generated_at": "2026-12-14T07:29:28.635120+09:00",
+      "checked_at": null,
+      "prior_direction": "상승",
+      "prior_score": 11.026,
+      "prior_strength": "strong",
+      "prior_up_pct": 96,
+      "signals": {
+        "sox": 4.24,
+        "nasdaq": 1.09,
+        "nq": 1.18,
+        "es": 0.2233,
+        "ym": -0.309,
+        "ewy": -0.3778,
+        "ewy_resid": 4.982,
+        "kospi": -5.36,
+        "usdkrw": -0.38,
+        "vix": -11.361,
+        "ai_ah": 0.0
+      },
+      "hl": {
+        "KR200": 2.258,
+        "SMSN": 3.74,
+        "SKHX": 4.244,
+        "EWY": 0.912
+      }
     }
   ]
 }

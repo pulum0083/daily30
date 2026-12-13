@@ -1,10 +1,30 @@
 {
   "slots": {
+    "2026-12-14": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-14/kospi/",
+        "headline": "브로드컴 +8.72%, 마이크론 +6.62%가 쏜 신호탄, 코스피 반도체도 받을 차례",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-11": {
       "kospi": {
         "state": "ready",
         "url": "/briefings/2026-12-11/kospi/",
         "headline": "어제 1.71% 웃던 코스피, 간밤 나스닥 -3%에 뒤통수 맞았다",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
@@ -23,6 +43,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-11/us/",
         "headline": "엔스케일 데이터센터가 멈추자, 반도체가 하루 만에 추락했다 반등했다",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -877,8 +898,7 @@
         "headline": "AI 거품 경고에 반도체 와르르, 코스피 -3.59%",
         "title": "5,648.79",
         "price": "5,648.79",
-        "time": "16:30",
-        "chg": -3.59
+        "time": "16:30"
       },
       "us": {
         "state": "ready",
@@ -888,36 +908,6 @@
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-02": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-02/kospi/",
-        "headline": "지금 이 순간도 미 선물이 추가 하락을 가리키고 있어요.",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:31"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-02/close/",
-        "headline": "美 반도체 패닉은 패스, 기관 1.2조에 코스피 2.24% 급반등",
-        "title": "5,859.08",
-        "price": "5,859.08",
-        "time": "16:31"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-02/us/",
-        "headline": "어젯밤 추락한 증시, 유가 급락에 반등 시동 걸다",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
         "time": "21:17"
       }
     }
