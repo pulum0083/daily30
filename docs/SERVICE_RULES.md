@@ -2589,6 +2589,10 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 
 ### 70. 구글 애드센스 (2026-10-27 도입)
 
+- **2026-12-13 — 광고 코드는 15개 페이지에만 둔다(사용자 결정, 재신청 준비).** 홈(`/stocks/`)·해설 글(`/guides/`)·성적표·방법론만이다. 매일 같은 틀의 자동 브리핑에 광고 자리가 있으면 '가치가 별로 없는 콘텐츠'로 읽힐 수 있다(§80). 아래 '로더'·'광고 단위'는 그 전 기록이다.
+  · `base.html`은 기본으로 싣지 않고 `{% block ads %}`로 성적표·방법론만 켠다(`sections/_ads_loader.html`). 해설 글은 `build_guides.py`, 홈은 정적 HTML에 직접 있다.
+  · 발행본 포함 318개 페이지는 광고 줄만 지웠다(본문 그대로). **새 페이지에 로더를 넣지 않는다.** 테스트 `scripts/test_ads_scope.py`.
+  · 승인 뒤 되살릴 때는 브리핑 템플릿 3곳의 `_ad_multiplex.html` include와 `ads` 블록을 함께 켠다. 월배당·장기 지표 페이지도 후보다.
 - **로더**: `adsbygoogle.js?client=ca-pub-7262578476089316`를 모든 페이지 `<head>`에 한 번 둔다. 템플릿은 `base.html`(브리핑·아카이브·섹터 페이지)이고, 손으로 만든 정적 페이지(`/stocks/`·`/glossary/`·`/about/`·`/legal/*`·`/stocks/income-designer/`)와 이미 발행된 브리핑 HTML에도 같은 줄을 넣었다. 개발용 `web/preview-*.html`은 뺐다. **새 정적 페이지를 만들면 `<head>`에 같은 줄을 넣는다.**
 - **광고 단위**: 코스피·마감·미국 브리핑 본문 끝(`</main>` 안, 사이드바 밖)에 멀티플렉스(`data-ad-format="autorelaxed"`, slot `1548082974`) 하나 — `sections/_ad_multiplex.html`. 채워지지 않으면(`data-ad-status="unfilled"`) 숨긴다. 이미 발행된 브리핑 187편에도 같은 단위를 `</main>` 바로 앞에 넣었다(재생성하지 않고 그 자리만 고쳤다).
 - **개인정보처리방침**: §6 쿠키에 Google AdSense 광고 쿠키·맞춤 광고 해제(Google 광고 설정·aboutads.info) 안내를 넣었다(2026-10-27). 애드센스 정책상 필요하다 — 광고 공급자를 바꾸면 이 문단도 같이 고친다.

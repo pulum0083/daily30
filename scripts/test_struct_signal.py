@@ -40,9 +40,9 @@ def test_only_nasdaq_row_is_rendered():
 
 def test_template_places_body_end_and_above_market_panel():
     t = (gh.TEMPLATES_DIR / "briefings" / "us.html").read_text(encoding="utf-8")
-    main_at, ad_at = t.index('ssig_place = "main"'), t.index("sections/_ad_multiplex.html")
+    main_at, like_at = t.index('ssig_place = "main"'), t.index("sections/_like.html")
     aside_at, market_at = t.index('ssig_place = "aside"'), t.index("sections/market_data.html")
-    assert t.index("sections/monthly_ma5.html") < main_at < ad_at < aside_at < market_at
+    assert t.index("sections/monthly_ma5.html") < main_at < like_at < aside_at < market_at
 
 
 def test_hidden_when_nasdaq_section_is_shown():

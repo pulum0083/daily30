@@ -5,6 +5,7 @@
 {% block title %}예측 성적표 — 코스피 시초가·미국 종가 방향 적중률 | Double-Shot{% endblock %}
 {% block og_title %}예측 성적표 — 맞힌 날도 틀린 날도 전부{% endblock %}
 {% block og_desc %}Double-Shot이 매일 낸 방향 예측을 실제 지수로 채점한 기록이에요.{% if K %} 코스피 시초가 {{ K.pct }}%({{ K.hit }}/{{ K.n }}일),{% endif %}{% if U %} 미국 종가 {{ U.pct }}%({{ U.hit }}/{{ U.n }}일).{% endif %} 매일 '상승'이라고 찍었을 때와 나란히 보여줘요.{% endblock %}
+{% block ads %}{% include "sections/_ads_loader.html" %}{% endblock %}
 {% block head_extra %}{% include "pages/_record_css.html" %}{% endblock %}
 {% block body %}
 <main class="rec-wrap">
