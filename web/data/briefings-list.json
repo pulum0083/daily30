@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-15": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-15/kospi/",
+        "headline": "SK하이닉스 자사주 매입 끝나는 날, 하필 반도체가 -3%",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-14": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "5823에서 5426까지 추락했다가, 코스피는 결국 웃었다",
         "title": "5,683.80",
         "price": "5,683.80",
-        "time": "16:30",
-        "chg": 0.62
+        "time": "16:30"
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-03": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-03/kospi/",
-        "headline": "미국 빅테크발 AI 투자 수익성 우려가 반도체 전반을 다시 흔들고 있어요.",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-03/close/",
-        "headline": "AI 거품 경고에 반도체 와르르, 코스피 -3.59%",
-        "title": "5,648.79",
-        "price": "5,648.79",
-        "time": "16:30"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-03/us/",
-        "headline": "반도체가 또 미끄러지자 AI 투자금 조달 걱정이 시장을 덮쳤다",
-        "hit": false,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
         "time": "21:17"
       }
     }
