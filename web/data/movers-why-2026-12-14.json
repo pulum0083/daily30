@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-14T11:31:18.541167+09:00",
+  "generated_at": "2026-12-14T12:01:30.141910+09:00",
   "date": "2026-12-14",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 0.63,
-      "surge": 0.43,
+      "changePct": 0.51,
+      "surge": 0.47,
       "events": [
         {
-          "time": "10:51",
-          "headline": "삼성전자, 4분기 실적 기대치 하회 예상...목표주가 27만원 ’하향’ By 알파경제 alphabiz",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9mNnllT0FGMEtqTW91dVA0X2NYdk05Ymw0OWNvSlNJeERsQ3M2cGFBc1hjQlJDc1BEYVNKUFY2M1RSNGlPM0g0ZjhKRVRVaEJvYVVsV0VjZjVyZFlHV0htald6eDJPd0ZUTGFpcHZBcnY?oc=5",
-          "source": "Investing.com 한국어",
-          "why": "삼성전자가 4분기 실적 기대치 하회 예상으로 목표주가가 27만원으로 하향 조정되었습니다. (개별 인과 단정 안 함)",
+          "time": "07:40",
+          "headline": "\"삼성전자, 4분기 실적 기대치 밑돌 전망…목표가↓\"-키움",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBaY2YwNTZ1MUJUdnNaZDIwT0otRTNZbVByWkJpZ0tvdmFwTl92dG1qRENWM3hnNFdLdU8yeHU5ZjBGTU5ReGpTaVFGMmhZYzFtNVZ5VmZ0dG1XQQ?oc=5",
+          "source": "한국경제",
+          "why": "키움증권은 삼성전자의 4분기 실적이 기대치를 밑돌 것으로 전망하며 목표가를 하향 조정했다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neg"
         },
@@ -31,22 +31,41 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 4.12,
-      "surge": 0.32,
-      "events": []
+      "changePct": 3.95,
+      "surge": 0.37,
+      "events": [
+        {
+          "time": "10:19",
+          "headline": "SK하이닉스, 외국인/기관 동시 순매수… 주가 +4.46%",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1mTGVHN1JKSFhtWmIyM3J4RkVpa1lDZGpRYTQ0NjluUzRZVjNKcEk3VlJIOExDRXFVWFNid3poS05ldjZDS0d3YTZjSkdUZXZFM1pjSXhlanRGLVRi?oc=5",
+          "source": "뉴스핌",
+          "why": "SK하이닉스는 외국인과 기관의 동시 순매수에 힘입어 주가가 4.46% 상승했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:35",
+          "headline": "\"반도체, 마이크론 실적 전망과 주주환원 주목\"",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBREM3dzBCR2d2TTNBTTFmY2h1X0hERFN4eDJ4VEV5MTRxdmVfLVhwYjdZOXFtY3NmY0RWWE1ybXE2WTRHWkVNT0kxeE82SWN6eXM4b0h5QTdvQ0Jz?oc=5",
+          "source": "뉴스핌",
+          "why": "\"반도체, 마이크론 실적 전망과 주주환원 주목\" (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -0.18,
-      "surge": 0.29,
+      "changePct": -0.37,
+      "surge": 0.31,
       "events": [
         {
           "time": "08:28",
           "headline": "현대차證 \"현대위아, 신사업 구체화가 주가 재평가 촉매\"",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9DWjVYUVhMN0YxaHdSUDhwaVJuaFktZVliU1dCODBsQURQWFB2T1JIYWc2T0pEdy1xRkZOeDZFM2JsODI2X3Z4S0ZNZUdmamg4Z3NUTGRnajlDQ3JmN0dTWdIBeEFVX3lxTFBBSWFDRlp6NXhtandyWmR6VWgwM0VxbGZhRTM3S2hKQnU1aVZIRFFrVTJxNlN0a19PRldqNmlWN3FjT0RwVXZxdktQbnc5bmFLcjJDUkxzbjN4RjZQNnI1ZXB3ZGhLdU5mSHIzaDVZVnFIeHprY3lKZw?oc=5",
           "source": "뉴시스",
-          "why": "현대차증권은 현대위아의 신사업 구체화가 주가 재평가를 촉매할 것이라고 전망했다. (개별 인과 단정 안 함)",
+          "why": "현대차증권은 현대위아의 신사업 구체화가 주가 재평가를 촉진할 것으로 전망했다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         },
