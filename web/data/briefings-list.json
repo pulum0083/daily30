@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-16": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-16/kospi/",
+        "headline": "어제 2.36% 빠졌는데, 오늘은 그 아픈 곳을 또 때린다",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-15": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "AI 규제 공포에 반도체 -9%, 코스피 300포인트 증발",
         "title": "5,383.80",
         "price": "5,383.80",
-        "time": "16:30",
-        "chg": -5.28
+        "time": "16:30"
       },
       "us": {
         "state": "ready",
@@ -889,36 +907,6 @@
         "pill_text": "▲",
         "title": "상승 우위",
         "time": "21:16"
-      }
-    },
-    "2026-11-04": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-04/kospi/",
-        "headline": "간밤 미국 증시가 전날 급락분을 되돌리며 반등했어요.",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:29"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-04/close/",
-        "headline": "5823에서 5426까지 추락했다가, 코스피는 결국 웃었다",
-        "title": "5,683.80",
-        "price": "5,683.80",
-        "time": "16:30"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-04/us/",
-        "headline": "선거 끝나니 돈이 돌아왔다 — 공포지수 뚝, 선물 쑥",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:17"
       }
     }
   }
