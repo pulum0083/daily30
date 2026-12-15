@@ -1,26 +1,64 @@
 {
-  "generated_at": "2026-12-15T15:01:27.811808+09:00",
+  "generated_at": "2026-12-15T15:31:30.244440+09:00",
   "date": "2026-12-15",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -2.51,
-      "surge": 0.99,
-      "events": []
+      "changePct": -2.17,
+      "surge": 1.24,
+      "events": [
+        {
+          "time": "15:02",
+          "headline": "삼성전자 주가 3%대 하락…시총 1000조원 무너진 이유는?",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE8xNC1IQ1dmQUgxMHJCNFNWMFgxc3EtcTdaOGhOSDduWVJxeUNxTjFjRzVBdEZ2alR0S1NEamJRSjlyWHZHVExnN3diRzByUVVyNExTWjZ1d3pPRDI0Ni1mLVZ1aHVGWDFSY090VmpRQUZjZw?oc=5",
+          "source": "톱스타뉴스",
+          "why": "삼성전자 주가가 3% 이상 하락하며 시가총액 1000조원을 다시 무너뜨렸다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "13:04",
+          "headline": "삼성전자, 장중 시가총액 1000조원 또 붕괴…17만원선 위협",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE93b2k2c19OTnI0c010NXV0OUN3V2p0Z2RveVRZNnhIVzR4bG54czhIQjNidWtFcThJSTI4VFAyZVNCYV9NbGNYNDV4WnNYbWlMaVU1bkhXek5QNVRhRjFhTlFfSUNvZw?oc=5",
+          "source": "싱글리스트",
+          "why": "삼성전자, 장중 시가총액 1000조원 또 붕괴…17만원선 위협",
+          "tier": "why",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -3.53,
-      "surge": 0.81,
-      "events": []
+      "changePct": -3.02,
+      "surge": 0.94,
+      "events": [
+        {
+          "time": "10:00",
+          "headline": "20조 자사주 매입 '끝'…SK하이닉스, 수급 공백 우려에 주가 어디로",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xVWgteWxfYmlRa0FhdnY5NW9HR2MwUUxIcDk5TUM1RzNLdllJTTV4UTE3a1cza0NPelEwdkRqc0ZkUFloU0tfVTczSncwQjE5S2pvcjJhR1NQZTBILWNHRNIBeEFVX3lxTE9oSlRFRlBzbTVUcXFfZEpydndPMjFmMWdMSlc3Vy03dktqS0gwMFJlYzE1NnVtUl9BbXMxaFZ0UnBILWl4RE5KM3U4a0NKQ3pSczdRMDRfNy1xNjMzQ1FQaWo2aW0xVi1BYktLZVhILWd0NWN4d3hvRg?oc=5",
+          "source": "뉴시스",
+          "why": "SK하이닉스의 20조원 규모 자사주 매입 종료로 인해 수급 공백 우려가 제기되며 주가 향방에 대한 관심이 집중되고 있습니다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "07:56",
+          "headline": "SK하이닉스 주가 20.6% 하락…58조원 자사주 매입 효과는",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBYY2JjQ2JzbkkyTTB4UU14SXktZ3J4NklKQ1FvNnpoTGxJVXAxMmlpMTRtYllTbDJ4NDB3YkZBTTN3NDdFbG5nNlZtUGFTMmJ5YkJyWC1tNnc5d19LS0dLYkFtclJ3Rkk3YXJTMFlRQXBMZw?oc=5",
+          "source": "톱스타뉴스",
+          "why": "SK하이닉스 주가 20.6% 하락…58조원 자사주 매입 효과는",
+          "tier": "why",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -1.66,
-      "surge": 0.68,
+      "changePct": -0.74,
+      "surge": 0.91,
       "events": [
         {
           "time": "10:21",
