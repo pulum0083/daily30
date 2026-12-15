@@ -1,19 +1,19 @@
 {
   "cumulative": {
-    "scored": 201,
-    "hit": 139,
+    "scored": 203,
+    "hit": 140,
     "pct": 69,
     "note": "kospi(시초가) + us(종가) 혼합 — 현재 성적은 kospi를 쓸 것"
   },
   "kospi": {
-    "scored": 44,
-    "hit": 32,
+    "scored": 45,
+    "hit": 33,
     "pct": 73,
     "basis": "open",
     "note": "시초가 기준(전일 종가 대비 09:00 개장 지수) — 2026-10-13 전환 이후 기록만"
   },
   "us": {
-    "scored": 157,
+    "scored": 158,
     "hit": 107,
     "pct": 68,
     "basis": "close",
@@ -28,9 +28,9 @@
   },
   "live_key": "kospi",
   "streak": {
-    "days": 49,
+    "days": 51,
     "from": "2026-10-02",
-    "to": "2026-12-11"
+    "to": "2026-12-15"
   },
-  "updated_at": "2026-12-12T09:11:20.139059+09:00"
+  "updated_at": "2026-12-15T09:11:16.306424+09:00"
 }
