@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-15/close/",
+        "headline": "은행주가 7% 고꾸라지며, 코스피 12일 만에 5000선 무너졌다",
+        "title": "5,010.04",
+        "price": "5,010.04",
+        "time": "16:29",
+        "chg": -2.36
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-14/kospi/",
         "headline": "브로드컴 +8.72%, 마이크론 +6.62%가 쏜 신호탄, 코스피 반도체도 받을 차례",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-14/us/",
         "headline": "브로드컴이 혼자 다 했다, 반도체가 지수를 다시 끌어올려요",
+        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
