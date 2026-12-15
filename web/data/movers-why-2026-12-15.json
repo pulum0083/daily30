@@ -1,38 +1,38 @@
 {
-  "generated_at": "2026-12-15T11:01:24.173435+09:00",
+  "generated_at": "2026-12-15T11:31:18.217862+09:00",
   "date": "2026-12-15",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -2.11,
-      "surge": 0.42,
+      "changePct": -1.54,
+      "surge": 0.47,
       "events": [
         {
           "time": "07:15",
           "headline": "\"삼성전자, 4분기 영업이익 기대치 하회 예상…목표주가 하향\"",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAxSE5iQmpTd1JWMkJTMC0yR0tlUkVSeVJFOTdyV0VTdWs5djlGbmVQaHBMbXhRUmhqVDlybEtvVEtnY2dnMHR0cFZFdEdIeFVNQlVjSmlzYThtRGVZQ0FfeA?oc=5",
           "source": "아시아경제",
-          "why": "삼성전자가 4분기 영업이익 기대치를 하회할 것으로 예상되어 목표주가가 하향 조정될 전망입니다.",
-          "tier": "why",
+          "why": "삼성전자가 4분기 영업이익 기대치 하회 예상으로 목표주가가 하향 조정될 것으로 보인다. (개별 인과 단정 안 함)",
+          "tier": "related",
           "sentiment": "neg"
         },
         {
-          "time": "09:54",
-          "headline": "삼성전자 보합권 '회복'.. SK하이닉스 2%대 '하락'",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVjNjOGlEcE0wRFoxQWh2ZVlYOGhpUG1fMTB4dGZibmNvQ2tCZnR6YkxxeE8xUlBpc0NobFVkYm5Ldnd4M1FrWWVhYUpMM3RpeDJSSVB5UUdQZUo5NWZJM0lhVTgzYnNycXhReFdwSGRSbkw3TkZTM2ZjQ0tka1ZuVlZhWUU?oc=5",
-          "source": "글로벌이코노믹",
-          "why": "삼성전자 보합권 '회복'.. SK하이닉스 2%대 '하락'",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "10:57",
+          "headline": "5조원 굴리는 남자가 말했다, 삼전엔 1월 돼야 산타가 온다",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQ2ZJbzBpVV9QdmdFY09HOEN2WXA0aVlQS3R1bFpDQlZ1TVJQOG8zbnZCSWljdnBuNkw3SVBycVdFa1NhZ3FxUk9zOWhYTVV5UGtBV1A4a2R4Sl9jdFlTb3ZzRDE0alk3OUdHdkpYM2VjM0xsc25GeEE3c0xpQ2R5Zkxvd3NwOWxNUVJjRG53?oc=5",
+          "source": "조선일보",
+          "why": "5조원 굴리는 남자가 말했다, 삼전엔 1월 돼야 산타가 온다 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
         }
       ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -4.37,
-      "surge": 0.34,
+      "changePct": -3.61,
+      "surge": 0.38,
       "events": [
         {
           "time": "10:09",
@@ -44,11 +44,11 @@
           "sentiment": "neg"
         },
         {
-          "time": "09:07",
-          "headline": "SK하이닉스 주가 하락 중",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE16SE5IVDFLaXFZc1ZQNGUyOS1fcjBCWW1QSnBBZzJYU21uc1d4alVSRjJfV3lMS3V6dUpnamUyOElmQ2FocGZtajQ5b2tCRmJlenEwRVVSRWZzeE10?oc=5",
-          "source": "아시아뉴스통신",
-          "why": "SK하이닉스 주가 하락 중",
+          "time": "11:06",
+          "headline": "SK하이닉스, 20조 자사주 매입 종료 앞두고 4%대 하락",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9meUdFOGlhTFFfZUtIM3duclB1WG5nd1EteHVpUmo4eVN1VV9uY1N5dFR3NlZzREc1aEhTNWwyZE1fS2JDUEJkeVNJeVhqQi1xcDM3YnFxZ1ZJV29l?oc=5",
+          "source": "뉴스핌",
+          "why": "SK하이닉스, 20조 자사주 매입 종료 앞두고 4%대 하락",
           "tier": "why",
           "sentiment": "neg"
         }
@@ -57,16 +57,16 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -2.03,
-      "surge": 0.33,
+      "changePct": -0.92,
+      "surge": 0.39,
       "events": [
         {
           "time": "10:21",
           "headline": "현대차, 장중 2%대 하락하며 26만 5500원 기록",
           "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tSGFkRFpDRE9uR1ZlYkI5SjlsblFtb2pRNENsOHo0NGQ1S3BVM1NsT2dyenRUeXkzWndLVE1MYnNmUVF1X0dpaWpzOA?oc=5",
           "source": "재경일보",
-          "why": "현대차가 장중 2%대 하락하며 26만 5500원을 기록했다.",
-          "tier": "why",
+          "why": "현대차가 장중 2% 이상 하락하며 26만 5500원을 기록했다. (개별 인과 단정 안 함)",
+          "tier": "related",
           "sentiment": "neg"
         }
       ]
