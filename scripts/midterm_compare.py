@@ -43,7 +43,27 @@ def fetch_daily(symbol: str) -> list:
         if None in (h, lo, c):
             continue
         out.append((datetime.utcfromtimestamp(t + off).strftime("%Y-%m-%d"), float(h), float(lo), float(c)))
-    return out
+    return fill_last_close(out, res)
+
+
+def fill_last_close(out: list, res: dict) -> list:
+    """야후가 마지막 일봉 종가만 비워 줄 때(2026-12-16 — 오전엔 있던 12/15 종가가 오후에 빠졌다) meta의
+    정규장 가격으로 채운다. 그 가격의 시각이 마지막 봉 날짜의 16:00(거래소 시간) 이후일 때만 — 장중 값을
+    종가로 쓰지 않는다(§0). 고가·저가는 meta 값이 있으면 쓰고 없으면 종가로 둔다."""
+    ts, meta = res.get("timestamp") or [], res.get("meta") or {}
+    off = meta.get("gmtoffset", 0)
+    if not ts or res["indicators"]["quote"][0]["close"][-1] is not None:
+        return out
+    day = datetime.utcfromtimestamp(ts[-1] + off).strftime("%Y-%m-%d")
+    price, when = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if out and out[-1][0] >= day or not price or not when:
+        return out
+    local = datetime.utcfromtimestamp(when + off)
+    if local.strftime("%Y-%m-%d") != day or local.strftime("%H:%M") < "16:00":
+        return out
+    h = meta.get("regularMarketDayHigh") or price
+    lo = meta.get("regularMarketDayLow") or price
+    return out + [(day, float(h), float(lo), float(price))]
 
 
 def ytd_path(daily: list, year: int, until: str = "9999") -> list:

@@ -162,3 +162,22 @@ def test_ndx_card_below_spx_with_own_labels():
         **lp.midterm_context(d), css_path="/a.css", js_path="/a.js", canonical_url="https://x/", seo_jsonld=[])
     assert html.index("S&amp;P 500 연초 대비 흐름") < html.index("나스닥 100 연초 대비 흐름") and html.count('class="mtp-r"') == 6
     assert mc.flow(_spx(), "2030-01-01") is None                               # 기준일 봉이 없으면 만들지 않는다
+
+
+def test_fill_last_close_uses_meta_only_after_close():
+    # 2026-12-16 — 야후가 12/15 S&P 500 종가만 비워 줬다. meta 정규장 가격(16:00 ET 뒤)으로 채운다.
+    from midterm_compare import fill_last_close
+    off = -18000
+    t14, t15 = 1797258600, 1797345000  # 12/14·12/15 09:30 ET
+    out = [("2026-12-14", 7000.0, 6950.0, 6984.58)]
+    res = {"timestamp": [t14, t15],
+           "indicators": {"quote": [{"close": [6984.58, None]}]},
+           "meta": {"gmtoffset": off, "regularMarketPrice": 6893.46, "regularMarketTime": 1797370499}}
+    got = fill_last_close(out, res)
+    assert got[-1] == ("2026-12-15", 6893.46, 6893.46, 6893.46)
+    # 장중(16:00 전) 가격이면 채우지 않는다
+    res["meta"]["regularMarketTime"] = 1797345000 + 3600
+    assert fill_last_close(out, res) == out
+    # 마지막 봉 종가가 있으면 그대로
+    res["indicators"]["quote"][0]["close"][-1] = 6900.0
+    assert fill_last_close(out, res) == out
