@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-16/close/",
+        "headline": "외국인 9일째 팔았지만, 기관이 반도체로 코스피 5000 지켰다",
+        "title": "5,039.69",
+        "price": "5,039.69",
+        "time": "16:28",
+        "chg": 0.59
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-15/kospi/",
         "headline": "SK하이닉스 자사주 매입 끝나는 날, 하필 반도체가 -3%",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-15/us/",
         "headline": "밤새 반도체가 팔리더니, 오라클이 950억 달러로 불을 다시 지폈다",
+        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
