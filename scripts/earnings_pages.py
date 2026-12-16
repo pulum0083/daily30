@@ -377,7 +377,9 @@ def home_fact(ev, st):
 
 
 def home_row(ev, data, today: date):
-    """홈 '실적 발표' 줄 — 한국 반응일 뒤 SHOW_AFTER_DAYS일까지만."""
+    """홈 '실적 발표' 줄 — 한국 반응일 뒤 SHOW_AFTER_DAYS일까지만. 설정에 "home": false면 홈에서 뺀다(페이지는 그대로)."""
+    if ev.get("home") is False:
+        return None
     c = context(ev, data, today)
     if c["dday"] < -SHOW_AFTER_DAYS:
         return None

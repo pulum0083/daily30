@@ -170,3 +170,9 @@ def test_홈_줄_발표_뒤_EPS_실제와_예상():
             "result": {"ah": 1.23, "hynix": None, "eps_act": 3.91, "kr_day": "2026-12-10"}}
     row = ep.home_row(ev, data, date(2026, 12, 10))
     assert row["desc"] == "시간외(한국 07시) +1.23% · EPS 3.91달러(예상 3.83)"
+
+
+def test_홈_줄은_설정으로_뺄_수_있다():
+    ev = {"id": "x", "name": "오라클", "us_date": "2026-12-09", "title_pre": "타이틀", "home": False}
+    data = {"past": [], "consensus": {"eps": 1.89}, "result": None}
+    assert ep.home_row(ev, data, date(2026, 12, 13)) is None
