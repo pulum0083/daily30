@@ -1,50 +1,41 @@
 {
   "key_indicators": [],
   "catalysts": [
-    "OpenAI, 사용자가 음성으로 컴퓨터를 제어할 수 있는 기능 출시 → AI 기반 사용자 인터페이스 혁신",
-    "앤트로픽, 데이터센터 부채에 대한 이자 비용 보조금 제공 → 앤트로픽의 데이터센터 투자 지원",
-    "오라클, AI 데이터센터 투자 950억 달러 유지 및 6,380억 달러 남은 계약 발표 → AI 인프라 투자 확대",
-    "OpenAI, 새로운 연방 및 글로벌 AI 기관 설립 제안 → AI 규제 및 거버넌스 논의 촉발"
+    "앤트로픽, 첫 IPO 락업 기간 만료 후 주가 상승 → 투자 심리 영향",
+    "오픈AI·앤트로픽·메타, 러시아군 병력 모집에 AI 악용 적발 및 관련 계정 차단 → AI 윤리 및 오용 문제 부각",
+    "OpenAI의 비영리 단체, AI를 통한 질병 치료 가능성에 베팅 → AI 신약 개발 및 바이오 분야 투자 심리 영향"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-15",
-      "text": "OpenAI, 사용자가 음성으로 컴퓨터를 제어할 수 있는 기능 출시 → AI 기반 사용자 인터페이스 혁신",
+      "date": "2026-12-16",
+      "text": "앤트로픽, 첫 IPO 락업 기간 만료 후 주가 상승 → 투자 심리 영향",
+      "ticker": "ANT",
+      "url": "https://www.investors.com/news/technology/anthropic-stock-ipo-lock-up-expiration/",
+      "source": "Investor's Business Daily",
+      "published_at": "2026-12-15T21:02:16+00:00"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "오픈AI·앤트로픽·메타, 러시아군 병력 모집에 AI 악용 적발 및 관련 계정 차단 → AI 윤리 및 오용 문제 부각",
+      "ticker": "META",
+      "url": "https://www.etnews.com/20261216000018",
+      "source": "전자신문",
+      "published_at": "2026-12-16T07:59:26+09:00"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "OpenAI의 비영리 단체, AI를 통한 질병 치료 가능성에 베팅 → AI 신약 개발 및 바이오 분야 투자 심리 영향",
       "ticker": "OPENAI",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/openai-s-skydive-will-let-users-control-computers-by-voice-at-human-speed",
-      "source": "Bloomberg.com",
-      "published_at": "2026-12-14T12:00:00+00:00"
-    },
-    {
-      "date": "2026-12-15",
-      "text": "앤트로픽, 데이터센터 부채에 대한 이자 비용 보조금 제공 → 앤트로픽의 데이터센터 투자 지원",
-      "ticker": "ANTH",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/terawulf-offers-5-25-billion-junk-bond-for-anthropic-ai-project",
-      "source": "Bloomberg.com",
-      "published_at": "2026-12-14T12:00:00+00:00"
-    },
-    {
-      "date": "2026-12-15",
-      "text": "오라클, AI 데이터센터 투자 950억 달러 유지 및 6,380억 달러 남은 계약 발표 → AI 인프라 투자 확대",
-      "ticker": "ORCL",
-      "url": "https://www.newscenterkorea.com/news/articleView.html?idxno=3345",
-      "source": "https://www.newscenterkorea.com/",
-      "published_at": "2026-12-15T07:05:59+09:00"
-    },
-    {
-      "date": "2026-12-15",
-      "text": "OpenAI, 새로운 연방 및 글로벌 AI 기관 설립 제안 → AI 규제 및 거버넌스 논의 촉발",
-      "ticker": "OPENAI",
-      "url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies",
-      "source": "Axios",
-      "published_at": "2026-12-15T12:00:00+00:00"
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6080389/can-ai-cure-diseases-openais-nonprofit-is-betting-on-it",
+      "source": "NPR",
+      "published_at": "2026-12-16T07:00:00-05:00"
     }
   ],
   "headlines": [],
   "market_sentiment": "neutral",
   "news_session": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "label": "직전 정규장"
   },
-  "generated_at": "2026-12-15T21:17:39.705117+09:00"
+  "generated_at": "2026-12-16T21:17:13.513836+09:00"
 }
