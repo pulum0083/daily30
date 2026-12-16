@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-16T13:31:27.947228+09:00",
+  "generated_at": "2026-12-16T14:01:28.080256+09:00",
   "date": "2026-12-16",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.05,
-      "surge": 0.65,
+      "changePct": 1.46,
+      "surge": 0.69,
       "events": [
         {
           "time": "10:45",
           "headline": "삼성전자 주가 장중 2%대 내려, 마이크론 실적발표 경계심리에 반도체주 약세",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1xckxqcVMzdnhKLWNhWXEzYUhBM2JfWTFFamhwSHM5VmlNbVBEaHlfbi1BaUFRRl9FZjJWaFl4Sy1PQ2Y5VUJfckVZU3NkRVZpRExJQzFYQl9qaTRUZzl5bG1iTXNqOXVzQlAxNEtIbTdqU3M?oc=5",
           "source": "비즈니스포스트",
-          "why": "마이크론 실적 발표에 대한 경계심리로 삼성전자 주가가 장중 2% 이상 하락하며 반도체주가 약세를 보였다. (개별 인과 단정 안 함)",
+          "why": "마이크론의 실적 발표에 대한 경계심리로 인해 삼성전자 주가가 장중 2% 이상 하락하며 반도체주 전반에 약세가 나타났다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neg"
         },
@@ -31,24 +31,24 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 2.25,
-      "surge": 0.66,
+      "changePct": 2.86,
+      "surge": 0.7,
       "events": [
+        {
+          "time": "07:00",
+          "headline": "삼성전자·SK하이닉스 6兆 던진 外人…자사주 매입 종료 후 수급 향방은",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1BWThCdGViZzdMWDlVVzdSd0ZPemo2MGNqeHdreXRQS2x6YjNadFVSZmJaOFZIcTgzMjRkYWVvYXNaUUlvaEJKOWpxaHAwM3FxdGstQWJQWnNFR2U2dnk1btIBeEFVX3lxTE82NkdRQW5kQXUxQlBIRXVCNmRYUVUwQlRoUml2dGpKY252SFE3bE13WFZvakEtbXdCTElULXN4M1p1Y3lEeDVSN3YwQm9MdUNSR3ZvcjhYY2lTNTFrTno3aG55cnVRT1d6QV9XaTVybnpSMlhEZzJKRg?oc=5",
+          "source": "뉴시스",
+          "why": "삼성전자와 SK하이닉스에서 외국인이 6조 원어치를 매도했으며, 자사주 매입 종료 후 수급 향방에 대한 관심이 높아지고 있다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
         {
           "time": "08:26",
           "headline": "“외국인 삼전·닉스 이달 6조 팔았다”…20조 버팀목 사라지는 증시, 앞날은",
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5McXl1N01kRHpEeUdfS2JaTVFITVJIX0ZDM21WekhJZy1uTDZiaVc5czFIZEI5d1ljcVlwWXM5VmNhMzNHc0JzV1Y3WkpLanJZRHc?oc=5",
           "source": "매일경제 마켓",
-          "why": "외국인 투자자들이 이달 들어 SK하이닉스를 포함한 국내 주식을 6조원어치 매도하며 증시의 주요 버팀목이 사라지고 있다는 분석이 나왔습니다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neg"
-        },
-        {
-          "time": "02:40",
-          "headline": "SK하이닉스 주가, 주말에도 움직인다?…해외서 일주일간 15조원 거래",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBzWWFONVRIcWZOM3dQUV9uTjhRZ3RpUEdJNjVVSmwtZUVpZDZsZDBMb2wxaTdkUEV4Qi1pbFlHREpsTDY4cWhRTzhHd3JxS0ZQREozYl81Rm5mRmpSaXBHT2MzY0FFR1NQc0g0LUh3?oc=5",
-          "source": "데일리25",
-          "why": "SK하이닉스 주가, 주말에도 움직인다?…해외서 일주일간 15조원 거래 (개별 인과 단정 안 함)",
+          "why": "“외국인 삼전·닉스 이달 6조 팔았다”…20조 버팀목 사라지는 증시, 앞날은 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         }
@@ -58,8 +58,27 @@
       "code": "005380",
       "name": "현대차",
       "changePct": -1.67,
-      "surge": 0.48,
-      "events": []
+      "surge": 0.5,
+      "events": [
+        {
+          "time": "08:31",
+          "headline": "현대차, '2027년, 웨이모가 뜨고, 현대차가 뜬다' 목표가 500,000원 - KB증권",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5PZUJHZFhqM2xIWmtkazNJUnJjVnBvYlhjT2sxM0dzaHlsN0Y4Vmt3ZUdSRXQyUGxGaXN0bTZNVEZnRU1ldEkxNVpMS01yNVd5Qk5FVnV5SE1sekp3?oc=5",
+          "source": "뉴스핌",
+          "why": "KB증권은 현대차가 2027년 웨이모와 함께 성장할 것으로 전망하며 목표주가를 500,000원으로 상향했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:19",
+          "headline": "제주항공·현대차 목표주가 희비 엇갈려…중견 건설사, 시멘트도 줄하향",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TdktaOGI3QndFak9fekdGeGxnVUlmd0E1RWN3Mmx6Mjh3a05aQVNpTE1vUHVOM1c4dE4wSGdZYVZYa1JrR24waG41dVp1Q1FFNGxJS3l4ei1uZw?oc=5",
+          "source": "한국경제",
+          "why": "제주항공·현대차 목표주가 희비 엇갈려…중견 건설사, 시멘트도 줄하향 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
