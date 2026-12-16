@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-17": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-17/kospi/",
+        "headline": "마이크론이 쏜 반도체 로켓, 코스피 9거래일 매도를 끊을까",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-16": {
       "kospi": {
         "state": "ready",
@@ -877,44 +896,13 @@
         "headline": "전력기기 -10%, 반도체 -7%, 코스피 한 달 최대 낙폭",
         "title": "5,059.69",
         "price": "5,059.69",
-        "time": "16:29",
-        "chg": -6.02
+        "time": "16:29"
       },
       "us": {
         "state": "ready",
         "url": "/briefings/2026-11-06/us/",
         "headline": "엔비디아, 약세장에 들어가다",
         "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:16"
-      }
-    },
-    "2026-11-05": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-05/kospi/",
-        "headline": "미 지수선물이 간밤 종가보다 더 강하게 뛰고 있어요.",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-05/close/",
-        "headline": "AI 규제 공포에 반도체 -9%, 코스피 300포인트 증발",
-        "title": "5,383.80",
-        "price": "5,383.80",
-        "time": "16:30"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-05/us/",
-        "headline": "다우는 축포, 반도체는 침묵 — 민주당 압승이 가른 두 세계",
-        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",

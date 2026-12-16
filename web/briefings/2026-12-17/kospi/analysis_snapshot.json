@@ -1,0 +1,360 @@
+{
+  "prediction": {
+    "direction": "상승 우위",
+    "up_pct": 90,
+    "down_pct": 10,
+    "confidence": 82,
+    "basis": "open"
+  },
+  "reason_title": "왜 오를까? — 반도체 폭주, SOX +6%·마이크론 +7.87%",
+  "todays_view": {
+    "view_title": "마이크론이 쏜 반도체 로켓, 코스피 9거래일 매도를 끊을까",
+    "dek": "간밤 SOX가 <b>+5.99%</b> 뛰고 마이크론은 <b>+7.87%</b>까지 치솟았어요. 한국 반도체 수출마저 역대 최대라, 오늘은 외국인 9거래일 순매도가 멈출지가 관전 포인트예요.",
+    "recap": [
+      {
+        "text": "외국인이 9거래일 연속 순매도를 이어갔어요. 어제도 <b>9,127억 원</b>을 팔아치웠고 코스피는 수급 부담 속에 눌렸어요.",
+        "codes": []
+      },
+      {
+        "text": "한국은행이 기준금리를 <b>3.00%→3.25%</b>로 올리며 물가 경계감을 드러냈어요. 금리 인상이 단기 변동성 요인으로 작용했어요.",
+        "codes": []
+      },
+      {
+        "text": "원/달러 환율이 외국인 달러 매수에 <b>1,340원대</b>로 올랐어요. 달러 강세 흐름이 외국인 매도와 겹치며 수급을 압박했어요.",
+        "codes": []
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "event",
+        "text": "마이크론 실적이 미국 장 마감 뒤 발표될 예정이에요 — HBM 수요 가늠자로 삼성전자·SK하이닉스 반응을 가를 변수예요.",
+        "source": "news"
+      },
+      {
+        "tag": "watch",
+        "text": "외국인이 9거래일 순매도 행진을 오늘 끊을지 확인하세요. SOX 급등이 수급 전환의 트리거가 될 수 있어요.",
+        "source": null
+      },
+      {
+        "tag": "watch",
+        "text": "원/달러 환율이 다시 하락 전환하는지 지켜보세요. 환율이 꺾여야 외국인 자금 유입이 힘을 받아요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>한국 반도체 수출이 역대 최대치를 찍으며 펀더멘털도 뒷받침해줘요.</b> 12월 초 반도체 수출이 전년 대비 <b>243.8%</b> 급증한 <b>181억 2,300만 달러</b>를 기록했어요. HBM·AI 수요가 꺾이지 않았다는 신호예요.",
+      "codes": []
+    },
+    {
+      "text": "<b>미 지수선물이 종가보다 한 단계 더 뛰며 상승 쪽에 무게를 실어요.</b> NQ선물이 <b>+3.17%</b>, S&P선물도 <b>+2.06%</b>로 전진했고, VIX는 <b>-6.42%</b> 급락해 리스크온 분위기가 뚜렷해요. 다만 외국인은 어제까지 9거래일째 순매도라 당장 수급 반전은 확신하기 이르고요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-17T07:29:31.426754+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-17T07:26:53.630932+09:00",
+    "briefing_date": "2026-12-17",
+    "us_session_date": "2026-12-16",
+    "session_label": "간밤",
+    "cards": [
+      {
+        "title": "팔아치운 반도체·기술주, 선물은 되사는 중",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 인프라·메모리 (프리마켓 반등)",
+            "marks": [
+              {
+                "ticker": "MU",
+                "name": "MU",
+                "pct": 7.87
+              },
+              {
+                "ticker": "AVGO",
+                "name": "AVGO",
+                "pct": 3.07
+              },
+              {
+                "ticker": "AMD",
+                "name": "AMD",
+                "pct": 9.3
+              }
+            ],
+            "proxy": null
+          },
+          {
+            "side": "down",
+            "label": "반도체·기술 (직전 정규장 약세)",
+            "marks": [
+              {
+                "ticker": "NVDA",
+                "name": "NVDA",
+                "pct": 3.41
+              },
+              {
+                "ticker": "AMAT",
+                "name": "AMAT",
+                "pct": 5.09
+              },
+              {
+                "ticker": "LRCX",
+                "name": "LRCX",
+                "pct": 7.94
+              },
+              {
+                "ticker": "KLAC",
+                "name": "KLAC",
+                "pct": 6.18
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 인프라·메모리는 <b>나란히 올랐어요</b>"
+      },
+      {
+        "title": "간밤 10시 30분 소매판매 — 소비 둔화 신호 확인할 시간",
+        "sides": [
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": 1.17
+              }
+            ],
+            "proxy": "S&P500"
+          }
+        ],
+        "check_line": "지수 전반은 <b>올랐어요</b>"
+      },
+      {
+        "title": "앤트로픽, IPO 락업 해제 뒤에도 주가 상승",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI·생성형 AI 밸류체인",
+            "marks": [
+              {
+                "ticker": "META",
+                "name": "META",
+                "pct": 3.07
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI·생성형 AI 밸류체인은 <b>올랐어요</b>"
+      },
+      {
+        "title": "오픈AI·메타·앤트로픽, 러시아군 AI 악용 적발해 계정 차단",
+        "sides": [
+          {
+            "side": "down",
+            "label": "빅테크 AI 규제 민감주",
+            "marks": [
+              {
+                "ticker": "META",
+                "name": "META",
+                "pct": 3.07
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "빅테크 AI 규제 민감주는 <b>올랐어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-17",
+    "generated_at": "2026-12-17T07:26:54.492071+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": []
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-16",
+    "direction": "하락 우위",
+    "ok": true,
+    "open_pct": -2.53
+  },
+  "prior_signals": {
+    "sox": 6.0,
+    "nasdaq": 1.48,
+    "nq": 3.17,
+    "ewy_resid": 3.5,
+    "vix": -6.4173,
+    "ai_ah": 0.982
+  },
+  "prev_supply": {
+    "date": "20261216",
+    "individual": -1981,
+    "institution": 2157,
+    "foreign": -9418
+  },
+  "us_session_map": {
+    "session": "2026-12-16",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": 1.17
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": 1.48
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": 0.43
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": 5.99
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": 3.41
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": 9.3
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": 3.07
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": 7.87
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": 5.04
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": 3.79
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": -0.34
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": 0.0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": -0.23
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": 3.07
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": 1.31
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": -0.72
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "VGT",
+        "name": "기술",
+        "pct": 2.59
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": 0.73
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": -0.29
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": -0.2
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 0.4
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": 0.68
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": 0.26
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 0.58
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": -0.13
+      },
+      {
+        "ticker": "VNQ",
+        "name": "부동산",
+        "pct": 0.23
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": 0.17
+      },
+      {
+        "ticker": "BUG",
+        "name": "보안",
+        "pct": 1.32
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": 1.35
+      }
+    ]
+  }
+}
