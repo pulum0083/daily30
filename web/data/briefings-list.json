@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-17/close/",
+        "headline": "마이크론이 지핀 반도체 랠리, 코스피 5150 넘었다",
+        "title": "5,153.66",
+        "price": "5,153.66",
+        "time": "16:29",
+        "chg": 2.26
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-16/kospi/",
         "headline": "어제 2.36% 빠졌는데, 오늘은 그 아픈 곳을 또 때린다",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
