@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T09:31:22.718207+09:00",
+  "generated_at": "2026-12-17T10:01:23.786019+09:00",
   "date": "2026-12-17",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 2.36,
-      "surge": 0.23,
+      "changePct": 2.41,
+      "surge": 0.31,
       "events": [
         {
           "time": "07:57",
@@ -31,15 +31,34 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 3.57,
-      "surge": 0.17,
-      "events": []
+      "changePct": 4.08,
+      "surge": 0.23,
+      "events": [
+        {
+          "time": "08:18",
+          "headline": "美 반도체주 훈풍에 '삼전닉스' 프리마켓서 4~6%대 급등",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0tY3ZUU2haMkdBaVRLaFZLN0k1UFZqb3pLTC1lTDYzc3BIWUdYMldZRy1aNlRucDA2a1VXbW02a0pVYlA4aURmaFliQzZ5THdRMXZJU0RFVGVMS1M3?oc=5",
+          "source": "뉴스핌",
+          "why": "미국 반도체주의 강세에 힘입어 SK하이닉스가 프리마켓에서 4~6%대 급등세를 보였다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:25",
+          "headline": "삼성전자·SK하이닉스 장 초반 동반 강세…美 반도체주 훈풍",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPU0JkMG90bXVmSllIT3I3TmRPRTRNbDE4clFYc1IxVWQ3cTZ6R1UzcFQ3cU11V2lGVWxweW1LcXAyQnZpVC01WkRGWS1kbEhpM3hyR1VxUTBGdGxOTUFWMHV5UVA5SUoxaGNUQzVXb3LSAXRBVV95cUxOR2lGLUQ5SkctN3NxRnpIWEMtSW41elNLbmNHN085bG02cVVYbzZsS3gwbXl6NG5RVUhKdkdlZ2dEazFfNVpWY2hpaFRZMF9USkRFaVRfSG1GOVYyUXFuOUQtOEdLY2hReTMzZjB0clJnZTFSbw?oc=5",
+          "source": "산경투데이",
+          "why": "삼성전자·SK하이닉스 장 초반 동반 강세…美 반도체주 훈풍",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -0.75,
-      "surge": 0.1,
+      "changePct": -1.32,
+      "surge": 0.16,
       "events": []
     }
   ]
