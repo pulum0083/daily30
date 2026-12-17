@@ -6379,11 +6379,11 @@
       "down_pct": 71,
       "confidence": 68,
       "basis": "open",
-      "actual_direction": null,
-      "actual_change_pct": null,
-      "is_correct": null,
+      "actual_direction": "하락",
+      "actual_change_pct": 0.59,
+      "is_correct": true,
       "generated_at": "2026-12-16T07:29:23.075757+09:00",
-      "checked_at": null,
+      "checked_at": "2026-12-17T09:11:13.137515+09:00",
       "prior_direction": "하락",
       "prior_score": -5.232,
       "prior_strength": "mid",
@@ -6406,7 +6406,8 @@
         "SMSN": -0.54,
         "SKHX": -1.702,
         "EWY": -0.343
-      }
+      },
+      "actual_open_pct": -2.53
     },
     {
       "date": "2026-12-16",
