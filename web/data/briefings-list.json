@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-18": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-18/kospi/",
+        "headline": "마이크론·애플 85억 달러 메모리 동맹, 코스피 반도체에 재연료",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-17": {
       "kospi": {
         "state": "ready",
@@ -876,8 +895,7 @@
         "headline": "2차전지 -8.59%, 삼성SDI 두 자릿수 급락에 코스피 5000 턱걸이",
         "title": "5,018.85",
         "price": "5,018.85",
-        "time": "16:31",
-        "chg": -0.81
+        "time": "16:31"
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_text": "▲",
         "title": "상승 우위",
         "time": "22:54"
-      }
-    },
-    "2026-11-06": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-06/kospi/",
-        "headline": "민주당이 이기니 반도체가 떨었다, SOX -12.25%",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-06/close/",
-        "headline": "전력기기 -10%, 반도체 -7%, 코스피 한 달 최대 낙폭",
-        "title": "5,059.69",
-        "price": "5,059.69",
-        "time": "16:29"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-06/us/",
-        "headline": "엔비디아, 약세장에 들어가다",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:16"
       }
     }
   }
