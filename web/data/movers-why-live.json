@@ -1,26 +1,64 @@
 {
-  "generated_at": "2026-12-17T11:31:41.571172+09:00",
+  "generated_at": "2026-12-17T12:01:21.082858+09:00",
   "date": "2026-12-17",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 2.01,
-      "surge": 0.49,
-      "events": []
+      "changePct": 2.39,
+      "surge": 0.53,
+      "events": [
+        {
+          "time": "09:13",
+          "headline": "하나증권 \"삼성전자, 100조원대 규모 주주환원이 주가 하단 탄탄…목표가 40만원\"",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kN01pWEhjcTN5SWdYamxLd203WE53U1B2Z1ZXVXJ6N09JMDlhQVpPRGZQTWtoVnB4TXlJcTU0bnFXcGpJU0ktYVdyNWx6RXc2TjR2RjQ4cEE2NXBiTWxmRUxwbw?oc=5",
+          "source": "시사뉴스",
+          "why": "하나증권은 삼성전자의 100조원대 주주환원이 주가 하단을 탄탄하게 지지할 것으로 전망하며 목표가를 40만원으로 제시했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:11",
+          "headline": "삼성전자·SK하이닉스, 美 반도체 훈풍.. '강세'",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSUhJMklELVJLOTF5aVNoSWc3bUpKZHFKZHdzRXNzZ1NGN2M4OXRDeTktLUw1ek54d0xtNS16YkVCYUt2T2VYY2duYjJCbWZwLXhrWnFURklONThUUlR0SjlzWFdwTDhDaDlvNjcxam5MbHdXcHRLb0pSSzhPYVhxbkFrSVI?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "삼성전자·SK하이닉스, 美 반도체 훈풍.. '강세'",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 3.57,
-      "surge": 0.39,
-      "events": []
+      "changePct": 4.42,
+      "surge": 0.43,
+      "events": [
+        {
+          "time": "10:17",
+          "headline": "SK하이닉스, 외국인/기관 동시 순매수… 주가 +3.49%",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAxV0RQNG94WC1Kc29hZUZ2SG5UX1VTeVgyRmFwaUNSZlpxVVhsaWQ4MmFTVm05WkhpWWNpUVNreENmM1NzQWxiSUlaY2VBV1dQd1ZUVXVTWWkxTkRX?oc=5",
+          "source": "뉴스핌",
+          "why": "SK하이닉스가 외국인과 기관의 동시 순매수에 힘입어 주가가 3.49% 상승했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:25",
+          "headline": "삼성전자·SK하이닉스 장 초반 동반 강세…美 반도체주 훈풍",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPU0JkMG90bXVmSllIT3I3TmRPRTRNbDE4clFYc1IxVWQ3cTZ6R1UzcFQ3cU11V2lGVWxweW1LcXAyQnZpVC01WkRGWS1kbEhpM3hyR1VxUTBGdGxOTUFWMHV5UVA5SUoxaGNUQzVXb3LSAXRBVV95cUxOR2lGLUQ5SkctN3NxRnpIWEMtSW41elNLbmNHN085bG02cVVYbzZsS3gwbXl6NG5RVUhKdkdlZ2dEazFfNVpWY2hpaFRZMF9USkRFaVRfSG1GOVYyUXFuOUQtOEdLY2hReTMzZjB0clJnZTFSbw?oc=5",
+          "source": "산경투데이",
+          "why": "삼성전자·SK하이닉스 장 초반 동반 강세…美 반도체주 훈풍",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
       "changePct": -1.32,
-      "surge": 0.24,
+      "surge": 0.27,
       "events": []
     }
   ]
