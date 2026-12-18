@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-18/close/",
+        "headline": "5231까지 찍고 반납, 조선·자동차가 반도체 숨고르기 받아냈다",
+        "title": "5,150.48",
+        "price": "5,150.48",
+        "time": "16:29",
+        "chg": -0.06
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-17/kospi/",
         "headline": "마이크론이 쏜 반도체 로켓, 코스피 9거래일 매도를 끊을까",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-17/us/",
         "headline": "반도체가 어제 잔치를 벌였는데, 프리마켓은 숙취가 아니라 해장이었다",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -72,6 +79,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-16/us/",
         "headline": "어제 다 던지더니, 오늘 밤엔 다시 주워 담는다",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",

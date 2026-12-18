@@ -1,12 +1,6 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "kospi_days": [
-  {
-   "date": "2026-12-04",
-   "close": 5241.55,
-   "pct": -5.01,
-   "open_pct": 1.83
-  },
   {
    "date": "2026-12-07",
    "close": 5223.94,
@@ -60,15 +54,15 @@
    "close": 5153.66,
    "pct": 2.26,
    "open_pct": 3.03
+  },
+  {
+   "date": "2026-12-18",
+   "close": 5150.48,
+   "pct": -0.06,
+   "open_pct": -0.16
   }
  ],
  "scores": [
-  {
-   "date": "2026-12-04",
-   "direction": "상승 우위",
-   "open_pct": 1.83,
-   "ok": true
-  },
   {
    "date": "2026-12-07",
    "direction": "하락 우위",
@@ -122,57 +116,63 @@
    "direction": "상승 우위",
    "open_pct": 3.03,
    "ok": true
+  },
+  {
+   "date": "2026-12-18",
+   "direction": "상승 우위",
+   "open_pct": -0.16,
+   "ok": false
   }
  ],
  "sectors_week": [
   {
    "key": "semicon",
    "label": "반도체",
-   "pct": 9.04,
+   "pct": 7.63,
    "n": 7
   },
   {
    "key": "power",
    "label": "전력기기",
-   "pct": 4.62,
+   "pct": 5.72,
    "n": 5
   },
   {
-   "key": "battery",
-   "label": "2차전지",
-   "pct": 2.41,
-   "n": 6
+   "key": "ship",
+   "label": "조선",
+   "pct": 3.41,
+   "n": 4
   },
   {
    "key": "auto",
    "label": "자동차",
-   "pct": 1.06,
+   "pct": 3.37,
+   "n": 6
+  },
+  {
+   "key": "battery",
+   "label": "2차전지",
+   "pct": 1.91,
    "n": 6
   },
   {
    "key": "bio",
    "label": "바이오",
-   "pct": -0.21,
+   "pct": -0.25,
    "n": 6
-  },
-  {
-   "key": "ship",
-   "label": "조선",
-   "pct": -0.82,
-   "n": 4
   },
   {
    "key": "finance",
    "label": "금융",
-   "pct": -2.44,
+   "pct": -1.32,
    "n": 7
   },
   {
    "key": "defense",
    "label": "방산",
-   "pct": -3.44,
+   "pct": -3.77,
    "n": 5
   }
  ],
- "generated_at": "2026-12-17T16:31:30+09:00"
+ "generated_at": "2026-12-18T16:30:49+09:00"
 }
