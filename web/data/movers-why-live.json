@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-12-18T14:32:04.343412+09:00",
+  "generated_at": "2026-12-18T15:01:27.999900+09:00",
   "date": "2026-12-18",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -1.06,
-      "surge": 0.54,
-      "events": []
+      "changePct": -1.51,
+      "surge": 0.6,
+      "events": [
+        {
+          "time": "10:50",
+          "headline": "“지금이 마지막 탈출 기회?”… 삼성전자·SK하이닉스 주가 30년간 못 돌아올 수도",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE82ckRXeVdzR2xDRTIta09KMEFiS1lKV2g0ekRCZGZ3UWxicnFOZ1hLaVl6a0ItcksxTV83bGV4a0ZMWHJxaDEyWENGSTVZQQ?oc=5",
+          "source": "전자신문",
+          "why": "삼성전자와 SK하이닉스 주가가 30년간 회복하기 어려울 수 있다는 전망이 제기되었습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:27",
+          "headline": "美 반도체주 폭등에 환호했는데…삼전닉스 주가 왜 주춤하나",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1oVlRydWJnQTZMRTE3MEtfRXVBZTQ0blBJd014VWl0RVA3dEF4SkRyNVFvQU9CeUFhTnhwY0pvZkhTajBhODJuakJQQ2cyeGhaOW15T0J4enVmZw?oc=5",
+          "source": "한국경제",
+          "why": "美 반도체주 폭등에 환호했는데…삼전닉스 주가 왜 주춤하나 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -0.82,
-      "surge": 0.58,
+      "changePct": -1.02,
+      "surge": 0.61,
       "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 3.77,
-      "surge": 0.96,
+      "changePct": 3.02,
+      "surge": 1.05,
       "events": []
     }
   ]
