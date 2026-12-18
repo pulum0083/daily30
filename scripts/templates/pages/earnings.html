@@ -15,7 +15,7 @@
 {%- endmacro %}
 {% block title %}{{ ev.name }} 실적 발표일 한국 시간 {{ kr_long }} — 예상치·지난 반응 | 더블샷(Double-Shot){% endblock %}
 {% block og_title %}{{ title }}{% endblock %}
-{% block og_desc %}{{ ev.name }}({{ ev.ticker }}) {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤, 한국 시간 {{ kr_label }} 새벽에 나와요. 시장 예상, 회사 전망, 지난 {{ st.n }}번 발표 뒤 {{ ev.name }}·SK하이닉스·삼성전자·코스피 반응을 실측으로 정리했어요.{% endblock %}
+{% block og_desc %}{{ ev.name }}({{ ev.ticker }}) {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤, 한국 시간 {{ kr_label }} 새벽에 {% if d.result %}나왔어요{% else %}나와요{% endif %}. 시장 예상, 회사 전망, 지난 {{ st.n }}번 발표 뒤 {{ ev.name }}·SK하이닉스·삼성전자·코스피 반응을 실측으로 정리했어요.{% endblock %}
 {% block head_extra %}
 {% include "pages/_lt_css.html" %}
 <style>
@@ -106,8 +106,10 @@
   </div>
   <p class="er-eye">{{ ev.name }} 실적 발표일 · 한국 시간 {{ kr_label }} 새벽</p>
   <h1 class="ltp-title">{{ title }}</h1>
-  <p class="ltp-lead">{{ ev.name }}({{ ev.ticker }})의 {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤에 나와요.
-    한국 시간으로는 {{ kr_label }} 새벽이라, 그날 아침 코스피가 열리기 전에 결과를 알 수 있어요.</p>
+  {% if d.result %}<p class="ltp-lead">{{ ev.name }}({{ ev.ticker }})의 {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤에 나왔어요.
+    한국 시간으로는 {{ kr_label }} 새벽이라, 그날 아침 코스피가 열리기 전에 결과가 먼저 반영됐어요.</p>
+  {% else %}<p class="ltp-lead">{{ ev.name }}({{ ev.ticker }})의 {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤에 나와요.
+    한국 시간으로는 {{ kr_label }} 새벽이라, 그날 아침 코스피가 열리기 전에 결과를 알 수 있어요.</p>{% endif %}
   <div class="er-chips">
     <span class="er-chip dday" data-kr="{{ kr_day }}">{% if dday > 0 %}D-{{ dday }}{% elif dday == 0 %}D-day{% else %}발표 끝남{% endif %}</span>
     <span class="er-chip">{{ d.asof[5:7] | int }}/{{ d.asof[8:] | int }} 종가 {{ '{:,.2f}'.format(d.close) }}달러 {{ p(d.last_pct, True) }}</span>
