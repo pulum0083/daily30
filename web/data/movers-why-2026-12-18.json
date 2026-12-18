@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-12-18T10:31:51.925792+09:00",
+  "generated_at": "2026-12-18T11:01:43.944991+09:00",
   "date": "2026-12-18",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -0.56,
-      "surge": 0.3,
-      "events": []
+      "changePct": -0.28,
+      "surge": 0.34,
+      "events": [
+        {
+          "time": "10:15",
+          "headline": "“삼성전자 23만원 vs 60만원”…국내외 증권사 목표주가 2.6배 차이",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE03TnJ0ajRVQjBwT0Q4aEd4LTd1U2ljVTcwLU85UTBDOGtTRm8xUnEwdWJmeTlUOV84d0xRWUMwNWcyc25wQm1FVWUzMWZnUkVPUFBhZWhSWXZSSVlhWkoxOS1R?oc=5",
+          "source": "디지털데일리",
+          "why": "국내외 증권사들이 삼성전자의 목표주가를 23만원에서 60만원까지 제시하며 최대 2.6배의 차이를 보여 투자자들의 관심이 쏠리고 있다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "09:35",
+          "headline": "삼성전자 주가 상승 중",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE42RkdDNHpvREkyenhrS1BXS3dyU1g4aENBeGFtdWNkM3ItQmJSS0dPeWxuQ1d1VUFuZWlxSjZaTDdxS09tbm1oYnlqVHo5T0hTMUM4bks0aUxfM0FxVjAtM1NNXzRHemVTck1rY3FPeFRPTGZO?oc=5",
+          "source": "아시아뉴스통신",
+          "why": "삼성전자 주가 상승 중 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
       "changePct": 0.33,
-      "surge": 0.37,
+      "surge": 0.41,
       "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.26,
-      "surge": 0.37,
+      "changePct": 4.34,
+      "surge": 0.57,
       "events": []
     }
   ]
