@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T12:01:41.140194+09:00",
+  "generated_at": "2026-12-18T12:31:19.243155+09:00",
   "date": "2026-12-18",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -0.06,
-      "surge": 0.4,
+      "changePct": -0.22,
+      "surge": 0.42,
       "events": [
         {
           "time": "10:50",
@@ -18,11 +18,11 @@
           "sentiment": "neg"
         },
         {
-          "time": "10:15",
-          "headline": "“삼성전자 23만원 vs 60만원”…국내외 증권사 목표주가 2.6배 차이",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE03TnJ0ajRVQjBwT0Q4aEd4LTd1U2ljVTcwLU85UTBDOGtTRm8xUnEwdWJmeTlUOV84d0xRWUMwNWcyc25wQm1FVWUzMWZnUkVPUFBhZWhSWXZSSVlhWkoxOS1R?oc=5",
-          "source": "디지털데일리",
-          "why": "“삼성전자 23만원 vs 60만원”…국내외 증권사 목표주가 2.6배 차이 (개별 인과 단정 안 함)",
+          "time": "09:27",
+          "headline": "美 반도체주 폭등에 환호했는데…삼전닉스 주가 왜 주춤하나",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1oVlRydWJnQTZMRTE3MEtfRXVBZTQ0blBJd014VWl0RVA3dEF4SkRyNVFvQU9CeUFhTnhwY0pvZkhTajBhODJuakJQQ2cyeGhaOW15T0J4enVmZw?oc=5",
+          "source": "한국경제",
+          "why": "美 반도체주 폭등에 환호했는데…삼전닉스 주가 왜 주춤하나 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         }
@@ -31,22 +31,41 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 0.0,
-      "surge": 0.48,
-      "events": []
+      "changePct": 0.25,
+      "surge": 0.5,
+      "events": [
+        {
+          "time": "07:20",
+          "headline": "\"18만 전자·120만 닉스 지금이 고점, 다시 찍으려면 30년\"…전문가의 섬뜩한 경고",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5tRmkwYklEdmJwOWZvZzVxMElGNE8ta21lTUxjT19qR1VxYk43ZnludG5tZU9EWE1zZW5ySzZiNS1oN2s0Q0ZxdlNVYlVPamltU0V2WjllWFBYNXdvQUdzX1J3?oc=5",
+          "source": "매일신문",
+          "why": "전문가는 SK하이닉스 주가가 현재 고점이며, 과거 수준으로 돌아가려면 30년이 걸릴 수 있다고 경고했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "10:50",
+          "headline": "“지금이 마지막 탈출 기회?”… 삼성전자·SK하이닉스 주가 30년간 못 돌아올 수도",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE82ckRXeVdzR2xDRTIta09KMEFiS1lKV2g0ekRCZGZ3UWxicnFOZ1hLaVl6a0ItcksxTV83bGV4a0ZMWHJxaDEyWENGSTVZQQ?oc=5",
+          "source": "전자신문",
+          "why": "“지금이 마지막 탈출 기회?”… 삼성전자·SK하이닉스 주가 30년간 못 돌아올 수도 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 4.34,
-      "surge": 0.73,
+      "changePct": 3.96,
+      "surge": 0.76,
       "events": [
         {
           "time": "10:17",
           "headline": "현대차, 외국인/기관 동시 순매수… 주가 +1.89%",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5VblBudHJNR2hxSGNxM0Q2Qk9tbUJiaGJRekQ4aVJWRmxVLUZhbnNkX1ZlN2YzbloxSHpSUTcxQ29RRWQ2YVhRWHNDcU9USm1WMlc0bWY3QXk5dUky?oc=5",
           "source": "뉴스핌",
-          "why": "외국인과 기관 투자자의 동시 순매수로 현대차 주가가 1.89% 상승했다.",
+          "why": "외국인과 기관 투자자가 현대차를 동시에 순매수하며 주가가 1.89% 상승했다.",
           "tier": "why",
           "sentiment": "pos"
         },
