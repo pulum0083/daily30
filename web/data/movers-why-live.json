@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-18T09:01:30.727117+09:00",
+  "generated_at": "2026-12-18T09:31:29.827997+09:00",
   "date": "2026-12-18",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -0.61,
-      "surge": 0.05,
+      "changePct": 0.0,
+      "surge": 0.17,
       "events": [
         {
-          "time": "07:39",
-          "headline": "삼성전자 목표가 23만원 vs 53만원···엇갈 반도체 업황 전망",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBmUlBneWxIUkFuaDJrSkpUSXFzekhHTGNjS3BSQ3ZwU0piM2Y2YW5IVU10SkdRTHFOeXphRlNZTlRJV3VDQkRQUm5mZHZiUGx4bVlZTm41RTd0S0U0MVhYSFRCYzZGNUxqaXlxeA?oc=5",
-          "source": "스마트비즈",
-          "why": "삼성전자 목표주가가 반도체 업황 전망에 따라 23만원에서 53만원까지 엇갈리고 있다. (개별 인과 단정 안 함)",
+          "time": "08:46",
+          "headline": "하나증권 \"미국 엔비디아 주가 급등, 삼성전자 SK하이닉스 훈풍 기대\"",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE44dE9JMmlsU2I0b1k1eXZOLXpaVkZPOWZnd2FqOHB0MERZWWFaM2dnS2dVWF9wTE4wX1dtckR4SmJSZTg1OEg2dTdFV0taQUVNSjBON1VET2ItSDk3T2U5YUJtR3FRdHBPQ2FsczdXbHdoT2M?oc=5",
+          "source": "비즈니스포스트",
+          "why": "하나증권은 미국 엔비디아 주가 급등으로 삼성전자와 SK하이닉스에 긍정적인 영향을 기대한다고 분석했다. (개별 인과 단정 안 함)",
           "tier": "related",
-          "sentiment": "neu"
+          "sentiment": "pos"
         },
         {
           "time": "08:33",
@@ -31,15 +31,15 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -1.23,
-      "surge": 0.04,
+      "changePct": 0.65,
+      "surge": 0.16,
       "events": [
         {
           "time": "05:00",
           "headline": "20조 자사주 매입 끝낸 SK하이닉스…18일 주가 가를 두 변수",
           "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBtQ0JNbnRPeGY0M0tjZUhmTjQ1YlhXTjJER0xwVU44cTlBcUlVLWFaaV9SZ1VSQ0llSjVGbkM4cFlwVmFIaHI3aXhBeVhURVVxQVNad1J6b2Q?oc=5",
           "source": "세계일보",
-          "why": "SK하이닉스가 20조원 규모의 자사주 매입을 완료했으며, 18일 주가에 영향을 미칠 두 가지 변수가 주목받고 있다. (개별 인과 단정 안 함)",
+          "why": "SK하이닉스가 20조 원 규모의 자사주 매입을 완료했으며, 18일 주가에 영향을 미칠 두 가지 변수가 주목받고 있습니다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
         },
@@ -57,17 +57,26 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.32,
-      "surge": 0.04,
+      "changePct": 2.08,
+      "surge": 0.18,
       "events": [
         {
           "time": "08:51",
           "headline": "현대차, '더 뉴 싼타페' 계약 돌입…하이브리드 연비 15.6km/ℓ",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lTE9SeDZ3S011cUJKMlBIekEwazE3a2pUcl9BQzdmYXFKUVkzaHNweUo0aXpRcTg4cjFBQW5iMElhcU55RU4xbnNXakdrMWEyNmRGZTdHSkRhby1L?oc=5",
           "source": "뉴스핌",
-          "why": "현대차가 연비 15.6km/ℓ의 '더 뉴 싼타페' 하이브리드 모델 계약을 시작했다. (개별 인과 단정 안 함)",
-          "tier": "related",
+          "why": "현대차가 연비 15.6km/ℓ의 하이브리드 모델을 포함한 '더 뉴 싼타페' 계약을 시작했다.",
+          "tier": "why",
           "sentiment": "pos"
+        },
+        {
+          "time": "09:10",
+          "headline": "현대차, GT 레이싱 진출…후륜구동 경주차 '프로젝트 N GT' 개발",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HVGhxM1htTGVSU3RQOTdhZW9UMVVXMG1rclBWRVBYcDdZMUpaZTJkTXN2V0ExR2hxQlBid2RVY1NDaGpyNVF6NVFlajl0V1pkMFZxVm1ZRzBCUFY3?oc=5",
+          "source": "뉴스핌",
+          "why": "현대차, GT 레이싱 진출…후륜구동 경주차 '프로젝트 N GT' 개발 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
         }
       ]
     }
