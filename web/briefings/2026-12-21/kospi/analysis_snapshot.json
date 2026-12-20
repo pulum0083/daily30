@@ -1,0 +1,352 @@
+{
+  "prediction": {
+    "direction": "상승 우위",
+    "up_pct": 78,
+    "down_pct": 22,
+    "confidence": 68,
+    "basis": "open"
+  },
+  "reason_title": "나스닥 +1.92%, 선물은 더 뜨겁다 — +2.67%",
+  "todays_view": {
+    "view_title": "반도체 수출은 웃는데, 마이크론은 왜 울었나",
+    "dek": "한국 반도체 수출이 전년 대비 <b>243.8%</b> 늘며 역대 최대를 찍었는데, 정작 마이크론은 지난 목요일 실적 이후 급등분을 금요일에 <b>-6.22%</b> 반납했어요. 숫자는 호황을 가리키는데 주가는 숨 고르기, 이 간극을 오늘 코스피가 어떻게 메울지가 관전 포인트예요.",
+    "recap": [
+      {
+        "text": "지난 금요일 뉴욕 3대 지수가 동반 상승했어요. 나스닥 <b>+1.92%</b>, S&P500 <b>+1.46%</b>, 다우 <b>+1.23%</b> 올랐고 반도체(SOX)는 <b>+0.14%</b>로 숨을 골랐어요.",
+        "codes": []
+      },
+      {
+        "text": "외국인이 11거래일 연속 순매도를 이어가며 코스피 수급이 눌렸어요. 직전 거래일에도 외국인 <b>-2,937억원</b> 순매도, 기관이 <b>+4,228억원</b>으로 받아내며 지수를 방어했어요.",
+        "codes": []
+      },
+      {
+        "text": "채권·환율도 요동쳤어요. 일본은행 금리 인상 영향으로 국고채 3년물이 <b>3.543%</b>로 올랐고, 원/달러는 <b>1338.1원</b>으로 내렸어요.",
+        "codes": []
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "event",
+        "text": "모레 밤 10시 30분 미국 근원 PCE·GDP 확정치가 발표돼요. 금리·달러 방향을 가늠할 이번 주 최대 이벤트예요.",
+        "source": "calendar"
+      },
+      {
+        "tag": "watch",
+        "text": "외국인 순매도가 12거래일째 이어질지, 아니면 끊길지가 오늘 수급의 핵심이에요.",
+        "source": null
+      },
+      {
+        "tag": "watch",
+        "text": "마이크론발 메모리 숨 고르기가 삼성전자·SK하이닉스로 옮겨붙을지 지켜보세요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>미국 지수선물이 종가보다 더 뜨거워요.</b> 나스닥선물 <b>+2.67%</b>, S&P선물 <b>+2.44%</b>로 지난 금요일 종가 상승폭을 웃돌고 있어서, 코스피도 갭 상승 출발 가능성이 높아요.",
+      "codes": []
+    },
+    {
+      "text": "<b>반도체 수출은 역대급인데 메모리 주가는 엇갈려요.</b> 한국 반도체 수출이 <b>+243.8%</b> 급증한 반면 마이크론은 지난 금요일 <b>-6.22%</b> 밀렸어요. 수급 탄력은 국내 반도체 대형주 반응에 달려 있어요.",
+      "codes": []
+    },
+    {
+      "text": "<b>VIX 급락이 위험자산 선호를 뒷받침해요.</b> VIX가 <b>-14.67%</b> 떨어져 17선까지 내려왔고, 엔비디아 CEO 관련 불확실성 해소 소식도 기술주 매수 심리를 자극했어요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-21T07:29:58.069685+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-21T07:27:14.669936+09:00",
+    "briefing_date": "2026-12-21",
+    "us_session_date": "2026-12-18",
+    "session_label": "지난 금요일",
+    "cards": [
+      {
+        "title": "마이크론, 실적은 서프라이즈인데 시간외 급락 — \"기대가 너무 컸다\"",
+        "sides": [
+          {
+            "side": "down",
+            "label": "메모리·D램",
+            "marks": [
+              {
+                "ticker": "SNDK",
+                "name": "SNDK",
+                "pct": -4.38
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "메모리·D램은 <b>내렸어요</b>"
+      },
+      {
+        "title": "마이크론, 뉴욕에 250억 달러 신규 공장 투자 발표",
+        "sides": [
+          {
+            "side": "up",
+            "label": "반도체 장비",
+            "marks": [
+              {
+                "ticker": "AMAT",
+                "name": "AMAT",
+                "pct": 0.52
+              },
+              {
+                "ticker": "LRCX",
+                "name": "LRCX",
+                "pct": -1.24
+              },
+              {
+                "ticker": "KLAC",
+                "name": "KLAC",
+                "pct": 1.0
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "반도체 장비는 <b>엇갈렸어요</b>"
+      },
+      {
+        "title": "앤트로픽, 연일 뉴스 — 창업자 자산 신기록에 신제품·과학 투자까지",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 플랫폼·클라우드",
+            "marks": [
+              {
+                "ticker": "MSFT",
+                "name": "MSFT",
+                "pct": 2.95
+              },
+              {
+                "ticker": "AMZN",
+                "name": "AMZN",
+                "pct": 1.91
+              },
+              {
+                "ticker": "GOOGL",
+                "name": "GOOGL",
+                "pct": 0.92
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 플랫폼·클라우드는 <b>나란히 올랐어요</b>"
+      },
+      {
+        "title": "VIX는 떨어지는데 10년물 금리는 다시 꿈틀 — 랠리 속 체력 점검",
+        "sides": [
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": 1.46
+              },
+              {
+                "ticker": "^VIX",
+                "name": "VIX",
+                "pct": -14.67
+              }
+            ],
+            "proxy": "S&P500·VIX"
+          }
+        ],
+        "check_line": "지수 전반은 <b>올랐어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-21",
+    "generated_at": "2026-12-21T07:27:15.799317+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": []
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-18",
+    "direction": "상승 우위",
+    "ok": false,
+    "open_pct": -0.16
+  },
+  "prior_signals": {
+    "sox": 0.14,
+    "nasdaq": 1.92,
+    "nq": 2.67,
+    "ewy_resid": -2.58,
+    "vix": -14.6712,
+    "ai_ah": 0.0
+  },
+  "prev_supply": {
+    "date": "20261218",
+    "individual": -2009,
+    "institution": 4228,
+    "foreign": -2937
+  },
+  "us_session_map": {
+    "session": "2026-12-18",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": 1.46
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": 1.92
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": 1.23
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": 0.14
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": 2.5
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": 1.12
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": 0.51
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": -6.22
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": -0.56
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": 0.37
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": 2.75
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": 2.95
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": 1.91
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": 1.23
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": 0.92
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": 4.6
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "VGT",
+        "name": "기술",
+        "pct": 1.84
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": 2.58
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": 2.0
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": 1.27
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 2.32
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": 1.22
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": 0.13
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 1.43
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": 1.01
+      },
+      {
+        "ticker": "VNQ",
+        "name": "부동산",
+        "pct": 0.05
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": 0.59
+      },
+      {
+        "ticker": "BUG",
+        "name": "보안",
+        "pct": 5.53
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": 3.19
+      }
+    ]
+  }
+}

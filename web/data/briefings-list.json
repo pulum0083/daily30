@@ -1,10 +1,30 @@
 {
   "slots": {
+    "2026-12-21": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-21/kospi/",
+        "headline": "반도체 수출은 웃는데, 마이크론은 왜 울었나",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:30"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-18": {
       "kospi": {
         "state": "ready",
         "url": "/briefings/2026-12-18/kospi/",
         "headline": "마이크론·애플 85억 달러 메모리 동맹, 코스피 반도체에 재연료",
+        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -23,6 +43,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-18/us/",
         "headline": "반도체가 어제 잔치를 벌이더니, 오늘 프리마켓은 숙취예요",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -877,8 +898,7 @@
         "headline": "어제 -0.81%는 잊어라, 코스피 대부분 종목이 들고 일어나 +4.39%",
         "title": "5,239.13",
         "price": "5,239.13",
-        "time": "16:29",
-        "chg": 4.39
+        "time": "16:29"
       },
       "us": {
         "state": "ready",
@@ -889,36 +909,6 @@
         "pill_text": "▲",
         "title": "상승 우위",
         "time": "21:17"
-      }
-    },
-    "2026-11-09": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-09/kospi/",
-        "headline": "목요일, 금요일… 반도체가 롤러코스터에서 내릴까",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:30"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-09/close/",
-        "headline": "2차전지 -8.59%, 삼성SDI 두 자릿수 급락에 코스피 5000 턱걸이",
-        "title": "5,018.85",
-        "price": "5,018.85",
-        "time": "16:31"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-09/us/",
-        "headline": "황 CEO 스캔들에 엔비디아만 홀로 흔들린다",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "22:54"
       }
     }
   }
