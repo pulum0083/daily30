@@ -67,7 +67,10 @@ def test_context_events_state_and_gauge():
     assert [e["t"] for e in ev] == ["나스닥 100 고점", "확인된 사건", "이번 하락의 가장 낮은 종가", "FOMC"]   # 고점 전 일은 뺀다
     assert ev[-1]["done"] is False and ev[-1]["sub"] == "예정" and ev[-1]["v"] == ""
     assert ev[2]["sub"].startswith("−20%까지 ") and "남기고 멈춤" in ev[2]["sub"]
-    assert "베어 마켓 문턱 앞" in ctx["state"] and ctx["gap20"] == "0.2"
+    assert "문턱 앞" not in ctx["state"] and "0.2%p 앞두고 되돌아섰어요" in ctx["state"] and ctx["gap20"] == "0.2"   # 지금 −13.3%라 '지금은 문턱 앞'이 아니다
+    r = _rows([100.0] + _ramp(100, 75, 30) + _ramp(75, 120, 300) + _ramp(120, 96.2, 33) + _ramp(96.2, 100, 3), start="2026-01-01")
+    near = nb.context(nb.build(r, r[-1][0]), [])["nb"]   # 지금 −16.7% — 그때만 '지금은 문턱 앞'
+    assert near["state"].startswith("지금은 <b>베어 마켓 문턱 앞</b>이에요.") and "까지 내려갔어요" in near["state"]
     assert not ctx["has_cur_b"]
     assert 'data-n="2"' in ctx["chart_r"] and "−20% 베어 마켓 선" in ctx["chart_r"]
     assert ctx["now"].startswith("−") and not re.search(r">-\d", ctx["chart_r"] + ctx["chart_b"])   # 눈금·이름표는 마이너스 기호

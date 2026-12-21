@@ -84,7 +84,7 @@
     <div class="nb-gt"><span{% if nb.now_x|float > 70 %} class="r"{% elif nb.now_x|float < 30 %} class="l"{% endif %} style="left:{{ nb.now_x }}%">지금 {{ nb.now }}%</span>{% if nb.deep != nb.now %}<span{% if nb.deep_x|float > 70 %} class="r"{% elif nb.deep_x|float < 30 %} class="l"{% endif %} style="left:{{ nb.deep_x }}%">이번 하락 최저 {{ nb.deep }}%</span>{% endif %}</div>
     <div class="nb-gauge"><i class="d" style="left:{{ nb.deep_x }}%"></i><i class="c" style="left:{{ nb.now_x }}%"></i></div>
     <div class="nb-gl"><span style="left:0">−25%</span><span style="left:20%">−20%</span><span style="left:100%">고점 0</span></div>
-    <p class="nb-say">{{ nb.state | safe }}{% if nb.a_rec and nb.a_non %}<br>과거 하락장은 1년쯤 뒤 경기 침체 때 평균 <b>{{ nb.a_rec }}%</b>, 침체가 없던 때 평균 <b>{{ nb.a_non }}%</b>(고점 대비)로 갈렸어요.{% endif %}</p>
+    <p class="nb-say">{{ nb.state | safe }}{% if nb.a_rec and nb.a_non %}<br>과거 하락장 {{ nb.n }}번은 고점 1년 뒤 지수가, 경기 침체가 온 {{ nb.n_rec }}번은 평균 <b>{{ nb.a_rec }}%</b>, 침체가 없던 {{ nb.n_non }}번은 평균 <b>{{ nb.a_non }}%</b>(고점 대비)였어요.{% endif %}</p>
   </section>
 
   <section class="ltp-card">

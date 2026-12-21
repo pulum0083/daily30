@@ -305,9 +305,12 @@ def context(data: dict, events: list | None = None) -> dict:
         state = "지금은 <b>베어 마켓 안</b>이에요."
     elif in_bear:
         state = f"{md(cur['dates'][deep_i])}에 {pct1(deep)}%까지 빠져 베어 마켓에 들어갔다가 지금은 {pct1(now)}%예요."
+    elif now < -15:   # '문턱 앞'은 지금 자리로만 말한다(2026-12-21 — 바닥에서 되돌아온 뒤에도 '지금은 문턱 앞'이라고 했다)
+        state = "지금은 <b>베어 마켓 문턱 앞</b>이에요. 고점 뒤 가장 낮은 자리예요." if deep_i == len(pp) - 1 \
+            else f"지금은 <b>베어 마켓 문턱 앞</b>이에요. {md(cur['dates'][deep_i])}엔 {pct1(deep)}%까지 내려갔어요."
     elif deep < -15:
-        state = f"지금은 <b>베어 마켓 문턱 앞</b>이에요. {md(cur['dates'][deep_i])}에 {pct1(deep)}%까지 내려갔다가 되돌아왔어요." if deep_i < len(pp) - 1 \
-            else f"지금은 <b>베어 마켓 문턱 앞</b>이에요. 고점 뒤 가장 낮은 자리예요."
+        state = (f"{md(cur['dates'][deep_i])}에 {pct1(deep)}%까지 빠져 베어 마켓 기준(−20%)을 "
+                 f"{round(deep + 20, 1):.1f}%p 앞두고 되돌아섰어요. 지금은 <b>고점에서 {pct1(now)}%</b>예요.")
     elif cur["days"] == 0:
         state = "지금 나스닥 100은 <b>고점</b>이에요."
     else:
