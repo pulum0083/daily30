@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-21T09:01:39.569771+09:00",
+  "generated_at": "2026-12-21T09:31:29.942046+09:00",
   "date": "2026-12-21",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.52,
-      "surge": 0.04,
+      "changePct": 0.62,
+      "surge": 0.16,
       "events": [
         {
           "time": "00:05",
           "headline": "내년 반도체 공급 부족 심화…삼성전자 53만원 목표주가 제시",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0yWnpOSnpmVElJY1UyejBfd2tiaDE4X0pLSGJwV252alN0UUZJWlhTb0NYM0pGQTRZN2p1TXZJRHliSXpfeWp1NXQ4OVR2X0otck1FSVh3bk96cUdfT0dvTmJxdkJFZDBFWUg4OWtaNlVIMHfSAXdBVV95cUxQMkFwTWktUkRYbUZsNEhoNXl0ZW1kQmQxOXRTbUNrQXNSWGY1X3hheVB5Q2hkWWtuMmItLW5LblNOdkVEbTdPOGNzR3A5cUVzWkVpMTBGd0l5ekZSQXktZmVBR0tzT0tRTHFycE1sMWE2dk8wUTlQMA?oc=5",
           "source": "핀포인트뉴스",
-          "why": "내년 반도체 공급 부족 심화 전망에 따라 삼성전자에 53만원 목표주가가 제시되었습니다. (개별 인과 단정 안 함)",
+          "why": "내년 반도체 공급 부족 심화 전망에 따라 삼성전자의 목표주가가 53만원으로 제시되었습니다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "pos"
         },
@@ -31,15 +31,34 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 1.06,
-      "surge": 0.02,
-      "events": []
+      "changePct": -0.08,
+      "surge": 0.09,
+      "events": [
+        {
+          "time": "01:15",
+          "headline": "SK하이닉스 목표가 110만원 낮춘 월가…역대급 실적에도 주가 불안한 이유",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jQ0RabkxzeXl1ajJaejJTYmFSYlJydXBNN2pYUUVETllpbnpqa1laU1BZd29TWjdpVFBoMUVWR3FjYldaOWRQUHNtRGN6QWpZTWJIZDZoS2lENVAzQ2h1N0VGWGNSa2ItTjdVTUt3?oc=5",
+          "source": "데일리25",
+          "why": "SK하이닉스가 역대급 실적을 기록했음에도 불구하고 월가가 목표가를 110만원으로 낮추며 주가 불안 요인이 제기되고 있다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "07:57",
+          "headline": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능”",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzI0bGl2cjE1NEJHR0hadzNWUlV0dEdMU0JFSm5NXzdveE1MNXMxNWR3Rms4em5uWEFfWGhjLTl0eWxTcnUyZmQ2X3BrS1U4TndnX0hpTzFwb0w3cjJZc2psVTdFX2tZU1pzSGRwQUdPeE83ZjRWZjhzU0RCTEtBY0ktUTNxTjVY0gGcAUFVX3lxTE1JYk5uTUZueHd6c3lCTEFDRGxUaURiSV85bWZJRHJiOXkzcmZHbWZYSWlMWU9LNmJVWHZKdEpOeWRoTFV0cDBwaVU1ZU0yemxucXM3bWFFTUtkajVfTmtjdi01Q3JGcmdIYUVSY2ZHYmRROW5XSTZNbjdYc0NPbnh6WXRPNmV5M0thcHFXM1J4aUE5cGN3VTNMREk2Qg?oc=5",
+          "source": "Chosunbiz",
+          "why": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능” (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.39,
-      "surge": 0.05,
+      "changePct": 6.79,
+      "surge": 0.44,
       "events": []
     }
   ]
