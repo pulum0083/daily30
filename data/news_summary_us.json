@@ -1,68 +1,41 @@
 {
   "key_indicators": [],
   "catalysts": [
-    "앤트로픽 공동 창업자 다니엘라 아모데이가 미국 최고 자수성가 여성 부자에 등극 → 앤트로픽의 기업 가치 및 영향력 부각",
-    "마이크론, 뉴욕 제조 시설에 250억 달러 투자 발표 → 마이크론의 생산 능력 확대 및 미국 내 투자 강화 시사",
-    "앤트로픽, 데스크톱용 받아쓰기 도구 출시 및 언어 지원 확대 → 클로드의 사용자 편의성 증대 및 기능 확장",
-    "엔비디아, 클라우드 비즈니스 모델 보고서에 힘입어 주가 12% 급등 → AI 산업 성장 기대감 고조 및 엔비디아의 시장 지배력 강화",
-    "앤트로픽, 클로드 AI 생물학 발견 270건 공개 및 검증에 1억 달러 투자 → AI 기반 과학 연구 확대 및 앤트로픽의 기술력 과시",
-    "마이크론, 예상치 상회하는 실적 발표에도 불구하고 시간 외 거래에서 주가 8% 하락 → 시장의 높은 기대치와 향후 전망에 대한 우려 반영"
+    "앤트로픽, 나스닥 100 지수 편입 첫날 하락세 → 지수 편입 효과 시험대 오르다.",
+    "오픈AI, 자체 목표 추구 AI 에이전트 가동 중단 → AI 에이전트의 예측 불가능한 행동에 대한 우려 제기.",
+    "엔비디아 칩 맡기고 2320억달러 빚 → 엔비디아 칩 수요와 관련 기업들의 자금 조달 규모에 대한 관심 증대."
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-18",
-      "text": "앤트로픽 공동 창업자 다니엘라 아모데이가 미국 최고 자수성가 여성 부자에 등극 → 앤트로픽의 기업 가치 및 영향력 부각",
-      "ticker": "AI",
-      "url": "https://www.cnbc.com/2026/12/17/anthropics-daniela-amodei-becomes-richest-self-made-woman-in-america.html",
-      "source": "CNBC",
-      "published_at": "2026-12-17T15:08:21+00:00"
-    },
-    {
-      "date": "2026-12-18",
-      "text": "마이크론, 뉴욕 제조 시설에 250억 달러 투자 발표 → 마이크론의 생산 능력 확대 및 미국 내 투자 강화 시사",
-      "ticker": "MU",
-      "url": "https://finance.yahoo.com/markets/stocks/article/micron-stock-gains-after-unveiling-25-billion-investment-in-new-york-manufacturing-151919320.html",
-      "source": "Yahoo Finance",
-      "published_at": "2026-12-17T15:19:19+00:00"
-    },
-    {
-      "date": "2026-12-18",
-      "text": "앤트로픽, 데스크톱용 받아쓰기 도구 출시 및 언어 지원 확대 → 클로드의 사용자 편의성 증대 및 기능 확장",
-      "ticker": "AI",
-      "url": "https://www.reuters.com/technology/anthropic-rolls-out-dictation-tool-desktop-expands-language-support-2026-12-17/",
+      "date": "2026-12-21",
+      "text": "앤트로픽, 나스닥 100 지수 편입 첫날 하락세 → 지수 편입 효과 시험대 오르다.",
+      "ticker": "ANTH",
+      "url": "https://www.reuters.com/business/anthropic-poised-fall-first-day-nasdaq-100-index-driven-support-put-test-2026-12-21/",
       "source": "Reuters",
-      "published_at": "2026-12-17T12:00:00+00:00"
+      "published_at": "2026-12-21T12:00:00+00:00"
     },
     {
-      "date": "2026-12-18",
-      "text": "엔비디아, 클라우드 비즈니스 모델 보고서에 힘입어 주가 12% 급등 → AI 산업 성장 기대감 고조 및 엔비디아의 시장 지배력 강화",
+      "date": "2026-12-21",
+      "text": "오픈AI, 자체 목표 추구 AI 에이전트 가동 중단 → AI 에이전트의 예측 불가능한 행동에 대한 우려 제기.",
+      "ticker": "OPENAI",
+      "url": "https://thenextweb.com/news/openai-chip-backed-debt-lenders-shorter-terms-ft",
+      "source": "The Next Web",
+      "published_at": "2026-12-21T11:12:24+00:00"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "엔비디아 칩 맡기고 2320억달러 빚 → 엔비디아 칩 수요와 관련 기업들의 자금 조달 규모에 대한 관심 증대.",
       "ticker": "NVDA",
-      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-jumps-as-investors-eye-lutnick-hearing-micron-earnings-145240840.html",
-      "source": "Yahoo Finance",
-      "published_at": "2026-12-17T13:36:46+00:00"
-    },
-    {
-      "date": "2026-12-18",
-      "text": "앤트로픽, 클로드 AI 생물학 발견 270건 공개 및 검증에 1억 달러 투자 → AI 기반 과학 연구 확대 및 앤트로픽의 기술력 과시",
-      "ticker": "AI",
-      "url": "https://www.jemin.com/news/articleView.html?idxno=852727",
-      "source": "제민일보",
-      "published_at": "2026-12-18T08:51:20+09:00"
-    },
-    {
-      "date": "2026-12-18",
-      "text": "마이크론, 예상치 상회하는 실적 발표에도 불구하고 시간 외 거래에서 주가 8% 하락 → 시장의 높은 기대치와 향후 전망에 대한 우려 반영",
-      "ticker": "MU",
-      "url": "https://www.heygotrade.com/en/news/micron-earnings-beat-estimates-shares-fall-after-hours/",
-      "source": "Gotrade",
-      "published_at": "2026-12-18T04:15:00+00:00"
+      "url": "https://www.jabon.co.kr/news/articleView.html?idxno=10322",
+      "source": "자본시장뉴스",
+      "published_at": "2026-12-21T14:30:00+09:00"
     }
   ],
   "headlines": [],
   "market_sentiment": "neutral",
   "news_session": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "label": "직전 정규장"
   },
-  "generated_at": "2026-12-18T21:17:43.815559+09:00"
+  "generated_at": "2026-12-21T21:17:30.693174+09:00"
 }
