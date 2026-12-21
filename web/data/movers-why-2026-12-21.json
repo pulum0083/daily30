@@ -1,27 +1,65 @@
 {
-  "generated_at": "2026-12-21T11:31:53.023727+09:00",
+  "generated_at": "2026-12-21T12:01:26.128937+09:00",
   "date": "2026-12-21",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 0.95,
-      "surge": 0.41,
+      "changePct": 1.63,
+      "surge": 0.46,
       "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -0.33,
-      "surge": 0.28,
-      "events": []
+      "changePct": 0.33,
+      "surge": 0.32,
+      "events": [
+        {
+          "time": "07:57",
+          "headline": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능”",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzI0bGl2cjE1NEJHR0hadzNWUlV0dEdMU0JFSm5NXzdveE1MNXMxNWR3Rms4em5uWEFfWGhjLTl0eWxTcnUyZmQ2X3BrS1U4TndnX0hpTzFwb0w3cjJZc2psVTdFX2tZU1pzSGRwQUdPeE83ZjRWZjhzU0RCTEtBY0ktUTNxTjVY0gGcAUFVX3lxTE1JYk5uTUZueHd6c3lCTEFDRGxUaURiSV85bWZJRHJiOXkzcmZHbWZYSWlMWU9LNmJVWHZKdEpOeWRoTFV0cDBwaVU1ZU0yemxucXM3bWFFTUtkajVfTmtjdi01Q3JGcmdIYUVSY2ZHYmRROW5XSTZNbjdYc0NPbnh6WXRPNmV5M0thcHFXM1J4aUE5cGN3VTNMREk2Qg?oc=5",
+          "source": "Chosunbiz",
+          "why": "삼성전자와 SK하이닉스는 실적 악화 우려가 주가에 선반영되어 반등 가능성이 있다는 분석이 나왔습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        },
+        {
+          "time": "00:00",
+          "headline": "\"본전 기다리다 기회 놓친다\"…삼성전자·SK하이닉스 고점 매수자 대응법",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9JWWVhUEY4NDdmYm1XNjJ0MFFHaC1LaUlBVEE5ODZMdTFUNERhVXJ6enM5RWY5aThidURCYlRmeGowUnhUcFZBZ1lIa2lnNWZDM0ZCYW9BR0txYm5EZ2ZhctIBeEFVX3lxTE1mbzlSd3RISmJJZGVack1GV19fM09NQjRsMlJJalJycGtydXB6T0RRekNReVlVb3VCbTEzZFVOY08xTjJ2Mnp4NGtTSkk2VGd6WUFhYkN0T3prU0VXakx4TlBPLWsxTHkwS0RuYVVnSU1JSTBLM3pTOA?oc=5",
+          "source": "뉴시스",
+          "why": "\"본전 기다리다 기회 놓친다\"…삼성전자·SK하이닉스 고점 매수자 대응법 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 10.09,
-      "surge": 1.81,
-      "events": []
+      "changePct": 12.84,
+      "surge": 2.16,
+      "events": [
+        {
+          "time": "10:17",
+          "headline": "현대차, 외국인/기관 동시 순매수… 주가 +9.36%",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE12cWVUeG9Fa0xCLWROWWNVdHlranl2cVRvRkJELUp5TFF4TUtLa2s3QzVCVUE0WHVTOXpCMkVlTTBWS3FwdmlIdjBhT2lVNG5SWi1XdWRXSk9FUUJQ?oc=5",
+          "source": "뉴스핌",
+          "why": "외국인과 기관 투자자의 동시 순매수로 현대차 주가가 9.36% 상승했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "09:35",
+          "headline": "이재용 회장의 새 차 '제네시스 GV90'…현대차 주가도 '훨훨'",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5EUzc4cGFVbXBfMTV3NVU3bjFQRWVxWGZwd0RtaFVRNnhrSVNkNFZBeFc3d25wNHdqbDBTSUJIRktXSXJJSEYtRDFUNWRLN1JWX2g1LWQ0VkR6UQ?oc=5",
+          "source": "한국경제",
+          "why": "이재용 회장의 새 차 '제네시스 GV90'…현대차 주가도 '훨훨' (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
