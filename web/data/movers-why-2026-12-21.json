@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:36:51.480755+09:00",
+  "generated_at": "2026-12-21T19:36:16.440293+09:00",
   "date": "2026-12-21",
   "stocks": [
     {
@@ -7,21 +7,78 @@
       "name": "삼성전자",
       "changePct": 4.21,
       "surge": 1.14,
-      "events": []
+      "events": [
+        {
+          "time": "10:22",
+          "headline": "삼성전자 주주환원 ‘100조’ 예상... 목표주가는 ‘40만원’",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9XWDNvRlNTbXBDU09tZjBUWXlKWUF1bW9OLWZ6Zmc1WFVTYVV6blhKcVlJX3VzV0I1TkxrVnRBNUdxVnp1Um50T3pnczhiNXc4ZkZmNEZiQ0VaODJWYngtV21TdFRfVTV1eWQ1SA?oc=5",
+          "source": "한경매거진",
+          "why": "삼성전자가 100조 원 규모의 주주환원을 예상하며 목표주가를 40만 원으로 제시했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "07:57",
+          "headline": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능”",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzI0bGl2cjE1NEJHR0hadzNWUlV0dEdMU0JFSm5NXzdveE1MNXMxNWR3Rms4em5uWEFfWGhjLTl0eWxTcnUyZmQ2X3BrS1U4TndnX0hpTzFwb0w3cjJZc2psVTdFX2tZU1pzSGRwQUdPeE83ZjRWZjhzU0RCTEtBY0ktUTNxTjVY0gGcAUFVX3lxTE1JYk5uTUZueHd6c3lCTEFDRGxUaURiSV85bWZJRHJiOXkzcmZHbWZYSWlMWU9LNmJVWHZKdEpOeWRoTFV0cDBwaVU1ZU0yemxucXM3bWFFTUtkajVfTmtjdi01Q3JGcmdIYUVSY2ZHYmRROW5XSTZNbjdYc0NPbnh6WXRPNmV5M0thcHFXM1J4aUE5cGN3VTNMREk2Qg?oc=5",
+          "source": "Chosunbiz",
+          "why": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능”",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
       "changePct": 1.8,
       "surge": 0.66,
-      "events": []
+      "events": [
+        {
+          "time": "03:05",
+          "headline": "메모리 호황의 수명을 묻다 ① 최대 이익 낸 SK하이닉스, 주가는 고점서 58% 하락…월가가 보는 건 2028년",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMGMyeEVkSElNWTJMdFg3Yk9qeW1vTmJ3Mnl6bm5jcnJka0FHQlA5THVqQXVOenVZQTZrRkd5T19JMXlUWEZ1Mk5vTUc0MTlkN3hxMFIzc0dvdU1ONklqTnVPc0paVjAzWEZ3dTlSMlBxNkIxMm52ODN3WVRFN3g2Smln?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "SK하이닉스가 사상 최대 이익을 기록했음에도 주가는 고점 대비 58% 하락했으며, 월가는 2028년까지의 전망을 주시하고 있다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "07:57",
+          "headline": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능”",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzI0bGl2cjE1NEJHR0hadzNWUlV0dEdMU0JFSm5NXzdveE1MNXMxNWR3Rms4em5uWEFfWGhjLTl0eWxTcnUyZmQ2X3BrS1U4TndnX0hpTzFwb0w3cjJZc2psVTdFX2tZU1pzSGRwQUdPeE83ZjRWZjhzU0RCTEtBY0ktUTNxTjVY0gGcAUFVX3lxTE1JYk5uTUZueHd6c3lCTEFDRGxUaURiSV85bWZJRHJiOXkzcmZHbWZYSWlMWU9LNmJVWHZKdEpOeWRoTFV0cDBwaVU1ZU0yemxucXM3bWFFTUtkajVfTmtjdi01Q3JGcmdIYUVSY2ZHYmRROW5XSTZNbjdYc0NPbnh6WXRPNmV5M0thcHFXM1J4aUE5cGN3VTNMREk2Qg?oc=5",
+          "source": "Chosunbiz",
+          "why": "“삼성전자·SK하이닉스, 실적 악화 우려 선반영…주가 반등 가능” (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
       "changePct": 15.23,
       "surge": 3.91,
-      "events": []
+      "events": [
+        {
+          "time": "16:37",
+          "headline": "'로봇 기대' 현대차 주가 15%대 올라, 코스피 '기관 매수'에 5290선 상승 마감",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE51R19mQnJaUTBaaGRya29TV2VtOG9iMV9vbm9GU1dld29wV1M1VW02NTVjMEFDY2dqbGVjcGhXYXRHanQ0Umh6Ni1pQjFzWldyRk55c0NKY0Z4X0dhbllsQTFRUTZaTkdCdDhocFRJTHBKVjQ?oc=5",
+          "source": "비즈니스포스트",
+          "why": "현대차 주가가 보스턴 다이내믹스의 로봇 '아틀라스'에 대한 CES 기대감으로 15% 이상 급등하며 코스피 지수 상승을 견인했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "00:10",
+          "headline": "현대차 주가 오늘 급등한 이유는?",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9Oa1JhUHJDWWw5cVF4TmNXcEc2MURfdGY2ck1QTnl0LXQ0T3pBbzJUOGVRME1hZ2R2VDR2aHVlR0p0MkFzNHpKb1RuM21DSHJpbl9TeWIxRGNuek91Ni10VnJyTVFKZUlWUDZxVXdQVW9qTWdGSzU4?oc=5",
+          "source": "Investing.com 한국어",
+          "why": "현대차 주가 오늘 급등한 이유는?",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     }
   ]
 }
