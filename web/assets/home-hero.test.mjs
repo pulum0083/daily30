@@ -274,28 +274,29 @@ test('주말 헤드라인 — 첫날이 가장 크면 지난주 종가 대비 �
   assert.equal(api.weekStepHead(prev, week), '5,550 → 5,490, 월요일 하루에 <span class="dn">−81p</span>');
 });
 
-// 실적 발표 줄(2026-12-06) — 장기 신호 위, 같은 줄 형식. 한국 반응일 뒤 3일까지만, 막대는 지난 발표 다음 날 등락
-const ER = { id: 'avgo', name: '브로드컴', kr_day: '2026-12-10', title: 'EPS는 12전 12승, 주가는 6승 6패',
-  desc: 'EPS 예상 3.83달러 · 지난 12번 다음 날 6번 올랐어요', url: '/earnings/avgo/', done: false, bars: [2.39, -6.99, 24.43] };
-test('실적 발표 줄 — 링크·타이틀·D-day·막대', () => {
-  const h = api.earnRow(ER, '2026-12-06');
-  assert.match(h, /href="\/earnings\/avgo\/"/);
-  assert.match(h, /브로드컴 실적 · 12\/10\(목\) 새벽/);
-  assert.match(h, /<em>D-4<\/em>/);
-  assert.match(h, /lt-tt">EPS는 12전 12승, 주가는 6승 6패</);
-  assert.equal((h.match(/<span class="c">/g) || []).length, 3);
-  assert.match(h, /지난 3번 다음 날/);
-  assert.match(api.earnRow(ER, '2026-12-10'), /<em>오늘 새벽<\/em>/);
-  assert.match(api.earnRow({ ...ER, done: true }, '2026-12-10'), /<em>발표 끝남<\/em>/);
-  assert.notEqual(api.earnRow(ER, '2026-12-13'), '');    // 반응일 뒤 3일까지
-  assert.equal(api.earnRow(ER, '2026-12-14'), '');
-  assert.equal(api.earnRow({ ...ER, title: '' }, '2026-12-06'), '');
+// 거장들의 시장 전망(2026-12-21) — 실적 발표 자리, 장기 신호와 같은 줄 형식. 10일 넘게 멈추면 블록째 뺀다
+const VR = { id: 'bill-ackman', name: '빌 애크먼', url: '/views/bill-ackman/', said: '2026-12-16', where: 'X(트위터) 글',
+  quote: '주식들이 말도 안 되게 싸다', index_name: 'S&P 500', since: 4.69, past_days: [3, 8, 1],
+  spark: [6000, 5800, 6200, 6100], marks: [{ i: 1, kind: 'buy' }, { i: 3, kind: 'warn' }] };
+test('거장들의 시장 전망 줄 — 링크·발언·그 뒤 등락·바닥까지 걸린 날·점', () => {
+  const h = api.viewsRow(VR, '2026-12-18');
+  assert.match(h, /href="\/views\/bill-ackman\/"/);
+  assert.match(h, /빌 애크먼 · 12\/16\(수\) X\(트위터\) 글/);
+  assert.match(h, /<em>12\/18\(금\) 종가<\/em>/);
+  assert.match(h, /lt-tt">“주식들이 말도 안 되게 싸다”</);
+  assert.match(h, /그 뒤 S&amp;P 500 <b class="up">\+4\.7%<\/b>/);
+  assert.match(h, /지난 ‘싸다’ 3번은 바닥까지 3·8·1거래일/);
+  assert.equal((h.match(/<i class="(buy|warn)"/g) || []).length, 2);
+  assert.equal(api.viewsRow({ ...VR, quote: '' }, '2026-12-18'), '');
+  assert.equal(api.viewsRow({ ...VR, since: null }, '2026-12-18'), '');
 });
-test('실적 발표 블록 — 날짜순, 줄이 없으면 비운다', () => {
-  const later = { ...ER, id: 'mu', name: '마이크론', kr_day: '2026-12-18', url: '/earnings/mu/' };
-  const h = api.earnHtml({ rows: [later, ER] }, '2026-12-06');
-  assert.ok(h.indexOf('/earnings/avgo/') < h.indexOf('/earnings/mu/'));
-  assert.match(h, /📅<\/span>실적 발표/);
-  assert.equal(api.earnHtml({ rows: [] }, '2026-12-06'), '');
-  assert.equal(api.earnHtml(null, '2026-12-06'), '');
+test('거장들의 시장 전망 블록 — 다음 차례 줄, 오래되면 비운다', () => {
+  const d = { asof: '2026-12-18', next: '2027년 전망 — 모아 볼 예정', rows: [VR] };
+  const h = api.viewsHtml(d, '2026-12-21');
+  assert.match(h, /🎙️<\/span>거장들의 시장 전망/);
+  assert.match(h, /vw-next"><span>다음 차례<\/span>2027년 전망/);
+  assert.notEqual(api.viewsHtml(d, '2026-12-28'), '');
+  assert.equal(api.viewsHtml(d, '2026-12-29'), '');
+  assert.equal(api.viewsHtml({ ...d, rows: [] }, '2026-12-21'), '');
+  assert.equal(api.viewsHtml(null, '2026-12-21'), '');
 });

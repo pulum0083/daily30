@@ -639,7 +639,7 @@ function dsTrackEvent(name,params){
 // home_scroll: 홈 화면에서 25·50·75·90%까지 내려가면 한 번씩. 텔레그램 클릭은 main.js가 따로 보낸다.
 (function(){
   var SECTIONS=[['#home-hero','hero'],['#idx-card','live_index'],['#vs-root','vs_yesterday'],
-    ['#us-sector-map','us_sector_map'],['#us-evening','us_now'],['#us-linked-widget','kospi_leaders'],['#struct-sig','longterm'],['#earn-sig','earnings'],
+    ['#us-sector-map','us_sector_map'],['#us-evening','us_now'],['#us-linked-widget','kospi_leaders'],['#struct-sig','longterm'],['#views-sig','investor_views'],
     ['.sbx-block','sector_bars'],['#sig-block','signals'],['#recent-briefings','recent_briefings'],['#ds-subnav','subnav']];
   function sectionOf(el){
     if(!el||!el.closest)return null;

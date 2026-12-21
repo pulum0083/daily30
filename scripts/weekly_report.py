@@ -185,6 +185,7 @@ def refresh_live_pages(end: date) -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "nasdaq_overheat.py")], check=False)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "midterm_compare.py"), "--date", sat], check=False)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "ndx_bear.py"), "--date", sat], check=False)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "investor_views.py"), "--date", sat], check=False)   # 거장들의 시장 전망(2026-12-21)
     for name, fn, d in (("나스닥 체크", gh.write_nasdaq_page, today),
                         ("S&P 500 200일선", gh.write_sp500_page, sat),
                         ("중간선거 해 비교", gh.write_midterm_page, sat),

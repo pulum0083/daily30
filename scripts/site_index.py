@@ -609,6 +609,12 @@ def write_sitemap_xml():
         {"loc": f"{BASE}/stocks/ndx-bear/",              "changefreq": "daily",   "priority": "0.6"},
         {"loc": f"{BASE}/stocks/monthly-ma5/",           "changefreq": "daily",   "priority": "0.6"},
     ]
+    # 거장들의 시장 전망(2026-12-21) — 사람마다 주소 하나(scripts/config/investor_views.json)
+    try:
+        for pv in json.loads((Path(__file__).resolve().parent / "config" / "investor_views.json").read_text(encoding="utf-8"))["people"]:
+            urls.append({"loc": f"{BASE}/views/{pv['id']}/", "changefreq": "daily", "priority": "0.7"})
+    except Exception as e:
+        print(f"[generate_html] sitemap 거장들의 시장 전망 목록 생략 — {e}")
     # 실적 이벤트 페이지(2026-12-06) — 회사마다 주소 하나, 분기마다 갱신(scripts/config/earnings_events.json)
     try:
         for ev in json.loads((Path(__file__).resolve().parent / "config" / "earnings_events.json").read_text(encoding="utf-8"))["events"]:
