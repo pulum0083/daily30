@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-22": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-22/kospi/",
+        "headline": "현대차 15%, 반도체 4%… 어제 축제 끝나니 선물이 또 웃는다",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:32"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-21": {
       "kospi": {
         "state": "ready",
@@ -877,44 +896,13 @@
         "headline": "코스닥 +5.62%, 코스피 +2.6%, 2차전지·반도체 쌍끌이 랠리",
         "title": "5,375.36",
         "price": "5,375.36",
-        "time": "16:28",
-        "chg": 2.6
+        "time": "16:28"
       },
       "us": {
         "state": "ready",
         "url": "/briefings/2026-11-11/us/",
         "headline": "CPI 쇼크에 하루 울고, CoreWeave 한마디에 하루 웃고",
         "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-10": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-10/kospi/",
-        "headline": "목요일 패닉은 끝났다, 간밤 나스닥 +2.74%·SOX +6.85%로 되갚음",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-10/close/",
-        "headline": "어제 -0.81%는 잊어라, 코스피 대부분 종목이 들고 일어나 +4.39%",
-        "title": "5,239.13",
-        "price": "5,239.13",
-        "time": "16:29"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-10/us/",
-        "headline": "엔비디아만 빠지고 반도체는 웃었다, 폭락 다음날의 기묘한 반등",
-        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
