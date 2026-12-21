@@ -176,3 +176,17 @@ def test_홈_줄은_설정으로_뺄_수_있다():
     ev = {"id": "x", "name": "오라클", "us_date": "2026-12-09", "title_pre": "타이틀", "home": False}
     data = {"past": [], "consensus": {"eps": 1.89}, "result": None}
     assert ep.home_row(ev, data, date(2026, 12, 13)) is None
+
+
+def test_시간외_창_밖으로_빠진_지난_값은_직전_파일_값을_지킨다(monkeypatch):
+    # 2026-12-20 실사고 — 1시간봉 2년 창에서 2024-12-18 시간외가 빠져 마이크론 요약이 8/6 → 7/5로 바뀌었다.
+    monkeypatch.setattr(ep, "yahoo_daily", lambda sym, rng="4y": DAILY)
+    monkeypatch.setattr(ep, "yahoo_hourly", lambda sym: [])
+    monkeypatch.setattr(ep, "naver_kospi", lambda: KOSPI)
+    monkeypatch.setattr(ep, "earnings_history", lambda t: [("2026-12-09", 3.0, 3.2)])
+    monkeypatch.setattr(ep, "consensus", lambda t: None)
+    ev = {"id": "x", "ticker": "X", "us_date": "2027-03-01"}
+    prev = {"past": [{"date": "2026-12-09", "ah": 5.0, "eps_act": 3.2}]}
+    data = ep.collect(ev, date(2026, 12, 21), prev)
+    assert data["past"][0]["ah"] == 5.0
+    assert ep.collect(ev, date(2026, 12, 21), None)["past"][0]["ah"] is None

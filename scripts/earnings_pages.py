@@ -227,13 +227,19 @@ def collect(ev, today: date, prev: dict | None):
     kospi = naver_kospi()
     overrides = ev.get("eps_override", {})
     past = []
+    # 야후 1시간봉은 2년치라 오래된 발표의 시간외 값이 창 밖으로 빠진다 — 지난 실측은 직전 파일 값을 지킨다.
+    kept = {r["date"]: r for r in (prev or {}).get("past", []) if r.get("date")}
     for d, est, act in earnings_history(t):
         if d >= ev["us_date"]:
             continue
         act = overrides.get(d, act)
         if act is None:
             continue
-        past.append({"date": d, "eps_est": est, "eps_act": act, **reaction(d, daily, hourly, kr, kospi)})
+        row = {"date": d, "eps_est": est, "eps_act": act, **reaction(d, daily, hourly, kr, kospi)}
+        for k, v in kept.get(d, {}).items():
+            if row.get(k) is None and v is not None:
+                row[k] = v
+        past.append(row)
         if len(past) == HISTORY_N:
             break
     released = today.isoformat() >= kr_date(ev["us_date"])
