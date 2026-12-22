@@ -3,6 +3,7 @@
 from __future__ import annotations
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -102,6 +103,44 @@ def _prev_close_from_daily(closes, price: float) -> float | None:
             return float(closes.iloc[-2])  # 마지막 바 = 오늘 진행 중 바
         return last                        # 마지막 바 = 직전 세션 종가
     except Exception:
+        return None
+
+
+# ── 지수 선물 만기 주간(2026-12-22 발견) ──
+# 야후의 'ES=F'는 만기 주 월요일에 지금 값이 새 월물로 넘어가는데, 일봉은 만기일(셋째 금요일)까지 옛 월물이다.
+# 월물 차이(약 0.9%)만큼 등락이 부풀어 12/14~12/21 미국 브리핑 S&P 선물이 +1.14%(실제 +0.34%)~+2.76%(실제 +0.57%)로,
+# 12/22 코스피 아침 나스닥 선물이 +2.92%(실제 +0.19%)로 나갔다. 전일 종가를 지금 값과 같은 월물의 일봉에서 잡는다.
+_INDEX_FUTURES = {"ES=F": ("ES", "CME"), "NQ=F": ("NQ", "CME"), "YM=F": ("YM", "CBT")}
+_FUT_MONTH = {"Mar": "H", "Jun": "M", "Sep": "U", "Dec": "Z"}
+
+
+def _index_future_contract(ticker: str, short_name) -> str | None:
+    """야후 이름('E-Mini S&P 500 Mar 27')으로 지금 월물 심볼(ESH27.CME)을 만든다. 지수 선물이 아니거나 월물을 모르면 None."""
+    root = _INDEX_FUTURES.get(ticker)
+    m = re.search(r"\b(Mar|Jun|Sep|Dec) (\d{2})$", str(short_name or "").strip())
+    return f"{root[0]}{_FUT_MONTH[m.group(1)]}{m.group(2)}.{root[1]}" if root and m else None
+
+
+def _vendor_short_name(ticker: str):
+    import yfinance as yf
+    t = yf.Ticker(ticker)
+    t.history(period="5d")
+    return (t.history_metadata or {}).get("shortName")
+
+
+def _index_future_prev_close(ticker: str, price: float) -> float | None:
+    """지수 선물의 전일 종가 — 지금 값과 같은 월물에서. 다른 종목이거나 못 구하면 None(호출부가 기존 값을 쓴다)."""
+    if ticker not in _INDEX_FUTURES:
+        return None
+    try:
+        contract = _index_future_contract(ticker, _vendor_short_name(ticker))
+        hist = _yf_history(contract, period="1mo") if contract else None
+        if hist is None or hist.empty:
+            print(f"[fetch_data] {ticker}: 월물 일봉 없음({contract}) — 연속 심볼 일봉을 쓴다", file=sys.stderr)
+            return None
+        return _prev_close_from_daily(hist["Close"].dropna(), price)
+    except Exception as e:
+        print(f"[fetch_data] {ticker}: 월물 전일 종가 조회 실패 — {e}", file=sys.stderr)
         return None
 
 
@@ -392,7 +431,7 @@ def get_ticker_full(ticker: str) -> dict:
         if rt is not None:
             price, prev_price = rt
             # fast_info.previous_close가 과거 세션 종가를 주는 경우가 있어 일봉으로 교정
-            fixed = _prev_close_from_daily(closes, price)
+            fixed = _index_future_prev_close(ticker, price) or _prev_close_from_daily(closes, price)
             if fixed and abs(fixed - prev_price) / fixed > 1e-4:
                 print(f"[fetch_data] {ticker}: previous_close 교정 {prev_price:.4f} → {fixed:.4f}",
                       file=sys.stderr)

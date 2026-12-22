@@ -25,6 +25,8 @@ from pathlib import Path
 
 import pytz
 
+from price_quotes import _index_future_prev_close
+
 BASE_DIR = Path(__file__).parent.parent
 DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(exist_ok=True)
@@ -197,7 +199,7 @@ def get_closing_price(ticker: str) -> dict:
         return {"error": "insufficient data"}
     closes = hist["Close"].dropna()
     price = float(closes.iloc[-1])
-    prev  = float(closes.iloc[-2])
+    prev  = _index_future_prev_close(ticker, price) or float(closes.iloc[-2])   # 만기 주간엔 같은 월물끼리(2026-12-22)
     if prev == 0:
         return {"error": "zero prev close"}
     chg_pct = round((price - prev) / prev * 100, 2)

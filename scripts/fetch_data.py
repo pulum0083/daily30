@@ -33,7 +33,8 @@ from investor_flow import (  # noqa: F401
     regular_session_investor, latest_investor_bizdate, fetch_investor_trading_kospi,
 )
 from price_quotes import (  # noqa: F401
-    _PIN_ASIA_TICKERS, _pin_date_for, _truncate_at_pin, _yf_history, _prev_close_from_daily, _is_futures_like,
+    _PIN_ASIA_TICKERS, _pin_date_for, _truncate_at_pin, _yf_history, _prev_close_from_daily, _index_future_prev_close,
+    _is_futures_like,
     _extended_hours_price, _NAVER_US_SUFFIX, _ET, _naver_us_basic, _num, naver_extended_quote,
     _yahoo_extended_fresh, _is_us_equity, FEED_ISSUES, FEED_ALERT_MIN_SUB, feed_alert_text, alert_feed_issues,
     _get_realtime_price, _recent_sessions, _ma200_position, get_ticker_full, get_hourly_sparkline,
@@ -127,7 +128,7 @@ def build_sidebar_market_data(sidebar_map: dict) -> dict:
             if rt is not None:
                 price, prev = rt
                 # fast_info.previous_close가 과거 세션 종가를 주는 경우가 있어 일봉으로 교정
-                fixed = _prev_close_from_daily(closes, price)
+                fixed = _index_future_prev_close(ticker, price) or _prev_close_from_daily(closes, price)
                 if fixed and abs(fixed - prev) / fixed > 1e-4:
                     print(f"[fetch_data] sidebar {key}/{ticker}: previous_close 교정 "
                           f"{prev:.4f} → {fixed:.4f}", file=sys.stderr)
