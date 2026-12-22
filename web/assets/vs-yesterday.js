@@ -154,8 +154,8 @@
       '<div class="vs-kpi"><span class="l">차이</span><b>' + (k.diff != null ? f2(k.diff) + '%p' : '—') + '</b><span class="s">' + dTxt + '</span></div></div>';
   }
 
-  // 곡선 위에 겹치는 글자 — 왼쪽 여백 세로 눈금, 오른쪽 여백 선 끝 값, 곡선 안 '남은 장'.
-  // 어제 끝 값은 색을 빼 회색으로 둔다 — 오늘이 주인공이다(시안 B). 차이 괄호는 위 세 칸과 아래 막대가 맡아 뺐다.
+  // 곡선 위에 겹치는 글자 — 왼쪽 여백 세로 눈금, 오른쪽 여백 선 이름, 곡선 안 '남은 장'.
+  // 어제 이름은 색을 빼 회색으로 둔다 — 오늘이 주인공이다(시안 B). 차이 괄호는 위 세 칸과 아래 막대가 맡아 뺐다.
   // 늘려 그린 SVG 안에 글자를 넣으면 찌그러지므로 같은 비율(%)로 HTML을 얹는다.
   function chartOverlay(yPts, tPts, rel) {
     var s = scale(yPts, tPts), lo = s.lo, hi = s.hi, lt = last(tPts), ly = last(yPts);
@@ -163,12 +163,13 @@
     var left = ticks(lo, hi).map(function (v) { return '<span class="vs-ytick" style="top:' + top(v).toFixed(2) + '%">' + tickText(v) + '</span>'; }).join('');
     var right = '', plot = '';
     if (lt && ly && lt[0] === ly[0]) {
-      var tt = top(lt[1]), yt = top(ly[1]), gap = Math.abs(tt - yt), MIN = 20;
-      var ta = tt, ya = yt;                          // 끝 값 두 줄이 겹치면 가운데를 기준으로 서로 밀어낸다
+      var tt = top(lt[1]), yt = top(ly[1]), gap = Math.abs(tt - yt), MIN = 12;
+      var ta = tt, ya = yt;                          // 이름 두 줄이 겹치면 가운데를 기준으로 서로 밀어낸다
       if (gap < MIN) { var mid = (tt + yt) / 2, sgn = tt <= yt ? -1 : 1; ta = mid + sgn * MIN / 2; ya = mid - sgn * MIN / 2; }
       ta = Math.max(8, Math.min(92, ta)); ya = Math.max(8, Math.min(92, ya));
-      right = '<span class="vs-end" style="top:' + ta.toFixed(2) + '%"><b class="' + cls(lt[1]) + '">' + f2(lt[1]) + '%</b>오늘</span>' +
-        '<span class="vs-end" style="top:' + ya.toFixed(2) + '%"><b class="y">' + f2(ly[1]) + '%</b>' + rel + '</span>';
+      // 선 끝에는 이름만 — 값은 위 세 칸에 있다(2026-12-22)
+      right = '<span class="vs-end t ' + cls(lt[1]) + '" style="top:' + ta.toFixed(2) + '%">오늘</span>' +
+        '<span class="vs-end" style="top:' + ya.toFixed(2) + '%">' + rel + '</span>';
       var xp = lt[0] / 390 * 100;
       plot += '<i class="vs-enddot y" style="left:' + xp.toFixed(2) + '%;top:' + yt.toFixed(2) + '%"></i><i class="vs-enddot t ' + cls(lt[1]) + '" style="left:' + xp.toFixed(2) + '%;top:' + tt.toFixed(2) + '%"></i>';
       if (lt[0] <= 330) plot += '<span class="vs-rest-l" style="left:' + xp.toFixed(2) + '%">남은 장</span>';
@@ -425,16 +426,14 @@
     if (!d || d.status !== 'ok' || !cards.length) { root.hidden = true; root.innerHTML = ''; return; }
     var rel = esc(d.prev.rel), html = '';
     if (has('hero')) {
-      if (d.verdict) {
-        html += '<div class="vs-hero"><p class="vs-eyebrow">🕘 ' + rel + ' ' + d.time + ' vs 오늘 ' + d.time +
-          '<button type="button" class="help-q vs-help" aria-label="어제랑 비교해서 설명 보기">?</button></p>' +
-          '<h2 class="' + (d.verdict.tone != null ? d.verdict.tone : d.verdict.judge === 'strong' ? 'up' : d.verdict.judge === 'weak' ? 'dn' : '') + '">' + esc(d.verdict.title) + '</h2>' +
-          '<p class="vs-sub">' + esc(d.verdict.sub) + '</p></div>';
-      }
+      // 제목은 곡선 카드 안 맨 위에 둔다(2026-12-22 A안) — 결론 문장(verdict.sub)은 바로 아래 세 칸과 같은 숫자라 화면에서 뺐다.
+      var head = d.verdict ? '<div class="vs-head"><p class="vs-eyebrow">🕘 ' + rel + ' ' + d.time + ' vs 오늘 ' + d.time +
+        '<button type="button" class="help-q vs-help" aria-label="어제랑 비교해서 설명 보기">?</button></p>' +
+        '<h2 class="' + (d.verdict.tone != null ? d.verdict.tone : d.verdict.judge === 'strong' ? 'up' : d.verdict.judge === 'weak' ? 'dn' : '') + '">' + esc(d.verdict.title) + '</h2></div>' : '';
       // 맨 위 세 칸(오늘·어제 같은 시각·차이)은 시안 B(2026-10-28)대로 코스피만 — 옛 3칸(외국인 누적·주도주 평균)은 F2로 뺀 그대로다.
       // 근거 4줄(heroWhy)은 마감 후에만 붙인다 — 장중엔 아래 강도·주도권·수급 카드가 같은 내용을 보여준다.
       var ov = chartOverlay(d.kospi.curveY, d.kospi.curveT, rel), lt = last(d.kospi.curveT);
-      html += '<div class="vs-card">' + kpiRow(d, slot) +
+      html += '<div class="vs-card">' + head + kpiRow(d, slot) +
         '<div class="vs-legend"><span><i class="t ' + (lt ? cls(lt[1]) : '') + '"></i>오늘</span><span><i class="y"></i>' + rel + ' 같은 시각까지</span><span><i class="a"></i><i class="a dn"></i>0% 위 · 아래</span><span class="r">코스피 · 전일 종가 대비</span></div>' +
         '<div class="vs-chartbox">' + ov.left + '<div class="vs-plot">' + chartSvg(d.kospi.curveY, d.kospi.curveT) + ov.plot +
         '<i class="vs-guide" hidden></i><i class="vs-dot y" hidden></i><i class="vs-dot t" hidden></i><div class="vs-tip" hidden></div></div>' + ov.right + '</div>' +
@@ -499,11 +498,8 @@
   function skeleton() {
     var line = function (w, cls) { return '<span class="skl skl-line' + (cls ? ' ' + cls : '') + '" style="width:' + w + '"></span>'; };
     root.innerHTML =
-      '<div class="vs-hero vs-skel" aria-busy="true" aria-label="어제랑 비교해서 불러오는 중">' +
-        '<p class="vs-eyebrow">' + line('190px') + '</p>' +
-        line('58%', 'sk-h2') + line('86%', 'sk-sub') +
-      '</div>' +
-      '<div class="vs-card vs-skel" aria-hidden="true">' +
+      '<div class="vs-card vs-skel" aria-busy="true" aria-label="어제랑 비교해서 불러오는 중">' +
+        '<p class="vs-eyebrow">' + line('190px') + '</p>' + line('58%', 'sk-h2') +
         '<div class="sk-kpis"><span class="skl"></span><span class="skl"></span><span class="skl"></span></div>' +
         '<div class="sk-legend">' + line('240px') + line('150px') + '</div>' +
         '<div class="skl sk-chart"></div><div class="skl sk-diff"></div>' +

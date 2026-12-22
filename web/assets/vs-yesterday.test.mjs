@@ -179,11 +179,11 @@ test('A안 — 장이 남았으면 지금 선·남은 장 음영, 15:30이면 �
   assert.ok(!api.chartSvg([[0, -1], [390, -2]], [[0, 0], [390, 1]]).includes('vs-rest'));
 });
 
-test('A안 — 세로 눈금·선 끝 값을 그리고, 어제 끝 값은 회색이며 차이 괄호는 없다', () => {
+test('A안 — 세로 눈금·선 끝 이름을 그리고, 값은 위 세 칸에만 둔다(2026-12-22)', () => {
   const ov = load(kst('2026-09-14T11:00:00')).api.chartOverlay(WIDE.curveY, WIDE.curveT, '어제');
   assert.ok(ov.left.includes('>0%<'));
-  for (const s of ['−0.50%', '오늘', '−3.00%', '어제']) assert.ok(ov.right.includes(s), `빠짐: ${s}`);
-  assert.ok(ov.right.includes('<b class="y">−3.00%</b>'), '어제 끝 값에 오르내림 색이 남음');
+  for (const s of ['class="vs-end t dn"', '>오늘</span>', '>어제</span>']) assert.ok(ov.right.includes(s), `빠짐: ${s}`);
+  assert.ok(!ov.right.replace(/<[^>]+>/g, '').includes('%'), '선 끝에 값이 남음 — 세 칸과 겹친다');
   assert.ok(!ov.plot.includes('vs-gap'), '차이 괄호(옛 A안)가 남음');
   assert.ok(ov.plot.includes('남은 장'));
 });
@@ -192,7 +192,7 @@ test('A안 — 두 끝 값이 가까우면 괄호를 빼고 라벨끼리 밀어�
   const ov = load(kst('2026-09-14T11:00:00')).api.chartOverlay(PAYLOAD.kospi.curveY, PAYLOAD.kospi.curveT, '지난 금요일');
   assert.ok(!ov.plot.includes('vs-gap'));
   const tops = [...ov.right.matchAll(/top:([\d.]+)%/g)].map((m) => Number(m[1]));
-  assert.ok(Math.abs(tops[0] - tops[1]) >= 19.9, `라벨 간격 ${tops}`);
+  assert.ok(Math.abs(tops[0] - tops[1]) >= 11.9, `라벨 간격 ${tops}`);
 });
 
 test('렌더에 세 칸(오늘·어제 같은 시각·차이)·범례·곡선 상자를 넣는다', () => {
@@ -631,6 +631,16 @@ test('결론 카드 오른쪽에 ? 버튼을 두고, 설명은 보이는 시간�
   assert.equal(api.openHelp(), false, '모달이 없는 페이지에서는 아무것도 하지 않는다');
 });
 
+test('제목은 곡선 카드 안에 있고 결론 문장(세 칸과 같은 숫자)은 그리지 않는다(2026-12-22)', () => {
+  const { api, root } = load(kst('2026-09-14T11:00:00'));
+  for (const slot of ['open', 'close']) {
+    api.render(PAYLOAD, slot);
+    const h = root.innerHTML;
+    assert.ok(h.indexOf('class="vs-card"') < h.indexOf('class="vs-head"') && h.indexOf('class="vs-head"') < h.indexOf('class="vs-kpis"'));
+    assert.ok(!h.includes(PAYLOAD.verdict.sub));
+  }
+});
+
 test('결론 제목 색은 verdict.tone(오늘의 방향)이 있으면 그것을 따른다', () => {
   const { api, root } = load(kst('2026-09-14T11:00:00'));
   api.render(Object.assign({}, PAYLOAD, { verdict: { title: '오르고 있지만 지난 금요일보다 오름폭이 작아요', sub: 's', judge: 'weak', tone: 'up' } }), 'open');
@@ -642,7 +652,7 @@ test('응답 전에는 결론·곡선 자리를 먼저 잡는다 — 숫자는 �
   assert.equal(root.hidden, false);
   assert.ok(root.innerHTML.includes('vs-skel'));
   // 빈 카드가 아니라 실제 카드의 부분 모양을 그린다 — 안 그리면 화면엔 흰 여백으로만 보인다(2026-09-23)
-  for (const c of ['sk-h2', 'sk-sub', 'sk-kpis', 'sk-legend', 'sk-chart', 'sk-diff', 'sk-axis']) {
+  for (const c of ['sk-h2', 'sk-kpis', 'sk-legend', 'sk-chart', 'sk-diff', 'sk-axis']) {
     assert.ok(root.innerHTML.includes(c), `자리 모양 빠짐: ${c}`);
   }
   assert.ok(!root.innerHTML.includes('sk-why'), '장중 카드엔 근거 4줄이 없으니 자리도 없다(2026-10-28)');

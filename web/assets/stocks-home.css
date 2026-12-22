@@ -47,7 +47,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .idx-card{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);margin-bottom:10px;display:flex;align-items:stretch;}
 .ix-top{flex:0 0 auto;padding:9px 14px 10px;min-width:0;}
 .ix-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.ix-hours{font-size:11px;color:var(--muted);white-space:nowrap;}
+.ix-hours{font-size:12px;color:var(--muted);white-space:nowrap;}
 .ix-r1{display:flex;align-items:center;gap:8px;margin-top:6px;white-space:nowrap;}
 .ix-r1 .l{font-size:12px;font-weight:700;color:var(--muted);}
 .ix-r1 .v{font-size:20px;font-weight:800;}
@@ -55,7 +55,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .ix-r1 .ix-abs{font-size:12px;font-weight:700;}
 .ix-r1 .ix-abs.up{color:var(--up);} .ix-r1 .ix-abs.dn{color:var(--dn);}
 .ix-r1 .ksp{display:inline-flex;align-self:center;height:18px;margin-left:auto;}.ix-r1 .ksp svg{width:56px;height:18px;display:block;overflow:visible;}.ix-r1 .ksp:empty{display:none;}
-.ix-r1 .ksp em{align-self:center;margin-right:5px;font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap;}
+.ix-r1 .ksp em{align-self:center;margin-right:5px;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;}
 .ix-r2{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:4px;font-size:12px;color:var(--muted);}
 .ix-sub{white-space:nowrap;}
 .ix-sub b{color:var(--ink);font-weight:700;margin:0 4px;}
@@ -63,13 +63,13 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 /* 수급 — 머리줄(라벨·기준) + 개인·기관·외국인 세 칸. 10일 추이 토글은 2026-10-29 뺐다. 금액은 조·억 단위로 적는다. */
 .supply{flex:1 1 auto;min-width:0;padding:9px 14px 10px;border-left:1px solid var(--hair);display:flex;flex-direction:column;justify-content:center;}
 .supply[hidden]{display:none;}
-.sup-h{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.sup-h{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
 .sup-h .unit{font-weight:600;white-space:nowrap;}
 .sup-h .unit:not(:empty)::before{content:'· ';}
 .sup-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
 .sup-g .s{display:flex;flex-direction:column;gap:1px;min-width:0;}
 .sup-g .s+.s{border-left:1px solid var(--hair);padding-left:12px;}
-.sup-g .s i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);}
+.sup-g .s i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);}
 .sup-g .s b{font-size:15px;font-weight:800;white-space:nowrap;}
 /* PC — 왼쪽(지수)이 정보는 많은데 좁고 오른쪽(수급)은 비어 보였다(2026-10-28 사용자 지적).
    두 칸을 비율로 나눠 왼쪽을 넓히고, 왼쪽 글자·줄 간격을 키운다. 폰(≤900px)은 위 기본값 그대로다. */
@@ -95,7 +95,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 /* 副 — 예측 브리핑 한 줄 */
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
 /* 갱신 배지 */
-.upd-badge{display:inline-flex;align-items:center;gap:3px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;vertical-align:middle;}
+.upd-badge{display:inline-flex;align-items:center;gap:3px;background:var(--inset);color:var(--muted);border-radius:4px;padding:2px 6px;font-size:12px;font-weight:700;vertical-align:middle;}
 .upd-badge .dot{width:4px;height:4px;border-radius:50%;background:#EF4444;animation:blink 1.2s ease-in-out infinite;}
 /* 실시간(장중) 상태 — 섹터 배지(.sbx-live.on)와 동일한 빨강/핑크 컬러로 통일 */
 .upd-badge.is-live{background:var(--inset);color:var(--muted);}   /* 갱신 배지는 회색 + 빨간 점만(2026-10-29) — 연빨강 바탕이 '오름'으로 읽혔다 */
@@ -204,7 +204,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
    order로 특이 신호(맨 위)·밸류에이션(맨 아래) 순서를 PC와 독립적으로 제어한다. */
 @media(max-width:900px){.home-cols{grid-template-columns:minmax(0,1fr);row-gap:0;}.home-main,.home-side{display:contents;}.home-side .barwrap{display:block;}.sig-block{order:-1;}.val-block{order:1;}}
 /* ── 섹터 한눈에 머리 배지 ── */
-.sbx-live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;vertical-align:middle;}
+.sbx-live{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;vertical-align:middle;}
 .sbx-live .sl-dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none;}
 .sbx-live.on{background:var(--inset);color:var(--muted);}
 .sbx-live.on .sl-dot{background:#EF4444;animation:slblink 1.2s ease-in-out infinite;}
@@ -220,16 +220,16 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .sig:last-of-type{border-bottom:none;}
 .sig-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .sig-nm{font-size:14px;font-weight:800;color:#0F172A;}
-.sig-nm small{font-size:11px;font-weight:600;color:var(--muted);}
+.sig-nm small{font-size:12px;font-weight:600;color:var(--muted);}
 .sig-pct{font-size:14px;font-weight:800;white-space:nowrap;}
 .sig-badges{display:flex;gap:5px;margin:7px 0 6px;flex-wrap:wrap;}
-.bdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;background:#f2f4f6;color:#4e5968;}
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:6px;background:#f2f4f6;color:#4e5968;}
 .bdg.flow{background:#E6F6F0;color:#0A6B54;} /* 외국인·기관 수급 신호만 색상 강조 */
 .sig-why{font-size:12px;line-height:1.45;color:#334155;}
 .sig-intro{padding:11px 16px 4px;font-size:13px;line-height:1.5;color:#334155;margin:0;background:var(--canvas);}
 /* 특이 신호 — 히어로(1순위) + 컴팩트 리스트 레이아웃 */
 .sig-hero{display:block;text-decoration:none;background:linear-gradient(180deg,#FFF,#FBFCFE);padding:16px 32px 16px 20px;border-bottom:1px solid #F1F5F9;position:relative;cursor:pointer;}
-.sig-flag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:#4E5968;background:#F2F4F6;border-radius:5px;padding:3px 9px;margin-bottom:10px;}
+.sig-flag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.03em;color:#4E5968;background:#F2F4F6;border-radius:5px;padding:3px 9px;margin-bottom:10px;}
 .sig-htop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
 .sig-hnm{font-size:18px;font-weight:800;color:#0F172A;}.sig-hnm small{font-size:12px;font-weight:600;color:var(--muted);}
 .sig-hpct{font-size:20px;font-weight:800;white-space:nowrap;}
@@ -238,7 +238,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .sig-row{display:flex;align-items:center;gap:10px;padding:11px 32px 11px 20px;text-decoration:none;border-bottom:1px solid #F1F5F9;cursor:pointer;background:var(--canvas);position:relative;}
 .sig-row:last-of-type{border-bottom:none;}
 .sig-rmain{flex:1;min-width:0;}
-.sig-rnm{font-size:13px;font-weight:800;color:#0F172A;}.sig-rnm small{font-size:11px;font-weight:600;color:var(--muted);}
+.sig-rnm{font-size:13px;font-weight:800;color:#0F172A;}.sig-rnm small{font-size:12px;font-weight:600;color:var(--muted);}
 .sig-rbadges{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;}
 .sig-rpct{font-size:13px;font-weight:800;white-space:nowrap;}
 .sig-hero:hover .sig-go,.sig-row:hover .sig-go{opacity:1;}
@@ -536,7 +536,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .qf-lg i{width:9px;height:9px;border-radius:2px;display:inline-block;}
 /* 안내 푸터 */
 .ds-footer{margin:32px 2px 8px;padding-top:20px;border-top:1px solid var(--hair);}
-.ds-foot-list{font-size:12px;color:var(--muted);line-height:1.8;}
+.ds-foot-list{font-size:13px;color:var(--muted);line-height:1.8;}
 .ds-foot-list .fl{margin-bottom:9px;}
 .ds-foot-list .fl:last-child{margin-bottom:0;}
 .ds-foot-list .fl b{color:var(--ink);font-weight:700;}
@@ -546,7 +546,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .ds-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:16px;padding-top:6px;border-top:1px solid var(--hair);}
 .ds-foot-links a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 2px;}
 .ds-foot-links a:hover{color:var(--primary);}
-.ds-foot-base{margin-top:12px;font-size:11px;color:var(--muted);text-align:center;}
+.ds-foot-base{margin-top:12px;font-size:12px;color:var(--muted);text-align:center;}
 /* 참고 지표 그룹 카드 (커머디티 데이터 — 보조 톤) */
 .refsub{padding:15px 0;border-top:1px solid var(--hair);}
 .refsub:first-child{padding-top:2px;border-top:none;}
@@ -638,8 +638,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #us-evening .ue-mrow .ue-macro{flex:1 1 auto;min-width:0;margin:0}
 @media(max-width:640px){
   /* 폰 폭(343px 안팎)에 한 줄로 들어가게 배지·토글을 조금 줄인다 */
-  #us-evening #ue-live{font-size:11px;padding:2px 6px;}
-  #us-evening #ue-toggle button{padding:4px 8px;font-size:11px;}
+  #us-evening #ue-live{font-size:12px;padding:2px 6px;}
+  #us-evening #ue-toggle button{padding:4px 8px;font-size:12px;}
 }
 #us-evening #ue-live.closed{color:var(--muted);}
 #us-evening #ue-live.closed .dot{background:#94A3B8;animation:none;}
@@ -656,21 +656,21 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #us-evening .ue-st h4{margin:0;font-size:14px;font-weight:800;color:#0F172A;}
 #us-evening .ue-st span{font-size:12px;color:var(--muted);white-space:nowrap;}
 #us-evening .ue-st b.up{color:#E03131;} #us-evening .ue-st b.dn{color:#2775ED;}
-#us-evening .ue-sd{font-size:11.5px;color:var(--muted);margin:3px 0 8px;}
+#us-evening .ue-sd{font-size:13px;color:var(--muted);margin:3px 0 8px;}
 #us-evening .ue-leads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 #us-evening .ue-lead{background:#F7F9FC;border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:1px;min-width:0;text-decoration:none;color:inherit;}
 #us-evening a.ue-lead:hover{background:#EEF4FE;}
 #us-evening .ue-tk{font-size:13px;font-weight:800;letter-spacing:.2px;color:#0F172A;}
-#us-evening .ue-ln{font-size:11.5px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#us-evening .ue-ln{font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #us-evening .ue-lead .cg{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;}
-#us-evening .ue-lp{font-size:11.5px;color:#334155;font-variant-numeric:tabular-nums;}
-#us-evening .ue-ld{font-size:11px;color:var(--muted);margin-top:2px;}
+#us-evening .ue-lp{font-size:12px;color:#334155;font-variant-numeric:tabular-nums;}
+#us-evening .ue-ld{font-size:12px;color:var(--muted);margin-top:2px;}
 #us-evening .ue-g{margin-top:8px;}
-#us-evening .ue-gt{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:2px;}
+#us-evening .ue-gt{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}
 #us-evening .ue-row{display:grid;grid-template-columns:1fr auto 54px 58px;gap:8px;align-items:center;padding:6px 0;font-size:13px;text-decoration:none;color:#0F172A;}
 #us-evening a.ue-row:hover .ue-n{color:#2775ED;}
 #us-evening .ue-n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#us-evening .ue-n em{font-style:normal;color:var(--muted);font-size:11px;}
+#us-evening .ue-n em{font-style:normal;color:var(--muted);font-size:12px;}
 #us-evening .ue-p{font-size:12.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
 #us-evening .ue-bar{height:6px;background:#F1F5F9;border-radius:3px;overflow:hidden;}
 #us-evening .ue-bar i{display:block;height:100%;border-radius:3px;}
@@ -732,7 +732,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .hh-dek{font-size:13.5px;line-height:1.7;color:#4B5563;margin:6px 0 0}
 .hh-dek b{color:var(--ink)}
 .hh-cta{display:block;margin-top:12px;background:var(--ink);color:#fff;text-align:center;border-radius:10px;padding:10px;font-size:13px;font-weight:700;text-decoration:none}
-.hh-trust{margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center}
+.hh-trust{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
 .hh-trust b{color:var(--ink)}
 .hh-chip{display:inline-block;margin-top:10px;font-size:12px;border:1px solid var(--hair);border-radius:999px;padding:5px 11px;background:#F9FAFB;color:var(--ink)}
 .hh-chip.ok{color:#065F46;background:#ECFDF5;border-color:#A7F3D0}
@@ -747,7 +747,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 /* ── 홈 특이신호 상위 3(§68 ②) — 전체 보기는 머리줄 오른쪽, 상세 없는 종목은 섹터 페이지로 ── */
 .sig-subhead .sig-all{margin-left:auto;font-size:12px;font-weight:700;color:var(--primary);cursor:pointer;white-space:nowrap;text-decoration:none}
 .sig-row.is-sector,.sig-hero.is-sector{text-decoration:none;color:inherit}
-.sig-sec{flex:none;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;margin-left:6px}
+.sig-sec{flex:none;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;margin-left:6px}
 .sig-hero .sig-sec{position:absolute;right:14px;bottom:12px}
 
 /* ── 섹터 막대(§68 ③) ── */
@@ -761,7 +761,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .sb-bar i{position:absolute;top:0;height:100%;border-radius:4px}
 .sb-bar i.up{background:#E86464}.sb-bar i.dn{background:#5D97F1}   /* 막대 공통 톤(2026-10-29) — 글자 #E03131/#2775ED의 한 단계 연한 색 */
 .sb-bar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#D1D5DB}
-.sb-note{font-size:11px;color:var(--muted);margin:6px 0 0}
+.sb-note{font-size:12px;color:var(--muted);margin:6px 0 0}
 
 /* 섹터 카드는 자식이 각자 여백을 가진다(머리줄 11px 16px) — 막대·안내·펼치기도 같은 좌우 여백 */
 .sbx-block .sb-bars{padding:6px 16px 0}
@@ -772,8 +772,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 :is(#struct-sig,#views-sig) .lt-r{display:grid;grid-template-columns:1fr 104px 14px;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair);text-decoration:none;color:inherit;background:#fff}
 :is(#struct-sig,#views-sig) .lt-r:hover{background:#F8FAFF}
 :is(#struct-sig,#views-sig) .lt-t{display:block;min-width:0}
-:is(#struct-sig,#views-sig) .lt-k{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
-:is(#struct-sig,#views-sig) .lt-k em{font-style:normal;font-weight:500;font-size:11px;white-space:nowrap}
+:is(#struct-sig,#views-sig) .lt-k{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
+:is(#struct-sig,#views-sig) .lt-k em{font-style:normal;font-weight:500;font-size:12px;white-space:nowrap}
 :is(#struct-sig,#views-sig) .lt-v{display:flex;align-items:center;gap:7px;margin-top:1px;font-size:17px;font-weight:900;color:#0F172A;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
 :is(#struct-sig,#views-sig) .lt-v small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
 :is(#struct-sig,#views-sig) .lt-d{display:block;font-size:12px;color:#334155;margin-top:2px;line-height:1.45}
@@ -857,10 +857,10 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 /* 주말 카드 미국 지수 요일 계단(2026-11-09, 시안 A안) — 점선이 지난주 금요일 종가, 칸마다 그날 오르내린 만큼 이어 쌓는다. 네 지수가 같은 눈금 */
 .uwk{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
 .uwk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:800;color:#0F172A;margin-bottom:2px}
-.uwk-h span{font-size:11px;font-weight:500;color:var(--muted)}
+.uwk-h span{font-size:12px;font-weight:500;color:var(--muted)}
 .uwk-r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F1F5F9}
 .uwk-n{font-size:13px;font-weight:800;color:#0F172A;line-height:1.35}
-.uwk-n small{display:block;font-size:11px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.uwk-n small{display:block;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .uwk-t{display:block;margin:3px 0 2px;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
 .uwk-t.up{color:#E03131}.uwk-t.dn{color:#2775ED}
 .uwk-s{position:relative;height:112px;margin:16px 0;display:flex;gap:4px}
@@ -916,12 +916,12 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #home.slot-intraday .sbx-block{display:none}
 #recent-briefings .block__t{margin:0}
 #recent-briefings .rb-more{font-size:12px;font-weight:700;color:var(--primary);text-decoration:none;white-space:nowrap}
-#recent-briefings .rb-intro{font-size:12.5px;color:var(--muted);margin:0;padding:10px 16px 4px;line-height:1.6}
+#recent-briefings .rb-intro{font-size:13px;color:var(--muted);margin:0;padding:10px 16px 4px;line-height:1.6}
 #recent-briefings .rb-list{list-style:none;margin:0;padding:4px 0 6px}
 #recent-briefings .rb-item a{display:block;padding:11px 16px;text-decoration:none;color:inherit;border-top:1px solid #F1F5F9}
 #recent-briefings .rb-item:first-child a{border-top:none}
 #recent-briefings .rb-item a:hover .rb-h{color:var(--primary)}
-#recent-briefings .rb-meta{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3px}
+#recent-briefings .rb-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3px}
 #recent-briefings .rb-h{font-size:15px;font-weight:700;line-height:1.45}
 #recent-briefings .rb-item.feat a{background:#F8FAFF}
 #recent-briefings .rb-item.feat .rb-h{font-size:16px}
@@ -940,7 +940,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .tg-sub__btn{margin-top:13px;background:#229ED9;color:#fff;font-size:13px;font-weight:800;padding:10px 16px;border-radius:10px;
   display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .tg-sub__btn:hover{background:#1E8FC4}
-.tg-sub__meta{margin-top:9px;font-size:11px;color:var(--muted);text-align:center}
+.tg-sub__meta{margin-top:9px;font-size:12px;color:var(--muted);text-align:center}
 @media (min-width:720px){
   .tg-sub{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:14px;align-items:center}
   .tg-sub__ic{margin-bottom:0}
@@ -962,12 +962,12 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .ldl-px small{font-size:12.5px;font-weight:700;color:#334155;margin-left:2px}
 .ldl-chg{margin-top:2px;font-size:13.5px;font-weight:800}
 .ldl-list .up{color:#E03131}.ldl-list .dn{color:#2775ED}.ldl-list .zr{color:var(--muted)}
-.ldl-pill{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;vertical-align:middle}   /* 머리 줄 출처 — .upd-badge와 같은 모양 */
+.ldl-pill{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 6px;vertical-align:middle}   /* 머리 줄 출처 — .upd-badge와 같은 모양 */
 .ldl-pill.aft{color:#15803D;background:#ECFDF3}
 .ldl-pill.est{color:#6D28D9;background:#EDE9FE}
 .ldl-pill.cls{color:var(--muted);background:var(--inset)}
 #ld-src{margin-left:6px;display:inline-flex}   /* 지금 미국·LIVE 지수 카드처럼 상태 배지는 제목 바로 옆 */
-.ldl-foot{font-size:11px;color:var(--muted);padding:7px 14px;background:#F7F9FC;border-top:1px solid #F1F5F9}
+.ldl-foot{font-size:12px;color:var(--muted);padding:7px 14px;background:#F7F9FC;border-top:1px solid #F1F5F9}
 @media(max-width:560px){
   .ldl-row{padding:13px 12px}
   .ldl-px{font-size:18px}
@@ -979,8 +979,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #why-moved .lw-news .bd{flex:1 1 auto;min-width:0}
 #why-moved .lw-news .nh{font-size:14px;font-weight:700;line-height:1.45;color:#0F172A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #why-moved .lw-news a:hover .nh{color:#2775ED}
-#why-moved .lw-news .chip{display:inline-block;font-size:11px;font-weight:800;color:#334155;background:#EEF1F5;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-#why-moved .lw-news .mt{font-size:11.5px;color:var(--muted);margin-top:4px}
+#why-moved .lw-news .chip{display:inline-block;font-size:12px;font-weight:800;color:#334155;background:#EEF1F5;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#why-moved .lw-news .mt{font-size:12px;color:var(--muted);margin-top:4px}
 #why-moved .lw-news img{flex:0 0 64px;width:64px;height:48px;border-radius:8px;object-fit:cover;background:#F1F5F9;border:1px solid #E5E7EB}
 #why-moved .lw-empty{font-size:12px;color:var(--muted);padding:8px 2px}
 #why-moved .lw-more-list a:first-child{border-top:1px solid #F1F5F9}
@@ -994,14 +994,14 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #views-sig .lt-g.vw>i.buy{background:#E03131}#views-sig .lt-g.vw>i.warn{background:#B7791F}#views-sig .lt-g.vw>i.both{background:#7C3AED}
 #views-sig .lt-g.st svg{overflow:visible}#views-sig .lt-g.st line{stroke:#13151A}
 #views-sig .vw-next{padding:11px 16px;border-top:1px solid var(--hair);font-size:13.5px;font-weight:700;color:#94A3B8}
-#views-sig .vw-next span{display:block;font-size:11.5px;font-weight:700;margin-bottom:2px}
+#views-sig .vw-next span{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
 
 /* 종목 홈 카드 통일(2026-12-07 가안, 시안 docs/prototypes/2026-12-07-stocks-home-unify.html)
    — 회색 바탕+머리 띠 카드(.block)를 흰 카드(주도주·지금 미국·대결판)와 같은 모양으로. 제목 줄 아래 구분선도 뺀다. */
 #home .block{background:var(--canvas)}
 #home .block__h{padding:14px 16px 8px;border-bottom:0}
 #home .block__h>.upd-badge{margin-left:auto}
-#home .sig-intro{padding:2px 16px 10px;font-size:12px;color:var(--muted)}
+#home .sig-intro{padding:2px 16px 10px;font-size:13px;color:var(--muted)}
 #home .sig-intro .sig-all{font-weight:700;color:var(--primary);cursor:pointer;white-space:nowrap;text-decoration:none}
 #recent-briefings .rb-intro{padding-top:0}
 
@@ -1026,7 +1026,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-lg{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:11px;color:var(--muted)}
 .usm-lg span{margin-right:4px;white-space:nowrap}.usm-lg .lt{margin:0 4px}
 .usm-lg i{width:18px;height:10px;border-radius:3px;display:inline-block}
-.usm-ft{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+.usm-ft{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
 /* 4안(2026-12-07, docs/prototypes/2026-12-07-sector-map-themes-v3.html) — 칸 = 묶음 이름·평균 + 종목 띠, 누르면 종목 목록 */
 #us-sector-map{position:relative}
 .usm-g{display:flex;flex-direction:column;justify-content:center;padding:8px 11px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--k,transparent)}
@@ -1042,7 +1042,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-er[data-g]{cursor:pointer;border-radius:3px}.usm-er[data-g]:hover{background:#E5E8EB}
 .usm-hot2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}.usm-hot2 p{margin:0 4px 0 0;font-size:12.5px;font-weight:700;color:#4E5968}
 .usm-pill{border:1px solid #E5E8EB;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.06);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;color:#334155;cursor:pointer;white-space:nowrap}
-.usm-pill b{font-weight:800}.usm-pill small{font-size:11px;color:#8B95A1;margin-left:2px}
+.usm-pill b{font-weight:800}.usm-pill small{font-size:12px;color:#8B95A1;margin-left:2px}
 .usm-pill:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#F59E0B;margin-right:6px;vertical-align:middle}
 .usm-pill .up,.usm-lst .up{color:#E03131}.usm-pill .dn,.usm-lst .dn{color:#2775ED}.usm-pill .z,.usm-lst .z{color:#94A3B8}
 .usm-lst{margin-top:10px;border:1px solid #E5E8EB;border-radius:10px;padding:10px 12px;background:#F8FAFC}
@@ -1050,14 +1050,14 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-lgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 14px;font-size:12.5px}
 .usm-li{display:flex;justify-content:space-between;gap:6px;padding:2px 3px;border-radius:4px}.usm-li[data-s]{cursor:pointer}.usm-li[data-s]:hover,.usm-li.on{background:#EEF2F6}
 .usm-li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.usm-li span b{color:#0F172A}.usm-li>b{font-variant-numeric:tabular-nums}
-.usm-li em{font-style:normal;font-size:11px;font-weight:800;color:#9A3412}.usm-li.more span{color:var(--muted)}
+.usm-li em{font-style:normal;font-size:12px;font-weight:800;color:#9A3412}.usm-li.more span{color:var(--muted)}
 /* 종목 툴팁(2026-12-07, docs/prototypes/2026-12-07-sector-map-tooltip.html) — PC는 커서 옆, 휴대폰은 지도 아래 카드(.sheet) */
 .usm-tip{position:absolute;z-index:20;width:300px;box-sizing:border-box;background:#fff;border:1px solid #E5E8EB;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.12);padding:14px 16px;pointer-events:none;font-size:13px;line-height:1.4;color:#191F28;text-align:left}   /* 다듬은 T2+T3안(2026-12-08, docs/prototypes/2026-12-08-sector-map-stock-card.html) */
 .usm-tip .ut-nm{display:flex;align-items:baseline;gap:7px;min-width:0}.usm-tip .ut-nm b{font-size:16px;font-weight:800}.usm-tip .ut-nm span{font-size:14px;font-weight:700;color:#333D4B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.usm-tip .ut-en{font-size:11.5px;color:#8B95A1;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usm-tip .ut-en{font-size:12px;color:#8B95A1;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usm-tip .ut-px{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.usm-tip .ut-px b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .usm-tip .ut-pill{font-size:13px;font-weight:800;border-radius:6px;padding:3px 7px;font-variant-numeric:tabular-nums}.usm-tip .ut-pill.up{background:#FFF0F0}.usm-tip .ut-pill.dn{background:#EEF4FF}.usm-tip .ut-pill.z{background:#F2F4F6}
-.usm-tip .ut-when{font-size:11.5px;color:#8B95A1;margin-top:3px}
+.usm-tip .ut-when{font-size:12px;color:#8B95A1;margin-top:3px}
 .usm-tip .up{color:#E03131}.usm-tip .dn{color:#2775ED}.usm-tip .z{color:#94A3B8}
 .usm-tip .ut-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .usm-tip .ut-tl{background:#F7F8FA;border-radius:10px;padding:8px 9px;min-width:0}
@@ -1067,7 +1067,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-tip .ut-tl.ut-hot{background:#FFF4E5}.usm-tip .ut-tl.ut-hot b{color:#C2410C}   /* 평소의 1.5배 이상 — 🔥 배지와 같은 주황 계열 */
 .usm-tip .ut-rng{margin-top:14px}.usm-tip .ut-rt{display:flex;justify-content:space-between;align-items:baseline}.usm-tip .ut-rt span{font-size:12px;color:#4E5968;font-weight:600}.usm-tip .ut-rt b{font-size:13.5px;font-weight:800}
 .usm-tip .ut-bar{position:relative;height:6px;background:#EEF1F4;border-radius:5px;margin:9px 0 6px}.usm-tip .ut-bar i{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:2.5px solid #191F28;box-sizing:border-box;box-shadow:0 1px 3px rgba(15,23,42,.2)}
-.usm-tip .ut-ends{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px;color:#8B95A1;font-variant-numeric:tabular-nums}
+.usm-tip .ut-ends{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:12px;color:#8B95A1;font-variant-numeric:tabular-nums}
 .usm-tip .ut-ends em{font-style:normal;font-weight:700;color:#5B6472;margin-right:3px}
 .usm-tip.sheet{position:static;width:auto;box-shadow:none;margin-top:10px;pointer-events:auto;background:#F8FAFC}
 .usm-lgr>.usm-tip.sheet{margin:4px 0 8px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08)}   /* 종목 줄 바로 아래에 열린 카드 */
@@ -1078,7 +1078,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-pop .usm-li.on{background:#E5EAF0}
 .usm-tip.sheet .ut-x{float:right;border:0;background:none;font-size:16px;line-height:1;color:#94A3B8;cursor:pointer;margin:-2px -4px 0 0;padding:2px 4px}
 @media (max-width:560px){.usm-er{font-size:11px;padding:2px 0}}
-#us-evening .ue-st .upd-badge{font-size:11px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */
+#us-evening .ue-st .upd-badge{font-size:12px}   /* .ue-st span의 12px가 태그까지 덮지 않게 */
 
 /* 펼친 목록 머리 — 평균·대표 ETF 숫자를 이름 옆에(2026-12-07 사용자 결정: PC = 한 줄 B, 폰 = A) */
 .usm-lst .usm-lh.usm-pc,.usm-lst .usm-lh.usm-mo{justify-content:flex-start;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
@@ -1087,7 +1087,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-lh .ue-v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .usm-lh .ue-sep{width:1px;height:12px;background:#CBD5E1;align-self:center;margin:0 2px}
 .usm-lh .ue-s{font-size:13.5px;font-weight:800;color:#0F172A}
-.usm-lh .ue-cmp,.usm-etf .ue-cmp{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.usm-lh .ue-cmp,.usm-etf .ue-cmp{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
 .usm-lst .ue-k{font-size:10.5px;font-weight:800;color:#475569;background:#EEF2F6;border-radius:4px;padding:1px 6px;flex:none;align-self:center}
 .usm-etf{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:7px 9px;margin:0 0 8px;background:#fff;border:1px solid #E5E8EB;border-radius:8px;font-size:12.5px}
 .usm-etf .ue-nm{color:#334155}.usm-etf .ue-nm b{display:inline;color:#0F172A}
@@ -1115,7 +1115,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-er.on{background:#E5E8EB;font-weight:700}
 /* 영역 지도 맨 아래 설명 — 기본 접힘(2026-12-07) */
 .usm-ftd{margin-top:12px}
-.usm-ftd summary{font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
+.usm-ftd summary{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none}
 .usm-ftd summary::-webkit-details-marker{display:none}
 .usm-ftd summary::after{content:' ▾'}.usm-ftd[open] summary::after{content:' ▴'}
 #us-evening .usm-ftd .usm-ft{margin-top:6px}
@@ -1171,3 +1171,9 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 @media (max-width:560px){.usm-pop{padding:14px}.usm-pop .usm-li{grid-template-columns:minmax(0,1fr) 60px 52px;gap:8px}}
 /* '외 N종목' 줄 — 페이지 공용 .more(전체 보기 링크) 규칙이 겹쳐 가운데 정렬·윗선·회색 바탕이 붙던 것을 끈다(2026-12-08) */
 .usm-li.more{border-top:0;background:none;text-align:left;font-weight:500;padding:10px 8px 0;font-size:12.5px;color:inherit}
+/* 특이 신호 줄 — 휴대폰에선 이름·등락 한 줄, 태그는 그 아래 폭 전체로 이어 쓴다(2026-12-22 A안). 줄을 누르면 섹터로 가므로 '○○ 보기 →'는 뺀다 */
+@media(max-width:600px){
+  .sig-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:11px 16px}
+  .sig-rmain{display:contents}.sig-rnm{grid-area:1/1;font-size:14px}.sig-rpct{grid-area:1/2;font-size:15px}
+  .sig-rbadges{grid-area:2/1/3/3;margin:0}.sig-row .sig-sec{display:none}
+}

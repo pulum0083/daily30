@@ -12,7 +12,7 @@
     '.lk-q{font-size:15px;font-weight:800;margin:0;color:#0F172A}' +
     '.lk-s{font-size:12.5px;color:#5B6472;margin:3px 0 0;line-height:1.5}' +
     '.lk-s b{color:#E03131;font-variant-numeric:tabular-nums}' +
-    '.lk-mine{font-size:11.5px;color:#94A3B8;margin-top:2px;min-height:1em}' +
+    '.lk-mine{font-size:12px;color:#94A3B8;margin-top:2px;min-height:1em}' +
     '.lk-btn{position:relative;flex:none;width:64px;height:64px;border-radius:50%;border:1.5px solid #FAD4D4;background:#FFF5F5;padding:0;' +
       'display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}' +
     '.lk-btn svg{width:30px;height:30px;transition:transform .12s}' +

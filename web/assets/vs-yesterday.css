@@ -1,15 +1,16 @@
 /* '어제랑 비교해서' 장중 대결판 스타일 — 지금 사이트(stocks-home.css) 값 기준, vs- 접두로 기존 클래스와 분리 */
 #vs-root{margin-bottom:12px}
-.vs-hero,.vs-card{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);padding:14px 16px}
-.vs-hero + .vs-card,.vs-card + .vs-card{margin-top:12px}
+.vs-card{background:var(--canvas);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--s1);padding:14px 16px}
+.vs-card + .vs-card{margin-top:12px}
 .vs-eyebrow{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px}
-.vs-hero h2{font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.35;color:#0F172A;margin:0}
-.vs-hero h2.up{color:var(--up)} .vs-hero h2.dn{color:var(--dn)}
+.vs-head{margin-bottom:11px}
+.vs-head h2{font-size:19px;font-weight:800;letter-spacing:-.3px;line-height:1.35;color:#0F172A;margin:0}
+.vs-head h2.up{color:var(--up)} .vs-head h2.dn{color:var(--dn)}
 /* 결론 카드 작은 타이틀("어제 12:45 vs 오늘 12:45") 바로 옆 ? — 기존 .help-q 모양 그대로. 클릭하면 설명 모달 */
-.vs-hero .vs-eyebrow{display:flex;align-items:center}
-.vs-hero .vs-help{border:0;padding:0;cursor:pointer;font-family:inherit}
-.vs-sub{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.55}
-.vs-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11px;color:var(--muted);margin-bottom:8px}
+.vs-head .vs-eyebrow{display:flex;align-items:center}
+.vs-head .vs-help{border:0;padding:0;cursor:pointer;font-family:inherit}
+.vs-sub{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+.vs-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:8px}
 .vs-legend i{display:inline-block;width:18px;border-top:2px solid #0F172A;vertical-align:middle;margin-right:6px}
 .vs-legend i.y{border-top:2px dashed #94A3B8}
 .vs-legend i.t.up{border-top-color:var(--up)} .vs-legend i.t.dn{border-top-color:var(--dn)}
@@ -31,23 +32,23 @@
 .vs-enddot.t.up{background:var(--up)} .vs-enddot.t.dn{background:var(--dn)}
 /* D안 아래 차이 막대 칸 — 곡선 상자와 같은 좌우 여백으로 시각을 맞춘다 */
 .vs-diffbox{position:relative;padding:0 78px 0 34px;margin-top:4px}
-.vs-dcap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:10px 0 0;font-size:11px;color:var(--muted)}
-.vs-dcap b{font-size:11.5px;font-weight:700;color:#0F172A}
+.vs-dcap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:10px 0 0;font-size:12px;color:var(--muted)}
+.vs-dcap b{font-size:12px;font-weight:700;color:#0F172A}
 .vs-dchart{display:block;width:100%;height:56px}
 .vs-dbar.hi{fill:#8A939F} .vs-dbar.lo{fill:#C3CAD3}
 .vs-rest{fill:#F8FAFC}
 .vs-now{stroke:#CBD5E1;stroke-width:1;stroke-dasharray:3 3}
 .vs-ytick{position:absolute;left:0;width:28px;text-align:right;font-size:10.5px;color:#94A3B8;transform:translateY(-50%);font-variant-numeric:tabular-nums;pointer-events:none}
-.vs-end{position:absolute;right:0;width:70px;transform:translateY(-50%);font-size:10px;color:#94A3B8;line-height:1.25;pointer-events:none}
+.vs-end{position:absolute;right:0;width:70px;transform:translateY(-50%);font-size:12px;color:var(--muted);line-height:1.25;pointer-events:none}
+.vs-end.t{font-weight:800;color:#0F172A} .vs-end.t.up{color:var(--up)} .vs-end.t.dn{color:var(--dn)}
 .vs-end b{display:block;font-size:12px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums}
-.vs-end b.up{color:var(--up)} .vs-end b.dn{color:var(--dn)} .vs-end b.y{color:var(--muted)}
 .vs-rest-l{position:absolute;top:2px;margin-left:6px;font-size:10.5px;color:#94A3B8;pointer-events:none}
 .vs-axis span{position:absolute;top:0;white-space:nowrap}
 .vs-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
 .vs-card-h p{margin:0;font-size:15px;font-weight:800;color:#0F172A;display:inline-flex;align-items:center;gap:8px}
 .vs-card-h p::before{content:'';flex:none;width:3px;height:13px;background:var(--primary);border-radius:2px}   /* 홈 카드 머리와 같은 모양(2026-10-29) */
 .vs-card-h p .ic{font-size:15px;line-height:1}
-.vs-card-h span{font-size:11px;color:var(--muted)}
+.vs-card-h span{font-size:12px;color:var(--muted)}
 .vs-lbl{font-size:13px;font-weight:700;color:#0F172A;margin:16px 0 8px}
 .vs-lbl:first-of-type{margin-top:0}
 @media (max-width:760px){
@@ -58,7 +59,7 @@
 .vs-guide{position:absolute;top:0;bottom:0;width:1px;background:#94A3B8;pointer-events:none}
 .vs-dot{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.15);transform:translate(-50%,-50%);pointer-events:none}
 .vs-dot.t{background:#0F172A} .vs-dot.y{background:#94A3B8}
-.vs-tip{position:absolute;top:6px;min-width:128px;background:var(--canvas);border:1px solid var(--hair);border-radius:10px;box-shadow:var(--s1);padding:7px 10px;font-size:11px;color:var(--muted);pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+.vs-tip{position:absolute;top:6px;min-width:128px;background:var(--canvas);border:1px solid var(--hair);border-radius:10px;box-shadow:var(--s1);padding:7px 10px;font-size:12px;color:var(--muted);pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
 .vs-tip b{display:block;font-size:12px;font-weight:800;color:#0F172A;margin-bottom:3px}
 .vs-tip p{display:flex;justify-content:space-between;gap:12px;margin:1px 0}
 .vs-tip p span:last-child{font-weight:700}
@@ -69,9 +70,9 @@
 .vsx-why li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;
   border-top:1px solid #F1F5F9;font-size:13px;line-height:1.6;color:var(--muted)}
 .vsx-why li:first-child{border-top:0}
-.vsx-why .k{font-size:11px;font-weight:700;color:#0F172A}
+.vsx-why .k{font-size:12px;font-weight:700;color:#0F172A}
 .vsx-rk{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
-  border-radius:5px;background:#F1F5F9;font-size:11px;font-weight:800;color:var(--muted);
+  border-radius:5px;background:#F1F5F9;font-size:12px;font-weight:800;color:var(--muted);
   margin-right:7px;vertical-align:1px}
 .vsx-rk.top{background:#334155;color:#fff}
 /* 첫 응답 전 자리 — 실제 결론·곡선 카드의 부분(제목·세 칸·범례·곡선·차이 막대) 모양을 그대로 잡는다.
@@ -79,9 +80,8 @@
    숫자·글자는 넣지 않는다(§0). .skl은 stocks-home.css의 공용 스켈레톤. */
 .vs-skel .skl{display:block;background:#E5EBF3;animation-name:vs-skl-pulse}
 @keyframes vs-skl-pulse{0%,100%{opacity:.75}50%{opacity:1}}
-.vs-hero.vs-skel .vs-eyebrow{margin-bottom:10px}
-.vs-hero.vs-skel .sk-h2{height:22px;margin-bottom:10px}
-.vs-hero.vs-skel .sk-sub{height:13px}
+.vs-skel .vs-eyebrow{margin-bottom:10px}
+.vs-skel .sk-h2{height:22px;margin-bottom:11px}
 .vs-card.vs-skel .sk-legend{display:flex;gap:12px;margin-bottom:11px}
 .vs-card.vs-skel .sk-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .vs-card.vs-skel .sk-kpis .skl{height:64px;border-radius:10px}
@@ -89,12 +89,9 @@
 .vs-card.vs-skel .sk-diff{height:56px;border-radius:8px;margin-top:6px}
 .vs-card.vs-skel .sk-axis{display:flex;justify-content:space-between;margin-top:8px}
 /* 실제 카드가 내용에 따라 조금씩 다르므로 바닥은 실측 높이로 잡는다(PC 97/417px, 모바일 115/433px) */
-.vs-hero.vs-skel{min-height:97px}
 .vs-card.vs-skel{min-height:417px}
 @media (max-width:760px){
-  .vs-hero.vs-skel{min-height:115px}
   .vs-card.vs-skel{min-height:433px}
-  .vs-hero.vs-skel .sk-h2{height:40px}
 }
 @media (prefers-reduced-motion:reduce){.vs-skel .skl{animation:none}}
 
@@ -102,10 +99,10 @@
 /* 결론 카드 맨 위 세 칸 — 오늘 · 어제 같은 시각 · 차이 */
 .vs-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .vs-kpi{background:#F7F9FC;border:1px solid var(--inset);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;min-width:0}
-.vs-kpi .l{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-kpi .l{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vs-kpi b{font-size:19px;font-weight:800;color:#0F172A;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vs-kpi b.up{color:var(--up)} .vs-kpi b.dn{color:var(--dn)} .vs-kpi b.y{color:var(--muted)}
-.vs-kpi .s{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-kpi .s{font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vs-card .vsx-desc{margin:-6px 0 10px}
 /* 강도 C — 판정 뱃지 + 큰 숫자 두 개 */
 .vsx-hc{align-items:center}
@@ -122,10 +119,10 @@
 .vsx-lead.has-lab{margin-top:56px}
 .vsx-lr{display:grid;grid-template-columns:112px minmax(0,1fr) 64px;align-items:center;gap:8px;height:34px}
 .vsx-lr .nm{display:flex;align-items:center;font-size:13px;font-weight:700;color:#0F172A;white-space:nowrap;min-width:0}
-.vsx-lr .nm small{font-size:11px;font-weight:800;margin-left:7px}
+.vsx-lr .nm small{font-size:12px;font-weight:800;margin-left:7px}
 .vsx-lr .nm small.up{color:var(--up)} .vsx-lr .nm small.dn{color:var(--dn)} .vsx-lr .nm small.n{color:var(--muted);font-weight:600} .vsx-lr .nm small.eq{color:#94A3B8}
 .vsx-lr .nm a.vsx-sl{color:inherit;text-decoration:none} .vsx-lr .nm a.vsx-sl:hover{color:#2775ED}   /* 주도주 뉴스 제목과 같은 hover(2026-11-05) */
-.vsx-lr .vsx-rk{width:20px;height:20px;border-radius:6px;font-size:11px;margin-right:8px;flex:0 0 auto}
+.vsx-lr .vsx-rk{width:20px;height:20px;border-radius:6px;font-size:12px;margin-right:8px;flex:0 0 auto}
 .vsx-lr .tk{position:relative;height:14px}
 .vsx-lr .tk i{position:absolute;top:0;height:14px;border-radius:3px}
 .vsx-lr .tk i.up{background:#E86464} .vsx-lr .tk i.up-l{background:#F4B9B9} .vsx-lr .tk i.dn{background:#5D97F1}   /* 막대 공통 톤(2026-10-29) */
@@ -142,7 +139,7 @@
 /* 수급 — 판 쪽 vs 산 쪽 한 줄 막대(오늘 · 어제 이 시각) */
 .vsx-bal{margin:6px 0 2px}
 .vsx-bal+.vsx-bal{margin-top:18px;padding-top:14px;border-top:1px dashed var(--hair)}
-.vsx-bal .cap{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.vsx-bal .cap{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
 .vsx-bal .cap .m{color:#0F172A}
 .vsx-bal .bar{position:relative;height:30px;background:#F7F9FC;border-radius:8px;overflow:hidden}
 .vsx-bal .bar i{position:absolute;top:0;bottom:0}
