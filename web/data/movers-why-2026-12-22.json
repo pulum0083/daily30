@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-22T09:01:30.872320+09:00",
+  "generated_at": "2026-12-22T09:31:31.827365+09:00",
   "date": "2026-12-22",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -0.86,
-      "surge": 0.03,
+      "changePct": -2.16,
+      "surge": 0.16,
       "events": [
         {
           "time": "06:30",
           "headline": "삼성전자 이익 70% 줄어야 이 주가라니…증권가 내놓은 계산",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAwSHo4Tl9IRkxJcmpneVlUNnJKOUl4VGFMRjFoRU1laTBLMXh5ZUtqOGdnckhET2p6dFhPZWkxUWhkSjhwdjYzd24yMjRCZldWSm5TRGxNdFFuZw?oc=5",
           "source": "한국경제",
-          "why": "삼성전자의 이익이 70% 감소해도 현재 주가 수준을 유지할 것이라는 증권가의 분석이 나왔다. (개별 인과 단정 안 함)",
-          "tier": "related",
+          "why": "삼성전자의 이익이 70% 감소해도 현재 주가 수준을 유지할 수 있다는 증권가의 분석이 나왔다.",
+          "tier": "why",
           "sentiment": "neg"
         },
         {
@@ -22,8 +22,8 @@
           "headline": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\"",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mSDNGVVR6QXpXeFJyTjMyRWkyQlNZX1Y3VE9xaklSZ2VGbXl0NHozM1YwVXphbEhOVkhnRE5INnNuMWZEUV9uV1RTVXFZVGdXaDZvdVRJcUxUdw?oc=5",
           "source": "파이낸셜뉴스",
-          "why": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\" (개별 인과 단정 안 함)",
-          "tier": "related",
+          "why": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\"",
+          "tier": "why",
           "sentiment": "neg"
         }
       ]
@@ -31,16 +31,54 @@
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -1.28,
-      "surge": 0.01,
-      "events": []
+      "changePct": -2.57,
+      "surge": 0.07,
+      "events": [
+        {
+          "time": "00:32",
+          "headline": "오늘 SK하이닉스 주가가 하락하는 이유는?",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBoRHplZXhRWnZERFFROUhkM0dmYTlwY09XSXBiRTZXR2cycEkzS2ZiWjhWMUJaSGFqVU43NzNqT1pOa3dKeGcwdTdvdThwSkF0OTV0S1dMQkJlUHVmVzRjNnRzLUxwNkxVQmV4b0kzNzZvSHpUdzJj?oc=5",
+          "source": "Investing.com 한국어",
+          "why": "오늘 SK하이닉스 주가가 하락하는 이유는?",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "06:46",
+          "headline": "美 반도체지수 0.7% 하락…마이크론·SK하닉 ADR 약세, 브로드컴 2.4% 상승",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBrSTBOSVBEcFMxYzFpSGJhR1JTeVhMY2Nxb1RXMG8yUUFWWTZTd25BRkotUVhORGdwek5OTGR6WVpYQlF6MUhFTzh6LXBiNi1vZkZRQVVrYUpEYy1ER1RvOU0wZ2FrWG8?oc=5",
+          "source": "뉴스1",
+          "why": "미국 반도체 지수 하락과 함께 마이크론 및 SK하이닉스 ADR이 약세를 보였다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.75,
-      "surge": 0.09,
-      "events": []
+      "changePct": 2.87,
+      "surge": 0.58,
+      "events": [
+        {
+          "time": "00:00",
+          "headline": "현대차 ‘아틀라스 효과’ 하루만에 주가 15% 급등",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1sX3hCeTk0RWtKcXJsUkJmeWFaYlp1cy1iS05nODh5UjMyc3lHaUNIUmE5a3JzdHNpaUhIQWNOUGdySVNSMElRUUVUaXp2cTV1dW1rUDhiaU81TFBpQWNPMGtzSlplVmUydDRIZw?oc=5",
+          "source": "경상일보",
+          "why": "현대차가 '아틀라스 효과'로 인해 하루 만에 주가가 15% 급등했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:41",
+          "headline": "DB證 “현대차 15% 급등에도 아직 매수 구간…로봇 수혜는 부품주가 더 크다”",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE56cDJ5WXk4RlVwemNFaWo1aDQ2Z2FFcXVYWVAtSTBvY0t4QlpPcXpiVS11VUdYQkxKZTJqcFNlc25wYUc3c3EyOTV6eDc0eV9hM3BRdw?oc=5",
+          "source": "이투데이",
+          "why": "DB證 “현대차 15% 급등에도 아직 매수 구간…로봇 수혜는 부품주가 더 크다”",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     }
   ]
 }
