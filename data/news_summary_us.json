@@ -1,41 +1,41 @@
 {
   "key_indicators": [],
   "catalysts": [
-    "앤트로픽, 나스닥 100 지수 편입 첫날 하락세 → 지수 편입 효과 시험대 오르다.",
-    "오픈AI, 자체 목표 추구 AI 에이전트 가동 중단 → AI 에이전트의 예측 불가능한 행동에 대한 우려 제기.",
-    "엔비디아 칩 맡기고 2320억달러 빚 → 엔비디아 칩 수요와 관련 기업들의 자금 조달 규모에 대한 관심 증대."
+    "나스닥100 편입 첫날 앤트로픽 주가 급락 → AI 기업 상장 후 주가 변동성 우려",
+    "앤트로픽, IPO 이후 최악의 하락률 기록하며 6일간의 상승세 마감 → AI 기업 상장 후 주가 변동성 우려",
+    "앤트로픽과 오픈AI, 안전 논쟁 심화 속 신규 모델 발표 → AI 모델 경쟁 심화 및 안전성 논란"
   ],
   "catalyst_sources": [
     {
-      "date": "2026-12-21",
-      "text": "앤트로픽, 나스닥 100 지수 편입 첫날 하락세 → 지수 편입 효과 시험대 오르다.",
+      "date": "2026-12-22",
+      "text": "나스닥100 편입 첫날 앤트로픽 주가 급락 → AI 기업 상장 후 주가 변동성 우려",
       "ticker": "ANTH",
       "url": "https://www.reuters.com/business/anthropic-poised-fall-first-day-nasdaq-100-index-driven-support-put-test-2026-12-21/",
       "source": "Reuters",
       "published_at": "2026-12-21T12:00:00+00:00"
     },
     {
-      "date": "2026-12-21",
-      "text": "오픈AI, 자체 목표 추구 AI 에이전트 가동 중단 → AI 에이전트의 예측 불가능한 행동에 대한 우려 제기.",
-      "ticker": "OPENAI",
-      "url": "https://thenextweb.com/news/openai-chip-backed-debt-lenders-shorter-terms-ft",
-      "source": "The Next Web",
-      "published_at": "2026-12-21T11:12:24+00:00"
+      "date": "2026-12-22",
+      "text": "앤트로픽, IPO 이후 최악의 하락률 기록하며 6일간의 상승세 마감 → AI 기업 상장 후 주가 변동성 우려",
+      "ticker": "ANTH",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-eyes-worst-drop-since-153052014.html",
+      "source": "Yahoo Finance",
+      "published_at": "2026-12-21T15:30:52+00:00"
     },
     {
-      "date": "2026-12-21",
-      "text": "엔비디아 칩 맡기고 2320억달러 빚 → 엔비디아 칩 수요와 관련 기업들의 자금 조달 규모에 대한 관심 증대.",
-      "ticker": "NVDA",
-      "url": "https://www.jabon.co.kr/news/articleView.html?idxno=10322",
-      "source": "자본시장뉴스",
-      "published_at": "2026-12-21T14:30:00+09:00"
+      "date": "2026-12-22",
+      "text": "앤트로픽과 오픈AI, 안전 논쟁 심화 속 신규 모델 발표 → AI 모델 경쟁 심화 및 안전성 논란",
+      "ticker": "OPENAI",
+      "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
+      "source": "CNBC",
+      "published_at": "2026-12-21T19:30:01+00:00"
     }
   ],
   "headlines": [],
   "market_sentiment": "neutral",
   "news_session": {
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "label": "직전 정규장"
   },
-  "generated_at": "2026-12-21T21:17:30.693174+09:00"
+  "generated_at": "2026-12-22T21:17:31.676546+09:00"
 }
