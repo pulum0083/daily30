@@ -186,7 +186,7 @@ export async function buildIntradayVs({ now = Date.now(), fetchJson }) {
     today: { date: dash, label: labelFromYmd(dash) },
     // 장 시간이 달랐던 어제도 같은 시각에 시작한 것처럼 맞댄 값이라, 화면엔 오늘과 같은 시각으로 보인다(2026-11-20 사용자 결정).
     prev: { date: yDash, label: labelFromYmd(yDash), rel },
-    verdict: verdict({ yLabel: rel, kospiDiff: kospi.diff, foreignDiff: flow ? flow.foreignDiff : null, kospiT: kospi.t, kospiY: kospi.y }),
+    verdict: verdict({ yLabel: rel, kospiDiff: kospi.diff, foreignDiff: flow ? flow.foreignDiff : null, kospiT: kospi.t, kospiY: kospi.y, time: hm(at) }),
     kospi, flow, leaders, avg, issues, axes,
   };
 }

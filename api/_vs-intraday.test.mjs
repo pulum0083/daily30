@@ -186,7 +186,7 @@ test('수급 원천이 실패해도 나머지는 그린다 — flow만 null', as
   const d = await run({ now: AFTER_1100, ...f, fetchText: async () => { throw new Error('down'); } });
   assert.equal(d.status, 'ok');
   assert.equal(d.flow, null);
-  assert.equal(d.verdict.sub, '코스피 오늘 −2.56% · 지난 금요일 같은 시각 −2.42% — 거의 같은 자리예요(−0.14%p)');
+  assert.equal(d.verdict.sub, '코스피 오늘 11:00 −2.56% · 지난 금요일 같은 시각 −2.42% — 거의 같은 자리예요(−0.14%p)');
 });
 
 test('이슈는 항상 null — 이슈 아카이브·키워드 사전을 부르지 않는다(C2)', async () => {

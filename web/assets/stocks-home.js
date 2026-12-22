@@ -316,6 +316,15 @@
     list.forEach(function(t){ var d=dataBySym[t.sym]; if(!d||typeof d.changePct!=='number'||!isFinite(d.changePct)) return; n++; if(d.changePct>0) up++; else if(d.changePct<0) dn++; });
     return {up:up, dn:dn, n:n};
   }
+  // 오르내린 종목 수 — 0인 쪽은 적지 않고, 한쪽뿐이면 '모두'로 쓴다(2026-12-22 — 셋 다 내린 날 빨간 '3개 중 0 상승'으로 나왔다).
+  function countText(c){
+    if(!c.n) return '';
+    if(c.up===c.n) return '<span>'+c.n+'개 <b class="up">모두 상승</b></span>';
+    if(c.dn===c.n) return '<span>'+c.n+'개 <b class="dn">모두 하락</b></span>';
+    var p=[]; if(c.up) p.push('<b class="up">'+c.up+' 상승</b>'); if(c.dn) p.push('<b class="dn">'+c.dn+' 하락</b>');
+    return p.length?'<span>'+c.n+'개 중 '+p.join(' · ')+'</span>':'';
+  }
+  window.__ueCount=countText;   // 테스트 훅
   function leadHtml(t){
     var d=dataBySym[t.sym]||{};
     var inner='<span class="ue-tk">'+t.tk+'</span><span class="ue-ln">'+t.nm+'</span>'+cgHtml(d.changePct)
@@ -332,10 +341,10 @@
     var lc=upCount(LEAD), ai=[].concat.apply([], AI_GROUPS.map(function(g){ return g.items; })), ac=upCount(ai);
     var mx=Math.max.apply(null, ai.map(function(t){ var d=dataBySym[t.sym]; return d&&typeof d.changePct==='number'&&isFinite(d.changePct)?Math.abs(d.changePct):0; }))||0;
     gridEl.innerHTML=''
-      +'<div class="ue-sec"><div class="ue-st"><h4>코스피 선행 ETF</h4>'+(lc.n?'<span>'+lc.n+'개 중 <b class="up">'+lc.up+' 상승</b></span>':'')+'</div>'
+      +'<div class="ue-sec"><div class="ue-st"><h4>코스피 선행 ETF</h4>'+countText(lc)+'</div>'
       +'<p class="ue-sd">코스피와 함께 움직이는 미국 상장 ETF예요. 한국 장이 닫혀 있을 땐 다음 코스피 방향을 먼저 보여줘요.</p>'
       +'<div class="ue-leads">'+LEAD.map(leadHtml).join('')+'</div></div>'
-      +'<div class="ue-sec"><div class="ue-st"><h4>AI 인프라 주식</h4>'+(ac.n?'<span>'+ac.n+'개 중 <b class="up">'+ac.up+' 상승</b> · <b class="dn">'+ac.dn+' 하락</b></span>':'')+'</div>'
+      +'<div class="ue-sec"><div class="ue-st"><h4>AI 인프라 주식</h4>'+countText(ac)+'</div>'
       +'<div class="ue-ais">'+AI_GROUPS.map(function(g){ return '<div class="ue-g"><div class="ue-gt">'+g.g+'</div>'+g.items.map(function(t){ return aiRowHtml(t, mx); }).join('')+'</div>'; }).join('')+'</div></div>';
   }
   // 맨 위 한 줄 — 나스닥 QQQ·VIX(§68 ④). SOXX는 선행 ETF 칸에만 한 번 둔다.
@@ -875,7 +884,11 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
   /* ── 오늘의 특이 신호 · 신호별 랭킹 · ETF 4카드 — /api/signals 실측 배선 ── */
   function phaseLabel(phase){ return phase==='intraday' ? '<span class="dot"></span>실시간 · 2분' : '<span class="dot"></span>장 마감 기준'; }
   function setBadge(id, phase){ var b=document.getElementById(id); if(!b) return; b.className=phase==='intraday'?'upd-badge is-live':'upd-badge closed'; b.innerHTML=phaseLabel(phase); }
-  function badgeHtml(b){ var flow=/^(외국인|기관)/.test(b); return '<span class="bdg'+(flow?' flow':'')+'">'+b+'</span>'; }
+  // 장중 수급 배지는 전 거래일까지의 기록이다 — 배지마다 '(전일 기준)'을 붙이면 폰에서 줄이 꺾여, 카드 설명에 한 번만 적는다(2026-12-22).
+  var FLOW_SFX=' (전일 기준)';
+  function flowNote(list){ return (list||[]).some(function(s){ return (s.badges||[]).some(function(b){ return b.indexOf(FLOW_SFX)>-1; }); })?' 외국인·기관 매매는 전 거래일까지의 기록이에요.':''; }
+  function setFlowNote(id, list){ var e=document.getElementById(id); if(e) e.textContent=flowNote(list); }
+  function badgeHtml(b){ b=b.replace(FLOW_SFX,''); var flow=/^(외국인|기관)/.test(b); return '<span class="bdg'+(flow?' flow':'')+'">'+b+'</span>'; }
   function asOfPrefix(asOf){ return (asOf && !asOf.isToday && asOf.label) ? asOf.label : '오늘의'; }
   // 신호 1건 → D안 마크업(i===0이면 히어로, 나머지는 컴팩트 행). 홈·더보기 화면 공용.
   // 종목 상세 페이지는 없다(2026-10-26 제거) — 그 종목의 섹터 페이지로 보내고, 섹터를 모르면 링크하지 않는다.
@@ -908,11 +921,12 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
     var w=document.getElementById('sig-rows'); if(!w) return;
     var arr = sigByRise(SIGNALS_HOME).slice(0, SIG_HOME_N);
     w.innerHTML=arr.length?arr.map(function(s,i){return sigItemHtml(s,i,'오늘 가장 많이 오른 신호');}).join(''):'';
+    setFlowNote('sig-flow-note', arr);
     w.classList.remove('sig-updated'); void w.offsetWidth; w.classList.add('sig-updated');
     setTimeout(function(){w.classList.remove('sig-updated');}, 600);
   }
   // 테스트 훅 — 존재-게이트(상세 페이지 있는 종목만 링크) 회귀 검증용.
-  window.__sigHome={sigItemHtml:sigItemHtml, SIG_HOME_N:SIG_HOME_N, sigByRise:sigByRise};
+  window.__sigHome={sigItemHtml:sigItemHtml, flowNote:flowNote, SIG_HOME_N:SIG_HOME_N, sigByRise:sigByRise};
 
   function applySignals(d){
     setBadge('sig-upd-badge', d.phase);
@@ -929,6 +943,7 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
     var box=document.getElementById('sigall-rows'); if(!box) return;
     var arr=sigByRise(SIGNALS_ALL);
     box.innerHTML=arr.length?arr.map(function(s,i){return sigItemHtml(s,i,'오늘 최고 상승');}).join(''):'<p class="sig-intro" style="padding:24px 16px;text-align:center;color:var(--muted);">표시할 특이 신호가 없어요.</p>';
+    setFlowNote('sigall-flow-note', arr);
     var cnt=document.getElementById('sigall-count'); if(cnt) cnt.textContent=arr.length+'종목';
     var t=document.getElementById('sigall-title'); if(t) t.textContent=asOfPrefix(SIG_ASOF)+' 특이 신호';
   }
@@ -1042,15 +1057,18 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
   })();
   function fmtPct(pct){return (pct>=0?'+':'')+pct.toFixed(2)+'%';}
   function dirClass(pct){return pct>0?'up':pct<0?'dn':'';}
-  // 최근 종가 배열 → 미니 스파크라인 (상승=빨강·하락=파랑, 첫 값 대비 마지막 값)
+  // 최근 종가 배열 → 미니 스파크라인. 앞선 날들은 회색, 마지막 하루만 그날 등락 색이다(2026-12-22) —
+  // 예전엔 8일 전과 비교해 선 전체를 칠해, 오늘 −1.53%인데 빨간 오름세 그래프가 붙어 오늘 흐름으로 읽혔다.
   function miniSpark(vals){
     if(!Array.isArray(vals)||vals.length<2) return '';
     var n=vals.length,min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),rng=(max-min)||1;
-    var color=vals[n-1]>=vals[0]?'#E03131':'#2775ED';
-    var pts=vals.map(function(v,i){return ((i/(n-1))*36).toFixed(1)+','+(12-((v-min)/rng)*10).toFixed(1);}).join(' ');
-    var last=pts.split(' ').pop().split(',');
-    return '<svg viewBox="0 0 40 14"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="1.8" fill="'+color+'"/></svg>';
+    var color=vals[n-1]>vals[n-2]?'#E03131':vals[n-1]<vals[n-2]?'#2775ED':'#94A3B8';
+    var pts=vals.map(function(v,i){return ((i/(n-1))*36).toFixed(1)+','+(12-((v-min)/rng)*10).toFixed(1);});
+    var last=pts[n-1].split(',');
+    function line(p,c,w){return '<polyline points="'+p.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';}
+    return '<em>최근 '+n+'일</em><svg viewBox="0 0 40 14">'+line(pts.slice(0,n-1),'#A3AEBD',1.3)+line(pts.slice(n-2),color,1.8)+'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="1.8" fill="'+color+'"/></svg>';
   }
+  window.__miniSpark=miniSpark;   // 테스트 훅
   // 종가 배열 → 툴팁 본문 (날짜 · 종가 · 전일대비 %) — 3열 그리드로 세로 정렬
   function buildSparkTip(rows){
     var cells=rows.map(function(r,i){
@@ -1104,7 +1122,7 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
         var sp=document.getElementById('h-kospi-spark');
         if(sp){
           sp.innerHTML=miniSpark(d.kospiSpark.map(function(x){return x.c;}));
-          sp.dataset.tipTitle='코스피 최근 종가 · 8영업일';
+          sp.dataset.tipTitle='코스피 최근 종가 · '+d.kospiSpark.length+'영업일';
           sp.dataset.tip=buildSparkTip(d.kospiSpark);
           if(!sp._tipBound&&typeof showTip==='function'){
             sp.addEventListener('mouseenter',showTip);

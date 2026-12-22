@@ -156,3 +156,26 @@ test('신호가 스냅샷보다 오래되면 스냅샷으로 그린다 — 한 �
   assert.ok(bars.includes('+1.00%') && !bars.includes('−2.50%'));
   assert.ok(badge.includes('10/29(목) 종가'), badge);
 });
+
+test("수급 배지의 '(전일 기준)'은 배지에서 빼고 카드 설명에 한 번만 적는다(2026-12-22)", () => {
+  const api = load(), s = { ...sig('005930'), badges:['역행 상승', '외국인 4일 연속 순매수 (전일 기준)'] };
+  const html = api.sigItemHtml(s, 1);
+  assert.ok(html.includes('외국인 4일 연속 순매수</span>') && !html.includes('전일 기준'));
+  assert.ok(api.flowNote([s]).includes('전 거래일까지'));
+  assert.equal(api.flowNote([sig('005930')]), '');
+});
+
+test('미국 상승·하락 수 — 한쪽뿐이면 모두, 0인 쪽은 적지 않는다(2026-12-22)', () => {
+  const f = load().__win.__ueCount;
+  assert.equal(f({up:0, dn:3, n:3}), '<span>3개 <b class="dn">모두 하락</b></span>');
+  assert.equal(f({up:3, dn:0, n:3}), '<span>3개 <b class="up">모두 상승</b></span>');
+  assert.equal(f({up:1, dn:2, n:3}), '<span>3개 중 <b class="up">1 상승</b> · <b class="dn">2 하락</b></span>');
+  assert.equal(f({up:0, dn:2, n:3}), '<span>3개 중 <b class="dn">2 하락</b></span>');
+  assert.equal(f({up:0, dn:0, n:0}), '');
+});
+
+test('코스피 작은 그래프 — 마지막 하루만 색, 앞은 회색, 며칠치인지 적는다(2026-12-22)', () => {
+  const svg = load().__win.__miniSpark([5064, 5131, 5010, 5040, 5154, 5150, 5290, 5207]);
+  assert.ok(svg.includes('#2775ED') && !svg.includes('#E03131'), '8일 전보다 높아도 오늘 내렸으면 파랑');
+  assert.ok(svg.includes('<em>최근 8일</em>'));
+});

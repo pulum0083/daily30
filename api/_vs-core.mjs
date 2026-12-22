@@ -76,7 +76,7 @@ function signedPct(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).
 // 결론 문장. "오늘이 어제보다 약해요"만 쓰면 둘 다 오른 날(오늘이 덜 오른 날)에 지수가 빠진 것으로 읽혔다
 // (2026-09-22 사용자 지적) — 오늘·어제 등락률이 있으면 제목에 오늘의 방향(오르고/내리고)을 먼저 적고,
 // 근거 줄에 두 값을 함께 쓴다. done이면(마감 후) 과거형으로 쓴다. 두 값이 없으면 예전 문장으로 둔다.
-export function verdict({ yLabel, kospiDiff, foreignDiff, kospiT = null, kospiY = null, done = false }) {
+export function verdict({ yLabel, kospiDiff, foreignDiff, kospiT = null, kospiY = null, done = false, time = '' }) {
   const jk = judge(kospiDiff, TH.pctPoint);
   if (!jk) return null;
   const both = Number.isFinite(kospiT) && Number.isFinite(kospiY);
@@ -86,7 +86,7 @@ export function verdict({ yLabel, kospiDiff, foreignDiff, kospiT = null, kospiY 
   const gap = jk === 'same' ? '거의 같은 자리예요(' + signedPct(kospiDiff) + '%p)'
     : Math.abs(kospiDiff).toFixed(2) + '%p ' + (kospiDiff > 0 ? '높아요' : '낮아요');
   let sub = both
-    ? '코스피 오늘 ' + signedPct(kospiT) + '% · ' + yLabel + (done ? ' ' : ' 같은 시각 ') + signedPct(kospiY) + '% — ' + gap
+    ? '코스피 오늘 ' + (time ? time + ' ' : '') + signedPct(kospiT) + '% · ' + yLabel + (done ? ' ' : ' 같은 시각 ') + signedPct(kospiY) + '% — ' + gap
     : '코스피가 같은 시각 기준 ' + gap;
   const jf = judge(foreignDiff, TH.eok);
   if (jf && jf !== 'same') sub += ' · 외국인 누적 순매수는 ' + eokText(foreignDiff) + ' 원 ' + (foreignDiff > 0 ? '많아요' : '적어요');

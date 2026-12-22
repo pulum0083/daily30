@@ -26,14 +26,14 @@
 <meta name="apple-mobile-web-app-title" content="Double-Shot">
 <script src="/assets/pwa-install.js" defer></script>
 <script src="/assets/main.js" defer></script>
-<script src="/assets/stocks-home.js?v=65" defer></script>
+<script src="/assets/stocks-home.js?v=66" defer></script>
 <script src="/assets/ds-subnav.js?v=3" defer></script>
-<script src="/assets/vs-yesterday.js?v=35" defer></script>
+<script src="/assets/vs-yesterday.js?v=36" defer></script>
 <script src="/assets/home-hero.js?v=37" defer></script>
 <script src="/assets/us-sector-map.js?v=34" defer></script>
 <script src="/assets/like-btn.js?v=1" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/assets/stocks-home.css?v=118">
+<link rel="stylesheet" href="/assets/stocks-home.css?v=119">
 <link rel="stylesheet" href="/assets/ds-subnav.css?v=2">
 <link rel="stylesheet" href="/assets/vs-yesterday.css?v=24">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262578476089316" crossorigin="anonymous"></script>
@@ -60,7 +60,7 @@
   <div class="idx-card" id="idx-card">
     <div class="ix-top">
       <div class="ix-hd"><span class="upd-badge" id="kospi-live-badge"><span class="dot"></span>실시간 · 60초</span><span class="ix-hours">09:00 – 15:30 장중</span></div>
-      <div class="ix-r1"><span class="l">코스피</span><span class="v num" id="h-kospi">—</span><span class="ksp" id="h-kospi-spark" aria-hidden="true"></span><span class="vc num" id="h-kospi-c"></span><small class="ix-abs num" id="h-kospi-abs"></small></div>
+      <div class="ix-r1"><span class="l">코스피</span><span class="v num" id="h-kospi">—</span><span class="vc num" id="h-kospi-c"></span><small class="ix-abs num" id="h-kospi-abs"></small><span class="ksp" id="h-kospi-spark" aria-hidden="true"></span></div>
       <div class="ix-r2"><span class="ix-sub" id="m-kosdaq">코스닥<b class="num" id="h-kosdaq">—</b><span class="vc num" id="h-kosdaq-c"></span></span><span class="ix-sub" id="m-usd">원/달러<b class="num" id="h-usd">—</b><span class="vc num" id="h-usd-c"></span></span></div>
     </div>
     <!-- 코스피 투자자별 순매수 — /api/market investor. 값이 없으면 행 자체를 숨긴다(— 로 채우지 않음).
@@ -129,7 +129,7 @@
     <!-- ⚡ 오늘의 특이 신호 (PC·모바일 모두 한 단) -->
     <div class="block sig-block" id="sig-block">
       <div class="block__h"><span class="block__t"><span class="ic">⚡</span><span id="sig-title">오늘의 특이 신호</span><a class="help-q" href="/glossary/#signals" data-tip-title="특이 신호란?" data-tip="평소와 다른 움직임이 포착된 종목을 규칙으로 자동 선별한 목록이에요. 아래 신호 중 <b>하나라도</b> 잡히면 올라와요.<br><br>· <b>역행 상승</b> — 하락장에서 코스피와 반대로 오르며 지수보다 3%p 이상 강세<br>· <b>역행 하락</b> — 상승장에서 코스피와 반대로 내리며 지수보다 3%p 이상 약세<br>· <b>거래량 급증 · 급락</b> — 거래량이 20일 평균의 1.5배 이상이면서 −3% 이상 급락<br>· <b>거래량 급증 · 급등</b> — 거래량이 20일 평균의 1.5배 이상이면서 +3% 이상 급등<br>· <b>52주 신고가 근접</b> — 현재가가 52주 최고가의 98% 이상<br>· <b>거래대금 상위</b> — 당일 거래대금 상위 3종목<br>· <b>외국인·기관 순매수</b> — 3일 연속 순매수 또는 순매수 전환. 수급은 장 마감 후 집계돼서, 장중에는 <b>전일 기준</b> 값으로 표시해요<br><br>장중 거래량 배수는 <b>경과 시간을 반영한 페이스 기준</b>이에요. 예를 들어 정오에 하루 평균의 0.9배가 쌓였다면 1.8배 페이스로 봐요.<br><br><b>많이 오른 종목</b>부터 보여줘요. 투자 권유가 아닌 참고용 신호예요.">?</a></span><span class="upd-badge" id="sig-upd-badge"></span></div>
-      <p class="sig-intro" id="sig-intro">역행·거래량·신고가·수급이 겹친 종목을 규칙으로 골라요. <a class="sig-all" onclick="go('signals-all')">전체 보기 →</a></p>
+      <p class="sig-intro" id="sig-intro">역행·거래량·신고가·수급이 겹친 종목을 규칙으로 골라요.<span id="sig-flow-note"></span> <a class="sig-all" onclick="go('signals-all')">전체 보기 →</a></p>
       <div id="sig-rows">
         <div class="skl-sig"><div style="display:flex;justify-content:space-between;gap:8px;"><span class="skl skl-line" style="width:42%"></span><span class="skl skl-line" style="width:48px"></span></div><div style="display:flex;gap:5px;margin:9px 0 8px;"><span class="skl" style="width:56px;height:17px"></span><span class="skl" style="width:44px;height:17px"></span></div><span class="skl skl-line" style="width:82%"></span></div>
         <div class="skl-sig"><div style="display:flex;justify-content:space-between;gap:8px;"><span class="skl skl-line" style="width:38%"></span><span class="skl skl-line" style="width:48px"></span></div><div style="display:flex;gap:5px;margin:9px 0 8px;"><span class="skl" style="width:48px;height:17px"></span><span class="skl" style="width:60px;height:17px"></span></div><span class="skl skl-line" style="width:74%"></span></div>
@@ -183,7 +183,7 @@
     </div>
     <!-- 상승률순 하나(2026-10-27) — 정렬 탭·하락률 순 목록은 뺐다 -->
         <div class="block" style="margin-bottom:0;">
-          <p class="sig-intro">규칙으로 선별한 특이 신호 종목 전체예요. 많이 오른 종목부터 보여줘요.</p>
+          <p class="sig-intro">규칙으로 선별한 특이 신호 종목 전체예요. 많이 오른 종목부터 보여줘요.<span id="sigall-flow-note"></span></p>
           <div id="sigall-rows">
             <div class="skl-sig"><div style="display:flex;justify-content:space-between;gap:8px;"><span class="skl skl-line" style="width:46%"></span><span class="skl skl-line" style="width:56px"></span></div><div style="display:flex;gap:5px;margin:9px 0 8px;"><span class="skl" style="width:56px;height:17px"></span><span class="skl" style="width:44px;height:17px"></span></div><span class="skl skl-line" style="width:88%"></span></div>
             <div class="skl-sig"><div style="display:flex;justify-content:space-between;gap:8px;"><span class="skl skl-line" style="width:40%"></span><span class="skl skl-line" style="width:48px"></span></div><div style="display:flex;gap:5px;margin:9px 0 8px;"><span class="skl" style="width:48px;height:17px"></span><span class="skl" style="width:60px;height:17px"></span></div><span class="skl skl-line" style="width:72%"></span></div>

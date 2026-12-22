@@ -202,7 +202,7 @@ test('렌더에 세 칸(오늘·어제 같은 시각·차이)·범례·곡선 �
   assert.ok(html.includes('class="vs-chartbox"'));
   assert.ok(html.includes('0% 위 · 아래'), '0% 기준 면 범례가 없음');
   assert.ok(!html.includes('차이(오늘−'), '옛 차이 범례가 남음');
-  for (const s of ['<span class="l">오늘</span><b class="dn">−2.56%</b>', '지난 금요일 같은 시각', '<b class="y">−2.42%</b>', '−0.14%p', '오늘이 더 낮아요', '11:00 기준', '9/11(금)']) {
+  for (const s of ['<span class="l">오늘 11:00</span><b class="dn">−2.56%</b>', '지난 금요일 같은 시각', '<b class="y">−2.42%</b>', '−0.14%p', '오늘이 더 낮아요', '지금 값은 맨 위에', '9/11(금)']) {
     assert.ok(html.includes(s), `세 칸에 빠짐: ${s}`);
   }
   assert.ok(html.indexOf('vs-kpis') < html.indexOf('vs-chartbox'), '세 칸은 곡선 위');
@@ -625,7 +625,7 @@ test('결론 카드 오른쪽에 ? 버튼을 두고, 설명은 보이는 시간�
   const { api, root } = load(kst('2026-09-14T11:00:00'));
   api.render(PAYLOAD, 'open');
   assert.ok(/<p class="vs-eyebrow">[^<]*<button type="button" class="help-q vs-help"/.test(root.innerHTML), '? 버튼이 작은 타이틀 옆에 없음');
-  for (const s of ['직전 거래일 같은 시각', '±0.3%p', '빨간색', '파란색', '회색 막대', '오르내림만', '2~5분쯤 늦게', '미국 브리핑 발행 전', '섹터별 대표 종목 바로 위', '미국 브리핑 발행 이후']) {
+  for (const s of ['직전 거래일 같은 시각', '±0.3%p', '빨간색', '파란색', '회색 막대', '오르내림만', '몇 분 늦게', '미국 브리핑 발행 전', '섹터별 대표 종목 바로 위', '미국 브리핑 발행 이후']) {
     assert.ok(api.HELP_HTML.includes(s), `설명에 빠짐: ${s}`);
   }
   assert.equal(api.openHelp(), false, '모달이 없는 페이지에서는 아무것도 하지 않는다');

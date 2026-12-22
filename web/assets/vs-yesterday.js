@@ -142,13 +142,14 @@
   }
 
   // 결론 카드 맨 위 세 칸 — 오늘 · 어제 같은 시각 · 차이(코스피, 확정 분 기준). 오늘 값이 없으면 칸째 뺀다(§0).
-  function kpiRow(d) {
+  // 장중 값은 다 끝난 1분봉이라 맨 위 실시간 지수보다 몇 분 늦다 — 첫 칸 이름에 시각을 박고 지금 값이 어디 있는지 적는다(2026-12-22).
+  function kpiRow(d, slot) {
     var k = d.kospi;
     if (!k || k.t == null) return '';
     var rel = esc(d.prev.rel);
     var dTxt = k.diff == null ? '' : k.diff > 0 ? '오늘이 더 높아요' : k.diff < 0 ? '오늘이 더 낮아요' : '같아요';
     return '<div class="vs-kpis">' +
-      '<div class="vs-kpi"><span class="l">오늘</span><b class="' + cls(k.t) + '">' + f2(k.t) + '%</b><span class="s">' + esc(d.time) + ' 기준</span></div>' +
+      '<div class="vs-kpi"><span class="l">오늘 ' + esc(d.time) + '</span><b class="' + cls(k.t) + '">' + f2(k.t) + '%</b><span class="s">' + (slot === 'open' ? '지금 값은 맨 위에' : '정규장 종가') + '</span></div>' +
       '<div class="vs-kpi"><span class="l">' + rel + ' 같은 시각</span><b class="y">' + (k.y != null ? f2(k.y) + '%' : '—') + '</b><span class="s">' + esc(d.prev.label || '') + '</span></div>' +
       '<div class="vs-kpi"><span class="l">차이</span><b>' + (k.diff != null ? f2(k.diff) + '%p' : '—') + '</b><span class="s">' + dTxt + '</span></div></div>';
   }
@@ -433,7 +434,7 @@
       // 맨 위 세 칸(오늘·어제 같은 시각·차이)은 시안 B(2026-10-28)대로 코스피만 — 옛 3칸(외국인 누적·주도주 평균)은 F2로 뺀 그대로다.
       // 근거 4줄(heroWhy)은 마감 후에만 붙인다 — 장중엔 아래 강도·주도권·수급 카드가 같은 내용을 보여준다.
       var ov = chartOverlay(d.kospi.curveY, d.kospi.curveT, rel), lt = last(d.kospi.curveT);
-      html += '<div class="vs-card">' + kpiRow(d) +
+      html += '<div class="vs-card">' + kpiRow(d, slot) +
         '<div class="vs-legend"><span><i class="t ' + (lt ? cls(lt[1]) : '') + '"></i>오늘</span><span><i class="y"></i>' + rel + ' 같은 시각까지</span><span><i class="a"></i><i class="a dn"></i>0% 위 · 아래</span><span class="r">코스피 · 전일 종가 대비</span></div>' +
         '<div class="vs-chartbox">' + ov.left + '<div class="vs-plot">' + chartSvg(d.kospi.curveY, d.kospi.curveT) + ov.plot +
         '<i class="vs-guide" hidden></i><i class="vs-dot y" hidden></i><i class="vs-dot t" hidden></i><div class="vs-tip" hidden></div></div>' + ov.right + '</div>' +
@@ -557,7 +558,7 @@
     '<p><b>맨 위 결론</b> — 오늘 코스피가 오르는지 내리는지를 먼저 말하고, 직전 거래일 같은 시각과 비교해요. 예를 들어 둘 다 올랐는데 오늘이 덜 올랐으면 "오르고 있지만 어제보다 오름폭이 작아요"라고 적어요. 차이가 ±0.3%p 안이면 비슷한 것으로 봐요.</p>' +
     '<p><b>그래프</b> — 굵은 선이 오늘, 점선이 직전 거래일이에요. 오늘 선 아래 면은 전일 종가(0%)보다 위면 <b>빨간색</b>, 아래면 <b>파란색</b>이에요. ' +
     '색은 오늘의 오르내림만 뜻해요. 직전 거래일과의 차이는 맨 위 세 칸과 아래 <b>회색 막대</b>(5분마다 잰 오늘 − 직전 거래일, 선 위면 오늘이 높음)로 봐요. 오른쪽 회색 칸은 아직 남은 장이에요.</p>' +
-    '<p><b>기준 시각</b> — 다 끝난 1분봉만 써서 실제보다 2~5분쯤 늦게 따라와요. 그래서 위 LIVE 지수와 숫자가 조금 다를 수 있어요.</p>' +
+    '<p><b>기준 시각</b> — 다 끝난 1분봉만 써서 실제보다 몇 분 늦게 따라와요(길면 10분쯤). 그래서 맨 위 실시간 지수와 숫자가 다를 수 있어요.</p>' +
     '</div><div class="vsh-col">' +
     '<p><b>아래 카드</b><br>· 얼마나 뜨거운가 — 누적 거래량과 하루 진폭(고가−저가)<br>' +
     '· 어디가 이끄나 — 섹터 대표 3종목 평균. 점선은 코스피·코스닥 오늘 등락이고, 코스피 점선을 넘은 섹터가 시장보다 센 곳이에요<br>· 누가 사는가 — 판 쪽과 산 쪽, 기관 안 순매수 구성</p>' +

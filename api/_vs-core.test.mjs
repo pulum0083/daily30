@@ -88,6 +88,11 @@ test('결론 문장 — 근거 줄에 오늘·어제 값을 함께 적고, 제�
   assert.equal(v.tone, 'up', '덜 올랐어도 오른 날은 빨강 — 파랑이면 다시 하락으로 읽힌다');
 });
 
+test('결론 문장 — 장중엔 비교한 분을 함께 적어 맨 위 실시간 지수와 헷갈리지 않게 한다(2026-12-22)', () => {
+  const v = verdict({ yLabel: '어제', kospiT: -1.93, kospiY: 0.57, kospiDiff: -2.5, time: '10:10' });
+  assert.equal(v.sub, '코스피 오늘 10:10 −1.93% · 어제 같은 시각 +0.57% — 2.50%p 낮아요');
+});
+
 test('결론 문장 — 마감 후엔 과거형이고 "같은 시각"을 빼며, 받침 뒤엔 과를 쓴다', () => {
   const v = verdict({ yLabel: '지난 금요일', kospiT: -0.5, kospiY: 0.4, kospiDiff: -0.9, foreignDiff: null, done: true });
   assert.equal(v.title, '지난 금요일과 달리 내렸어요');

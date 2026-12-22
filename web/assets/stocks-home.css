@@ -54,7 +54,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .ix-r1 .vc{font-size:14px;font-weight:800;}
 .ix-r1 .ix-abs{font-size:12px;font-weight:700;}
 .ix-r1 .ix-abs.up{color:var(--up);} .ix-r1 .ix-abs.dn{color:var(--dn);}
-.ix-r1 .ksp{display:inline-flex;align-self:center;width:56px;height:18px;}.ix-r1 .ksp svg{width:56px;height:18px;display:block;overflow:visible;}.ix-r1 .ksp:empty{display:none;}
+.ix-r1 .ksp{display:inline-flex;align-self:center;height:18px;margin-left:auto;}.ix-r1 .ksp svg{width:56px;height:18px;display:block;overflow:visible;}.ix-r1 .ksp:empty{display:none;}
+.ix-r1 .ksp em{align-self:center;margin-right:5px;font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap;}
 .ix-r2{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:4px;font-size:12px;color:var(--muted);}
 .ix-sub{white-space:nowrap;}
 .ix-sub b{color:var(--ink);font-weight:700;margin:0 4px;}
@@ -80,7 +81,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
   .ix-r1 .v{font-size:24px;}
   .ix-r1 .vc{font-size:15px;}
   .ix-r1 .ix-abs{font-size:13px;}
-  .ix-r1 .ksp,.ix-r1 .ksp svg{width:72px;height:22px;}
+  .ix-r1 .ksp{height:22px;} .ix-r1 .ksp svg{width:72px;height:22px;}
   .ix-r2{gap:4px 22px;margin-top:8px;font-size:12.5px;}
   .supply{padding:12px 20px 14px;}
   .sup-h{margin-bottom:10px;}
@@ -366,9 +367,9 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .help-modal .tt{font-size:15px;font-weight:800;margin:0 26px 8px 0;display:flex;align-items:center;gap:6px;}
 .help-modal .bd{font-size:13px;color:var(--muted);line-height:1.7;}
 .help-modal .bd b{color:var(--ink);font-weight:700;}
-/* 보이는 크기는 16px 그대로 두고, ::after로 44×44 투명 히트영역만 넓힌다(터치 최소 타깃).
+/* 보이는 크기는 18px로 두고, ::after로 44×44 투명 히트영역만 넓힌다(터치 최소 타깃).
    position:relative는 그 기준점 — 레이아웃(가로폭·정렬)에는 영향이 없다. */
-.help-q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#E5E7EB;color:var(--muted);font-size:11px;font-weight:800;line-height:1;cursor:help;flex-shrink:0;transition:background .12s,color .12s;text-decoration:none;}
+.help-q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:50%;background:#E5E7EB;color:var(--muted);font-size:12px;font-weight:800;line-height:1;cursor:help;flex-shrink:0;transition:background .12s,color .12s;text-decoration:none;}
 .help-q::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);}
 .help-q:hover{background:#2775ED;color:#fff;}
 
@@ -539,6 +540,8 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .ds-foot-list .fl{margin-bottom:9px;}
 .ds-foot-list .fl:last-child{margin-bottom:0;}
 .ds-foot-list .fl b{color:var(--ink);font-weight:700;}
+.ds-foot-list .fl a{color:inherit;text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px;}
+.ds-foot-list .fl a:hover{color:var(--primary);}
 /* gap을 세로 0으로 두고 링크 자체에 세로 padding을 줘 터치 높이를 확보한다(간격은 padding이 대신 만든다). */
 .ds-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:16px;padding-top:6px;border-top:1px solid var(--hair);}
 .ds-foot-links a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 2px;}
@@ -1125,7 +1128,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 .usm-dots b{position:absolute;top:1px;bottom:1px;width:3px;margin-left:-1.5px;background:#191F28;border-radius:2px}
 .usm-dots .o{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;font-weight:800;color:#0F172A;line-height:1}
 .usm-dots .o.l{left:2px}.usm-dots .o.r{right:2px}
-.usm-ax{display:flex;justify-content:space-between;font-size:9.5px;color:#8B95A1;margin-top:2px;font-variant-numeric:tabular-nums}
+.usm-ax{display:flex;justify-content:space-between;font-size:10.5px;color:#4E5968;margin-top:2px;font-variant-numeric:tabular-nums}
 #us-evening .ue-st h4{display:inline-flex;align-items:center}
 /* '거래 적은 영역' 칸(PC) — 넘치면 칸 안에서 스크롤(스크롤바 숨김), 아래 더 있으면 끝을 흐리게·제목은 위에 붙여 둔다(2026-12-07) */
 .usm-etc{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}

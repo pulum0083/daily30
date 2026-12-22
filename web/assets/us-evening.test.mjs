@@ -49,7 +49,7 @@ test('두 묶음 구성 — 선행 ETF는 EWY·DRAM·SOXX, AI 인프라는 8종�
   ue.render();
   const html = ue.gridEl.innerHTML;
   assert.equal((html.match(/data-sym="SOXX\.O"/g) || []).length, 1);
-  assert.match(html, /3개 중 <b class="up">3 상승<\/b>/);
+  assert.match(html, /3개 <b class="up">모두 상승<\/b>/);
   assert.match(html, /8개 중 <b class="up">5 상승<\/b> · <b class="dn">3 하락<\/b>/);
 });
 
