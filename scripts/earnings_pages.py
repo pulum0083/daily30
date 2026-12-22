@@ -11,6 +11,7 @@ scripts/config/earnings_events.json 한 곳에 둔다. 나머지 숫자(시장 �
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 import urllib.request
@@ -38,6 +39,7 @@ def _get(url, timeout=20):
         return json.load(r)
 
 
+@functools.lru_cache(maxsize=None)      # 회사 10곳이 같은 시세를 되풀이해 받지 않게
 def yahoo_daily(sym, rng="4y"):
     """{거래소 현지 날짜: {open, close}}."""
     r = _get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d")["chart"]["result"][0]
@@ -54,6 +56,7 @@ def yahoo_hourly(sym):
             for t, c in zip(r.get("timestamp") or [], r["indicators"]["quote"][0]["close"]) if c is not None]
 
 
+@functools.lru_cache(maxsize=None)      # 회사 10곳이 같은 시세를 되풀이해 받지 않게
 def naver_kospi():
     end = date.today()
     rows = _get(f"https://api.stock.naver.com/chart/domestic/index/KOSPI/day"
@@ -62,6 +65,7 @@ def naver_kospi():
             {"open": float(r["openPrice"]), "close": float(r["closePrice"])} for r in rows}
 
 
+@functools.lru_cache(maxsize=None)
 def earnings_history(ticker):
     """[(미국 날짜, 예상 EPS, 실제 EPS|None)] 최신순 — 미국 장 마감 뒤(16시) 발표만."""
     import warnings
