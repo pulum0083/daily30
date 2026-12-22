@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-23": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-23/kospi/",
+        "headline": "미국 반도체 -4.57%에도, 한국 선물은 고개 들었다",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-22": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "2차전지·자동차 팔고 전력기기 담고, 코스피 -0.61%",
         "title": "5,342.73",
         "price": "5,342.73",
-        "time": "16:28",
-        "chg": -0.61
+        "time": "16:28"
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-11": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-11/kospi/",
-        "headline": "전력기기·방산이 몰아친 하루, 오늘은 숨 고르기 차례",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-11/close/",
-        "headline": "코스닥 +5.62%, 코스피 +2.6%, 2차전지·반도체 쌍끌이 랠리",
-        "title": "5,375.36",
-        "price": "5,375.36",
-        "time": "16:28"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-11/us/",
-        "headline": "CPI 쇼크에 하루 울고, CoreWeave 한마디에 하루 웃고",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
         "time": "21:17"
       }
     }
