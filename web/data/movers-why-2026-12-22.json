@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-22T10:31:24.220057+09:00",
+  "generated_at": "2026-12-22T11:01:26.481216+09:00",
   "date": "2026-12-22",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
       "changePct": -2.59,
-      "surge": 0.31,
+      "surge": 0.35,
       "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -3.37,
-      "surge": 0.17,
+      "changePct": -3.93,
+      "surge": 0.2,
       "events": [
         {
           "time": "00:32",
@@ -25,12 +25,12 @@
           "sentiment": "neg"
         },
         {
-          "time": "06:46",
-          "headline": "美 반도체지수 0.7% 하락…마이크론·SK하닉 ADR 약세, 브로드컴 2.4% 상승",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBrSTBOSVBEcFMxYzFpSGJhR1JTeVhMY2Nxb1RXMG8yUUFWWTZTd25BRkotUVhORGdwek5OTGR6WVpYQlF6MUhFTzh6LXBiNi1vZkZRQVVrYUpEYy1ER1RvOU0wZ2FrWG8?oc=5",
-          "source": "뉴스1",
-          "why": "미국 반도체 지수 하락과 함께 마이크론 및 SK하이닉스 ADR이 약세를 보였다. (개별 인과 단정 안 함)",
-          "tier": "related",
+          "time": "10:20",
+          "headline": "SK하이닉스, 장중 3%대 하락하며 120만 원대 기록",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9FbmVNM1BianhTSkU2bXBNRGFWUGJENGkwbS1CVXZVNWdLcDJ3QUJjU1drVHNFbVUzclVMVDFwMG4xU3VhbjIxd09ydw?oc=5",
+          "source": "재경일보",
+          "why": "SK하이닉스, 장중 3%대 하락하며 120만 원대 기록",
+          "tier": "why",
           "sentiment": "neg"
         }
       ]
@@ -38,26 +38,26 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.07,
-      "surge": 1.35,
+      "changePct": 1.11,
+      "surge": 1.49,
       "events": [
         {
           "time": "00:00",
           "headline": "현대차 ‘아틀라스 효과’ 하루만에 주가 15% 급등",
           "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1sX3hCeTk0RWtKcXJsUkJmeWFaYlp1cy1iS05nODh5UjMyc3lHaUNIUmE5a3JzdHNpaUhIQWNOUGdySVNSMElRUUVUaXp2cTV1dW1rUDhiaU81TFBpQWNPMGtzSlplVmUydDRIZw?oc=5",
           "source": "경상일보",
-          "why": "현대차가 '아틀라스 효과'로 하루 만에 주가 15% 급등했다.",
-          "tier": "why",
+          "why": "현대차가 '아틀라스 효과'로 하루 만에 주가가 15% 급등했다. (개별 인과 단정 안 함)",
+          "tier": "related",
           "sentiment": "pos"
         },
         {
-          "time": "08:41",
-          "headline": "DB證 “현대차 15% 급등에도 아직 매수 구간…로봇 수혜는 부품주가 더 크다”",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE56cDJ5WXk4RlVwemNFaWo1aDQ2Z2FFcXVYWVAtSTBvY0t4QlpPcXpiVS11VUdYQkxKZTJqcFNlc25wYUc3c3EyOTV6eDc0eV9hM3BRdw?oc=5",
-          "source": "이투데이",
-          "why": "DB證 “현대차 15% 급등에도 아직 매수 구간…로봇 수혜는 부품주가 더 크다”",
-          "tier": "why",
-          "sentiment": "pos"
+          "time": "04:45",
+          "headline": "현대차 주가 폭발과 보스턴다이나믹스 중복 상장",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNM0Z2OTZ1QVJmM2NsdTZaaHRka1N4d0UzRVVNN1p5QVJncXZHM3VkVTA5RWpybTlnQTMxQ25kaGN6QzM4Zzg5Y1B0Q3JtSm1TVV9tamNHSHFZUFBBcUEyTmVkb3ZEQXVQUWcyOWNFVzlvVjljSlVpOGpDNFdUdHIwbFlPcXo?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "현대차 주가 폭발과 보스턴다이나믹스 중복 상장 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
         }
       ]
     }
