@@ -619,6 +619,7 @@ def write_sitemap_xml():
         print(f"[generate_html] sitemap 거장들의 시장 전망 목록 생략 — {e}")
     # 실적 이벤트 페이지(2026-12-06) — 회사마다 주소 하나, 분기마다 갱신(scripts/config/earnings_events.json)
     try:
+        urls.append({"loc": f"{BASE}/earnings/", "changefreq": "daily", "priority": "0.8"})     # 일정표(2026-12-22)
         for ev in json.loads((Path(__file__).resolve().parent / "config" / "earnings_events.json").read_text(encoding="utf-8"))["events"]:
             urls.append({"loc": f"{BASE}/earnings/{ev['id']}/", "changefreq": "daily", "priority": "0.7"})
     except Exception:

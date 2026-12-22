@@ -149,6 +149,7 @@ def expected_pages() -> list:
         pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
     earn = CONFIG_DIR / "earnings_events.json"   # 실적 이벤트 페이지(2026-12-06)
     if earn.exists():
+        pages.append((WEB_DIR / "earnings" / "index.html", f"{SITE_BASE}/earnings/"))   # 일정표(2026-12-22)
         pages += [(WEB_DIR / "earnings" / ev["id"] / "index.html", f"{SITE_BASE}/earnings/{ev['id']}/")
                   for ev in _load(earn).get("events", [])]
     universe = CONFIG_DIR / "stock_universe.json"

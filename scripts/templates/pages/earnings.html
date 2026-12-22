@@ -13,9 +13,9 @@
       <div class="g">{% for r in g.rows %}<span class="l">{{ r.label }}</span><span class="tr"><span class="b {{ r.kind }}" style="width:{{ r.w }}%"></span>{% if r.lo is not none %}<span class="wk" style="left:{{ r.lw }}%;width:{{ r.hw - r.lw }}%"></span>{% endif %}</span><span class="n {{ r.kind }}">{{ r.txt }}</span>{% endfor %}</div>
     </div>{% endfor %}</div>{% endif %}
 {%- endmacro %}
-{% block title %}{{ ev.name }} 실적 발표일 한국 시간 {{ kr_long }} — 예상치·지난 반응 | 더블샷(Double-Shot){% endblock %}
+{% block title %}{{ ev.name }} 실적 발표일 {% if expected %}{{ ev.when }} 예상{% else %}한국 시간 {{ kr_long }}{% endif %} — 예상치·지난 반응 | 더블샷(Double-Shot){% endblock %}
 {% block og_title %}{{ title }}{% endblock %}
-{% block og_desc %}{{ ev.name }}({{ ev.ticker }}) {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤, 한국 시간 {{ kr_label }} 새벽에 {% if d.result %}나왔어요{% else %}나와요{% endif %}. 시장 예상, 회사 전망, 지난 {{ st.n }}번 발표 뒤 {{ ev.name }}·SK하이닉스·삼성전자·코스피 반응을 실측으로 정리했어요.{% endblock %}
+{% block og_desc %}{{ ev.name }}({{ ev.ticker }}) {{ ev.quarter }} 실적은 {% if expected %}{{ ev.when }}에 나올 것으로 보여요(날짜는 회사 발표 전).{% else %}미국 {{ us_label }} 장 마감 뒤, 한국 시간 {{ kr_label }} 새벽에 {% if d.result %}나왔어요{% else %}나와요{% endif %}.{% endif %} 시장 예상, 회사 전망, 지난 {{ st.n }}번 발표 뒤 {{ ev.name }}·SK하이닉스·삼성전자·코스피 반응을 실측으로 정리했어요.{% endblock %}
 {% block head_extra %}
 {% include "pages/_lt_css.html" %}
 <style>
@@ -102,16 +102,18 @@
 <main class="ltp">
   <div class="ltp-crumb">
     <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span><a href="/stocks/">종목 홈</a> › 실적 발표 › {{ ev.name }}</span>
+    <span><a href="/stocks/">종목 홈</a> › <a href="/earnings/">실적 발표 일정</a> › {{ ev.name }}</span>
   </div>
-  <p class="er-eye">{{ ev.name }} 실적 발표일 · 한국 시간 {{ kr_label }} 새벽</p>
+  <p class="er-eye">{{ ev.name }} 실적 발표일 · {% if expected %}{{ ev.when }} 예상, 날짜는 아직 미정{% else %}한국 시간 {{ kr_label }} 새벽{% endif %}</p>
   <h1 class="ltp-title">{{ title }}</h1>
   {% if d.result %}<p class="ltp-lead">{{ ev.name }}({{ ev.ticker }})의 {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤에 나왔어요.
     한국 시간으로는 {{ kr_label }} 새벽이라, 그날 아침 코스피가 열리기 전에 결과가 먼저 반영됐어요.</p>
+  {% elif expected %}<p class="ltp-lead">{{ ev.name }}({{ ev.ticker }})의 {{ ev.quarter }} 실적은 {{ ev.when }}에 나올 것으로 보여요. 회사가 날짜를 아직 알리지 않았고,
+    지난해 같은 분기는 미국 {{ year_ago_label }} 장 마감 뒤였어요. 날짜가 나오면 이 페이지에 시각까지 채워요.</p>
   {% else %}<p class="ltp-lead">{{ ev.name }}({{ ev.ticker }})의 {{ ev.quarter }} 실적은 미국 {{ us_label }} 장 마감 뒤에 나와요.
     한국 시간으로는 {{ kr_label }} 새벽이라, 그날 아침 코스피가 열리기 전에 결과를 알 수 있어요.</p>{% endif %}
   <div class="er-chips">
-    <span class="er-chip dday" data-kr="{{ kr_day }}">{% if dday > 0 %}D-{{ dday }}{% elif dday == 0 %}D-day{% else %}발표 끝남{% endif %}</span>
+    {% if expected %}<span class="er-chip">날짜 미정 · {{ ev.when }} 예상</span>{% else %}<span class="er-chip dday" data-kr="{{ kr_day }}">{% if dday > 0 %}D-{{ dday }}{% elif dday == 0 %}D-day{% else %}발표 끝남{% endif %}</span>{% endif %}
     <span class="er-chip">{{ d.asof[5:7] | int }}/{{ d.asof[8:] | int }} 종가 {{ '{:,.2f}'.format(d.close) }}달러 {{ p(d.last_pct, True) }}</span>
   </div>
 
@@ -120,7 +122,7 @@
     <div class="ltp-h"><h2>발표 뒤 어떻게 움직였나</h2><small>실측 · 칸마다 그 시각이 지나야 채워져요</small></div>
     <div class="er-kv">
       <div><div class="k">{{ ev.name }} 시간외(한국 07시)</div><div class="v">{{ p(res.ah, True) }}</div><div class="r">미국 {{ us_label }} 종가 대비</div></div>
-      <div><div class="k">EPS(조정) 실제</div><div class="v">{% if res.eps_act is not none %}{{ '%.2f' | format(res.eps_act) }}달러{% else %}<span class="na">집계 전</span>{% endif %}</div><div class="r">{% if d.consensus and d.consensus.eps %}예상 {{ '%.2f' | format(d.consensus.eps) }}달러{% endif %}</div></div>
+      <div><div class="k">EPS{{ adj }} 실제</div><div class="v">{% if res.eps_act is not none %}{{ '%.2f' | format(res.eps_act) }}달러{% else %}<span class="na">집계 전</span>{% endif %}</div><div class="r">{% if d.consensus and d.consensus.eps %}예상 {{ '%.2f' | format(d.consensus.eps) }}달러{% endif %}</div></div>
       <div><div class="k">SK하이닉스 · 삼성전자</div><div class="v">{{ p(res.hynix) }} · {{ p(res.sec) }}</div><div class="r">{% if res.kr_day %}{{ res.kr_day[5:7] | int }}/{{ res.kr_day[8:] | int }} 종가, 전일 대비{% endif %}</div></div>
       <div><div class="k">코스피 시초가</div><div class="v">{{ p(res.kospi_gap) }}</div><div class="r">전일 종가 대비 시가</div></div>
       <div><div class="k">{{ ev.name }} 다음 날 정규장</div><div class="v">{{ p(res.next) }}</div><div class="r">{% if res.us_next %}미국 {{ res.us_next[5:7] | int }}/{{ res.us_next[8:] | int }} 종가{% endif %}</div></div>
@@ -131,12 +133,16 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>언제 나오나요</h2><small>한국 시간</small></div>
-    <ul class="er-tl">
+    {% if expected %}<ul class="er-tl">
+      <li class="hl"><span class="t">{{ ev.when }}</span><span>실적 발표(예상)<span class="s">미국 장 마감 뒤라면 한국 시간으로는 다음 날 새벽이에요</span></span></li>
+      <li><span class="t">{{ year_ago_label }}</span><span>지난해 같은 분기 발표일(미국)</span></li>
+      <li><span class="t">{{ us_label }}</span><span>야후 파이낸스 추정일(미국)<span class="s">회사가 확인한 날짜가 아니라 바뀔 수 있어요</span></span></li>
+    </ul>{% else %}    <ul class="er-tl">
       {% for t in ev.timeline %}<li{% if loop.first %} class="hl"{% endif %}><span class="t">{{ kr_label }} {{ t[0] }}</span><span>{{ t[1] }}<span class="s">{{ t[2] }}</span></span></li>
       {% endfor %}<li><span class="t">{{ kr_label }} 07:25</span><span>더블샷 코스피 시초가 예측 브리핑</span></li>
       <li><span class="t">{{ kr_label }} 09:00</span><span>코스피 개장<span class="s">한국 반도체가 처음 반응하는 시각</span></span></li>
       <li><span class="t">{{ kr_label }} {{ us_open }}</span><span>미국 정규장 개장<span class="s">{{ ev.name }} 주가가 본격적으로 반응</span></span></li>
-    </ul>
+    </ul>{% endif %}
     <p class="er-src">{{ ev.date_note }}</p>
   </section>
 
@@ -144,9 +150,9 @@
   <section class="ltp-card er-after">
     <div class="ltp-h"><h2>발표 뒤 결과</h2><small>발표 전이라 비워 둬요</small></div>
     <div class="er-kv">
-      <div><div class="k">{{ ev.name }} 시간외(한국 07시)</div><div class="v wait">{{ kr_label }} 07시 뒤</div></div>
-      <div><div class="k">SK하이닉스 · 삼성전자</div><div class="v wait">{{ kr_label }} 장 마감 뒤</div></div>
-      <div><div class="k">코스피 시초가</div><div class="v wait">{{ kr_label }} 09시 뒤</div></div>
+      <div><div class="k">{{ ev.name }} 시간외(한국 07시)</div><div class="v wait">{% if expected %}발표 날 07시 뒤{% else %}{{ kr_label }} 07시 뒤{% endif %}</div></div>
+      <div><div class="k">SK하이닉스 · 삼성전자</div><div class="v wait">{% if expected %}발표 날 장 마감 뒤{% else %}{{ kr_label }} 장 마감 뒤{% endif %}</div></div>
+      <div><div class="k">코스피 시초가</div><div class="v wait">{% if expected %}발표 날 09시 뒤{% else %}{{ kr_label }} 09시 뒤{% endif %}</div></div>
       <div><div class="k">{{ ev.name }} 다음 날 정규장</div><div class="v wait">미국 다음 날 장 마감 뒤</div></div>
     </div>
     <p class="er-src">숫자는 실제 시세로만 채워요. 매일 07:30·16:30 무렵 갱신해요.</p>
@@ -158,7 +164,7 @@
     {{ bars(bars_expect) }}
     <div class="er-kv">
       {% set c = d.consensus %}
-      {% if c and c.eps %}<div><div class="k">EPS(조정) 시장 예상</div><div class="v">{{ '%.2f' | format(c.eps) }}달러</div><div class="r">{% if c.eps_lo and c.eps_hi %}범위 {{ '%.2f' | format(c.eps_lo) }}~{{ '%.2f' | format(c.eps_hi) }}달러{% endif %}</div></div>{% endif %}
+      {% if c and c.eps %}<div><div class="k">EPS{{ adj }} 시장 예상</div><div class="v">{{ '%.2f' | format(c.eps) }}달러</div><div class="r">{% if c.eps_lo and c.eps_hi %}범위 {{ '%.2f' | format(c.eps_lo) }}~{{ '%.2f' | format(c.eps_hi) }}달러{% endif %}</div></div>{% endif %}
       {% if c and c.rev %}<div><div class="k">매출 시장 예상</div><div class="v">{{ '{:,}'.format(c.rev) }}억 달러</div><div class="r">{% if c.rev_lo and c.rev_hi %}범위 {{ '{:,}'.format(c.rev_lo) }}~{{ '{:,}'.format(c.rev_hi) }}억 달러{% endif %}</div></div>{% endif %}
       {% for k, v, r in ev.guide['items'] %}<div><div class="k">{{ k }} · 회사 전망</div><div class="v">{{ v }}</div><div class="r">{{ r }}</div></div>{% endfor %}
     </div>
@@ -178,8 +184,8 @@
 
   {% if eps_chart %}{% set e = eps_chart %}
   <section class="ltp-card">
-    <div class="ltp-h"><h2>EPS는 분기마다 어떻게 늘었나</h2><small>조정 EPS · 달러</small></div>
-    <div class="er-eps" role="img" aria-label="{{ ev.name }} 조정 EPS 지난 {{ e.n_past }}분기와 이번 분기">
+    <div class="ltp-h"><h2>EPS는 분기마다 어떻게 바뀌었나</h2><small>{% if adj %}조정 {% endif %}EPS · 달러</small></div>
+    <div class="er-eps" role="img" aria-label="{{ ev.name }} EPS 지난 {{ e.n_past }}분기와 이번 분기">
       <span class="z" style="bottom:{{ e.zero }}%"></span>
       {% for c in e.cols %}<div class="c {{ c.kind }}" title="{{ c.tip }}">
         <span class="b{% if c.bottom < e.zero %} neg{% endif %}" style="bottom:{{ c.bottom }}%;height:{{ c.h }}%"></span>
@@ -190,7 +196,7 @@
     </div>
     <div class="er-epx">{% for c in e.cols %}<span{% if loop.last %} class="last"{% endif %}>{% if c.tick or loop.last %}{{ c.label }}{% endif %}</span>{% endfor %}</div>
     <div class="er-leg"><span><i></i>실제</span><span><i class="est"></i>발표 전 시장 예상</span>{% if e.cols[-1].kind == 'cons' %}<span><i class="cons"></i>이번 분기 시장 예상(범위)</span>{% elif e.cols[-1].kind == 'now' %}<span><i class="now"></i>이번 분기 실제</span>{% endif %}</div>
-    <p class="er-src">아래 날짜는 미국 발표 연·월이에요. 막대에 마우스를 올리면 그 분기 예상·실제가 보여요. 출처: 야후 파이낸스 실적 기록·애널리스트 집계{% if ev.eps_override %}(야후가 비워 둔 분기는 회사 발표문){% endif %}</p>
+    <p class="er-src">아래 날짜는 미국 발표 연·월이에요. 막대에 마우스를 올리면 그 분기 예상·실제가 보여요. 출처: 야후 파이낸스 실적 기록·애널리스트 집계{% if ev.eps_override %}(야후가 비워 둔 분기는 회사 발표문){% endif %}{% if ev.eps_note %} · {{ ev.eps_note }}{% endif %}</p>
   </section>
   {% endif %}
 
@@ -210,7 +216,7 @@
       {% if st.ah_n %}<li>한국 시간 오전 7시 시간외 방향과 그날 SK하이닉스 방향이 같았던 건 <b>{{ st.ah_n }}번 중 {{ st.ah_hynix_same }}번</b>이에요. 코스피 시초가와 같았던 건 {{ st.ah_n }}번 중 {{ st.ah_kospi_same }}번이에요.</li>{% endif %}
     </ul>
     <p class="er-src">시간외는 한국 시간 오전 7시에 끝나는 1시간봉 기준이라 최근 {{ st.ah_n }}번만 있어요(야후 1시간봉 2년치).
-      한국 세 칸은 발표 다음 한국 거래일이에요. SK하이닉스·삼성전자는 전일 종가 대비, 코스피는 전일 종가 대비 시가예요. EPS는 조정 EPS예요.</p>
+      한국 세 칸은 발표 다음 한국 거래일이에요. SK하이닉스·삼성전자는 전일 종가 대비, 코스피는 전일 종가 대비 시가예요. EPS는 {% if adj %}조정 EPS{% else %}회계 기준(GAAP) EPS{% endif %}예요.</p>
   </section>
   {% endif %}
 
@@ -223,9 +229,9 @@
   <section class="ltp-card er-faq">
     <div class="ltp-h"><h2>자주 묻는 질문</h2></div>
     <details open><summary>{{ ev.name }} 실적 발표일은 언제예요?</summary>
-      <p>미국 시간 {{ us_label }} 장 마감 뒤예요. 한국 시간으로는 {{ kr_label }} 새벽이에요.{% if ev.date_status != 'confirmed' %} 회사 공지 원문은 아직 확인하지 못해 보도 기준으로 적었어요.{% endif %}</p></details>
+      <p>{% if expected %}회사가 아직 날짜를 알리지 않았어요. 지난해 같은 분기는 미국 {{ year_ago_label }}이었고, 야후 파이낸스는 미국 {{ us_label }}로 추정하고 있어요.{% else %}미국 시간 {{ us_label }} 장 마감 뒤예요. 한국 시간으로는 {{ kr_label }} 새벽이에요.{% if ev.date_status != 'confirmed' %} 회사 공지 원문은 아직 확인하지 못해 보도 기준으로 적었어요.{% endif %}{% endif %}</p></details>
     <details><summary>시장은 얼마를 예상하나요?</summary>
-      <p>{% if d.consensus and d.consensus.eps %}조정 EPS {{ '%.2f' | format(d.consensus.eps) }}달러{% if d.consensus.rev %}, 매출 {{ '{:,}'.format(d.consensus.rev) }}억 달러{% endif %} 안팎이에요(야후 파이낸스 집계). {% endif %}회사 전망은 위 '무엇을 기대하나요'에 있어요.</p></details>
+      <p>{% if d.consensus and d.consensus.eps %}{% if adj %}조정 {% endif %}EPS {{ '%.2f' | format(d.consensus.eps) }}달러{% if d.consensus.rev %}, 매출 {{ '{:,}'.format(d.consensus.rev) }}억 달러{% endif %} 안팎이에요(야후 파이낸스 집계). {% endif %}회사 전망은 위 '무엇을 기대하나요'에 있어요.</p></details>
     <details><summary>예상보다 잘 나오면 주가가 오르나요?</summary>
       <p>지난 {{ st.n }}번 중 {{ st.beat }}번은 EPS가 예상보다 높았지만, 다음 날 주가는 {{ st.next_up }}번 오르고 {{ st.next_dn }}번 내렸어요. 결과만으로 방향을 말하긴 어려워요.</p></details>
   </section>

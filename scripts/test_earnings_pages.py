@@ -69,6 +69,15 @@ def test_발표_전_타이틀_숫자가_실측과_같다():
     assert evs["avgo"]["title_pre"] == "EPS는 12전 12승, 주가는 6승 6패"
     assert (st["avgo"]["n"], st["avgo"]["beat"], st["avgo"]["next_up"], st["avgo"]["next_dn"]) == (12, 12, 6, 6)
     assert "12번 중 7번" in evs["orcl"]["title_pre"] and (st["orcl"]["n"], st["orcl"]["next_big10"]) == (12, 7)
+    # 1~2월 시즌 7곳(2026-12-22)
+    assert "12번 다 넘기고도 8번" in evs["msft"]["title_pre"] and (st["msft"]["n"], st["msft"]["beat"], st["msft"]["next_dn"]) == (12, 12, 8)
+    assert "12번 중 5번" in evs["meta"]["title_pre"] and (st["meta"]["n"], st["meta"]["next_big10"]) == (12, 5)
+    assert "8번 중 3번" in evs["aapl"]["title_pre"] and (st["aapl"]["ah_n"], st["aapl"]["ah_hynix_same"]) == (8, 3)
+    assert "8번 중 4번" in evs["amd"]["title_pre"] and (st["amd"]["ah_n"], st["amd"]["ah_hynix_same"]) == (8, 4)
+    assert "8번 중 6번" in evs["amzn"]["title_pre"] and (st["amzn"]["ah_n"], st["amzn"]["ah_kospi_same"]) == (8, 6)
+    assert "12번 다 이겼는데" in evs["nvda"]["title_pre"] and (st["nvda"]["n"], st["nvda"]["beat"], st["nvda"]["next_dn"]) == (12, 12, 7)
+    cap = next(b for b in evs["googl"]["last_q"]["bars"] if b["k"] == "설비투자")
+    assert "두 배가 넘었다" in evs["googl"]["title_pre"] and cap["now"] / cap["prev"] > 2
     assert "8번 중 6번" in evs["mu"]["title_pre"] and (st["mu"]["ah_n"], st["mu"]["ah_hynix_same"]) == (8, 6)
 
 
@@ -190,3 +199,39 @@ def test_시간외_창_밖으로_빠진_지난_값은_직전_파일_값을_지�
     data = ep.collect(ev, date(2026, 12, 21), prev)
     assert data["past"][0]["ah"] == 5.0
     assert ep.collect(ev, date(2026, 12, 21), None)["past"][0]["ah"] is None
+
+
+def _exp(**x):
+    return {"id": "x", "name": "엔비디아", "ticker": "X", "us_date": "2027-02-24", "date_status": "expected", "when": "2월 말",
+            "year_ago": "2026-02-25", "title_pre": "타이틀", **x}
+
+
+def test_날짜_미정이면_추정일이_지나도_발표로_치지_않는다(monkeypatch):
+    monkeypatch.setattr(ep, "yahoo_daily", lambda sym, rng="4y": DAILY)
+    monkeypatch.setattr(ep, "yahoo_hourly", lambda sym: HOURLY)
+    monkeypatch.setattr(ep, "naver_kospi", lambda: KOSPI)
+    monkeypatch.setattr(ep, "earnings_history", lambda t: [])
+    monkeypatch.setattr(ep, "consensus", lambda t: {"eps": 1.0})
+    ev = _exp(us_date="2026-12-09")
+    assert ep.collect(ev, date(2026, 12, 20), None)["result"] is None
+    assert ep.collect({**ev, "date_status": "confirmed"}, date(2026, 12, 20), None)["result"] is not None
+    assert ep.home_row(ev, {"past": [], "consensus": {}, "result": None}, date(2026, 12, 9)) is None
+
+
+def test_일정표_순서와_동조_점():
+    past = [{"date": "2026-11-17", "ah": 2.0, "hynix": 1.0}, {"date": "2026-08-26", "ah": 2.0, "hynix": -1.0},
+            {"date": "2024-08-26", "ah": None, "hynix": 1.0}]
+    d = {"past": past, "consensus": {"eps": 2.87}, "result": None, "asof": "2026-12-21"}
+    conf = {"events": [_exp(), _exp(id="y", name="브로드컴", us_date="2026-12-09", date_status="confirmed")],
+            "others": [{"name": "TSMC", "when": "1월 중순", "sort": "2027-01-14", "year_ago": "2026-01-15"}],
+            "hub_title": "{n}번 중 {same}번"}
+    c = ep.hub_context(conf, {"x": d, "y": d}, date(2026, 12, 22))
+    assert [r["name"] for r in c["up"]] == ["TSMC", "엔비디아"] and [r["name"] for r in c["done"]] == ["브로드컴"]
+    assert [x["same"] for x in c["follow"][0]["dots"]] == [False, True]        # 오래된 것부터, 값 없는 발표는 뺀다
+    assert c["title"] == "4번 중 2번"
+
+
+def test_날짜_확인_알림은_14일_7일_전에만():
+    assert "엔비디아" in ep.date_reminder([_exp()], date(2027, 2, 10))
+    assert ep.date_reminder([_exp()], date(2027, 2, 11)) == ""
+    assert ep.date_reminder([_exp(date_status="confirmed")], date(2027, 2, 10)) == ""

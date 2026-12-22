@@ -1,0 +1,83 @@
+{# 실적 발표 일정표(/earnings/, 2026-12-22). 회사 목록·날짜 상태는 scripts/config/earnings_events.json,
+   숫자는 각 회사 web/earnings/{id}/data.json 그대로다(§0). 회사가 날짜를 안 알렸으면 '미정'으로 쓰고 추정일을 확정처럼 쓰지 않는다. #}
+{% extends "base.html" %}
+{% macro p(v) -%}{%- if v is none -%}<span class="na">—</span>{%- else -%}<span class="{{ 'up' if v > 0 else ('dn' if v < 0 else 'flat') }}">{{ '+' if v > 0 else ('−' if v < 0 else '') }}{{ '%.1f' | format(v | abs) }}%</span>{%- endif -%}{%- endmacro %}
+{% block title %}2027년 1월·2월 실적 발표 일정(한국 시간) — 엔비디아·애플·삼성전자·SK하이닉스 | 더블샷(Double-Shot){% endblock %}
+{% block og_title %}{{ title }}{% endblock %}
+{% block og_desc %}엔비디아·애플·마이크로소프트·삼성전자·SK하이닉스의 다음 실적 발표 일정과, 지난 발표 {{ tot.n }}번 뒤 SK하이닉스가 같은 쪽으로 움직였는지 실측으로 정리했어요.{% endblock %}
+{% block head_extra %}
+{% include "pages/_lt_css.html" %}
+<style>
+  .eh-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .eh-t th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:6px 6px 8px;border-bottom:1px solid var(--hairline)}
+  .eh-t td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--hairline);color:var(--ink);vertical-align:top;line-height:1.45}
+  .eh-t tr:last-child td{border-bottom:0}
+  .eh-t .w{white-space:nowrap;font-weight:800}
+  .eh-t .w small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+  .eh-t a{color:var(--ink);font-weight:800;text-decoration:none}
+  .eh-t a::after{content:" ›";color:var(--muted)}
+  .eh-t a:hover{color:var(--primary)}
+  .eh-t .n{font-weight:800}
+  .eh-t .s{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;word-break:keep-all}
+  .eh-t td.r{text-align:right;white-space:nowrap}
+  .eh-t th.r{text-align:right}
+  .eh-f{display:grid;gap:12px;margin-top:6px}
+  .eh-f .row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;font-size:14px;color:var(--ink)}
+  .eh-f .row a{color:var(--ink);font-weight:700;text-decoration:none}
+  .eh-f .row a:hover{color:var(--primary)}
+  .eh-f .ds{display:flex;gap:6px}
+  .eh-f .ds i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);box-sizing:border-box}
+  .eh-f .ds i.on{background:var(--ink);border-color:var(--ink)}
+  .eh-f .c{font-size:13px;font-weight:800;white-space:nowrap}
+  .eh-lg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:0 0 12px;flex-wrap:wrap}
+  .eh-lg i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);box-sizing:border-box;margin-right:5px;vertical-align:-1px}
+  .eh-lg i.on{background:var(--ink);border-color:var(--ink)}
+  .ltp .up{color:#E03131}.ltp .dn{color:#2775ED}.ltp .flat,.ltp .na{color:var(--muted)}
+  .eh-note{font-size:12.5px;color:var(--muted);line-height:1.65;margin:12px 0 0;word-break:keep-all}
+  .eh-say{font-size:14px;line-height:1.65;color:var(--ink);margin:14px 0 0;word-break:keep-all}
+  @media(max-width:520px){.eh-f .row{grid-template-columns:82px 1fr auto;gap:8px}.eh-f .ds{gap:4px}.eh-f .ds i{width:14px;height:14px}.eh-t td,.eh-t th{padding-left:4px;padding-right:4px}}
+</style>
+{% endblock %}
+{% block body %}
+<main class="ltp">
+  <div class="ltp-crumb">
+    <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span><a href="/stocks/">종목 홈</a> › 실적 발표 일정</span>
+  </div>
+  <p style="font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 6px">2027년 1월·2월 실적 발표 일정 · 한국 시간</p>
+  <h1 class="ltp-title">{{ title }}</h1>
+  <p class="ltp-lead">2027년 1월과 2월에 나올 실적 발표를 순서대로 모았어요. 회사를 누르면 시장 예상과 지난 12번의 반응을 볼 수 있어요.</p>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>다가올 발표</h2></div>
+    <table class="eh-t"><thead><tr><th>언제</th><th>회사</th><th class="r">EPS 예상</th></tr></thead><tbody>
+      {% for r in up %}<tr>
+        <td class="w">{% if r.expected %}{{ r.when }}<small>날짜 미정</small>{% else %}{{ r.kr }}<small>새벽</small>{% endif %}</td>
+        <td>{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}<span class="n">{{ r.name }}</span>{% endif %}{% if r.note or r.year_ago %}<span class="s">{% if r.year_ago %}지난해 {{ r.year_ago }}{% endif %}{% if r.note %} · {{ r.note }}{% endif %}</span>{% endif %}</td>
+        <td class="r">{% if r.eps %}{{ '%.2f' | format(r.eps) }}달러{% else %}<span class="na">—</span>{% endif %}</td></tr>
+      {% endfor %}</tbody></table>
+    <p class="eh-note">‘날짜 미정’은 회사가 아직 공식 날짜를 알리지 않은 곳이에요. 순서는 지난해 발표일과 야후 추정일로 잡아서 바뀔 수 있어요. 미국 회사의 지난해 날짜는 미국 날짜예요. EPS 예상은 야후 파이낸스 집계예요.</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>이 실적에 SK하이닉스도 같이 움직였나</h2><small>오른쪽이 최근 발표</small></div>
+    <div class="eh-lg"><span><i class="on"></i>같은 쪽</span><span><i></i>반대쪽</span></div>
+    <div class="eh-f">{% for r in follow %}<div class="row"><a href="{{ r.url }}">{{ r.name }}</a>
+      <span class="ds">{% for x in r.dots %}<i{% if x.same %} class="on"{% endif %} title="{{ x.date[2:4] }}.{{ x.date[5:7] | int }}.{{ x.date[8:] | int }} 발표 · 시간외 {{ '%+.1f' | format(x.ah) }}% · SK하이닉스 {{ '%+.1f' | format(x.hynix) }}%"></i>{% endfor %}</span>
+      <span class="c">{{ r.n }}번 중 {{ r.same }}번</span></div>{% endfor %}</div>
+    <p class="eh-say">모두 더하면 {{ tot.n }}번 중 <b>{{ tot.same }}번({{ (tot.same / tot.n * 100) | round | int }}%)</b>이에요. 미국 회사가 시간외에서 오르거나 내린 방향과 그날 SK하이닉스 종가 방향을 비교했어요.</p>
+    <p class="eh-note">회사마다 최근 7~8번뿐이라 우연일 수 있어요. 같은 날 여러 회사가 함께 발표한 날은 회사마다 한 번씩 셌고, 한국 장에는 같은 날 다른 소식도 함께 반영돼요. 시간외는 한국 시간 오전 7시에 끝나는 1시간봉 기준이에요.</p>
+  </section>
+
+  {% if done %}
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>지나간 발표</h2></div>
+    <table class="eh-t"><thead><tr><th>발표</th><th>회사</th><th class="r">시간외</th><th class="r">SK하이닉스</th></tr></thead><tbody>
+      {% for r in done %}<tr><td class="w">{{ r.kr }}</td><td><a href="{{ r.url }}">{{ r.name }}</a></td>
+        <td class="r">{{ p(r.res.ah if r.res else none) }}</td><td class="r">{{ p(r.res.hynix if r.res else none) }}</td></tr>{% endfor %}</tbody></table>
+  </section>
+  {% endif %}
+
+  <p class="eh-note">주가는 {{ asof[5:7] | int }}/{{ asof[8:] | int }} 미국 종가까지 반영했어요. 일정과 지난 기록을 정리한 페이지로 투자 권유가 아니에요.</p>
+</main>
+{% endblock %}

@@ -242,7 +242,8 @@ def collect(ev, today: date, prev: dict | None):
         past.append(row)
         if len(past) == HISTORY_N:
             break
-    released = today.isoformat() >= kr_date(ev["us_date"])
+    # 회사가 날짜를 아직 안 알린 회사(expected)는 us_date가 추정일이라, 지나가도 발표된 것으로 치지 않는다(2026-12-22).
+    released = ev.get("date_status") != "expected" and today.isoformat() >= kr_date(ev["us_date"])
     cons = (prev or {}).get("consensus") if released else (consensus(t) or (prev or {}).get("consensus"))
     result = None
     if released:
@@ -359,6 +360,7 @@ def context(ev, data, today: date):
     st = stats(data["past"])
     bars_expect, bars_last = bar_groups(ev, data)
     res = data.get("result")
+    expected = ev.get("date_status") == "expected"
     title = (post_title(ev["name"], res) if res else None) or ev["title_pre"]
     kd = kr_date(ev["us_date"])
     dday = (date.fromisoformat(kd) - today).days
@@ -366,6 +368,8 @@ def context(ev, data, today: date):
     return {"ev": ev, "d": data, "st": st, "title": title, "kr_day": kd, "kr_label": kday(kd),
             "kr_long": f"{kdd.month}월 {kdd.day}일({WD[kdd.weekday()]})",
             "us_label": kday(ev["us_date"]), "dday": dday, "res": res, "us_open": us_open_kst(kd),
+            "expected": expected, "adj": "" if ev.get("eps_kind") == "gaap" else "(조정)",
+            "year_ago_label": kday(ev["year_ago"]) if ev.get("year_ago") else None,
             "url": f"/earnings/{ev['id']}/", "bars_expect": bars_expect, "bars_last": bars_last,
             "eps_chart": eps_chart(data)}
 
@@ -384,7 +388,7 @@ def home_fact(ev, st):
 
 def home_row(ev, data, today: date):
     """홈 '실적 발표' 줄 — 한국 반응일 뒤 SHOW_AFTER_DAYS일까지만. 설정에 "home": false면 홈에서 뺀다(페이지는 그대로)."""
-    if ev.get("home") is False:
+    if ev.get("home") is False or ev.get("date_status") == "expected":     # 날짜가 안 정해진 회사는 D-day를 말할 수 없다
         return None
     c = context(ev, data, today)
     if c["dday"] < -SHOW_AFTER_DAYS:
@@ -412,7 +416,7 @@ def render(ev, data, today: date) -> bool:
     ctx = context(ev, data, today)
     url = f"{SITE_BASE}/earnings/{ev['id']}/"
     ctx.update({"canonical_url": url, "css_path": CSS_PATH, "js_path": JS_PATH,
-                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("실적 발표", "/stocks/"),
+                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("실적 발표 일정", "/earnings/"),
                                                     (f"{ev['name']} 실적", ctx["url"])]))]})
     out = OUT_DIR / ev["id"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -422,14 +426,77 @@ def render(ev, data, today: date) -> bool:
     return not blocked
 
 
+# ---------------------------------------------------------------- 일정표(/earnings/, 2026-12-22)
+
+def dots(past):
+    """시간외가 있는 지난 발표(오래된 것부터) — 그날 SK하이닉스가 같은 쪽이었나. 한쪽이라도 없으면 뺀다."""
+    return [{"same": same_dir(r["ah"], r["hynix"]), "ah": r["ah"], "hynix": r["hynix"], "date": r["date"]}
+            for r in reversed(past) if r.get("ah") is not None and r.get("hynix") is not None]
+
+
+def hub_context(conf, datas, today: date):
+    """일정표 — 다가올 발표(날짜 순), 지나간 발표, 회사별 SK하이닉스 동조 점. 숫자는 각 회사 data.json 그대로다(§0)."""
+    up, done, follow = [], [], []
+    for ev in conf["events"]:
+        d = datas.get(ev["id"])
+        if not d:
+            continue
+        ds = dots(d["past"])
+        same = sum(x["same"] for x in ds)
+        follow.append({"name": ev["name"], "url": f"/earnings/{ev['id']}/", "dots": ds, "same": same, "n": len(ds)})
+        kd = kr_date(ev["us_date"])
+        cons, res = d.get("consensus") or {}, d.get("result")
+        row = {"name": ev["name"], "url": f"/earnings/{ev['id']}/", "sort": kd, "eps": cons.get("eps"), "res": res,
+               "expected": ev.get("date_status") == "expected", "when": ev.get("when"), "kr": kday(kd),
+               "year_ago": kday(ev["year_ago"]) if ev.get("year_ago") else None}
+        (done if not row["expected"] and kd <= today.isoformat() else up).append(row)
+    for o in conf.get("others", []):
+        up.append({"name": o["name"], "url": None, "sort": o["sort"], "eps": None, "res": None, "expected": True,
+                   "when": o["when"], "kr": None, "year_ago": kday(o["year_ago"]), "note": o.get("note")})
+    follow.sort(key=lambda r: (-r["same"] / r["n"] if r["n"] else 0, -r["n"]))
+    tot = {"same": sum(r["same"] for r in follow), "n": sum(r["n"] for r in follow)}
+    return {"up": sorted(up, key=lambda r: r["sort"]), "done": sorted(done, key=lambda r: r["sort"], reverse=True),
+            "follow": follow, "tot": tot, "title": conf["hub_title"].format(**tot),
+            "asof": max((d["asof"] for d in datas.values() if d), default=None)}
+
+
+def render_hub(conf, datas, today: date) -> bool:
+    from html_common import CSS_PATH, JS_PATH, SITE_BASE, _breadcrumb, _jsonld, make_env
+    try:
+        from scripts.verify_publish_gate import gate_write
+    except ImportError:
+        from verify_publish_gate import gate_write
+    ctx = hub_context(conf, datas, today)
+    if not ctx["up"] and not ctx["done"]:
+        return False
+    url = f"{SITE_BASE}/earnings/"
+    ctx.update({"canonical_url": url, "css_path": CSS_PATH, "js_path": JS_PATH,
+                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("실적 발표 일정", "/earnings/")]))]})
+    out = OUT_DIR / "index.html"
+    blocked = gate_write(out, make_env().get_template("pages/earnings_hub.html").render(**ctx), url)
+    if not blocked:
+        print(f"[earnings] 일정표 → {out}")
+    return not blocked
+
+
+def date_reminder(events, today: date) -> str:
+    """추정일 14일·7일 전인데 아직 '날짜 미정'인 회사 — 공식 날짜를 확인하라는 관리자 알림(평문). 없으면 빈 문자열."""
+    due = [ev for ev in events if ev.get("date_status") == "expected"
+           and (date.fromisoformat(ev["us_date"]) - today).days in (14, 7)]
+    if not due:
+        return ""
+    return "📅 실적 발표일 확인 필요\n" + "\n".join(f"{ev['name']} — 추정 {ev['us_date']}(미국). 회사 공지가 나왔으면 earnings_events.json을 고쳐 주세요." for ev in due)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="기준 날짜(KST), 없으면 오늘")
     ap.add_argument("--render-only", action="store_true")
     a = ap.parse_args()
     today = date.fromisoformat(a.date) if a.date else datetime.now(KST).date()
-    events = json.loads(CONFIG.read_text(encoding="utf-8"))["events"]
-    rows, ok = [], False
+    conf = json.loads(CONFIG.read_text(encoding="utf-8"))
+    events = conf["events"]
+    rows, ok, datas = [], False, {}
     for ev in events:
         path = OUT_DIR / ev["id"] / "data.json"
         prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -445,10 +512,22 @@ def main():
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        datas[ev["id"]] = data
         ok = render(ev, data, today) or ok
         row = home_row(ev, data, today)
         if row:
             rows.append(row)
+    try:                                      # 일정표가 실패해도 회사 페이지·홈 줄은 그대로 쓴다
+        render_hub(conf, datas, today)
+    except Exception as e:
+        print(f"[earnings] 일정표 실패 — 직전 페이지를 둔다: {e}", file=sys.stderr)
+    msg = date_reminder(events, today)
+    if msg and not a.render_only and datetime.now(KST).hour < 12:     # 하루 두 번 돌아서 아침에만 알린다
+        try:
+            from send_telegram import send_admin_alert
+            send_admin_alert(msg)
+        except Exception as e:
+            print(f"[earnings] 관리자 알림 실패: {e}", file=sys.stderr)
     HOME_FILE.parent.mkdir(parents=True, exist_ok=True)
     HOME_FILE.write_text(json.dumps({"asof": today.isoformat(), "rows": sorted(rows, key=lambda r: r["kr_day"])},
                                     ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
