@@ -1,4 +1,4 @@
-# 분석 기록 — 시그널·섹터 반복 회피 힌트, 예측을 briefings.json에 저장, 확률 보정 힌트
+# 분석 기록 — 섹터 반복 회피 힌트, 예측을 briefings.json에 저장, 확률 보정 힌트
 
 from __future__ import annotations
 import json
@@ -9,43 +9,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from claude_common import BASE_DIR, DATA_DIR, KST
 from claude_prompts import SECTOR_BY_KEY, SECTOR_POOL
-
-
-def extract_signal_emojis(reasons: list) -> list:
-    """reasons[1:4]의 첫 토큰(이모지) 추출. reasons[0]은 항상 시장 방향 요약이라 제외."""
-    if not isinstance(reasons, list) or len(reasons) < 2:
-        return []
-    signals = []
-    for r in reasons[1:4]:
-        if isinstance(r, str) and r.strip():
-            first = r.strip().split(" ", 1)[0]
-            signals.append(first)
-    return signals
-
-
-def load_signal_history(briefing_type: str) -> list:
-    path = DATA_DIR / f"signal_history_{briefing_type}.json"
-    if not path.exists():
-        return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f).get("history", [])
-    except Exception:
-        return []
-
-
-def save_signal_to_history(briefing_type: str, date_str: str, signals: list, keep: int = 10) -> None:
-    """오늘 시그널을 date 기준 upsert. 최근 keep개만 보관."""
-    if not signals:
-        return
-    path = DATA_DIR / f"signal_history_{briefing_type}.json"
-    history = [h for h in load_signal_history(briefing_type) if h.get("date") != date_str]
-    history.append({"date": date_str, "signals": signals})
-    history.sort(key=lambda h: h.get("date", ""), reverse=True)
-    history = history[:keep]
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump({"history": history}, f, ensure_ascii=False, indent=2)
-    print(f"[call_claude] Saved signal history → {path} ({len(history)} entries)")
 
 
 def load_sector_history(briefing_type: str) -> list:
@@ -112,41 +75,8 @@ def pick_sector(focus: dict, recent_keys: list) -> dict:
     return result
 
 
-def build_avoidance_hint(history: list, days: int = 3) -> str:
-    """최근 N일 시그널을 회피 가이드 문자열로 포맷. history 비면 빈 문자열."""
-    recent = history[:days]
-    if not recent:
-        return ""
-    lines = [
-        "",
-        "## [다양성 가이드 — reasons 작성 시 매우 중요]",
-        "",
-        "최근 브리핑에서 reasons[1]~[3]에 사용한 시그널 카테고리(이모지):",
-    ]
-    for h in recent:
-        sigs = " ".join(h.get("signals", []))
-        lines.append(f"  - {h.get('date', '?')}: {sigs}")
-    lines += [
-        "",
-        "**오늘 reasons[1]~[3]에서는 위 카테고리를 가급적 피하고**, "
-        "시스템 프롬프트의 시그널 풀에서 **다른 카테고리**를 우선 선택해라. "
-        "매일 같은 이모지가 반복되면 독자가 단조롭게 느낀다.",
-        "",
-        "**예외 (임계치 초과 시 회피 규칙 무시)**: 아래 중 하나라도 충족하면 "
-        "그 카테고리를 reasons에 반드시 포함한다. 정확성이 다양성보다 우선이다.",
-        "  - SOX 또는 DRAM ETF 등락 ±3.5% 이상 → 💡 반도체",
-        "  - VIX 전일 대비 ±15% 이상 또는 절대값 25 이상 → 😐/😰 VIX",
-        "  - EWY 등락 ±3% 이상 또는 외국인 대규모 순매도/순매수 → 🇺🇸 외국인 수급",
-        "  - WTI 유가 ±3% 이상 → 🛢️ 유가",
-        "  - 10년물 금리 ±8bp 이상 → 🏦 금리",
-        "  - 오늘 고영향 경제지표(CPI/NFP/FOMC 등) 발표 → 📅 경제 캘린더",
-        "",
-    ]
-    return "\n".join(lines)
-
-
 def _hl_snapshot(date_str: str) -> dict:
-    """하이퍼리퀴드 값을 기록만 한다 — 프롬프트·화면에 넣지 않는다(scripts/hl_signals.py)."""
+    """밤사이 선물 네 개의 등락을 예측 행에 남긴다(scripts/hl_signals.py) — 식을 다시 점검할 자료."""
     try:
         d = json.load(open(DATA_DIR / "hl_signals.json", encoding="utf-8"))
     except (OSError, ValueError):
@@ -185,7 +115,9 @@ def _signal_snapshot(briefing_type: str, date_str: str = "") -> dict:
             "prior_direction": prior["direction"],
             "prior_score": prior["score"],
             "prior_strength": prior["strength"],
-            "prior_up_pct": prior.get("up_pct"),     # score → 시초가 상승 확률 환산값(사후 검증용)
+            "prior_up_pct": prior.get("up_pct"),     # 예측에 쓴 시초가 상승 확률(사후 검증용)
+            "prior_source": prior.get("source"),     # night=밤사이 선물, us=미국장 식(§103)
+            "prior_base_up_pct": prior.get("base_up_pct"),   # 같은 날 미국장 식의 확률 — 두 식을 계속 비교한다
             "signals": {k: sig.get(k) for k in
                         ("sox", "nasdaq", "nq", "es", "ym", "ewy", "ewy_resid",
                          "kospi", "usdkrw", "vix", "ai_ah")},

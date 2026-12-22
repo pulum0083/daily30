@@ -33,7 +33,7 @@ Cloudflare (Cron Triggers) → /api/trigger?type=kospi
     → 시장 데이터 수집 (fetch_data.py / fetch_closing_kospi.py)
     → 월봉 5개월선 안착 종목 스크리닝 (monthly_ma5.py — 코스피 아침만)
     → 뉴스 요약 (fetch_news.py — Gemini 2.5 Flash Lite)
-    → AI 분석·예측 (call_claude.py — Claude Sonnet 5, Prompt Caching)
+    → AI 분석·예측 (call_claude.py — Claude Sonnet 5.6)
     → 텔레그램 전송 (send_telegram.py)
     → HTML 생성 & main 커밋·푸시 (generate_html.py)
       → web/data/briefings-list.json 자동 갱신 (write_briefings_list_json)
@@ -50,7 +50,7 @@ double-shot/
 ├── api/
 │   └── trigger.mjs              # Vercel Cron → GitHub Actions dispatch
 ├── scripts/
-│   ├── call_claude.py           # Claude Sonnet 5 + Prompt Caching 분석 생성 (API 호출·main)
+│   ├── call_claude.py           # Claude Sonnet 5.6 분석 생성 (API 호출·main, 막히면 Sonnet 5)
 │   │                            #   claude_prompts·prompt_directives·analysis_history·telegram_messages·claude_common로 분리
 │   ├── fetch_data.py            # yfinance 기반 코스피·미국 시장 데이터 수집 (수집 조립·main)
 │   │                            #   price_quotes·investor_flow·fx_rates·econ_calendar·market_universe·market_common로 분리
