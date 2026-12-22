@@ -11,8 +11,13 @@
         "time": "07:32"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-22/close/",
+        "headline": "美 대중 반도체 규제에 삼성·SK하이닉스 동반 급락, 코스피 5170선 주저앉다",
+        "title": "5,173.41",
+        "price": "5,173.41",
+        "time": "16:29",
+        "chg": -2.21
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-21/kospi/",
         "headline": "반도체 수출은 웃는데, 마이크론은 왜 울었나",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-21/us/",
         "headline": "낮에 번 돈, 밤에 또 번다 — 선물이 쉬지 않고 오르는 밤",
+        "hit": true,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
