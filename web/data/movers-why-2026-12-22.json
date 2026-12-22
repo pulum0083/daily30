@@ -1,19 +1,38 @@
 {
-  "generated_at": "2026-12-22T11:01:26.481216+09:00",
+  "generated_at": "2026-12-22T11:31:26.263194+09:00",
   "date": "2026-12-22",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -2.59,
-      "surge": 0.35,
-      "events": []
+      "changePct": -2.96,
+      "surge": 0.4,
+      "events": [
+        {
+          "time": "09:35",
+          "headline": "삼성전자·SK하이닉스, 美 수출 규제 강화.. 동반 '하락'",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQa3ZwTkFqRlNicDlDQm4wV29nMUJ2UVRDcGdDYW9LVldtSkhBZXZYNWF3UF9mUmEtLWZaeENsVl9hSFFUWHVRNWlwZ2NhQnAtbXlFUE9YdTM5NEJGR3JsTHFKMU1HQjVrUnhCamFjd3YxaWRsOW9JZmV0Y0hvaFBiZ0Judk4?oc=5",
+          "source": "글로벌이코노믹",
+          "why": "삼성전자와 SK하이닉스가 미국의 수출 규제 강화로 인해 동반 하락했다.",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "08:33",
+          "headline": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\"",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mSDNGVVR6QXpXeFJyTjMyRWkyQlNZX1Y3VE9xaklSZ2VGbXl0NHozM1YwVXphbEhOVkhnRE5INnNuMWZEUV9uV1RTVXFZVGdXaDZvdVRJcUxUdw?oc=5",
+          "source": "파이낸셜뉴스",
+          "why": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\"",
+          "tier": "why",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -3.93,
-      "surge": 0.2,
+      "changePct": -4.73,
+      "surge": 0.24,
       "events": [
         {
           "time": "00:32",
@@ -38,8 +57,8 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.11,
-      "surge": 1.49,
+      "changePct": -0.24,
+      "surge": 1.77,
       "events": [
         {
           "time": "00:00",
