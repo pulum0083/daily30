@@ -233,6 +233,13 @@ def main():
     today = date.fromisoformat(a.date) if a.date else datetime.now(KST).date()
     conf = json.loads(CONFIG.read_text(encoding="utf-8"))
     rows, ok = [], False
+    import street_targets                  # 월가 연말 목표치(2026-12-22) — 홈 블록 맨 위 줄. 실패해도 사람 줄은 그대로 쓴다
+    try:
+        ok, street = street_targets.run(today, a.render_only)
+        if street:
+            rows.append(street)
+    except Exception as e:
+        print(f"[views] 월가 목표치 실패 — 그 줄만 뺀다: {e}", file=sys.stderr)
     for person in conf["people"]:
         path = OUT_DIR / person["id"] / "data.json"
         prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None

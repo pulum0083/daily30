@@ -143,6 +143,10 @@ def expected_pages() -> list:
     if views.exists():
         pages += [(WEB_DIR / "views" / pv["id"] / "index.html", f"{SITE_BASE}/views/{pv['id']}/")
                   for pv in _load(views).get("people", [])]
+    street = CONFIG_DIR / "street_targets.json"   # 월가 연말 목표치(2026-12-22)
+    if street.exists():
+        sid = _load(street)["id"]
+        pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
     earn = CONFIG_DIR / "earnings_events.json"   # 실적 이벤트 페이지(2026-12-06)
     if earn.exists():
         pages += [(WEB_DIR / "earnings" / ev["id"] / "index.html", f"{SITE_BASE}/earnings/{ev['id']}/")

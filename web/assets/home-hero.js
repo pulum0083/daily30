@@ -356,7 +356,7 @@
   }
 
   var HELP_LT = '<a class="help-q" href="/glossary/#longterm" data-tip-title="장기 신호란?" data-tip="몇 달~몇 년 단위로 움직이는 미국 지수 지표를 한 줄씩 모았어요. 줄마다 기준일(직전 미국장 종가)을 적고, 누르면 긴 그래프가 있는 상세 페이지로 가요.<br><br>평일 07:30에 직전 미국장 종가로 갱신돼요. 매매 신호가 아니라 지금 시장이 과거와 비교해 어디쯤인지 보는 참고 자료예요.">?</a>';
-  var HELP_VIEWS = '<a class="help-q" href="/glossary/#investor-views" data-tip-title="거장들의 시장 전망이란?" data-tip="유명 투자자가 시장을 두고 한 말과, 그 뒤 실제로 지수가 어떻게 움직였는지 숫자로 점검해요.<br><br>작은 그래프는 최근 2년 지수이고, 점이 그 사람이 말한 날이에요. 누르면 발언마다 그 뒤 1개월~1년 등락을 모은 페이지로 가요. 매매 권유가 아니에요.">?</a>';
+  var HELP_VIEWS = '<a class="help-q" href="/glossary/#investor-views" data-tip-title="거장들의 시장 전망이란?" data-tip="유명 투자자가 시장을 두고 한 말과, 그 뒤 실제로 지수가 어떻게 움직였는지 숫자로 점검해요.<br><br>작은 그래프는 최근 2년 지수이고, 점이 그 사람이 말한 날이에요. 누르면 발언마다 그 뒤 1개월~1년 등락을 모은 페이지로 가요.<br><br>월가 목표치 줄은 점 하나가 한 곳이고, 점선이 지금 지수예요. 매매 권유가 아니에요.">?</a>';
   function bindHelp(el) { if (el && typeof window.__bindHelpQ === 'function') window.__bindHelpQ(el); }
 
   function structHtml(nq, nb, m5, today, mt) {
@@ -390,12 +390,26 @@
     return ltRow(r.url, esc(r.name) + ' · ' + md(r.said) + '(' + dowOf(r.said) + ') ' + esc(r.where || ''),
       md(asof) + '(' + dowOf(asof) + ') 종가', '<span class="lt-tt">“' + esc(r.quote) + '”</span>', desc, viewsSpark(r));
   }
+  // 월가 연말 목표치 줄(2026-12-22, street_targets.py) — 작은 그림은 200포인트 칸마다 점 하나가 한 곳, 점선이 지금 지수.
+  function streetSpark(r) {
+    var n = r.bins.length, W = 104, dx = W / n, now = r.now * dx, dots = '';
+    r.bins.forEach(function (c, i) {
+      for (var k = 0; k < c; k++) dots += '<circle cx="' + ((i + .5) * dx).toFixed(1) + '" cy="' + (30 - k * 5.4).toFixed(1) + '" r="2.4" fill="' + (i + .5 > r.now ? '#E86464' : '#5D97F1') + '"/>';
+    });
+    return '<span class="lt-g st" aria-hidden="true"><svg viewBox="0 0 ' + W + ' 34"><line x1="' + now.toFixed(1) + '" x2="' + now.toFixed(1) + '" y1="0" y2="34"/>' + dots + '</svg></span>';
+  }
+  function streetRow(r, asof) {
+    if (!r || !r.url || !r.title || typeof r.median !== 'number' || typeof r.since !== 'number' || !Array.isArray(r.bins) || !r.bins.length || typeof r.now !== 'number') return '';
+    var desc = '가운데값 ' + Math.round(r.median).toLocaleString('en-US') + ', 지금보다 <b class="' + (r.since > 0 ? 'up' : r.since < 0 ? 'dn' : '') + '">' + sg1(r.since) + '%</b>' +
+      (r.past > 0 ? ' · 지난 ' + r.past + (r.past_up === r.past ? '번도 모두 오른다고 했어요' : '번 중 ' + r.past_up + '번 오른다고 했어요') : '');
+    return ltRow(r.url, esc(r.k), md(asof) + '(' + dowOf(asof) + ') 종가', '<span class="lt-tt">' + esc(r.title) + '</span>', desc, streetSpark(r));
+  }
   function viewsHtml(data, today) {
     if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.asof || '') || daysBetween(data.asof, today) > VIEWS_STALE_DAYS) return '';
-    var rows = (data.rows || []).map(function (r) { return viewsRow(r, data.asof); }).join('');
+    var rows = (data.rows || []).map(function (r) { return r && r.type === 'street' ? streetRow(r, data.asof) : viewsRow(r, data.asof); }).join('');
     if (!rows) return '';
     return '<div class="block__h"><span class="block__t"><span class="ic">🎙️</span>거장들의 시장 전망' + HELP_VIEWS + '</span></div>' +
-      '<p class="sig-intro">유명 투자자가 시장을 두고 한 말과, 그 뒤 실제로 지수가 어떻게 움직였는지예요.</p>' + rows +
+      '<p class="sig-intro">유명 투자자와 월가가 한 말을, 실제 지수와 나란히 놓고 점검해요.</p>' + rows +
       (data.next ? '<div class="vw-next"><span>다음 차례</span>' + esc(data.next) + '</div>' : '');
   }
   var viewsEl = document.getElementById('views-sig');
@@ -510,7 +524,7 @@
 
   window.__homeHero = { homeSlot: homeSlot, cardMorning: cardMorning, cardClose: cardClose, cardEvening: cardEvening,
                         morningChip: morningChip, nasdaqChip: nasdaqChip, dekHtml: dekHtml, dayLabel: dayLabel,
-                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, viewsRow: viewsRow, viewsHtml: viewsHtml };
+                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, streetRow: streetRow, viewsRow: viewsRow, viewsHtml: viewsHtml };
   if (!root) return;
   load();
   setInterval(load, 5 * 60 * 1000);

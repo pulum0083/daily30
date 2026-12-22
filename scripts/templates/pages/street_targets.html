@@ -1,0 +1,172 @@
+{# 월가 연말 목표치 모음(/views/wall-street-2027/, 2026-12-22 시안 docs/prototypes/2026-12-22-wallst-2027.html).
+   목표치·근거는 scripts/config/street_targets.json, 숫자는 전부 street_targets.py가 야후 일봉으로 계산한 값이다(§0). #}
+{% extends "base.html" %}
+{% block title %}{{ c.year }}년 S&P 500 전망 — {{ title1 }} | 더블샷(Double-Shot){% endblock %}
+{% block og_title %}{{ title1 }} — 지난 예상은 얼마나 맞았나{% endblock %}
+{% block og_desc %}월가 {{ s.n }}곳의 {{ c.year }}년 S&P 500 목표치와 가운데값 {{ median }}, 지난 {{ s.hn }}번의 예상과 실제를 나란히 놓았어요. {{ asof_label }} 종가 기준.{% endblock %}
+{% block head_extra %}
+{% include "pages/_lt_css.html" %}
+<style>
+  .stp i,.stp em,.stp s{font-style:normal;text-decoration:none}
+  .stp .ltp-title{font-size:24px;line-height:1.4;word-break:keep-all}
+  .st-eye{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  .stp .ltp-kpi b{font-size:19px}
+  .stp .ltp-lead{margin:0 0 10px;font-size:13px}
+  .st-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0 0 8px}.st-leg span{display:inline-flex;align-items:center;gap:5px}
+  .st-leg i{display:inline-block;flex:none}
+  .st-leg .a{width:10px;height:10px;border-radius:50%;background:#E86464}.st-leg .o{width:9px;height:9px;border-radius:50%;border:1.5px solid #94A3B8}.st-leg .n{height:13px;border-left:1.5px dashed var(--ink)}
+  .st-leg .t{width:14px;height:3px;border-radius:2px;background:var(--ink)}.st-leg .r,.st-leg .b,.st-leg .h{width:10px;height:12px;border-radius:2px;background:#E86464}.st-leg .b{background:#5D97F1}
+  .st-leg .h{background:repeating-linear-gradient(45deg,#E86464 0 2px,#FBDADA 2px 4px)}.st-leg .l1{width:16px;height:2px;background:var(--ink)}.st-leg .l2{width:16px;height:2px;background:#B7791F}
+  .st-r,.st-ax{display:grid;grid-template-columns:150px 1fr 92px;gap:12px}
+  .st-r{align-items:center;height:38px;border-top:1px solid var(--hairline);outline:none}
+  .st-r:hover,.st-r:focus{background:var(--surface-soft)}
+  .st-n b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}.st-n small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .st-k{position:relative;height:100%}.st-k i{position:absolute}
+  .st-k .nw{top:0;bottom:0;border-left:1.5px dashed var(--ink);opacity:.45}
+  .st-k .ln{top:50%;height:4px;margin-top:-2px;border-radius:2px;opacity:.42}.st-k .dt{top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--canvas)}
+  .st-k .up{background:#E86464}.st-k .dn{background:#5D97F1}
+  .st-k .od{top:50%;width:10px;height:10px;border-radius:50%;border:1.5px solid #94A3B8;background:var(--canvas);transform:translate(-50%,-50%)}.st-k .ol{top:50%;border-top:1.5px dotted #94A3B8}
+  .st-v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.st-v b{font-size:14px;font-weight:800;color:var(--ink)}.st-v small{display:block;font-size:11.5px;font-weight:700}
+  .st-med{position:relative;border-top:2px solid var(--ink);height:0;margin:12px 0 14px;z-index:1}.st-med span{position:absolute;left:0;top:-10px;background:var(--ink);color:var(--canvas);font-size:11px;font-weight:700;border-radius:5px;padding:2px 7px;line-height:1.5}
+  .st-med+.st-r{border-top:0}
+  .st-ax{font-size:11px;color:var(--muted)}.st-ax div{position:relative;height:18px}.st-ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}.st-ax .now{color:var(--ink);font-weight:700}
+  .st-ax.btm{border-top:1px solid var(--hairline);padding-top:4px}
+  .st-nt{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
+  .st-plot{position:relative;margin:4px 0 0 40px}
+  .st-bars{position:relative;height:250px;display:flex}
+  .st-g{position:absolute;left:0;right:0;border-top:1px solid var(--hairline);pointer-events:none}.st-g.zero{border-color:#94A3B8}.st-g s{position:absolute;right:100%;top:-8px;margin-right:6px;font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap}
+  .st-c{position:relative;flex:1;height:100%;outline:none}.st-c:hover,.st-c:focus{background:rgba(120,130,150,.12)}
+  .st-c .bar{position:absolute;left:18%;right:18%;max-width:26px;margin:0 auto}
+  .st-c .bar.up{background:#E86464;border-radius:4px 4px 0 0}.st-c .bar.dn{background:#5D97F1;border-radius:0 0 4px 4px}.st-c .bar.flat{background:#94A3B8}
+  .st-c .bar.up.live{background:repeating-linear-gradient(45deg,#E86464 0 3px,#FBDADA 3px 6px)}.st-c .bar.dn.live{background:repeating-linear-gradient(45deg,#5D97F1 0 3px,#D6E4FC 3px 6px)}
+  .st-c .ex{position:absolute;left:6%;right:6%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px var(--canvas)}
+  .st-c.next .ex{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 6px);box-shadow:none}
+  .st-c em{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);padding-top:5px}.st-c.next em{color:var(--ink);font-weight:800}
+  .st-take{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:36px}.st-take div{background:var(--surface-soft);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.45;word-break:keep-all}.st-take b{display:block;font-size:18px;font-weight:800;color:var(--ink)}
+  .st-line{position:relative;height:230px;cursor:crosshair;touch-action:pan-y}.st-line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.st-line path{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .st-line .idx{stroke:var(--ink)}.st-line .avg{stroke:#B7791F}
+  .st-d{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid var(--canvas);transform:translate(-50%,-50%);background:var(--ink);pointer-events:none}.st-d.av{background:#B7791F}
+  .st-l{position:absolute;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.3;color:var(--ink);pointer-events:none;transform:translate(-50%,45%)}
+  .st-l.av{color:#8A5A12;transform:translate(-50%,-170%)}.st-l.first{transform:translate(2px,-150%)}.st-l.end{text-align:center;transform:translate(-60%,-122%);text-shadow:0 0 3px var(--canvas),0 0 3px var(--canvas)}
+  html.dark .st-l.av{color:#E0A94F}
+  .st-mo{position:relative;height:22px}.st-mo em{position:absolute;font-size:11px;color:var(--muted);padding-top:5px}
+  .st-eq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st-eq div{background:var(--surface-soft);border-radius:10px;padding:12px 14px}.st-eq span{font-size:12px;color:var(--muted)}.st-eq b{display:block;font-size:16px;font-weight:800;margin-top:3px;color:var(--ink)}
+  .st-vw{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--hairline)}.st-eq+.st-vw{border-top:0;margin-top:8px}.st-vw>b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.st-vw strong{font-size:14px;color:var(--ink)}.st-vw p{margin:3px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+  .stp .up{color:#E03131}.stp .dn{color:#2775ED}
+  .st-warn{background:#FEF3C7;border-radius:10px;padding:12px 14px 12px 32px;font-size:13px;line-height:1.7;color:#5B4A1F;margin:0;word-break:keep-all}.st-warn a{color:inherit}
+  html.dark .st-warn{background:rgba(183,121,31,.16);color:var(--ink)}
+  .stp details{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7}.stp summary{cursor:pointer;font-weight:700}.stp details a{color:var(--muted)}
+  .st-tip{position:fixed;z-index:60;background:#13151A;color:#fff;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;max-width:260px;pointer-events:none;display:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}.st-tip b{display:block;font-weight:800}
+  html.dark .st-tip{background:#2a3142}
+  @media(max-width:600px){.stp .ltp-title{font-size:19px;letter-spacing:-.04em}.stp .ltp-kpis{grid-template-columns:repeat(3,1fr)}.stp .ltp-kpi{padding:9px 8px}.stp .ltp-kpi b{font-size:15px;letter-spacing:-.03em}
+    .st-r,.st-ax{grid-template-columns:104px 1fr 64px;gap:8px}.st-n b{font-size:12px;letter-spacing:-.03em}.st-n small{font-size:10.5px}.st-v b{font-size:13px;letter-spacing:-.03em}.st-v.wide b{font-size:11px;letter-spacing:-.05em;display:block;margin-left:-14px}
+    .st-take{grid-template-columns:1fr 1fr}.st-c em{font-size:10px}.st-plot{margin-left:36px}.st-vw{grid-template-columns:54px 1fr}.st-vw>b{font-size:16px}.st-eq b{font-size:14px}.stp .st-tbl .sv{display:none}}
+</style>
+{% endblock %}
+{% macro tip(xs) %}{{ xs | join('|') }}{% endmacro %}
+{% block body %}
+<main class="ltp stp">
+  <div class="ltp-crumb">
+    <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span><a href="/stocks/">종목 홈</a> › 거장들의 시장 전망 › 월가 {{ c.year }}년 목표치</span>
+  </div>
+  <p class="st-eye">{{ c.index_name }} 연말 목표치 · {{ c.listed_until }}까지 발표분 · 지수는 {{ asof_label }} 종가 {{ now_full }}</p>
+  <h1 class="ltp-title">{{ title1 }}<br>{{ title2 }}</h1>
+  <p class="ltp-lead">{{ c.lead }}</p>
+  <div class="ltp-kpis">{% for k, v, e in kpis %}<div class="ltp-kpi"><span>{{ k }}</span><b>{{ v }}</b><em>{{ e }}</em></div>{% endfor %}</div>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>누가 얼마를 불렀나</h2></div>
+    <div class="st-leg"><span><i class="a"></i>{{ c.year }}년 말 목표치</span><span><i class="o"></i>낮추기 전 목표치</span><span><i class="n"></i>지금 지수</span></div>
+    <div class="st-ax"><div></div><div><span class="now" style="left:{{ firms.now_x }}%">지금 {{ now }}</span></div><div></div></div>
+    {% for r in firms.rows %}
+    {% if r.med %}<div class="st-med"><span>가운데값 {{ median }}</span></div>{% endif %}
+    <div class="st-r" tabindex="0" data-tip="{{ tip(r.tip) }}">
+      <div class="st-n"><b>{{ r.name }}</b><small>{{ r.who or '\u00a0' }}</small></div>
+      <div class="st-k"><i class="nw" style="left:{{ firms.now_x }}%"></i><i class="ln {{ r.cls }}" style="left:{{ r.left }}%;width:{{ r.w }}%"></i>{% if r.ox is not none %}<i class="ol" style="left:{{ r.ol }}%;width:{{ r.ow }}%"></i><i class="od" style="left:{{ r.ox }}%"></i>{% endif %}<i class="dt {{ r.cls }}" style="left:{{ r.x }}%"></i></div>
+      <div class="st-v{{ ' wide' if r.wide }}"><b>{{ r.show }}</b><small class="{{ r.cls }}">{{ r.pct }}</small></div>
+    </div>
+    {% endfor %}
+    <div class="st-ax btm"><div></div><div>{% for t in firms.ticks %}<span style="left:{{ t.x }}%">{{ t.v }}</span>{% endfor %}</div><div></div></div>
+    <p class="st-nt">{{ c.cut_note }}</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>지난 예상은 얼마나 맞았나</h2></div>
+    <p class="ltp-lead">검은 선은 연초 월가 평균 예상, 막대는 그해 실제 등락이에요.{% if s.said_up == s.hn %} 검은 선은 한 번도 0% 아래로 내려간 적이 없어요.{% endif %}</p>
+    <div class="st-leg"><span><i class="t"></i>연초 예상</span><span><i class="r"></i>실제 상승</span><span><i class="b"></i>실제 하락</span>{% if not s.ended %}<span><i class="h"></i>{{ c.year - 1 }}년(진행 중)</span>{% endif %}</div>
+    <div class="st-plot"><div class="st-bars">
+      {% for g in years.grid %}<i class="st-g{{ ' zero' if g.zero }}" style="top:{{ g.y }}%"><s>{{ g.v }}</s></i>{% endfor %}
+      {% for y in years.cols %}<div class="st-c{{ ' next' if y.next }}" tabindex="0" data-tip="{{ tip(y.tip) }}">{% if y.top is not none %}<i class="bar {{ y.cls }}" style="top:{{ y.top }}%;height:{{ y.h }}%"></i>{% endif %}<i class="ex" style="top:{{ y.exp }}%"></i><em>{{ y.label }}</em></div>{% endfor %}
+    </div></div>
+    <div class="st-take">{% for b, t in takes %}<div><b>{{ b }}</b>{{ t }}</div>{% endfor %}</div>
+    <p class="st-nt">{{ consensus_line }}</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>{{ ly.title }}: 목표치가 주가를 따라갔다</h2></div>
+    <p class="ltp-lead">{{ ly.say }}</p>
+    <div class="st-leg"><span><i class="l1"></i>{{ c.index_name }}</span><span><i class="l2"></i>월가 평균 {{ c.last_year.year }}년 말 목표치</span></div>
+    <div class="st-plot">
+      <div class="st-line" id="st-line">
+        {% for t in ly.ticks %}<i class="st-g" style="top:{{ t.y }}%"><s>{{ t.v }}</s></i>{% endfor %}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="avg" d="{{ ly.step }}"/><path class="idx" d="{{ ly.line }}"/></svg>
+        {% for a in ly.avgs %}<i class="st-d av" style="left:{{ a.x }}%;top:{{ a.y }}%"></i>{% endfor %}
+        {% for x, y in ly.ends %}<i class="st-d" style="left:{{ x }}%;top:{{ y }}%"></i>{% endfor %}<i class="st-d" style="left:{{ ly.peak[0] }}%;top:{{ ly.peak[1] }}%"></i>
+        {% for l in ly.labels %}<span class="st-l {{ l.c }}" style="left:{{ l.x }}%;top:{{ l.y }}%">{{ l.t }}{% if l.t2 %}<br>{{ l.t2 }}{% endif %}</span>{% endfor %}
+      </div>
+      <div class="st-mo">{% for m in ly.months %}<em style="left:{{ m.x }}%">{{ m.t }}</em>{% endfor %}</div>
+    </div>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>같은 숫자를 보고 왜 이렇게 갈릴까</h2></div>
+    <p class="ltp-lead">{{ c.year }}년 기업 이익 예상은 한 주에 {{ c.eps.lo }}~{{ c.eps.hi }}달러로 {{ eps_gap }} 안팎 차이예요. 그 이익에 <b>몇 배 값을 쳐 주느냐</b>에서 갈려요.</p>
+    <div class="st-eq">{% for x in c.eps.cases %}<div><span>{{ x.name }}</span><b>{{ x.eps }}달러 × {{ x.pe }}배 = {{ '{:,}'.format(x.target) }}쯤</b></div>{% endfor %}</div>
+    {% for v in views %}<div class="st-vw"><b class="{{ v.cls }}">{{ v.target }}</b><div><strong>{{ v.name }}{{ ' ' + v.who if v.who }}</strong><p>{{ v.text }}</p></div></div>{% endfor %}
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>읽을 때 주의할 점</h2></div>
+    <ul class="st-warn">{% for w in c.caveats %}<li>{{ w | safe }}</li>{% endfor %}</ul>
+    <details><summary>해마다 예상과 실제 숫자 보기</summary>
+      <table class="st-tbl"><tr><th>해</th><th>연초 예상</th><th>실제</th><th>차이</th><th class="sv">조사</th></tr>{% for t in table %}<tr><td>{{ t.y }}</td><td>{{ t.exp }}</td><td>{{ t.act }}</td><td>{{ t.miss }}</td><td class="sv"><a href="{{ t.url }}" rel="nofollow noopener" target="_blank">{{ t.survey }}</a></td></tr>{% endfor %}</table>
+      <p>차이는 실제 종가가 예상보다 얼마나 위(+)·아래(−)였는지예요. 2009년은 믿을 만한 집계를 찾지 못해 뺐어요.</p></details>
+    <details><summary>어떻게 계산했나요</summary>연초 예상은 전해 12월이나 그해 1월 초에 나온 전략가 조사 평균이에요(2024년은 가운데값). 실제 등락은 {{ c.index_name }} 연말 종가끼리 비교했고 배당은 넣지 않았어요. ‘오른다’는 목표치가 {{ (c.year - 1) ~ '년 마지막 종가' if s.ended else '지금 지수' }}보다 높다는 뜻이고, 범위로 낸 곳은 가운데로 셌어요. 하우스 목표치는 모두 기사나 하우스 원문에서 숫자를 확인했어요.{% if unchecked %} 해마다 예상 가운데 {{ unchecked }}년은 원문 사이트가 응답하지 않아 다른 추적표로만 확인했어요.{% endif %} 지수는 야후 {{ c.symbol }} 일봉이고, 평일 아침 직전 미국장 종가로 갱신돼요.</details>
+    <details><summary>출처</summary>{% for x in sources %}<a href="{{ x.url }}" rel="nofollow noopener" target="_blank">{{ x.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}</details>
+  </section>
+  <div class="ltp-links"><a href="/stocks/">종목 홈 ›</a><a href="/views/bill-ackman/">빌 애크먼 발언 점검 ›</a><a href="/stocks/ndx-bear/">나스닥 100 베어 마켓 ›</a></div>
+</main>
+<div class="st-tip" id="st-tip"></div>
+<script type="application/json" id="st-data">{{ ly.js | safe }}</script>
+<script>
+(function () {
+  var tip = document.getElementById('st-tip'), line = document.getElementById('st-line'), D = JSON.parse(document.getElementById('st-data').textContent);
+  function show(rows, x, y) {
+    tip.textContent = '';
+    rows.forEach(function (t, i) { var e = document.createElement(i ? 'div' : 'b'); e.textContent = t; tip.appendChild(e); });
+    tip.style.display = 'block';
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8) + 'px';
+    tip.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + 'px';
+  }
+  function hide() { tip.style.display = 'none'; }
+  [].forEach.call(document.querySelectorAll('.stp [data-tip]'), function (e) {
+    var rows = e.dataset.tip.split('|');
+    e.addEventListener('pointermove', function (v) { if (v.pointerType === 'mouse') show(rows, v.clientX, v.clientY); });
+    e.addEventListener('click', function (v) { show(rows, v.clientX, v.clientY); });
+    e.addEventListener('pointerleave', function (v) { if (v.pointerType === 'mouse') hide(); });
+    e.addEventListener('blur', hide);
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+  var ms = Date.parse, T0 = ms(D.d0), T1 = ms(D.d1), f = function (v) { return Math.round(v).toLocaleString('en-US'); };
+  line.addEventListener('pointermove', function (v) {
+    var r = line.getBoundingClientRect(), t = T0 + (v.clientX - r.left) / r.width * (T1 - T0), q = D.pts[0], a = D.avs[0];
+    D.pts.forEach(function (p) { if (Math.abs(ms(p[0]) - t) < Math.abs(ms(q[0]) - t)) q = p; });
+    D.avs.forEach(function (p) { if (p[0] <= q[0]) a = p; });
+    show([(+q[0].slice(5, 7)) + '/' + (+q[0].slice(8)) + ' 종가', '{{ c.index_name | safe }} ' + f(q[1]), '월가 평균 목표 ' + f(a[1])], v.clientX, v.clientY);
+  });
+  line.addEventListener('pointerleave', hide);
+})();
+</script>
+{% endblock %}

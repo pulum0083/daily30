@@ -1,0 +1,465 @@
+{
+ "_note": "월가 연말 목표치(/views/wall-street-2027/, 2026-12-22) — 하우스 목표치·발표일·근거는 기사·원문으로 확인한 것만 손으로 적는다(출처 링크 필수). 지금 지수·해마다 실제 종가·등락·개수·가운데값은 street_targets.py가 야후 일봉으로 계산한다(§0). 목표가 바뀌면 target을 고치고 바로 앞 값을 was에 남긴다. checked=false는 원문 사이트가 응답하지 않아 목표치 추적표(SimianX)로만 확인한 해.",
+ "id": "wall-street-2027",
+ "year": 2027,
+ "symbol": "^GSPC",
+ "index_name": "S&P 500",
+ "listed_until": "12/18",
+ "lead": "해마다 이맘때 월가는 다음 해 연말 S&P 500이 어디쯤일지 숫자로 내놓아요. 2027년 숫자를 한자리에 모으고, 지난 예상이 실제로 얼마나 맞았는지 나란히 놓았어요.",
+ "consensus": {
+  "target": 8250,
+  "n": 22,
+  "when": "12/21",
+  "name": "블룸버그 조사 평균",
+  "url": "https://www.fnnews.com/news/202612210953208385"
+ },
+ "firms": [
+  {
+   "name": "도이체방크",
+   "who": "빈키 차다",
+   "target": 9000,
+   "when": "11/23",
+   "source": {
+    "name": "Investing.com",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/deutsche-bank-sees-p-500-142138581.html"
+   }
+  },
+  {
+   "name": "야데니 리서치",
+   "who": "에드 야데니",
+   "target": 9000,
+   "when": "11/20까지",
+   "source": {
+    "name": "비즈니스 인사이더",
+    "url": "https://ca.finance.yahoo.com/news/2027-stock-market-predictions-wall-100002242.html"
+   }
+  },
+  {
+   "name": "UBS 글로벌 리서치",
+   "who": "키스 파커",
+   "target": 8900,
+   "when": "11/10까지",
+   "source": {
+    "name": "로이터",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/factbox-major-brokerages-expect-p-093505993.html"
+   }
+  },
+  {
+   "name": "펀드스트랫",
+   "who": "톰 리",
+   "target": 8900,
+   "when": "11/30",
+   "source": {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/30/the-sp-500-is-in-a-correction-why-tom-lee-sees-the-index-surging-to-8900.html"
+   }
+  },
+  {
+   "name": "골드만삭스",
+   "who": "벤 스나이더",
+   "target": 8700,
+   "when": "10/19 · 11/17 재확인",
+   "source": {
+    "name": "야후 파이낸스",
+    "url": "https://finance.yahoo.com/markets/article/goldman-sachs-is-looking-for-a-big-year-for-stocks-in-2027-142151047.html"
+   }
+  },
+  {
+   "name": "모건스탠리",
+   "who": "마이크 윌슨",
+   "target": 8700,
+   "when": "11/16",
+   "source": {
+    "name": "Investing.com",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/barclays-joins-morgan-stanley-seeing-123117791.html"
+   }
+  },
+  {
+   "name": "바클레이즈",
+   "who": "베누 크리슈나",
+   "target": 8700,
+   "when": "11/16",
+   "was": 8800,
+   "source": {
+    "name": "Investing.com",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/barclays-joins-morgan-stanley-seeing-123117791.html"
+   }
+  },
+  {
+   "name": "오펜하이머",
+   "who": "존 스톨츠퍼스",
+   "target": 8550,
+   "when": "12/14",
+   "source": {
+    "name": "오펜하이머",
+    "url": "https://www.oppenheimer.com/news-media/2026/market-strategy/12-14-2026"
+   }
+  },
+  {
+   "name": "HSBC",
+   "who": "니콜 이누이",
+   "target": 8500,
+   "when": "12/14",
+   "source": {
+    "name": "로이터",
+    "url": "https://thedailyguardian.com/business/hsbc-oppenheimer-expect-20-gain-for-sp-500-by-end-of-2027-on-earnings-optimism-783586/"
+   }
+  },
+  {
+   "name": "소시에테제네랄",
+   "who": "마니시 카브라",
+   "target": 8500,
+   "when": "11/20",
+   "source": {
+    "name": "로이터",
+    "url": "https://live.euronext.com/en/financial-news/socgen-sees-sp-500-ending-2027-8500-ai-earnings-support"
+   }
+  },
+  {
+   "name": "시포트 리서치",
+   "who": "조너선 골럽",
+   "target": 8400,
+   "when": "11/19",
+   "source": {
+    "name": "로이터",
+    "url": "https://www.devdiscourse.com/article/international/4009657-seaport-sees-sp-500-at-8400-by-end-2027-on-strong-growth"
+   }
+  },
+  {
+   "name": "씨티",
+   "who": "스콧 크로너트",
+   "target": 8300,
+   "when": "12/2",
+   "source": {
+    "name": "블룸버그",
+    "url": "https://www.bloomberglinea.com/mercados/citigroup-preve-que-el-sp-500-suba-12-para-finales-de-2027-hasta-alcanzar-los-8300-puntos/"
+   }
+  },
+  {
+   "name": "웰스파고 투자연구소",
+   "who": "대럴 크롱크",
+   "target": 8300,
+   "when": "12/7",
+   "range": [
+    8200,
+    8400
+   ],
+   "was": 8700,
+   "was_range": [
+    8600,
+    8800
+   ],
+   "source": {
+    "name": "웰스파고 투자연구소",
+    "url": "https://finviz.com/news/431751/wells-fargo-investment-institute-the-2027-market-will-make-investors-earn-it"
+   }
+  },
+  {
+   "name": "웰스파고 증권",
+   "who": "권오성",
+   "target": 8200,
+   "when": "11/17",
+   "source": {
+    "name": "로이터",
+    "url": "https://www.theglobeandmail.com/investing/article-wells-fargo-sets-sp-500-target-at-8200-for-2027-favours-hyperscalers/"
+   }
+  },
+  {
+   "name": "UBS 자산관리",
+   "who": "데이비드 레프코위츠",
+   "target": 8200,
+   "when": "11/18",
+   "source": {
+    "name": "로이터",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-11-18/ubs-sees-sp-500-8200-end-2027-earnings-strength-resilient-economy"
+   }
+  },
+  {
+   "name": "제프리스",
+   "who": "제인 기번스",
+   "target": 8200,
+   "when": "12/14",
+   "was": 9000,
+   "source": {
+    "name": "로이터",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-15/jpmorgan-jefferies-lower-sp-500-targets-market-rally-loses-steam"
+   }
+  },
+  {
+   "name": "네드데이비스 리서치",
+   "who": "",
+   "target": 8000,
+   "when": "11/20까지",
+   "source": {
+    "name": "비즈니스 인사이더",
+    "url": "https://ca.finance.yahoo.com/news/2027-stock-market-predictions-wall-100002242.html"
+   }
+  },
+  {
+   "name": "뱅크오브아메리카",
+   "who": "사비타 수브라마니안",
+   "target": 7800,
+   "when": "11월 말",
+   "source": {
+    "name": "잭스",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bofa-sees-p-500-rising-110800608.html"
+   }
+  },
+  {
+   "name": "JP모건",
+   "who": "두브라브코 라코스부야스",
+   "target": 7700,
+   "when": "12/15",
+   "was": 8200,
+   "source": {
+    "name": "블룸버그",
+    "url": "https://www.fa-mag.com/news/jpmorgan-slashes-2027-s-p-500-target-to-7-700-on-ai-risks-89599.html"
+   }
+  },
+  {
+   "name": "스티펠",
+   "who": "배리 배니스터",
+   "target": 7000,
+   "when": "12/14까지",
+   "source": {
+    "name": "비즈니스 인사이더",
+    "url": "https://www.aol.com/articles/rare-wall-street-bear-predicts-103501000.html"
+   }
+  }
+ ],
+ "cut_note": "지수가 다시 7,000 아래로 내려간 12/14~15에 제프리스는 9,000에서 8,200으로, JP모건은 8,200에서 7,700으로 낮췄어요.",
+ "history": [
+  {
+   "year": 2008,
+   "target": 1642,
+   "survey": "비리니 어소시에이츠 평균",
+   "url": "https://www.cnbc.com/id/26181021",
+   "checked": true
+  },
+  {
+   "year": 2010,
+   "target": 1225,
+   "survey": "퍼스트트러스트 집계",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2010/1/7/a_recap_of_december_2009",
+   "checked": false
+  },
+  {
+   "year": 2011,
+   "target": 1374,
+   "survey": "블룸버그 평균",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2011/1/5/a-recap-of-december-2010",
+   "checked": false
+  },
+  {
+   "year": 2012,
+   "target": 1348,
+   "survey": "블룸버그 평균",
+   "url": "https://www.fa-mag.com/news/smallest-sap-500-gain-since-05-seen-by-wall-street-strategists-9309.html",
+   "checked": true
+  },
+  {
+   "year": 2013,
+   "target": 1534,
+   "survey": "블룸버그 평균",
+   "url": "https://www.fa-mag.com/news/-hedge-fund-leverage-rises-to-most-since-2004-13072.html?page=4",
+   "checked": true
+  },
+  {
+   "year": 2014,
+   "target": 1950,
+   "survey": "블룸버그 집계",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2014/1/7/a-recap-of-december-2013",
+   "checked": false
+  },
+  {
+   "year": 2015,
+   "target": 2230,
+   "survey": "USA투데이 평균",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2015/1/7/a-recap-of-december-2014",
+   "checked": false
+  },
+  {
+   "year": 2016,
+   "target": 2216,
+   "survey": "블룸버그 평균",
+   "url": "https://thepeninsulaqatar.com/article/31/12/2016/Wall-Street-experts-forecast-almost-accurate-in-2016",
+   "checked": true
+  },
+  {
+   "year": 2017,
+   "target": 2362,
+   "survey": "블룸버그 평균",
+   "url": "https://www.bespokepremium.com/2017/04/page/20",
+   "checked": true
+  },
+  {
+   "year": 2018,
+   "target": 2893,
+   "survey": "블룸버그 평균",
+   "url": "https://www.fa-mag.com/news/year-to-forget-for-s-p-500-strategists-who-missed-by-400-points-42542.html",
+   "checked": true
+  },
+  {
+   "year": 2019,
+   "target": 3056,
+   "survey": "블룸버그 평균",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2018/12/7/a-recap-of-november-2018",
+   "checked": false
+  },
+  {
+   "year": 2020,
+   "target": 3318,
+   "survey": "블룸버그 평균",
+   "url": "https://snbchf.com/2020/01/durden-sp-biggest-bear-capitulates/",
+   "checked": true
+  },
+  {
+   "year": 2021,
+   "target": 4035,
+   "survey": "블룸버그 평균",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2021/1/5/a-recap-of-december-2020",
+   "checked": false
+  },
+  {
+   "year": 2022,
+   "target": 4950,
+   "survey": "블룸버그 평균",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2022/1/4/a-recap-of-december-2021",
+   "checked": false
+  },
+  {
+   "year": 2023,
+   "target": 4078,
+   "survey": "블룸버그 평균",
+   "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2023/1/4/a-recap-of-december-2022",
+   "checked": false
+  },
+  {
+   "year": 2024,
+   "target": 4850,
+   "survey": "블룸버그 가운데값",
+   "url": "https://www.aol.com/finance/wall-street-getting-even-more-100309873.html",
+   "checked": true
+  },
+  {
+   "year": 2025,
+   "target": 6614,
+   "survey": "블룸버그 평균",
+   "url": "https://www.ftportfolios.com/Commentary/Insights/2025/3/24/monday,-march-24,-2025",
+   "checked": false
+  },
+  {
+   "year": 2026,
+   "target": 7555,
+   "survey": "블룸버그 평균",
+   "url": "https://alanskrainka.substack.com/p/the-2027-outlooks-are-here-here-is",
+   "checked": true
+  }
+ ],
+ "last_year": {
+  "year": 2026,
+  "avgs": [
+   {
+    "d": "2025-12-31",
+    "v": 7555,
+    "t": "12월 조사"
+   },
+   {
+    "d": "2026-05-15",
+    "v": 7612,
+    "t": "5/15"
+   },
+   {
+    "d": "2026-09-22",
+    "v": 7976,
+    "t": "9월"
+   },
+   {
+    "d": "2026-10-30",
+    "v": 7967,
+    "t": "10월 말"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Investing.com(9·10월 블룸버그 평균)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/survey-reveals-wall-street-consensus-123346540.html"
+   },
+   {
+    "name": "퍼스트트러스트(5월 블룸버그 평균)",
+    "url": "https://www.ftportfolios.com/Commentary/MarketCommentary/2026/6/16/sp-500-index-sector-prices-vs.-all-time-highs"
+   }
+  ]
+ },
+ "eps": {
+  "lo": 415,
+  "hi": 434,
+  "cases": [
+   {
+    "name": "오펜하이머",
+    "eps": 427,
+    "pe": 20,
+    "target": 8550
+   },
+   {
+    "name": "스티펠",
+    "eps": 415,
+    "pe": 17,
+    "target": 7000
+   }
+  ],
+  "sources": [
+   {
+    "name": "로이터(JP모건·제프리스 415달러)",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-15/jpmorgan-jefferies-lower-sp-500-targets-market-rally-loses-steam"
+   },
+   {
+    "name": "Investing.com(바클레이즈 434달러)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/barclays-joins-morgan-stanley-seeing-123117791.html"
+   }
+  ]
+ },
+ "views": [
+  {
+   "firm": "도이체방크",
+   "text": "AI가 퍼지며 생산성이 크게 늘고, 기업 이익이 19% 늘 거라고 봐요. 과잉 투자와 큰 출렁임은 위험으로 꼽았어요."
+  },
+  {
+   "firm": "펀드스트랫",
+   "text": "개인과 헤지펀드가 이미 주식을 많이 줄여 놨고, 물가가 진정되면 연준이 금리를 내릴 여지가 생긴다고 봐요."
+  },
+  {
+   "firm": "뱅크오브아메리카",
+   "text": "올해 10월 최고치로 되돌아가는 정도예요. 새 주식 발행은 늘고 자사주 매입은 줄어드는 점을 걱정해요."
+  },
+  {
+   "firm": "JP모건",
+   "text": "돈줄이 조이고 AI 투자 흐름에 위험이 커져, 가벼운 이익 감소 가능성도 배제하지 못한다고 했어요."
+  },
+  {
+   "firm": "스티펠",
+   "text": "상반기에 7,900까지 올랐다가, 하반기에 물가가 다시 오르고 연준이 금리를 더 올리면서 되돌아온다고 봐요."
+  }
+ ],
+ "caveats": [
+  "<b>예상보다 더 올랐던 해가 많았다고 2027년도 그런 건 아니에요.</b> 가장 크게 빗나간 두 번(2008·2022)은 모두 급락한 해였어요.",
+  "<b>한 번은 거의 ‘내린다’였어요.</b> 2022년 12월 초 블룸버그 조사 평균은 2023년 하락을 가리켰다가(1999년 집계 뒤 처음), 연말 조사에서 상승으로 돌아섰어요. 2023년 실제로는 크게 올랐어요(<a href=\"https://www.bnnbloomberg.ca/wall-street-turns-bearish-on-stocks-after-bad-year-1.1853855\" rel=\"nofollow noopener\" target=\"_blank\">블룸버그 기사</a>).",
+  "<b>숫자를 확인한 곳만 모았어요.</b> 파이퍼샌들러도 2027년 말 지수가 지금보다 낮을 거라고 봤지만 목표치 숫자를 찾지 못해 목록에 없어요.",
+  "모건스탠리 숫자는 12개월 뒤 목표치인데, 로이터가 2027년 말 목표로 함께 싣고 있어요.",
+  "목표치는 계속 바뀌어요. 바뀌면 바로 앞 숫자를 흐린 동그라미로 남겨요. 매매 권유가 아니에요."
+ ],
+ "extra_sources": [
+  {
+   "name": "로이터 증권사 목록(12/15)",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/factbox-major-brokerages-expect-p-093505993.html"
+  },
+  {
+   "name": "파이낸셜뉴스(블룸버그 22명 평균 8,250)",
+   "url": "https://www.fnnews.com/news/202612210953208385"
+  },
+  {
+   "name": "SimianX 목표치 추적표",
+   "url": "https://www.simianx.ai/stories/wall-street-sp-500-year-end-targets-forecast-vs-actual"
+  }
+ ]
+}

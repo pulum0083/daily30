@@ -3337,3 +3337,11 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - **갱신** — 평일 07:25 `us-longterm-morning`(직전 미국장 종가), 토요일 주간 리포트의 `refresh_live_pages`(금요일 종가). 사이트맵·발행 게이트는 설정의 사람 목록을 읽는다.
 - **사람을 더할 때** — 설정에 한 항목(`id`·`symbol`·`index_name`·발언 목록·주의할 점)을 넣고 `python3 scripts/investor_views.py --date {KST}`. 지수가 S&P 500이 아니면 `symbol`만 바꾼다.
 - 테스트 `scripts/test_investor_views.py`, `web/assets/home-hero.test.mjs`(viewsRow·viewsHtml).
+- **월가 연말 목표치 `/views/wall-street-2027/`**(2026-12-22 사용자 결정, 시안 `docs/prototypes/2026-12-22-wallst-2027.html`, 노트 `docs/plans/2026-12-22-wallst-2027/`) — 하우스 20곳의 2027년 말 S&P 500 목표치, 지난 예상(2008~, 2009 없음)과 실제, 올해 평균 목표치와 지수. 홈 블록 맨 위 줄(점 하나가 한 곳, 점선이 지금 지수).
+  · 목표치·발표일·근거·해마다 예상 평균은 `scripts/config/street_targets.json`(출처 필수), 지금 지수·연말 종가·개수·가운데값·타이틀은 `scripts/street_targets.py`가 계산한다. `investor_views.py`가 함께 부르므로 작업 스텝을 따로 두지 않는다(`views-home.json`의 주인은 하나다).
+  · **목표가 바뀌면** `target`을 고치고 바로 앞 값을 `was`에, `when`·`source`·`listed_until`도 고친다. `cut_note`(손으로 쓴 문장)의 숫자는 테스트가 목표치와 대조한다. 목록끼리 숫자가 다르면 날짜를 본다 — 12/1 로이터 목록은 12/14~15 하향 전이라 평균이 8,591이었다.
+  · **해가 바뀌면 저절로 넘어간다** — '오른다'의 기준이 지금 지수에서 2026년 마지막 종가로 바뀌고, 2026년(예상 7,555)이 지난 기록에 들어가 17번 → 18번이 된다. 2027년 칸의 예상은 같은 계열인 블룸버그 조사 평균(`consensus`)이고, 하우스 가운데값과는 다른 숫자다.
+  · '17번 모두 오른다'는 연말 조사 기준이다. 2022년 12월 초 블룸버그 평균은 잠깐 하락을 가리켰다 — 주의할 점에 적어 둔다. 지우지 말 것.
+  · `checked: false`인 해(2010·2011·2014·2015·2019·2021~2023·2025)는 원문 사이트(퍼스트트러스트)가 응답하지 않아 추적표로만 확인했다. 원문을 읽으면 true로 바꾼다 — 화면 문장도 따라 바뀐다.
+  · 2028년 목표치를 만들 때는 새 주소(`id`)로 설정을 하나 더 두는 쪽이 검색에 유리하다(지금 코드는 설정 하나만 읽는다).
+  · 테스트 `scripts/test_street_targets.py`, `web/assets/home-hero.test.mjs`(streetRow).

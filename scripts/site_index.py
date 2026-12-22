@@ -613,6 +613,8 @@ def write_sitemap_xml():
     try:
         for pv in json.loads((Path(__file__).resolve().parent / "config" / "investor_views.json").read_text(encoding="utf-8"))["people"]:
             urls.append({"loc": f"{BASE}/views/{pv['id']}/", "changefreq": "daily", "priority": "0.7"})
+        street = json.loads((Path(__file__).resolve().parent / "config" / "street_targets.json").read_text(encoding="utf-8"))   # 월가 연말 목표치(2026-12-22)
+        urls.append({"loc": f"{BASE}/views/{street['id']}/", "changefreq": "daily", "priority": "0.7"})
     except Exception as e:
         print(f"[generate_html] sitemap 거장들의 시장 전망 목록 생략 — {e}")
     # 실적 이벤트 페이지(2026-12-06) — 회사마다 주소 하나, 분기마다 갱신(scripts/config/earnings_events.json)

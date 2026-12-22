@@ -300,3 +300,16 @@ test('거장들의 시장 전망 블록 — 다음 차례 줄, 오래되면 비�
   assert.equal(api.viewsHtml({ ...d, rows: [] }, '2026-12-21'), '');
   assert.equal(api.viewsHtml(null, '2026-12-21'), '');
 });
+const SR = { type: 'street', url: '/views/wall-street-2027/', k: '월가 20곳 · 2027년 S&P 500 목표치', title: '20곳 중 19곳이 “2027년도 오른다”',
+  median: 8450, since: 14.98, past: 17, past_up: 17, now: 1.75, bins: [1, 0, 0, 1, 1, 1, 5, 4, 3, 2, 2] };
+test('월가 목표치 줄 — 가운데값·지난 예상·점 20개, 사람 줄과 섞여도 각자 그린다', () => {
+  const h = api.streetRow(SR, '2026-12-21');
+  assert.match(h, /href="\/views\/wall-street-2027\/"/);
+  assert.match(h, /가운데값 8,450, 지금보다 <b class="up">\+15\.0%<\/b> · 지난 17번도 모두 오른다고 했어요/);
+  assert.equal((h.match(/<circle/g) || []).length, 20);
+  assert.equal((h.match(/#5D97F1/g) || []).length, 1);
+  assert.match(api.streetRow({ ...SR, past_up: 16 }, '2026-12-21'), /지난 17번 중 16번 오른다고/);
+  assert.equal(api.streetRow({ ...SR, bins: [] }, '2026-12-21'), '');
+  const all = api.viewsHtml({ asof: '2026-12-21', rows: [SR, VR] }, '2026-12-22');
+  assert.ok(all.indexOf('wall-street-2027') < all.indexOf('bill-ackman') && all.indexOf('bill-ackman') > 0);
+});
