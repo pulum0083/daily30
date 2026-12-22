@@ -1,0 +1,69 @@
+{
+ "a": -0.143,
+ "b": 0.919,
+ "h2h": {
+  "days": 173,
+  "data_from": "2026-04-10",
+  "data_through": "2026-12-22",
+  "hit_pct": 80.9,
+  "us_hit_pct": 76.3,
+  "base_up_pct": 56.1,
+  "split_days": 36,
+  "split_night": 22,
+  "split_us": 14
+ },
+ "h1h": {
+  "days": 141,
+  "data_from": "2026-05-29",
+  "data_through": "2026-12-22",
+  "hit_pct": 83.7,
+  "us_hit_pct": 73.8,
+  "base_up_pct": 52.5,
+  "split_days": 26,
+  "split_night": 20,
+  "split_us": 6
+ },
+ "h30m": {
+  "days": 69,
+  "data_from": "2026-09-11",
+  "data_through": "2026-12-22",
+  "hit_pct": 87.0,
+  "us_hit_pct": 69.6,
+  "base_up_pct": 49.3,
+  "split_days": 16,
+  "split_night": 14,
+  "split_us": 2
+ },
+ "calib": [
+  {
+   "lo": 0,
+   "hi": 0.2,
+   "days": 42,
+   "actual_up_pct": 10
+  },
+  {
+   "lo": 0.2,
+   "hi": 0.4,
+   "days": 15,
+   "actual_up_pct": 13
+  },
+  {
+   "lo": 0.4,
+   "hi": 0.6,
+   "days": 18,
+   "actual_up_pct": 50
+  },
+  {
+   "lo": 0.6,
+   "hi": 0.8,
+   "days": 17,
+   "actual_up_pct": 76
+  },
+  {
+   "lo": 0.8,
+   "hi": 1,
+   "days": 49,
+   "actual_up_pct": 94
+  }
+ ]
+}

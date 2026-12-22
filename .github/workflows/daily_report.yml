@@ -106,7 +106,7 @@ jobs:
         timeout-minutes: 5
         run: python3 scripts/score_us_issues.py
 
-      - name: 🧪 하이퍼리퀴드 값 기록 (예측에는 쓰지 않음, 실패해도 발행 계속)
+      - name: 🌙 밤사이 한국 주식 선물 — 예측 1순위 신호 (실패하면 미국장 식으로 계산)
         if: steps.holiday.outputs.open == 'true'
         continue-on-error: true
         timeout-minutes: 2
@@ -153,7 +153,7 @@ jobs:
             cp data/ib_korea_views.json web/data/ib_korea_views.json
           fi
 
-      - name: ✨ Claude 분석 생성 (Prompt Caching + JSON only)
+      - name: ✨ Claude 분석 생성 (JSON only)
         if: steps.holiday.outputs.open == 'true'
         run: python3 scripts/call_claude.py --type kospi --no-html
 
@@ -413,7 +413,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
-      - name: ✨ Claude 분석 생성 (Prompt Caching + JSON only)
+      - name: ✨ Claude 분석 생성 (JSON only)
         if: steps.holiday.outputs.open == 'true'
         run: python3 scripts/call_claude.py --type us --no-html
 

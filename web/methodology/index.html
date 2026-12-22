@@ -139,13 +139,23 @@
   <section class="rec-card" id="m-kospi">
     <h2>코스피 시초가 예측</h2>
     <p class="rec-desc">아침 07:25, 한국·미국 시장이 모두 닫혀 있을 때 오늘 09:00 시초가 방향을 예측해요.</p>
-    <h3>① 밤사이 신호를 점수로 합쳐요</h3>
+    
+    <h3>① 밤사이 거래된 한국 주식 선물을 봐요</h3>
+    <p>한국 장이 닫힌 뒤에도 하이퍼리퀴드라는 해외 거래소에서는 한국 주식 선물이 24시간 거래돼요. 코스피200·삼성전자·SK하이닉스·한국 ETF(EWY) 네 개가 전날 정규장 마감부터 아침까지 얼마나 움직였는지 평균을 내요. 2026년 12월 23일 아침부터 이 방식을 써요.</p>
+    <div class="rec-formula">상승 확률 = 1 ÷ (1 + e<sup>−(−0.143 + 0.919 × 평균)</sup>)</div>
+    <div class="rec-pair">
+      <div><b>83.7%</b><span>2026년 5월부터 141거래일의 시초가 방향 적중 (매일 '상승'이라고 찍었다면 52.5%)</span></div>
+      <div><b>73.8%</b><span>같은 기간을 예전 방식(아래 미국장 신호)으로 계산했을 때</span></div>
+    </div>
+    <p class="rec-fine">두 방식이 갈린 26일은 선물이 20번, 예전 방식이 6번 맞았어요. 자료가 있는 가장 긴 기간(173거래일)으로 넓히면 80.9% 대 76.3%로 차이가 줄어요. 상장한 지 1년이 안 된 선물이라 기록이 짧고, 미리 계산식을 정하고 맞힌 성적이 아니라 지난 자료로 시험한 결과예요. 실제 성적은 <a href="/accuracy/">예측 성적표</a>에 매일 쌓여요.</p>
+    
+    <h3>② 선물 값을 못 받은 날은 미국장 신호로 계산해요</h3>
     <div class="rec-tw"><table>
       <thead><tr><th>신호</th><th>무엇을 보나</th><th>가중치</th></tr></thead>
       <tbody><tr><td>필라델피아 반도체(SOX)</td><td class="wrap">직전 미국장 등락 — 삼성전자·SK하이닉스와 가장 가깝게 움직여요</td><td class="rec-num">1.5</td></tr><tr><td>나스닥</td><td class="wrap">직전 미국장 등락</td><td class="rec-num">0.5</td></tr><tr><td>나스닥100 선물</td><td class="wrap">07:25 현재 등락</td><td class="rec-num">0.3</td></tr><tr><td>한국 ETF(EWY)</td><td class="wrap">미국에 상장된 한국 ETF 등락에서 전날 코스피 움직임을 뺀 나머지</td><td class="rec-num">0.3</td></tr><tr><td>VIX</td><td class="wrap">미국 변동성 지수 — 오르면 감점</td><td class="rec-num">−0.2</td></tr><tr><td>AI 반도체 시간외</td><td class="wrap">미국 장 마감 뒤 07:25까지 엔비디아·마이크론·브로드컴·TSMC·AMD 평균 등락 — 장 마감 뒤 실적 반응</td><td class="rec-num">1</td></tr></tbody>
     </table></div>
     <p class="rec-fine">원/달러 환율도 넣었었지만, 환율 방향으로 시초가를 맞힌 날이 44.2%로 절반도 안 돼 뺐어요. 값은 기록만 해요. 신호마다 얼마나 맞았는지는 <a href="/guides/kospi-open-us-signals/">해설 글</a>에 정리했어요.</p>
-    <h3>② 점수를 확률로 바꿔요</h3>
+    <p>이 점수를 확률로 바꾸는 식이에요.</p>
     <div class="rec-formula">상승 확률 = 1 ÷ (1 + e<sup>−(0.422 + 0.244 × 점수)</sup>)</div>
     
     <p>2023년 11월부터 728거래일로 시험한 결과예요. 나스닥100 선물의 07:25 값은 과거를 되살릴 수 없어 이 시험에선 뺐어요.</p>
@@ -214,6 +224,7 @@
     <ul>
       <li>한국 시세·수급은 네이버 증권에서 가져와요. 정규장 공식 종가는 15:30 1분봉으로 확인해요.</li>
       <li>미국 시세·선물·지수는 Yahoo Finance와 토스증권 Open API에서 가져와요.</li>
+      <li>밤사이 한국 주식 선물은 하이퍼리퀴드(Hyperliquid) 공개 시세예요.</li>
       <li>뉴스 요약은 실제 기사를 먼저 모으고 AI는 고르고 요약만 해요. 출처가 확인되지 않는 뉴스는 싣지 않아요.</li>
       <li>예측 문장은 Anthropic Claude가 쓰고, 발행 전 자동 검증을 거쳐요.</li>
     </ul>
@@ -227,6 +238,7 @@
     <a href="/accuracy/">예측 성적표</a>
     <a href="/methodology/">방법론</a>
     <a href="/guides/">해설 글</a>
+    <a href="/earnings/">실적 발표 일정</a>
     <a href="/legal/disclaimer/">면책 고지</a>
     <a href="/legal/privacy/">개인정보처리방침</a>
     <a href="/legal/terms/">이용약관</a>

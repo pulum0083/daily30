@@ -10,7 +10,7 @@
   {% if todays_view and todays_view.dek %}<p class="bx-dek">{{ todays_view.dek | safe }}</p>{% endif %}
   {% if prior_sig %}
   {# 예측 근거 신호 — 방향을 정하는 prior 입력 실측(2026-10-26). 확률이 어디서 나왔는지 보여준다. #}
-  <div class="bx-sig"><span class="bx-sig-k">예측 근거 신호</span>{% for g in prior_sig %}<span class="bx-sig-i">{{ g.name }} <b class="{{ 'up' if g.pct > 0 else ('dn' if g.pct < 0 else '') }}">{{ '+' if g.pct > 0 else ('−' if g.pct < 0 else '') }}{{ '%.2f'|format(g.pct|abs) }}%</b></span>{% endfor %}</div>
+  <div class="bx-sig"><span class="bx-sig-k">{{ '밤사이 한국 주식 선물' if prior_sig_night else '예측 근거 신호' }}</span>{% for g in prior_sig %}<span class="bx-sig-i">{{ g.name }} <b class="{{ 'up' if g.pct > 0 else ('dn' if g.pct < 0 else '') }}">{{ '+' if g.pct > 0 else ('−' if g.pct < 0 else '') }}{{ '%.2f'|format(g.pct|abs) }}%</b></span>{% endfor %}</div>
   {% endif %}
   {% if prev_pred %}
   <div class="bx-chips">

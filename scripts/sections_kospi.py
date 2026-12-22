@@ -182,6 +182,7 @@ def build_hero(analysis: dict, target_date: str) -> dict:
 
 _PRIOR_SIG_NAMES = [("sox", "SOX"), ("nasdaq", "나스닥"), ("nq", "나스닥 선물"),
                     ("ewy_resid", "EWY(코스피 반영분 제외)"), ("vix", "VIX"), ("ai_ah", "AI 반도체 시간외")]
+_NIGHT_SIG_NAMES = [("night_KR200", "코스피200"), ("night_SMSN", "삼성전자"), ("night_SKHX", "SK하이닉스"), ("night_EWY", "한국 ETF(EWY)")]
 
 
 def build_prior_signals(analysis: dict, market_data: dict, target_date: str) -> dict:
@@ -196,18 +197,24 @@ def build_prior_signals(analysis: dict, market_data: dict, target_date: str) -> 
             return {}
         try:
             from leading_signal import compute_prior
-            sig = compute_prior(market_data).get("signals") or {}
+            prior = compute_prior(market_data)
+            sig = prior.get("signals") or {}
         except Exception as e:
             print(f"[generate_html] 예측 근거 신호 계산 실패: {e}")
             return {}
         stale = set(sig.get("stale_keys") or ())   # 미국만 쉰 다음 날 점수에서 뺀 신호는 근거로 보이지 않는다
-        saved = {k: sig.get(k) for k, _ in _PRIOR_SIG_NAMES
-                 if k not in stale and isinstance(sig.get(k), (int, float))}
+        if prior.get("source") == "night":         # 방향을 정한 값만 보인다(§103)
+            saved = {f"night_{c}": v for c, v in prior["night_moves"].items()}
+        else:
+            saved = {k: sig.get(k) for k, _ in _PRIOR_SIG_NAMES
+                     if k not in stale and isinstance(sig.get(k), (int, float))}
         if not saved:
             return {}
         analysis["prior_signals"] = saved      # 스냅샷에 함께 저장된다
-    rows = [{"name": name, "pct": saved[k]} for k, name in _PRIOR_SIG_NAMES if isinstance(saved.get(k), (int, float))]
-    return {"prior_sig": rows} if rows else {}
+    night = any(k in saved for k, _ in _NIGHT_SIG_NAMES)
+    rows = [{"name": name, "pct": saved[k]} for k, name in (_NIGHT_SIG_NAMES if night else _PRIOR_SIG_NAMES)
+            if isinstance(saved.get(k), (int, float))]
+    return {"prior_sig": rows, "prior_sig_night": night} if rows else {}
 
 
 def build_prev_supply(analysis: dict, market_data: dict, target_date: str) -> dict:

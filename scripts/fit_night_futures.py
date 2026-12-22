@@ -1,11 +1,13 @@
 # 하이퍼리퀴드 밤사이 선물(전날 15:30 → 07:25)이 코스피 시초가 방향을 지금 계산식보다 잘 맞히는지 재는 시험
-"""python3 docs/plans/2026-12-22-hl-prior/backtest.py   (약 1분, 네트워크 — 하이퍼리퀴드·네이버·야후)
+"""python3 scripts/fit_night_futures.py            재보기만(약 1분, 네트워크 — 하이퍼리퀴드·네이버·야후)
+   python3 scripts/fit_night_futures.py --write    결과를 scripts/config/kospi_night_prior.json에도 쓴다(방법론 페이지가 읽는다)
+확률 계수는 leading_signal.NIGHT_A·NIGHT_B에 손으로 옮긴다 — 다시 재는 것만으로 예측식이 바뀌지 않게.
 
 봉 간격마다 볼 수 있는 기간이 다르다(원천이 최근 5,000개만 준다).
   2시간봉  2026-02~   기준 15:00(장 마감 30분 전)  — 가장 길지만 기준 시각이 어긋난다
   1시간봉  2026-05-29~ 기준 16:00(마감 30분 뒤)
   30분봉   2026-09-10~ 기준 정확히 15:30
-지금 값은 모두 07:25 전에 끝난 봉만 쓴다(미래 정보 없음). 지금 식은 leading_signal의 가중치 그대로이고,
+현재 값은 모두 07:25 전에 끝난 봉만 쓴다(미래 정보 없음). 미국장 식은 leading_signal의 가중치 그대로이고,
 나스닥 선물(nq)의 07:25 과거값은 되살릴 수 없어 빠진다.
 """
 import json, sys, time, urllib.request, warnings
@@ -14,14 +16,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 warnings.filterwarnings("ignore")
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from concurrent.futures import ThreadPoolExecutor
 from fit_after_hours_signal import after_hours_drift
 from fit_open_gap_prior import load_dataset, score
-from leading_signal import AH_TICKERS, PROB_A, PROB_B, SIGNAL_WEIGHTS
+from leading_signal import AH_TICKERS, NIGHT_COINS as COINS, PROB_A, PROB_B, SIGNAL_WEIGHTS
 
 KST = timezone(timedelta(hours=9))
-COINS = ("KR200", "SMSN", "SKHX", "EWY")
+OUT_PATH = Path(__file__).resolve().parent / "config" / "kospi_night_prior.json"
 IV = {"2h": (7200, (15, 0)), "1h": (3600, (16, 0)), "30m": (1800, (15, 30))}
 
 
@@ -53,6 +55,7 @@ def main():
         m[f"{c}_{iv}"] = out
     y = (m.gap > 0).to_numpy()
     p_now = 1 / (1 + np.exp(-(PROB_A + PROB_B * m.now)))
+    res = {}
     for iv in IV:
         cols = [f"{c}_{iv}" for c in COINS]
         k = m[cols].notna().all(axis=1).to_numpy()
@@ -64,6 +67,10 @@ def main():
             f, b = k & (m.kdate < half).to_numpy(), k & (m.kdate >= half).to_numpy()
             print(f"  {name:6s} 전체 {hit(k)} · 앞 {hit(f)} · 뒤 {hit(b)} · 갭 상관 {np.corrcoef(np.asarray(s, float)[k], m.gap[k])[0, 1]:.2f}")
         dis = k & ((np.asarray(avg) > 0) != (np.asarray(p_now) > .5))
+        ok_n, ok_u = (np.asarray(avg) > 0) == y, (np.asarray(p_now) > .5) == y
+        res[iv] = {"days": int(k.sum()), "data_from": str(m.kdate[k].min().date()), "data_through": str(m.kdate[k].max().date()),
+                   "hit_pct": round(ok_n[k].mean() * 100, 1), "us_hit_pct": round(ok_u[k].mean() * 100, 1), "base_up_pct": round(y[k].mean() * 100, 1),
+                   "split_days": int(dis.sum()), "split_night": int(ok_n[dis].sum()), "split_us": int(ok_u[dis].sum())}
         print(f"  둘이 갈린 날 {dis.sum()}일 — 넷 평균이 맞음 {int(((np.asarray(avg) > 0) == y)[dis].sum())}, 지금 식이 맞음 {int(((np.asarray(p_now) > .5) == y)[dis].sum())}")
     # 확률식 — 1시간봉으로 앞 절반에서 맞춰 뒤 절반에 검증(반대로도)
     k = m[[f"{c}_1h" for c in COINS]].notna().all(axis=1).to_numpy()
@@ -78,9 +85,19 @@ def main():
     pn = np.asarray(p_now)[k]
     print("\n확률(넷 평균 1시간봉) 계수 전체", fit(x, yy).round(3), "앞", fit(x[:h], yy[:h]).round(3), "뒤", fit(x[h:], yy[h:]).round(3))
     print("Brier(낮을수록 좋음) 뒤 절반 검증 %.3f (지금 식 %.3f) · 앞 절반 검증 %.3f (지금 식 %.3f)" % (brier(fit(x[:h], yy[:h]), x[h:], yy[h:]), np.mean((pn[h:] - yy[h:]) ** 2), brier(fit(x[h:], yy[h:]), x[:h], yy[:h]), np.mean((pn[:h] - yy[:h]) ** 2)))
-    q = 1 / (1 + np.exp(-(fit(x, yy)[0] + fit(x, yy)[1] * x)))
+    w = fit(x, yy)
+    q = 1 / (1 + np.exp(-(w[0] + w[1] * x)))
+    calib = []
     for lo, hi in ((0, .2), (.2, .4), (.4, .6), (.6, .8), (.8, 1.01)):
-        z = (q >= lo) & (q < hi); print(f"  예측 {lo:.0%}~{min(hi, 1):.0%}: {z.sum()}일, 실제 위로 열림 {yy[z].mean() * 100 if z.any() else float('nan'):.0f}%")
+        z = (q >= lo) & (q < hi)
+        if z.any():
+            calib.append({"lo": lo, "hi": min(hi, 1), "days": int(z.sum()), "actual_up_pct": round(yy[z].mean() * 100)})
+        print(f"  예측 {lo:.0%}~{min(hi, 1):.0%}: {z.sum()}일, 실제 위로 열림 {yy[z].mean() * 100 if z.any() else float('nan'):.0f}%")
+
+    if "--write" in sys.argv:
+        OUT_PATH.write_text(json.dumps({"a": round(float(w[0]), 3), "b": round(float(w[1]), 3), **{f"h{i}": r for i, r in res.items()}, "calib": calib},
+                                       ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print("→", OUT_PATH)
 
 
 if __name__ == "__main__":

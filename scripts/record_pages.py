@@ -133,6 +133,7 @@ def build_methodology() -> dict:
     ma5us = _load(CONFIG_DIR / "monthly_ma5_us_backtest.json")
     nq = _load(CONFIG_DIR / "nasdaq_overheat_backtest.json")
     ah = _load(CONFIG_DIR / "after_hours_signal_backtest.json")
+    night = _load(CONFIG_DIR / "kospi_night_prior.json")
     w = ls.SIGNAL_WEIGHTS
     weights = [
         ("필라델피아 반도체(SOX)", "직전 미국장 등락 — 삼성전자·SK하이닉스와 가장 가깝게 움직여요", w.get("sox")),
@@ -162,4 +163,6 @@ def build_methodology() -> dict:
         "ma5us": ma5_pair(ma5us, "us") if ma5us else None,
         "nq": nq if nq and nq.get("warn") else None,
         "ah": ah if ah and ah.get("hit_with") is not None else None,
+        "night": night if night and night.get("h1h") else None,
+        "night_a": ls.NIGHT_A, "night_b": ls.NIGHT_B,
     }

@@ -215,14 +215,11 @@ def test_hl_coin_failure_keeps_others(monkeypatch):
     assert set(hs.collect(date(2026, 11, 3), now.timestamp(), fetch)) == {"SMSN", "SKHX", "EWY"}
 
 
-def test_hl_is_recorded_not_prompted(tmp_path, monkeypatch):
+def test_hl_snapshot_is_date_bound(tmp_path, monkeypatch):
     cc_patch(monkeypatch, "DATA_DIR", tmp_path)
     (tmp_path / "hl_signals.json").write_text(json.dumps({"date": "2026-11-03", "moves": {"KR200": -1.6}}), encoding="utf-8")
     assert cc._hl_snapshot("2026-11-03") == {"hl": {"KR200": -1.6}}
     assert cc._hl_snapshot("2026-11-04") == {}                             # 다른 날 파일은 쓰지 않는다
-    from gen_testkit import CC_MODULES
-    src = "".join((Path(cc.__file__).parent / f"{m}.py").read_text(encoding="utf-8") for m in CC_MODULES)
-    assert src.count("hl_signals") == 2   # 설명 주석과 기록 함수뿐 — 프롬프트 경로에 없다
 
 
 def test_shadow_report_counts():

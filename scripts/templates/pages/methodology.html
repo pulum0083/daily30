@@ -27,13 +27,23 @@
   <section class="rec-card" id="m-kospi">
     <h2>코스피 시초가 예측</h2>
     <p class="rec-desc">아침 07:25, 한국·미국 시장이 모두 닫혀 있을 때 오늘 09:00 시초가 방향을 예측해요.</p>
-    <h3>① 밤사이 신호를 점수로 합쳐요</h3>
+    {% if night %}{% set N = night.h1h %}
+    <h3>① 밤사이 거래된 한국 주식 선물을 봐요</h3>
+    <p>한국 장이 닫힌 뒤에도 하이퍼리퀴드라는 해외 거래소에서는 한국 주식 선물이 24시간 거래돼요. 코스피200·삼성전자·SK하이닉스·한국 ETF(EWY) 네 개가 전날 정규장 마감부터 아침까지 얼마나 움직였는지 평균을 내요. 2026년 12월 23일 아침부터 이 방식을 써요.</p>
+    <div class="rec-formula">상승 확률 = 1 ÷ (1 + e<sup>−({{ night_a|string|replace('-', '−') }} + {{ night_b }} × 평균)</sup>)</div>
+    <div class="rec-pair">
+      <div><b>{{ N.hit_pct }}%</b><span>{{ N.data_from[:4] }}년 {{ N.data_from[5:7]|int }}월부터 {{ N.days }}거래일의 시초가 방향 적중 (매일 '상승'이라고 찍었다면 {{ N.base_up_pct }}%)</span></div>
+      <div><b>{{ N.us_hit_pct }}%</b><span>같은 기간을 예전 방식(아래 미국장 신호)으로 계산했을 때</span></div>
+    </div>
+    <p class="rec-fine">두 방식이 갈린 {{ N.split_days }}일은 선물이 {{ N.split_night }}번, 예전 방식이 {{ N.split_us }}번 맞았어요. 자료가 있는 가장 긴 기간({{ night.h2h.days }}거래일)으로 넓히면 {{ night.h2h.hit_pct }}% 대 {{ night.h2h.us_hit_pct }}%로 차이가 줄어요. 상장한 지 1년이 안 된 선물이라 기록이 짧고, 미리 계산식을 정하고 맞힌 성적이 아니라 지난 자료로 시험한 결과예요. 실제 성적은 <a href="/accuracy/">예측 성적표</a>에 매일 쌓여요.</p>
+    {% endif %}
+    <h3>{{ '② 선물 값을 못 받은 날은 미국장 신호로 계산해요' if night else '① 밤사이 신호를 점수로 합쳐요' }}</h3>
     <div class="rec-tw"><table>
       <thead><tr><th>신호</th><th>무엇을 보나</th><th>가중치</th></tr></thead>
       <tbody>{% for w in weights %}<tr><td>{{ w.name }}</td><td class="wrap">{{ w.what }}</td><td class="rec-num">{{ '%g'|format(w.w)|replace('-', '−') }}</td></tr>{% endfor %}</tbody>
     </table></div>
     {% if kospi %}<p class="rec-fine">원/달러 환율도 넣었었지만, 환율 방향으로 시초가를 맞힌 날이 {{ kospi.usdkrw_sign_hit_pct }}%로 절반도 안 돼 뺐어요. 값은 기록만 해요. 신호마다 얼마나 맞았는지는 <a href="/guides/kospi-open-us-signals/">해설 글</a>에 정리했어요.</p>{% endif %}
-    <h3>② 점수를 확률로 바꿔요</h3>
+    {% if night %}<p>이 점수를 확률로 바꾸는 식이에요.</p>{% else %}<h3>② 점수를 확률로 바꿔요</h3>{% endif %}
     <div class="rec-formula">상승 확률 = 1 ÷ (1 + e<sup>−({{ prob_a }} + {{ prob_b }} × 점수)</sup>)</div>
     {% if kospi %}
     <p>{{ kospi.data_from[:4] }}년 {{ kospi.data_from[5:7]|int }}월부터 {{ kospi.days }}거래일로 시험한 결과예요. 나스닥100 선물의 07:25 값은 과거를 되살릴 수 없어 이 시험에선 뺐어요.</p>
@@ -102,6 +112,7 @@
     <ul>
       <li>한국 시세·수급은 네이버 증권에서 가져와요. 정규장 공식 종가는 15:30 1분봉으로 확인해요.</li>
       <li>미국 시세·선물·지수는 Yahoo Finance와 토스증권 Open API에서 가져와요.</li>
+      {% if night %}<li>밤사이 한국 주식 선물은 하이퍼리퀴드(Hyperliquid) 공개 시세예요.</li>{% endif %}
       <li>뉴스 요약은 실제 기사를 먼저 모으고 AI는 고르고 요약만 해요. 출처가 확인되지 않는 뉴스는 싣지 않아요.</li>
       <li>예측 문장은 Anthropic Claude가 쓰고, 발행 전 자동 검증을 거쳐요.</li>
     </ul>

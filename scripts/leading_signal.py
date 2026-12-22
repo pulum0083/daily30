@@ -30,6 +30,12 @@ DN_BAND = -1.2    # score <  DN_BAND → 하락, 그 사이는 중립
 # 미국만 쉰 다음 날 점수에서 빼는 신호(2026-11-25) — 직전 미국장 정규장·시간외 값이라 그 사이 코스피 세션이 이미 반영했다.
 # 나스닥 선물(nq)만 남긴다 — 휴장일에도 거래돼 마지막까지 새 정보를 담는다. 계기: 9/8(노동절 다음 날) 묵은 신호로 상승 74% → 빗나감.
 STALE_ON_US_HOLIDAY = ("sox", "nasdaq", "ewy", "vix", "ai_ah")
+# 밤사이 한국 주식 선물(2026-12-23부터 이쪽이 1순위) — 하이퍼리퀴드 코스피200·삼성전자·SK하이닉스·EWY의 전날 정규장 마감 → 07:25 등락 평균.
+# scripts/fit_night_futures.py — 1시간봉 141일: 위 미국장 식 73.8% → 넷 평균 83.7%, 앞·뒤 절반 모두 낫다. 섞어도 나아지지 않아 바꿔 쓴다.
+# 넷이 다 있을 때만 쓴다(시험과 같은 조건). 하나라도 없으면 위 미국장 식으로 돌아간다.
+NIGHT_COINS = ("KR200", "SMSN", "SKHX", "EWY")
+NIGHT_A, NIGHT_B = -0.143, 0.919   # P(위로 열림) = 1/(1+exp(-(A + B·평균)))
+NIGHT_MAX_ABS = 25.0               # 한 종목이라도 이보다 크면 시세 이상으로 보고 쓰지 않는다
 VIX_CONTRA = 10.0    # 방향과 반대인 VIX 급변동(%) → strong 강등
 
 
@@ -140,8 +146,36 @@ def _strength(sig: dict, direction: str, p_up: float) -> str:
     return "strong" if (agree and not vix_contra) else "mid"
 
 
+def night_moves(latest: dict):
+    """밤사이 선물 네 종목의 등락(%). 하나라도 없거나 값이 이상하면 None — 그날은 미국장 식을 쓴다."""
+    moves = (latest.get("night_futures") or {}).get("moves") or {}
+    vals = {c: moves.get(c) for c in NIGHT_COINS}
+    ok = all(isinstance(v, (int, float)) and abs(v) <= NIGHT_MAX_ABS for v in vals.values())
+    return vals if ok else None
+
+
 def compute_prior(latest: dict) -> dict:
-    """선행신호 prior 계산.
+    """코스피 시초가 prior — 밤사이 선물이 있으면 그 평균으로, 없으면 미국장 식으로 정한다(§103).
+
+    `source`는 어느 쪽을 썼는지("night"|"us"), `base_up_pct`는 미국장 식의 확률(비교 기록용)이다.
+    score는 늘 미국장 식의 점수다.
+    """
+    import math
+    prior = _compute_us_prior(latest)
+    prior.update(source="us", base_up_pct=prior["up_pct"])
+    moves = night_moves(latest)
+    if moves is None:
+        return prior
+    avg = sum(moves.values()) / len(moves)
+    up = min(99, max(1, round(100 / (1 + math.exp(-(NIGHT_A + NIGHT_B * avg))))))
+    prior.update(source="night", up_pct=up, night_avg=round(avg, 2), night_moves=moves,
+                 direction="상승" if up >= SIDE_UP else ("하락" if up <= SIDE_DN else "중립"),
+                 strength="strong" if (up >= 80 or up <= 20) else ("mid" if (up >= 65 or up <= 35) else "weak"))
+    return prior
+
+
+def _compute_us_prior(latest: dict) -> dict:
+    """미국장 식 — 밤사이 선물을 못 받은 날의 대신이자 비교 기준.
 
     Returns: {"direction": "상승"|"하락"|"중립", "score": float,
               "strength": "strong"|"mid"|"weak", "signals": {...}}
@@ -178,8 +212,38 @@ def compute_prior(latest: dict) -> dict:
     }
 
 
+def _format_night_prior(prior: dict) -> str:
+    """밤사이 선물로 정한 날의 프롬프트 블록 — 미국장 숫자는 이미 여기 담겨 있으니 배경으로만 준다."""
+    sig, m = prior["signals"], prior["night_moves"]
+    fmt = lambda v: f"{v:+.2f}%" if isinstance(v, (int, float)) else "—"
+    side = prior_side(prior)
+    lines = [
+        "\n## 🧭 시초가 방향 계산값 (Python 결정론 계산 — 우선 참고)",
+        f"- **시초가 상승 확률: {prior['up_pct']}%** (계산 방향 {prior['direction']}, 강도 {prior['strength']}). "
+        f"밤사이 24시간 거래된 한국 주식 선물 네 개의 전날 정규장 마감 대비 등락 평균 **{fmt(prior['night_avg'])}**로 정했다.",
+        f"- 코스피200 선물 {fmt(m['KR200'])} · 삼성전자 선물 {fmt(m['SMSN'])} · SK하이닉스 선물 {fmt(m['SKHX'])} · 한국 ETF(EWY) 선물 {fmt(m['EWY'])}",
+        "- **up_pct는 이 값에서 출발해 ±10%p 안에서만 조정한다** — 벗어나면 발행 전 검증이 범위 끝으로 되돌린다. "
+        + (f"방향은 반드시 **{side} 우위**로 쓴다." if side else "45~55% 사이라 방향은 스스로 정한다."),
+        "- 이 선물은 미국장 마감과 그 뒤 소식까지 이미 담은 가격이다. 미국 지수가 이 방향과 반대여도 방향을 뒤집지 말고, "
+        "'미국은 올랐지만 밤사이 한국 주식 선물은 내렸다'처럼 **엇갈린 사실 자체를 근거로 쓴다.**",
+        "- 본문에서는 '밤사이 거래된 한국 주식 선물'이라고 부르고, 숫자는 **네 개 평균만** 쓴다. 종목 이름에 위 등락을 붙이면 "
+        "('삼성전자 -1.2%') 어제 주가 등락으로 읽히니 쓰지 않는다.",
+        f"- 배경(직전 미국장): SOX {fmt(sig.get('sox'))} · 나스닥 {fmt(sig.get('nasdaq'))} · NQ선물 {fmt(sig.get('nq'))} · EWY {fmt(sig.get('ewy'))}"
+        f" · 원/달러 {fmt(sig.get('usdkrw'))} · VIX {fmt(sig.get('vix'))} · AI 반도체 시간외 {fmt(sig.get('ai_ah'))}",
+    ]
+    if sig.get("ewy_resid") is not None and sig.get("kospi") is not None and sig["ewy_resid"] != sig.get("ewy"):
+        lines.append(f"- EWY {fmt(sig.get('ewy'))} 중 직전 코스피 {fmt(sig['kospi'])}는 이미 실현된 등락이다. 새 정보는 {fmt(sig['ewy_resid'])}뿐이니 "
+                     "EWY 등락 전체를 간밤 새로 나온 악재·호재로 쓰지 않는다.")
+    if sig.get("stale_keys"):
+        lines.append("- **미국만 쉰 다음 날이다.** 위 미국장 값은 그 뒤 열린 코스피가 이미 반영했다 — '간밤 새로 들어온 신호'로 쓰지 않는다.")
+    lines.append("- 전일 국내 등락에 끌려가지 않는다. 계산값이 전일 방향과 다르면 계산값을 따른다.")
+    return "\n".join(lines) + "\n"
+
+
 def format_prior_for_prompt(prior: dict) -> str:
     """prior를 LLM 프롬프트에 주입할 한국어 텍스트 블록으로 포맷."""
+    if prior.get("source") == "night":
+        return _format_night_prior(prior)
     sig = prior["signals"]
     def fmt(v):
         return f"{v:+.2f}%" if isinstance(v, (int, float)) else "—"

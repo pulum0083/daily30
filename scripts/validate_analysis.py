@@ -347,7 +347,7 @@ def main():
                 send_admin_alert(
                     f"🧭 <b>kospi</b> 방향 오버라이드\n"
                     f"LLM: {llm_dir} → prior: {forced_dir} (시초가 상승 확률 {prior.get('up_pct')}%, 강도 {prior['strength']}, score {prior['score']})\n"
-                    f"SOX {prior['signals'].get('sox')} / EWY {prior['signals'].get('ewy')} / VIX {prior['signals'].get('vix')}"
+                    f"밤사이 선물 평균 {prior.get('night_avg', '없음')} / SOX {prior['signals'].get('sox')} / EWY {prior['signals'].get('ewy')} / VIX {prior['signals'].get('vix')}"
                 )
             elif regen is not None:
                 send_admin_alert(f"⚠️ kospi 방향 오버라이드 재생성 실패(rc={regen.returncode}) — LLM 방향 {llm_dir} 유지 발행")
