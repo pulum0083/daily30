@@ -1,0 +1,334 @@
+{
+  "prediction": {
+    "direction": "상승 우위",
+    "up_pct": 85,
+    "down_pct": 15,
+    "confidence": 72,
+    "basis": "open"
+  },
+  "reason_title": "왜 높게 열릴까? — 밤사이 한국 선물 +2.03%",
+  "todays_view": {
+    "view_title": "미 반도체 -2.91%에도, 코스피는 산타 썰매 시동",
+    "dek": "간밤 미국 반도체 지수는 내렸지만, 밤사이 거래된 한국 주식 선물은 평균 <b>+2.03%</b>로 반대 신호를 보냈어요. 시초가는 높게 열릴 가능성이 크고, 개장 뒤에는 그 갭을 받아줄 매수세가 관건이에요.",
+    "recap": [
+      {
+        "text": "어제 코스피는 <b>+0.97%</b> 오른 5,223.44로 마감했어요. 기관이 <b>9,592억원</b>을 순매수하며 지수를 받쳤고, 외국인은 27억원 순매도에 그쳤어요.",
+        "codes": []
+      },
+      {
+        "text": "반도체 대형주는 온도가 갈렸어요. <b>삼성전자</b>는 <b>+1.06%</b> 올랐고 <b>SK하이닉스</b>는 <b>-0.42%</b> 내렸어요.",
+        "codes": [
+          "005930",
+          "000660"
+        ]
+      },
+      {
+        "text": "코스닥은 <b>-0.50%</b> 내린 740.53으로 마감해 코스피와 다른 길을 갔어요.",
+        "codes": []
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "watch",
+        "text": "개장 뒤에는 외국인이 높아진 가격에도 반도체를 사는지부터 확인하세요. 매수가 붙으면 갭이 유지되고, 차익 매물이 앞서면 되돌려질 수 있어요.",
+        "source": null
+      },
+      {
+        "tag": "event",
+        "text": "오전 10시 5분에 우에다 일본은행 총재의 발언이 예정돼 있어요. 금리 관련 언급에 엔화와 아시아 증시가 흔들리는지 살펴보세요.",
+        "source": "calendar"
+      },
+      {
+        "tag": "watch",
+        "text": "내일 성탄절 휴장을 앞두고 있어요. 장 후반으로 갈수록 매수세가 옅어지는지 지켜보세요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>밤사이 가격은 뚜렷하게 위를 가리켜요.</b> 밤사이 거래된 한국 주식 선물이 평균 <b>+2.03%</b> 올랐고, 나스닥 선물도 <b>+1.38%</b>라 갭 상승 출발에 힘이 실려요.",
+      "codes": []
+    },
+    {
+      "text": "<b>미국 반도체 약세는 갭의 지속력을 시험할 변수예요.</b> SOX(미국 반도체 지수)가 <b>-2.91%</b>, 마이크론이 <b>-3.62%</b> 내린 반면 에너지 업종은 <b>+1.64%</b>, 필수소비재는 <b>+1.27%</b> 올라 돈이 기술 밖으로 옮겨갔어요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-24T07:29:12.070204+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-24T07:26:47.921250+09:00",
+    "briefing_date": "2026-12-24",
+    "us_session_date": "2026-12-23",
+    "session_label": "간밤",
+    "cards": [
+      {
+        "title": "엔비디아 급락이 반도체 전반의 매도로 번졌어요",
+        "sides": [
+          {
+            "side": "down",
+            "label": "반도체·장비",
+            "marks": [
+              {
+                "ticker": "NVDA",
+                "name": "NVDA",
+                "pct": -0.45
+              },
+              {
+                "ticker": "AMD",
+                "name": "AMD",
+                "pct": -3.43
+              },
+              {
+                "ticker": "AVGO",
+                "name": "AVGO",
+                "pct": -0.04
+              },
+              {
+                "ticker": "MU",
+                "name": "MU",
+                "pct": -3.62
+              },
+              {
+                "ticker": "LRCX",
+                "name": "LRCX",
+                "pct": -5.15
+              },
+              {
+                "ticker": "AMAT",
+                "name": "AMAT",
+                "pct": -4.92
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "반도체·장비는 <b>나란히 내렸어요</b>"
+      },
+      {
+        "title": "간밤 근원 PCE와 GDP가 함께 나와요",
+        "sides": [
+          {
+            "side": "down",
+            "label": "지수 전반",
+            "marks": [
+              {
+                "ticker": "^GSPC",
+                "name": "S&P500",
+                "pct": 0.4
+              }
+            ],
+            "proxy": "S&P500"
+          }
+        ],
+        "check_line": "지수 전반은 <b>올랐어요</b>"
+      },
+      {
+        "title": "AI 에이전트, 돈 버는 실력과 거짓말이 함께 화제예요",
+        "sides": [
+          {
+            "side": "up",
+            "label": "오픈AI 협력사",
+            "marks": [
+              {
+                "ticker": "MSFT",
+                "name": "MSFT",
+                "pct": 0.32
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "오픈AI 협력사는 <b>올랐어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-24",
+    "generated_at": "2026-12-24T07:26:48.956566+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": [],
+    "repeat_hidden": [
+      "메리츠금융지주"
+    ]
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-23",
+    "direction": "상승 우위",
+    "ok": true,
+    "open_pct": 0.53
+  },
+  "prior_signals": {
+    "night_KR200": 1.715,
+    "night_SMSN": 2.11,
+    "night_SKHX": 2.246,
+    "night_EWY": 2.05
+  },
+  "prev_supply": {
+    "date": "20261223",
+    "individual": -9837,
+    "institution": 9592,
+    "foreign": -27
+  },
+  "us_session_map": {
+    "session": "2026-12-23",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": 0.4
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": 0.05
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": 0.62
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": -2.91
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": -0.45
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": -3.43
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": -0.04
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": -3.62
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": -2.29
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": -2.61
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": 0.12
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": 0.32
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": 1.34
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": 1.07
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": -0.26
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": 0.63
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "VGT",
+        "name": "기술",
+        "pct": -1.0
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": 1.21
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": 0.72
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": 1.27
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 1.64
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": 1.04
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": 0.95
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 1.09
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": 0.94
+      },
+      {
+        "ticker": "VNQ",
+        "name": "부동산",
+        "pct": 1.56
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": 1.19
+      },
+      {
+        "ticker": "BUG",
+        "name": "보안",
+        "pct": 0.3
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": -0.98
+      }
+    ]
+  }
+}

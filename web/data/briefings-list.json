@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-24": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-24/kospi/",
+        "headline": "미 반도체 -2.91%에도, 코스피는 산타 썰매 시동",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-23": {
       "kospi": {
         "state": "ready",
@@ -876,8 +895,7 @@
         "headline": "반도체는 울고 금융은 웃었다, 코스피 5290선 후퇴",
         "title": "5,290.53",
         "price": "5,290.53",
-        "time": "16:29",
-        "chg": -0.98
+        "time": "16:29"
       },
       "us": {
         "state": "ready",
@@ -887,36 +905,6 @@
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-12": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-12/kospi/",
-        "headline": "VIX 급락이 위험자산 선호를 뒷받침해요.",
-        "hit": true,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-12/close/",
-        "headline": "2차전지·자동차 팔고 전력기기 담고, 코스피 -0.61%",
-        "title": "5,342.73",
-        "price": "5,342.73",
-        "time": "16:28"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-12/us/",
-        "headline": "코어위브가 쏜 축포, 엔비디아만 비껴 맞았다",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
         "time": "21:17"
       }
     }
