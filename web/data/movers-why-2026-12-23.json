@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:31:13.133848+09:00",
+  "generated_at": "2026-12-23T23:31:05.926456+09:00",
   "date": "2026-12-23",
   "stocks": [
     {
@@ -7,26 +7,7 @@
       "name": "삼성전자",
       "changePct": 1.06,
       "surge": 0.93,
-      "events": [
-        {
-          "time": "09:46",
-          "headline": "美 증시 약세에도 메모리 업황 개선 기대…삼성전자 3%·SK하이닉스 2%↑",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9mT0VkOXBzTmltTnFZNG1IVl9ZajJfNERUaGo5ZzNoV19ackZLRWVOUzdTY01SNk1BTEs2MHoyWHQzMTg4NnFSWWVZZVhaeHVBc3ZUeGU4RXN3eHJP?oc=5",
-          "source": "뉴스핌",
-          "why": "미국 증시 약세에도 불구하고 메모리 업황 개선 기대감으로 삼성전자 주가가 3% 상승했다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "pos"
-        },
-        {
-          "time": "14:00",
-          "headline": "‘국민주’ 삼성전자 배당 받으려면 언제까지 사야 하나",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeVpRLVBCYWVQdmlEYnZoRmFCNzFiekltU1JPbU5QU3hLbXlERU9pSGQ2ZV92Nl9sRm9CZHA3MndoYVlHR2NIN0Q0YU5mdF9fdUlhdllJT0hnVGxpanJFOU1lT09jdGZBR1ppQUI0WmpveDBHZlJYaVlIejFRZXo0aQ?oc=5",
-          "source": "이데일리",
-          "why": "‘국민주’ 삼성전자 배당 받으려면 언제까지 사야 하나 (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "events": []
     },
     {
       "code": "000660",
@@ -59,7 +40,26 @@
       "name": "현대차",
       "changePct": 0.16,
       "surge": 1.49,
-      "events": []
+      "events": [
+        {
+          "time": "20:59",
+          "headline": "현대차 주가, 로봇 사업이 새 성장동력 될까…아틀라스·로보택시 상용화 어디까지",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5XNVNsTjlQcVltSTREMktMcUVnbzhVR2FLeVFvWmtJaGFQX2V5SS0tUVpsdloxbm5Vcjk4T2JfTG82dEtIUkxOZXJJelhGaHllRVIzalV6Tzk5eGJlM0E2S2RYc0xkMnljSzdvcmtMNy1IQQ?oc=5",
+          "source": "톱스타뉴스",
+          "why": "현대차의 로봇 사업이 아틀라스와 로보택시 상용화를 통해 새로운 성장 동력이 될 수 있을지에 대한 기대감이 주가에 영향을 미치고 있다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "09:40",
+          "headline": "현대차그룹, '플레오스 27' 참가자 모집…SDV·자율주행 성과 공개",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5zLUxoRjFMVUwwUGczTkU0N0l2dlJVYldweVdnT3ZIWllBcVA2TFUwTUpOQURadjJOV2ZtOUZIRlpaRnQ2b1lPNVQxQktzUVFDeW5tZ29KSjEwWFhD?oc=5",
+          "source": "뉴스핌",
+          "why": "현대차그룹, '플레오스 27' 참가자 모집…SDV·자율주행 성과 공개 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
