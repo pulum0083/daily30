@@ -1,19 +1,38 @@
 {
-  "generated_at": "2026-12-23T10:01:23.243870+09:00",
+  "generated_at": "2026-12-23T10:31:51.023672+09:00",
   "date": "2026-12-23",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 2.63,
-      "surge": 0.3,
-      "events": []
+      "changePct": 2.07,
+      "surge": 0.36,
+      "events": [
+        {
+          "time": "09:33",
+          "headline": "삼성전자, '목표주가를 건드릴 변수는 없다' 증권사 발표에 강세",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1kWTJKcXRaQ0NURWY0SVdHUmhGN0JVdzNMVGpJQUduS3EtOEZsbnhKRkNBc256LVkzbkdvNGVWVlVQZFFfSzVCWnRfb0tQMjg1eFE?oc=5",
+          "source": "매일경제 마켓",
+          "why": "증권사들이 삼성전자 주가에 부정적인 영향을 줄 변수가 없다고 발표하면서 삼성전자 주가가 강세를 보였다.",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "00:00",
+          "headline": "외국인이 팔아치운 SK하이닉스, 삼성전자의 2배 넘어…내년 코스피 반등 관건은",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBmeU9qZk1qSGhzTDFKN3Z4X1l6WVFCQ3J6UnpDQVhCZjlnTkIzb0xxWUZtdnFvRWNLWWtrYTJ5aVZzbGdzdnFYN0RKcFpsbncyd3dWR1AwaER0cjZCa25ORdIBeEFVX3lxTE4yWW1JVjFCZEdiTm5BNTNsTTRnalZFUmRITnFFOXk4WElTVFAzai1aUG1mMXk4OC1ZNWc3TmhRaGVLUHg2UUFZV2ttcGRlODJVZ2lHcEQyWmFRaUFMVHZ1Y283cHJWbUNPRk9Vd2lBaUdEVEh5NTY3NA?oc=5",
+          "source": "뉴시스",
+          "why": "외국인이 팔아치운 SK하이닉스, 삼성전자의 2배 넘어…내년 코스피 반등 관건은",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 1.61,
-      "surge": 0.14,
+      "changePct": 0.68,
+      "surge": 0.17,
       "events": [
         {
           "time": "09:46",
@@ -27,8 +46,8 @@
         {
           "time": "05:46",
           "headline": "“하이닉스 떨어지는 날엔 주식 보기 싫다”…삼전 주주도 맥 빠지는 이유는",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1adTJIZW5qaEhzcGhRbTUyNDA4VlNXekJhSHo4SDZaeGFTOFdfNHZMTlN0N0laQlNWZjJEdzBJQ1BsZDVLYnpJa3RJcVJ5cFVZUHc?oc=5",
-          "source": "매일경제",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9wZ1VMSWlNVVV3eERTdGxDaGpaSDRXWWU1OWtQN0x0NW9jRFRmSmVtNF9CNnpLRWp4NjFnZnJMbF83d3VCbmRiUGI4S2hlZ01VMVE?oc=5",
+          "source": "매일경제 마켓",
           "why": "“하이닉스 떨어지는 날엔 주식 보기 싫다”…삼전 주주도 맥 빠지는 이유는 (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neu"
@@ -38,8 +57,8 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.74,
-      "surge": 0.6,
+      "changePct": 0.08,
+      "surge": 0.73,
       "events": [
         {
           "time": "08:23",
