@@ -1,64 +1,45 @@
 {
-  "generated_at": "2026-12-22T23:31:19.037631+09:00",
-  "date": "2026-12-22",
+  "generated_at": "2026-12-23T09:01:23.208807+09:00",
+  "date": "2026-12-23",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -3.61,
-      "surge": 0.81,
+      "changePct": 0.84,
+      "surge": 0.02,
       "events": [
         {
-          "time": "11:47",
-          "headline": "삼성전자·SK하이닉스 주가 하락…외국인 10거래일간 7조7천억원 순매도 추정",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBoTVVjZW1jaFZwOHRzS0VVMVM5Mk5vdTFVQlVBSEszQUgxMXRxQVl5Zy1zcm1pRzhTTDBKMEsweW9YVWVsbEJYb1dJWUFvZlhOVUFhZXM4aTNGbTJ6UnBPMTVDQTZUZHBfS1NrTmhkTzN3QQ?oc=5",
-          "source": "톱스타뉴스",
-          "why": "삼성전자와 SK하이닉스 주가가 외국인의 10거래일간 7조 7천억원 순매도 추정으로 인해 하락했다.",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "08:48",
+          "headline": "\"삼성전자 주가변수 하나씩 해결, 목표가 35만원 유지\"-IBK",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9RVU9lMHp6blJwNF9TVU1LVnRVN3VqWGNFc2pvM1lCMUJJQ2ZYZFJkYW92dldtZTlySWZJalctaFBpcHpMRXZlVGZoVTRXcWZQcTVsUlZvcEdwOGFKYzZiVTVvQnc1U1Z40gFuQVVfeXFMTXRmVWlUNlIydXlSNDY0enBvcUdsdDVkWk1lVFo0UElPOThTTllHakQ2XzRhVEo0MzVyWEg4cU5sSWNsck9RSmV5WTk4b3pXbXE0N1MxZ3hUOFl5a0VNMkR2VGdPYmVieWhWUEJUbUE?oc=5",
+          "source": "머니투데이",
+          "why": "IBK는 삼성전자 주가 변수가 해결되고 있다며 목표가 35만원을 유지했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
         },
         {
-          "time": "08:33",
-          "headline": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\"",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mSDNGVVR6QXpXeFJyTjMyRWkyQlNZX1Y3VE9xaklSZ2VGbXl0NHozM1YwVXphbEhOVkhnRE5INnNuMWZEUV9uV1RTVXFZVGdXaDZvdVRJcUxUdw?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "삼성전자 4분기 영업익 전망 7.5조 낮췄지만..\"주가 하락 땐 매수 기회\"",
-          "tier": "why",
-          "sentiment": "neg"
+          "time": "08:23",
+          "headline": "\"삼성전자, 4분기 실적 전망 하향에도 메모리 성장세 유효\"",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE16Ul9WOGhtZkFERGtqR2pZVGNiLVFPbEZjS1A3dGk3bmlUUXdNVmxzaEpjYXNXTFRCRjBZeVRtSnlVa29IMEhfdmItN3lxc0NkdHZ3dnYzME53NHNH?oc=5",
+          "source": "뉴스핌",
+          "why": "\"삼성전자, 4분기 실적 전망 하향에도 메모리 성장세 유효\" (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
         }
       ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -5.21,
-      "surge": 0.52,
-      "events": [
-        {
-          "time": "18:31",
-          "headline": "中 잡으려는 美에 `새우등`…삼성전자·SK하이닉스 주가 동반 하락",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1yNWw1UGc2SGNtN0hnNmhZbHY0U2w0YXd2elJ2WTdyalhscmI2enlpMjZnTjRFVkVueURmT1o0c0ltTFluT3duV0t2YUI2VkNza0VYbGZVbzNWTjZQdll2NllB?oc=5",
-          "source": "매일신문",
-          "why": "미국의 대중국 견제 정책으로 인해 삼성전자와 SK하이닉스 주가가 동반 하락했다.",
-          "tier": "why",
-          "sentiment": "neg"
-        },
-        {
-          "time": "14:07",
-          "headline": "SK하이닉스 주가, 오늘 왜 하락하나?",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9UT1k2Um1PZjBXUlZHWFNmSnNUU09qRXJxZUkzOVBUNUM5WXB4U0paUnNPa0ttYnk0WmlXeG9FVG5nMWNITWZ5cy1GazltUXdZUFNyZXZsTF9Xcjh2Q2poeEcxbnFGYklJODZJRW1MNjVtWnFCVFhr?oc=5",
-          "source": "Investing.com 한국어",
-          "why": "SK하이닉스 주가, 오늘 왜 하락하나?",
-          "tier": "why",
-          "sentiment": "neg"
-        }
-      ]
+      "changePct": 0.59,
+      "surge": 0.01,
+      "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 0.64,
-      "surge": 2.47,
+      "changePct": 0.95,
+      "surge": 0.06,
       "events": []
     }
   ]
