@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-23/close/",
+        "headline": "기관이 9,592억 장바구니 들고 5200을 되찾아왔다",
+        "title": "5,223.44",
+        "price": "5,223.44",
+        "time": "16:29",
+        "chg": 0.97
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-22/kospi/",
         "headline": "현대차 15%, 반도체 4%… 어제 축제 끝나니 선물이 또 웃는다",
+        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
