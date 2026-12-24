@@ -51,6 +51,7 @@
   <div class="ltp-crumb">
     <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span><a href="/stocks/">종목 홈</a> › 시장 전망 › 모건스탠리 반도체 겨울</span>
+    {% include 'sections/_share.html' %}
   </div>
   <p class="mw-eye">SK하이닉스 · 삼성전자 · 매일 정규장 종가로 갱신 · 지금은 {{ asof_label }} 종가</p>
   <h1 class="ltp-title">첫 겨울은 늦게 왔고<br>두 번째 겨울은 옆집에 왔다</h1>

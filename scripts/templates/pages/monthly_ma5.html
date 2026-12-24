@@ -28,6 +28,7 @@
   <div class="ltp-crumb">
     <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span><a href="/stocks/">종목 홈</a> › 월봉 5개월선 안착</span>
+    {% include 'sections/_share.html' %}
   </div>
   <h1 class="ltp-title">{{ m5.title }}</h1>
   <p class="ltp-lead">월말 종가가 5개월 이동평균 위에서 3개월 넘게 마감하고, 이번 달에도 그 위에 있는 코스피 종목을 달마다 모았어요. 같은 종목은 한 달에 한 번만 실려요.</p>

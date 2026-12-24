@@ -103,6 +103,7 @@
   <div class="nqp-crumb">
     <button class="nqp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span><a href="/stocks/">종목 홈</a> › 나스닥 체크</span>
+    {% include 'sections/_share.html' %}
   </div>
   <h1 class="nqp-title">나스닥 체크</h1>
   <p class="nqp-lead">나스닥 종합지수의 월봉 고점이 60개월(5년) 이동평균선보다 얼마나 위에 있는지 봐요. <b>{{ nq.caution|int }}%</b>를 넘으면 주의, <b>{{ nq.warn|int }}%</b>를 넘으면 경고로 표시해요.</p>

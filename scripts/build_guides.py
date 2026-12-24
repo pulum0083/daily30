@@ -35,6 +35,7 @@ if 'href="/guides/"' not in FOOT:
     FOOT = FOOT.replace('<a href="/methodology/">방법론</a>', '<a href="/methodology/">방법론</a><a href="/guides/">해설 글</a>')
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262578476089316" crossorigin="anonymous"></script>\n'
 DATE_ISO = "2026-11-16T12:00:00+09:00"
+SHARE = re.sub(r"\{#.*?#\}", "", (ROOT / "scripts/templates/sections/_share.html").read_text()).strip()
 
 GUIDES = [
     {"slug": "accuracy-baseline", "title": "예측 적중률 70%는 높은 걸까 — '매일 상승'과 나란히 보는 법",
@@ -417,6 +418,7 @@ def page(slug, title, desc, crumb_title, h1, sub, body, article=True, date=DATE_
             '<link rel="stylesheet" href="/assets/style.css?v=20260704">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
             + ld + STYLE + "\n" + ADS + "</head>\n<body>\n" + GNB + "\n")
     crumb = '<a href="/stocks/">더블샷</a> › ' + (f'<a href="/guides/">해설 글</a> › {html.escape(crumb_title)}' if slug else "해설 글")
+    if slug: crumb = f"<span>{crumb}</span>{SHARE}"
     return (head + f'<div class="legal-wrap">\n  <div class="legal-crumb">{crumb}</div>\n'
             f'  <h1 class="legal-h1">{html.escape(h1)}</h1>\n  <div class="legal-meta">{html.escape(sub)}</div>\n'
             + body + "\n\n" + FOOT + "\n</div>\n</body>\n</html>\n")

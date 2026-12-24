@@ -103,6 +103,7 @@
   <div class="ltp-crumb">
     <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span><a href="/stocks/">종목 홈</a> › <a href="/earnings/">실적 발표 일정</a> › {{ ev.name }}</span>
+    {% include 'sections/_share.html' %}
   </div>
   <p class="er-eye">{{ ev.name }} 실적 발표일 · {% if expected %}{{ ev.when }} 예상, 날짜는 아직 미정{% else %}한국 시간 {{ kr_label }} 새벽{% endif %}</p>
   <h1 class="ltp-title">{{ title }}</h1>

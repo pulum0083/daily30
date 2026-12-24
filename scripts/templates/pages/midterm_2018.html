@@ -13,6 +13,7 @@
   <div class="ltp-crumb">
     <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span><a href="/stocks/">종목 홈</a> › 중간선거 해 비교</span>
+    {% include 'sections/_share.html' %}
   </div>
   <h1 class="ltp-title">트럼프 1기 중간선거 뒤와 닮았을까?</h1>
   <p class="ltp-lead">{{ mt.y1 }}년 S&amp;P 500을 같은 대통령의 첫 중간선거 해였던 {{ mt.y0 }}년과 겹쳐 봐요. {{ mt.y0 }}년 선은 그다음 해 {{ mt.y0 + 1 }}년 말까지 이어 그렸어요 — <b>그때 실제로 일어난 일</b>이에요. {{ mt.y1 + 1 }}년을 예측하는 선이 아니에요.</p>

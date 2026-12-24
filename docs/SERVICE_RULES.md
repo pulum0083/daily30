@@ -3432,3 +3432,13 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - **그래프에서 선이나 이름표를 고르면(마우스를 올리거나 누르면) 그 카드가 그래프 바로 아래로 올라온다**(같은 날 사용자 결정, 산타랠리 글 §104도 같다). 나머지는 번호 순, 마우스를 떼도 순서는 그대로 둔다. 카드 쪽에 올렸을 땐 순서를 바꾸지 않는다. 선은 보이지 않는 18px 선(`.ht`)으로 잡는다.
 - 홈의 '다음 차례' 줄은 비워 뒀다(`investor_views.json`의 `home_next`). 다음 글이 정해지면 적는다.
 - 테스트 `scripts/test_ms_winter.py`, `web/assets/home-hero.test.mjs`(callRow).
+
+
+### 106. 글 페이지 상단 공유 버튼 (2026-12-24 결정)
+
+시장 전망·해설 글·실적 페이지·장기 지표 상세·주간 리포트의 제목 윗줄(crumb) 오른쪽 끝에 '공유' 버튼이 있다.
+
+- 마크업·스타일은 `sections/_share.html` 하나, 동작은 `web/assets/share-btn.js` 하나다. 템플릿은 crumb 안에서 include하고, 해설 글은 `build_guides.py`가 같은 파일을 읽는다. **새 글 템플릿을 만들면 crumb 안에 include 한 줄을 넣고** `scripts/test_share_btn.py` 목록에 더한다. 1번 해설 글(`accuracy-baseline`)은 손으로 쓴 파일이라 조각을 고치면 함께 고친다.
+- 휴대폰(터치)은 기기 공유 창, PC는 링크 복사('링크 복사됨' 2초). 공유하는 주소는 canonical, 제목은 og:title이다 — 추적 값이 붙은 주소를 퍼뜨리지 않는다. 공유 창을 못 열면 복사, 복사도 막히면 주소를 보여 준다.
+- GA4 이벤트 `share`(method = native·copy, item_id = 페이지 경로).
+- 브리핑·목록 페이지(`/guides/`·`/weekly/`)·성적표·방법론엔 넣지 않았다.
