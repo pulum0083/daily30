@@ -1,5 +1,5 @@
 # 월가 하우스별 S&P 500 연말 목표치와 지난 예상의 성적을 모은 페이지(/views/wall-street-2027/)를 만든다
-"""거장들의 시장 전망 두 번째 페이지(2026-12-22, 시안 docs/prototypes/2026-12-22-wallst-2027.html).
+"""시장 전망 두 번째 페이지(2026-12-22, 시안 docs/prototypes/2026-12-22-wallst-2027.html).
 
 목표치·발표일·근거·해마다 예상 평균은 scripts/config/street_targets.json에 손으로 적고(출처 필수),
 지금 지수·해마다 실제 종가·등락·개수·가운데값은 전부 여기서 야후 일봉으로 계산한다(§0).
@@ -242,7 +242,7 @@ def render(conf, data) -> bool:
     ctx = context(conf, data)
     url = f"{SITE_BASE}{ctx['url']}"
     ctx.update({"canonical_url": url, "css_path": CSS_PATH, "js_path": JS_PATH,
-                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("거장들의 시장 전망", "/stocks/"),
+                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("시장 전망", "/stocks/"),
                                                     (f"월가 {conf['year']}년 목표치", ctx["url"])]))]})
     out = iv.OUT_DIR / conf["id"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

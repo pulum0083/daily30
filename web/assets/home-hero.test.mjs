@@ -274,11 +274,11 @@ test('주말 헤드라인 — 첫날이 가장 크면 지난주 종가 대비 �
   assert.equal(api.weekStepHead(prev, week), '5,550 → 5,490, 월요일 하루에 <span class="dn">−81p</span>');
 });
 
-// 거장들의 시장 전망(2026-12-21) — 실적 발표 자리, 장기 신호와 같은 줄 형식. 10일 넘게 멈추면 블록째 뺀다
+// 시장 전망(2026-12-21) — 실적 발표 자리, 장기 신호와 같은 줄 형식. 10일 넘게 멈추면 블록째 뺀다
 const VR = { id: 'bill-ackman', name: '빌 애크먼', url: '/views/bill-ackman/', said: '2026-12-16', where: 'X(트위터) 글',
   quote: '주식들이 말도 안 되게 싸다', index_name: 'S&P 500', since: 4.69, past_days: [3, 8, 1],
   spark: [6000, 5800, 6200, 6100], marks: [{ i: 1, kind: 'buy' }, { i: 3, kind: 'warn' }] };
-test('거장들의 시장 전망 줄 — 링크·발언·그 뒤 등락·바닥까지 걸린 날·점', () => {
+test('시장 전망 줄 — 링크·발언·그 뒤 등락·바닥까지 걸린 날·점', () => {
   const h = api.viewsRow(VR, '2026-12-18');
   assert.match(h, /href="\/views\/bill-ackman\/"/);
   assert.match(h, /빌 애크먼 · 12\/16\(수\) X\(트위터\) 글/);
@@ -290,10 +290,10 @@ test('거장들의 시장 전망 줄 — 링크·발언·그 뒤 등락·바닥�
   assert.equal(api.viewsRow({ ...VR, quote: '' }, '2026-12-18'), '');
   assert.equal(api.viewsRow({ ...VR, since: null }, '2026-12-18'), '');
 });
-test('거장들의 시장 전망 블록 — 다음 차례 줄, 오래되면 비운다', () => {
+test('시장 전망 블록 — 다음 차례 줄, 오래되면 비운다', () => {
   const d = { asof: '2026-12-18', next: '2027년 전망 — 모아 볼 예정', rows: [VR] };
   const h = api.viewsHtml(d, '2026-12-21');
-  assert.match(h, /🎙️<\/span>거장들의 시장 전망/);
+  assert.match(h, /🧭<\/span>시장 전망/);
   assert.match(h, /vw-next"><span>다음 차례<\/span>2027년 전망/);
   assert.notEqual(api.viewsHtml(d, '2026-12-28'), '');
   assert.equal(api.viewsHtml(d, '2026-12-29'), '');
@@ -312,4 +312,20 @@ test('월가 목표치 줄 — 가운데값·지난 예상·점 20개, 사람 �
   assert.equal(api.streetRow({ ...SR, bins: [] }, '2026-12-21'), '');
   const all = api.viewsHtml({ asof: '2026-12-21', rows: [SR, VR] }, '2026-12-22');
   assert.ok(all.indexOf('wall-street-2027') < all.indexOf('bill-ackman') && all.indexOf('bill-ackman') > 0);
+});
+
+// 산타랠리와 7,428(2026-12-24) — 지금 지수를 크게 보이고, 넘으면 점선 이름표를 아래로 내린다
+const LR = { type: 'line', url: '/views/santa-7428/', asof: '2026-12-23', k: '산타랠리와 7,428 · 1분기 S&P 500', title: '산타는 1분기를 모른다, 볼 선은 7,428',
+  now: 7378.44, level: 7428, note: '7,428까지 0.7% 남음 · 산타 구간 오늘 밤 시작', spark: [7652, 7819, 6910, 7401, 6893, 7378] };
+test('산타랠리 줄 — 지금 지수·남은 폭·점선, 자기 기준일', () => {
+  const h = api.lineRow(LR);
+  assert.match(h, /href="\/views\/santa-7428\/"/);
+  assert.match(h, /<em>12\/23\(수\) 종가<\/em>/);
+  assert.match(h, /지금은 <b class="nowv">7,378<\/b> · 7,428까지 0\.7% 남음 · 산타 구간 오늘 밤 시작/);
+  assert.match(h, /<b class="" style="top:[\d.]+%">7,428<\/b>/);
+  assert.match(api.lineRow({ ...LR, now: 7450 }), /<b class="below"/);
+  assert.equal(api.lineRow({ ...LR, spark: [7378] }), '');
+  assert.equal(api.lineRow({ ...LR, now: null }), '');
+  const all = api.viewsHtml({ asof: '2026-12-23', rows: [LR, SR, VR] }, '2026-12-24');
+  assert.ok(all.indexOf('santa-7428') < all.indexOf('wall-street-2027'));
 });

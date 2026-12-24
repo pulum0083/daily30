@@ -139,13 +139,17 @@ def expected_pages() -> list:
              (WEB_DIR / "stocks" / "monthly-ma5" / "index.html", f"{SITE_BASE}/stocks/monthly-ma5/"),     # 월봉 5개월선 안착(2026-12-01)
              (WEB_DIR / "accuracy" / "index.html", f"{SITE_BASE}/accuracy/"),        # 예측 성적표(2026-11-05, §80)
              (WEB_DIR / "methodology" / "index.html", f"{SITE_BASE}/methodology/")]
-    views = CONFIG_DIR / "investor_views.json"   # 거장들의 시장 전망(2026-12-21)
+    views = CONFIG_DIR / "investor_views.json"   # 시장 전망(2026-12-21)
     if views.exists():
         pages += [(WEB_DIR / "views" / pv["id"] / "index.html", f"{SITE_BASE}/views/{pv['id']}/")
                   for pv in _load(views).get("people", [])]
     street = CONFIG_DIR / "street_targets.json"   # 월가 연말 목표치(2026-12-22)
     if street.exists():
         sid = _load(street)["id"]
+        pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
+    santa = CONFIG_DIR / "santa_7428.json"   # 산타랠리와 7,428(2026-12-24)
+    if santa.exists():
+        sid = _load(santa)["id"]
         pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
     earn = CONFIG_DIR / "earnings_events.json"   # 실적 이벤트 페이지(2026-12-06)
     if earn.exists():

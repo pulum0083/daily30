@@ -1,0 +1,199 @@
+{# 산타랠리와 7,428(/views/santa-7428/, 2026-12-24 시안 docs/prototypes/2026-12-24-santa-7428.html).
+   날짜·선은 scripts/config/santa_7428.json, 과거 기록은 santa_7428_backtest.json, 나머지는 santa_line.py가 매일 계산한다(§0).
+   그래프 선 색·번호·숫자는 아래 카드와 같은 값(chart.lines)을 쓴다. #}
+{% extends "base.html" %}
+{% block title %}산타랠리와 S&P 500 7,428 — 2027년 1분기 세 갈래 | 더블샷(Double-Shot){% endblock %}
+{% block og_title %}{{ title1 }} {{ title2 }}{% endblock %}
+{% block og_desc %}산타랠리에 S&P 500이 7,428을 넘느냐로 보는 2027년 1분기 세 갈래를 1950년부터의 기록과 맞춰 보고, 매일 미국장 종가로 지금 자리를 표시해요. {{ asof_label }} 종가 기준.{% endblock %}
+{% block head_extra %}
+{% include "pages/_lt_css.html" %}
+<style>
+  .sl7 i,.sl7 em,.sl7 s,.sl7 u{font-style:normal;text-decoration:none}
+  .sl7 .ltp-title{font-size:25px;line-height:1.38;word-break:keep-all}
+  .sl-eye{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  .sl7 .ltp-lead{font-size:14.5px}.sl7 .ltp-card .ltp-lead{font-size:13.5px;margin-bottom:12px}
+  .sl7 .ltp-kpi{padding:10px 12px;background:var(--canvas);border:1px solid var(--hairline)}.sl7 .ltp-kpi span,.sl7 .ltp-kpi em{font-size:12px;line-height:1.4}.sl7 .ltp-kpi em{display:block}.sl7 .ltp-kpi em span{display:inline;font-weight:700}.sl7 .ltp-kpi b{font-size:20px}
+  .sl-now{border:1px solid var(--hairline);border-left:4px solid var(--c);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.6;color:var(--ink);margin-top:12px;background:var(--canvas)}
+  .c1{--c:#E03131}.c2{--c:#475569}.c3{--c:#2775ED}html.dark .c2{--c:#A9B4C6}
+  .sl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:0 0 8px}.sl-leg span{display:inline-flex;align-items:center;gap:5px}.sl-leg i{display:inline-block;flex:none}
+  .sl-leg .p{width:16px;border-top:2px solid var(--ink)}.sl-leg .o{width:16px;border-top:2px dashed #D9680B}.sl-leg .w{width:12px;height:12px;border-radius:2px;background:#2F9E6E;opacity:.25}.sl-leg .m{width:18px;border-top:2.4px dashed var(--muted)}
+  .sl-leg .u,.sl-leg .d,.sl-leg .r{width:10px;height:10px;border-radius:50%}.sl-leg .u{background:#E86464}.sl-leg .d{background:#5D97F1}.sl-leg .r{border:2px solid var(--ink)}
+  .sl-wrap{margin:4px 92px 0 40px}
+  .sl-ch{position:relative;height:300px;cursor:crosshair;touch-action:pan-y}
+  .sl-ch svg{position:absolute;inset:0;width:100%;height:100%}.sl-ch path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .sl-ch .px{stroke:var(--ink);stroke-width:2}.sl-ch .lv{stroke:#D9680B;stroke-width:1.6;stroke-dasharray:5 4}
+  .sl-ch .fl{stroke:var(--c);stroke-width:2.6;stroke-dasharray:7 4;transition:opacity .15s}.sl-ch .bd{fill:var(--c);opacity:0;transition:opacity .15s}
+  .sl-g{position:absolute;left:0;right:0;border-top:1px solid var(--hairline);pointer-events:none}.sl-g s{position:absolute;right:100%;top:-8px;margin-right:6px;font-size:12px;line-height:16px;color:var(--muted)}
+  .sl-w{position:absolute;top:0;bottom:0;background:#2F9E6E;opacity:.15}
+  .sl-l{position:absolute;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none}
+  .sl-l.lv{left:1%;color:#C25A06;transform:translateY(3px);stroke:none}.sl-l.bt{transform:translate(-50%,8px);color:#1D4FA3}.sl-l.sn{top:3%;transform:translateX(-50%);color:#1E7350;text-align:center}
+  html.dark .sl-l.lv{color:#F0964A}html.dark .sl-l.bt{color:#8DB6F7}html.dark .sl-l.sn{color:#6FCB9F}
+  .sl-p{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--canvas);background:var(--c,#2775ED);pointer-events:none;transition:opacity .15s}.sl-p.o{background:#D9680B}.sl-p.n{background:var(--ink);width:12px;height:12px}
+  .sl-e{position:absolute;left:100%;margin-left:10px;transform:translateY(-50%);border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;color:var(--c);line-height:1.2;transition:opacity .15s;white-space:nowrap}
+  .sl-e span{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700}.sl-e u{width:15px;height:15px;border-radius:50%;background:var(--c);color:var(--canvas);font-size:11px;display:inline-flex;align-items:center;justify-content:center}.sl-e b{display:block;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .sl-ch[data-on="1"] :is(.fl,.sl-e,.sl-p):is(.c2,.c3),.sl-ch[data-on="2"] :is(.fl,.sl-e,.sl-p):is(.c1,.c3),.sl-ch[data-on="3"] :is(.fl,.sl-e,.sl-p):is(.c1,.c2){opacity:.18}
+  .sl-ch[data-on="1"] .bd.c1,.sl-ch[data-on="2"] .bd.c2,.sl-ch[data-on="3"] .bd.c3{opacity:.14}
+  .sl-x{position:absolute;top:0;bottom:0;border-left:1px solid var(--muted);opacity:0;pointer-events:none}
+  .sl-mo{position:relative;height:22px}.sl-mo em{position:absolute;font-size:12px;color:var(--muted);padding-top:5px}
+  .sl-sc{border:1px solid var(--hairline);border-radius:12px;padding:15px 16px;margin-top:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .sl-sc.on,.sl-sc.here{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+  .sl-sc h3{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:16.5px;font-weight:800;color:var(--ink)}.sl-sc h3 i{width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--canvas);font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}.sl-sc h3 em{width:26px;border-top:2.6px dashed var(--c)}
+  .sl-st{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--hairline);border-radius:999px;padding:3px 10px;white-space:nowrap}.here .sl-st{background:var(--c);border-color:var(--c);color:var(--canvas)}
+  .sl-sc dl{display:grid;grid-template-columns:52px 1fr;gap:6px 10px;margin:0;font-size:13.5px;line-height:1.6;word-break:keep-all}.sl-sc dt{font-size:12.5px;color:var(--muted);padding-top:1px}.sl-sc dd{margin:0;color:var(--ink)}.sl-sc dd .e{color:var(--c);font-weight:800;font-size:15px}
+  .sl-nt{font-size:12.5px;color:var(--muted);line-height:1.6;margin:12px 0 0;word-break:keep-all}
+  .sl-lad{position:relative;height:104px;margin:0 20px}.sl-lad::before{content:"";position:absolute;left:0;right:0;top:50px;height:4px;background:var(--surface-soft);border-radius:2px}
+  .sl-lad i{position:absolute;top:52px;width:13px;height:13px;border-radius:50%;border:2px solid var(--canvas);transform:translate(-50%,-50%);background:#94A3B8}.sl-lad i.n{background:var(--ink)}.sl-lad i.o{background:#D9680B}
+  .sl-lad span{position:absolute;top:63px;transform:translateX(-50%);font-size:12px;color:var(--muted);text-align:center;line-height:1.35;white-space:nowrap}.sl-lad span.up_{top:4px}.sl-lad b{display:block;font-size:15px;color:var(--ink)}.sl-lad .o b{color:#D9680B}
+  .sl-sp{position:relative;height:290px;margin:0 0 0 40px;border-left:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+  .sl-sp i{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);opacity:.78;outline:none}.sl-sp .u{background:#E86464}.sl-sp .d{background:#5D97F1}.sl-sp .l3{opacity:1;width:13px;height:13px;border:2px solid var(--ink)}.sl-sp i:hover,.sl-sp i:focus{opacity:1;box-shadow:0 0 0 3px rgba(120,130,150,.35)}
+  .sl-zx{position:absolute;top:0;bottom:0;border-left:1.5px solid #94A3B8}.sl-zy{position:absolute;left:0;right:0;border-top:1.5px solid #94A3B8}
+  .sl-n{position:absolute;font-size:12px;font-weight:600;color:var(--muted);transform:translate(9px,-50%);pointer-events:none}.sl-ya{position:absolute;right:100%;margin-right:6px;font-size:12px;color:var(--muted);transform:translateY(-50%);white-space:nowrap}.sl-xa{position:absolute;top:100%;padding-top:5px;font-size:12px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+  .sl-cr{position:absolute;bottom:0;padding:4px 7px;font-size:12px;font-weight:700;color:var(--muted)}.sl-cap{text-align:center;font-size:12px;color:var(--muted);margin-top:26px}
+  .sl-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sl-two div{background:var(--surface-soft);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink);word-break:keep-all}.sl-two span{font-size:12.5px;color:var(--muted)}.sl-two b{display:block;font-size:20px;font-weight:800}
+  .sl-br{display:grid;grid-template-columns:62px 1fr 58px;gap:8px;align-items:center;height:26px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.sl-br div{position:relative;height:14px}.sl-br div::before{content:"";position:absolute;left:45%;top:-6px;bottom:-6px;border-left:1px solid var(--hairline)}.sl-br i{position:absolute;top:0;bottom:0}.sl-br i.up{left:45%;background:#E86464;border-radius:0 4px 4px 0}.sl-br i.dn{right:55%;background:#5D97F1;border-radius:4px 0 0 4px}.sl-br b{text-align:right;font-weight:800}
+  .sl7 .up{color:#E03131}.sl7 .dn{color:#2775ED}
+  .sl-cal{display:grid;grid-template-columns:118px 1fr;font-size:13.5px;line-height:1.5;color:var(--ink)}.sl-cal>*{padding:8px 0;border-top:1px solid var(--hairline)}.sl-cal b{font-size:13px}.sl-cal .past{opacity:.45}
+  .sl-warn{background:#FEF3C7;border-radius:10px;padding:12px 14px 12px 32px;font-size:13px;line-height:1.7;color:#5B4A1F;margin:0;word-break:keep-all}html.dark .sl-warn{background:rgba(183,121,31,.16);color:var(--ink)}
+  .sl7 details{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}.sl7 summary{cursor:pointer;font-weight:700}.sl7 details a{color:var(--muted)}
+  .sl-tip{position:fixed;z-index:60;background:#13151A;color:#fff;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;max-width:260px;pointer-events:none;display:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}.sl-tip b{display:block;font-weight:800}html.dark .sl-tip{background:#2a3142}
+  @media(max-width:600px){.sl7 .ltp-title{font-size:22px}.sl7 .ltp-kpis{grid-template-columns:repeat(3,1fr)}.sl7 .ltp-kpi{padding:9px}.sl7 .ltp-kpi b{font-size:16px}.sl7 .ltp-card{padding:16px 13px}
+    .sl-wrap{margin-right:74px;margin-left:38px}.sl-ch{height:270px}.sl-e{margin-left:8px}.sl-e span{gap:3px;letter-spacing:-.04em}.sl-sc{padding:14px 12px}.sl-sc dl{grid-template-columns:44px 1fr}.sl-cal{grid-template-columns:98px 1fr}.sl-sp{height:260px;margin-left:38px}.sl-two div{padding:10px 11px}.sl-lad{margin:0 12px}}
+</style>
+{% endblock %}
+{% macro here(k) %}{{ ' here' if st == k }}{% endmacro %}
+{% macro road(k) %}{% set l = chart.lines[k - 1] %}3월 말 <span class="e">{{ l.end }}</span> (평균 {{ l.avg }}){% endmacro %}
+{% block body %}
+<main class="ltp sl7">
+  <div class="ltp-crumb">
+    <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span><a href="/stocks/">종목 홈</a> › 시장 전망 › 산타랠리와 7,428</span>
+  </div>
+  <p class="sl-eye">2027년 1분기 S&amp;P 500 · {% if ended %}3/31 종가로 끝난 기록{% else %}매일 아침 미국장 종가로 갱신 · 지금은 {{ asof_label }} 종가{% endif %}</p>
+  <h1 class="ltp-title">{{ title1 }}<br>{{ title2 }}</h1>
+  <p class="ltp-lead">연말 연초 7거래일, 이른바 산타랠리에 S&amp;P 500이 7,428을 넘느냐로 1분기를 내다보는 세 갈래 시나리오가 있어요. 1950년부터 기록을 꺼내 하나씩 맞춰 봤더니, 산타가 왔는지보다 <b>그 선을 넘는지</b>가 볼 만했어요.</p>
+  <div class="ltp-kpis">{% for k, v, e, chg, cls in kpis %}<div class="ltp-kpi"><span>{{ k }}</span><b>{{ v }}</b><em>{{ e }}{% if chg %} <span class="{{ cls }}">{{ chg }}</span>{% endif %}</em></div>{% endfor %}</div>
+  {% if status %}<div class="sl-now c{{ st }}">{{ status | safe }}</div>{% endif %}
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>세 갈래, 과거엔 정말 그랬나</h2></div>
+    <p class="ltp-lead">점선 세 개가 아래 시나리오 1·2·3이에요. 같은 조건이었던 해들이 그 뒤 석 달 <b>평균적으로 걸어간 길</b>을 12/23 지수에 옮겨 그렸어요. 카드를 누르면 그 선만 또렷해지고, 그런 해의 절반이 들어간 범위가 보여요.</p>
+    <div class="sl-leg"><span><i class="p"></i>S&amp;P 500 종가</span><span><i class="o"></i>7,428</span><span><i class="w"></i>산타 구간</span><span><i class="m"></i>시나리오별 과거 평균</span></div>
+    <div class="sl-wrap"><div class="sl-ch" id="sl-ch">
+      {% for t in chart.ticks %}<i class="sl-g" style="top:{{ t.y }}%"><s>{{ t.v }}</s></i>{% endfor %}
+      <i class="sl-w" style="left:{{ chart.win.x }}%;width:{{ chart.win.w }}%"></i>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for l in chart.lines %}<path class="bd c{{ l.k }}" d="{{ l.band }}"/>{% endfor %}{% for l in chart.lines %}<path class="fl c{{ l.k }}" d="{{ l.d }}"/>{% endfor %}<path class="lv" d="M0,{{ chart.lv }} L100,{{ chart.lv }}"/><path class="px" d="{{ chart.line }}"/></svg>
+      <span class="sl-l lv" style="top:{{ chart.lv }}%">7,428</span>
+      {% for p in chart.lows %}<i class="sl-p" style="left:{{ p.x }}%;top:{{ p.y }}%"></i>{% endfor %}
+      <span class="sl-l bt" style="left:{{ chart.low_x }}%;top:{{ chart.low_y }}%">쌍바닥 11/20 · 12/15</span>
+      <i class="sl-p o" style="left:{{ chart.neck.x }}%;top:{{ chart.neck.y }}%"></i>
+      <span class="sl-l sn" style="left:{{ chart.win.c }}%">산타 구간<br>12/24~1/5</span>
+      {% for l in chart.lines %}<i class="sl-p c{{ l.k }}" style="left:{{ l.x }}%;top:{{ l.y }}%"></i><button type="button" class="sl-e c{{ l.k }}" data-s="{{ l.k }}" style="top:{{ l.ly }}%"><span><u>{{ l.k }}</u>{{ l.name }}</span><b>{{ l.end }}</b></button>{% endfor %}
+      <i class="sl-p n" style="left:{{ chart.now.x }}%;top:{{ chart.now.y }}%"></i>
+      <i class="sl-x" id="sl-x"></i>
+    </div><div class="sl-mo">{% for m in chart.months %}<em style="left:{{ m.x }}%">{{ m.t }}</em>{% endfor %}</div></div>
+
+    <div class="sl-sc c1{{ here('1') }}" data-s="1" tabindex="0" style="margin-top:16px"><h3><i>1</i>계속 상승<em></em><span class="sl-st">{{ pill['1'] }}</span></h3><dl>
+      <dt>조건</dt><dd>종가가 <b>7,428을 넘으면</b></dd>
+      <dt>그래프</dt><dd>7,428에서 출발해 {{ road(1) }}</dd>
+      <dt>과거엔</dt><dd>비슷한 쌍바닥 {{ bt.db.n }}번 중 선을 넘은 건 {{ bt.db.up }}번이었어요. 넘은 뒤 석 달은 <b>{{ bt.g['1'].n }}번 중 {{ bt.g['1'].up }}번 올랐어요.</b> 아무 날이나 고르면 석 달 평균 +{{ bt.any.avg }}%예요.</dd></dl></div>
+    <div class="sl-sc c2{{ here('2') }}" data-s="2" tabindex="0"><h3><i>2</i>박스권<em></em><span class="sl-st">{{ pill['2'] }}</span></h3><dl>
+      <dt>조건</dt><dd>산타 구간은 플러스인데 <b>7,428은 못 넘으면</b></dd>
+      <dt>그래프</dt><dd>12/23 지수와 7,428의 중간에서 출발해 {{ road(2) }}</dd>
+      <dt>과거엔</dt><dd>산타가 온 해가 {{ bt.g['2'].n }}번이고, 그 뒤 석 달은 <b>{{ bt.g['2'].n }}번 중 {{ bt.g['2'].up }}번 올랐어요.</b> 아무 날이나 고른 것보다 나을 게 없었어요.</dd></dl></div>
+    <div class="sl-sc c3{{ here('3') }}" data-s="3" tabindex="0"><h3><i>3</i>다시 하락<em></em><span class="sl-st">{{ pill['3'] }}</span></h3><dl>
+      <dt>조건</dt><dd>산타 구간이 <b>마이너스</b>이거나, 7,428을 넘었다가 <b>50일 평균 아래로</b> 내려오면</dd>
+      <dt>그래프</dt><dd>산타 구간에 {{ chart.lines[2].start }}까지 밀렸다가 {{ road(3) }}</dd>
+      <dt>과거엔</dt><dd>산타가 안 온 해가 {{ bt.g['3'].n }}번이고, 그 뒤 석 달은 <b>{{ bt.g['3'].n }}번 중 {{ bt.g['3'].up }}번 올랐어요.</b> 이름과 달리 계속 빠지지는 않았어요. 선을 넘었다가 50일 평균 아래로 내려온 {{ bt.under50.n }}번도 그 뒤 {{ bt.under50.up }}번은 올랐어요.</dd></dl></div>
+    <p class="sl-nt">평균 %는 모두 1/5부터 3/31까지 {{ bt.days }}거래일 기준이에요. 예측이 아니라 과거 평균이고, 해마다 차이가 훨씬 컸어요. 새 종가가 나올 때마다 검은 선이 하루씩 이어져요.</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>왜 하필 7,428일까</h2></div>
+    <p class="ltp-lead">{{ c.why }} {{ ma_line }}</p>
+    <div class="sl-lad">{% for p in ladder %}<i class="{{ p.c }}" style="left:{{ p.x }}%"></i><span class="{{ p.c }}{{ ' up_' if p.up }}" style="left:{{ p.lx }}%"><b>{{ p.v }}</b>{{ p.t }}</span>{% endfor %}</div>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>산타가 온 해와 안 온 해</h2></div>
+    <p class="ltp-lead">점 하나가 한 해예요. 오른쪽일수록 산타랠리가 컸고, 위쪽일수록 그 뒤 석 달 많이 올랐어요. 산타가 1분기를 알려 준다면 점들이 오른쪽 위로 줄을 서야 하는데, <b>그냥 흩어져 있어요.</b></p>
+    <div class="sl-leg"><span><i class="u"></i>그 뒤 상승</span><span><i class="d"></i>그 뒤 하락</span><span><i class="r"></i>최근 3년(모두 산타 없음)</span></div>
+    <div class="sl-sp"><b class="sl-zx" style="left:{{ sp.x0 }}%"></b><b class="sl-zy" style="top:{{ sp.y0 }}%"></b><span class="sl-cr" style="left:0">← 산타 없음</span><span class="sl-cr" style="right:0">산타 옴 →</span>
+      {% for d in sp.dots %}<i class="{{ d.c }}{{ ' l3' if d.l3 }}" tabindex="0" style="left:{{ d.x }}%;top:{{ d.y }}%" data-tip="{{ d.tip }}"></i>{% if d.name %}<span class="sl-n" style="left:{{ d.x }}%;top:{{ d.y }}%">{{ d.name }}</span>{% endif %}{% endfor %}
+      {% for t in sp.yt %}<span class="sl-ya" style="top:{{ t.y }}%">{{ t.v }}</span>{% endfor %}{% for t in sp.xt %}<span class="sl-xa" style="left:{{ t.x }}%">{{ t.v }}</span>{% endfor %}</div>
+    <div class="sl-cap">산타 구간 7거래일 등락</div>
+    <div class="sl-two"><div><span>산타가 온 {{ bt.g['2'].n }}번</span><b>평균 {{ avg['2'] }}</b>그 뒤 석 달 {{ bt.g['2'].up }}번 상승({{ rate['2'] }}%)</div><div><span>산타가 안 온 {{ bt.g['3'].n }}번</span><b>평균 {{ avg['3'] }}</b>그 뒤 석 달 {{ bt.g['3'].up }}번 상승({{ rate['3'] }}%)</div></div>
+    <p class="sl-nt">산타 구간 자체는 {{ bt.santa.n }}번 중 {{ bt.santa.up }}번 올랐고 평균 {{ santa_avg }}였어요. {% if win_done %}이번 산타 구간은 {{ win_done }}로 끝났어요.{% else %}그 평균만큼만 올라도 {{ santa_to }}이라 7,428을 넘어요. 다만 2023년 말부터는 3년 내리 산타가 오지 않았어요.{% endif %}</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>쌍바닥 선을 넘은 뒤 석 달</h2></div>
+    <p class="ltp-lead">이번처럼 고점에서 8% 넘게 빠진 뒤 비슷한 높이의 바닥을 두 번 찍고, 그 사이 고점을 종가로 넘은 날부터 쟀어요.</p>
+    {% for b in bars %}<div class="sl-br"><span>{{ b.t }}</span><div><i class="{{ b.c }}" style="width:{{ b.w }}%"></i></div><b class="{{ b.c }}">{{ b.v }}</b></div>{% endfor %}
+    <p class="sl-nt">나머지 {{ bt.db.n - bt.db.up }}번은 선을 못 넘었고, 그중 {{ bt.db.broke }}번은 두 바닥이 먼저 깨졌어요. 이번에 그 바닥은 종가 6,893이에요. {{ bt.db.up }}번뿐이라 확률로 믿기엔 적어요.</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>1분기에 볼 날짜</h2><small>한국 시간</small></div>
+    <div class="sl-cal">{% for x in dates %}<b{% if x.past %} class="past"{% endif %}>{{ x.t }}</b><span{% if x.past %} class="past"{% endif %}>{{ x.s }}</span>{% endfor %}</div>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>읽을 때 주의할 점</h2></div>
+    <ul class="sl-warn"><li>세 시나리오는 유튜브 ‘경제명탐정’이 정리한 틀이고, 과거 기록은 더블샷이 따로 계산했어요.</li><li>원래 그림엔 어느 이동평균선인지 없어요. 이 글은 50일 평균으로 정했어요.</li><li>쌍바닥은 정하는 기준에 따라 횟수가 달라져요. 빠진 폭과 두 바닥의 높이 차이를 바꿔 다시 재도 선을 넘은 뒤 평균은 +{{ bt.db.alt[0] }}~{{ bt.db.alt[1] }}%였어요.</li><li>과거 기록이지 예측이 아니고, 매매 권유도 아니에요.</li></ul>
+    <details><summary>지금 자리는 어떻게 정하나요</summary>장중이 아니라 미국장 종가만 봐요. 종가가 7,428을 넘으면 1, 산타 구간이 끝났을 때 플러스인데 못 넘었으면 2, 마이너스로 끝나거나 넘었다가 50일 평균 아래로 내려오면 3이에요. 종가가 두 바닥(6,893) 아래로 내려가도 3으로 봐요. 어느 자리에 있든 다시 7,428을 넘으면 1로 바뀌어요.</details>
+    <details><summary>과거 기록은 어떻게 계산했나요</summary>야후 S&amp;P 500 일봉(1950년~), 배당 제외. 산타 구간은 그해 마지막 5거래일과 다음 해 첫 2거래일이고, 그 직전 종가와 비교해요(이번 기준은 12/23 종가 {{ base_close }}). 그 뒤 석 달은 {{ bt.days }}거래일로, 올해 1/5부터 3/31까지와 같은 길이예요. 쌍바닥은 1년 고점보다 8% 이상 낮은 종가 바닥 두 개가 10~60거래일 간격, 3% 이내 높이 차이로 있고 사이에 5% 이상 반등한 경우예요. 두 번째 바닥 뒤 60거래일 안에 종가가 사이 고점(장중)을 넘으면 ‘넘었다’로 셌어요.</details>
+    <details><summary>출처</summary>{% for x in c.sources %}<a href="{{ x.url }}" rel="nofollow noopener" target="_blank">{{ x.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}</details>
+  </section>
+  <div class="ltp-links"><a href="/stocks/">종목 홈 ›</a><a href="/views/wall-street-2027/">월가 2027년 목표치 ›</a><a href="/stocks/ndx-bear/">나스닥 100 베어 마켓 ›</a></div>
+</main>
+<div class="sl-tip" id="sl-tip"></div>
+<script type="application/json" id="sl-data">{{ chart.js | safe }}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('sl-data').textContent), tip = document.getElementById('sl-tip'), ch = document.getElementById('sl-ch'), cx = document.getElementById('sl-x');
+  var f = function (v) { return Math.round(v).toLocaleString('en-US'); }, N = D.d.length - 1, NAME = ['계속 상승', '박스권', '다시 하락'], pin = '';
+  function show(rows, x, y) {
+    tip.textContent = '';
+    rows.forEach(function (t, i) { var e = document.createElement(i ? 'div' : 'b'); e.textContent = t; tip.appendChild(e); });
+    tip.style.display = 'block';
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8) + 'px';
+    tip.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + 'px';
+  }
+  function hide() { tip.style.display = 'none'; cx.style.opacity = 0; }
+  ch.addEventListener('pointermove', function (e) {
+    var r = ch.getBoundingClientRect();
+    if (e.clientX > r.right + 6) { hide(); return; }
+    var i = Math.max(0, Math.min(N, Math.round((e.clientX - r.left) / r.width * N))), d = D.d[i], j = i - D.b;
+    var rows = [(+d.slice(5, 7)) + '/' + (+d.slice(8)) + (j > 0 && j <= 7 ? ' · 산타 구간 ' + j + '일째' : '')];
+    if (i < D.c.length) { var g = (D.c[i] / D.lv - 1) * 100; rows.push('종가 ' + f(D.c[i]) + ' (7,428보다 ' + (g > 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%)'); }
+    if (j > 0 && D.q[j]) D.q[j].forEach(function (v, k) { rows.push((k + 1) + ' ' + NAME[k] + ' ' + f(v)); });
+    cx.style.left = i / N * 100 + '%'; cx.style.opacity = 1;
+    show(rows, e.clientX, e.clientY);
+  });
+  ch.addEventListener('pointerleave', hide);
+  function on(k) {
+    if (k) ch.dataset.on = k; else ch.removeAttribute('data-on');
+    [].forEach.call(document.querySelectorAll('.sl-sc'), function (c) { c.classList.toggle('on', c.dataset.s === k); });
+  }
+  [].forEach.call(document.querySelectorAll('.sl7 [data-s]'), function (e) {
+    var mouse = function (fn) { return function (v) { if (v.pointerType === 'mouse') fn(); }; };
+    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); }));
+    e.addEventListener('pointerleave', mouse(function () { on(pin); }));
+    function pick() {
+      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin);
+      var t = ch.getBoundingClientRect();                 // 휴대폰에선 카드가 길어 그래프가 화면 밖이다
+      if (pin && (t.top < 0 || t.bottom > innerHeight)) ch.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    e.addEventListener('click', pick);
+    if (e.tagName !== 'BUTTON') e.addEventListener('keydown', function (v) { if (v.key === 'Enter') pick(); });
+  });
+  [].forEach.call(document.querySelectorAll('.sl7 [data-tip]'), function (e) {
+    var go = function () { var r = e.getBoundingClientRect(); show(e.dataset.tip.split('|'), r.left + 5, r.top); };
+    ['pointerenter', 'focus', 'click'].forEach(function (t) { e.addEventListener(t, go); });
+    ['pointerleave', 'blur'].forEach(function (t) { e.addEventListener(t, hide); });
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+{% endblock %}

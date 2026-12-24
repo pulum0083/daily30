@@ -911,7 +911,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #dev-slot-bar a.on{background:#0F172A;border-color:#0F172A;color:#fff}
 
 /* 최근 브리핑(§70) — 크롤러가 읽는 정적 목록. 홈 맨 아래(모든 시간대). 제목이 주인공, 날짜·종류는 작은 회색(§4) */
-#home #views-sig{order:97} #home #like-sig{order:98} #home #recent-briefings{order:99}   /* 거장들의 시장 전망(2026-12-21, 실적 발표 자리) → 좋아요(2026-12-08) → 최근 브리핑, 모든 시간대 */
+#home #views-sig{order:97} #home #like-sig{order:98} #home #recent-briefings{order:99}   /* 시장 전망(2026-12-21, 실적 발표 자리) → 좋아요(2026-12-08) → 최근 브리핑, 모든 시간대 */
 /* 장중엔 '어디가 이끄나'(대결판)가 섹터를 보여준다 — 계산 기준이 달라 한 화면에 섹터 숫자가 둘이 됐다(2026-10-29) */
 #home.slot-intraday .sbx-block{display:none}
 #recent-briefings .block__t{margin:0}
@@ -993,6 +993,9 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;backg
 #views-sig .lt-g.vw>i{position:absolute;right:auto;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;border:1.5px solid #fff}
 #views-sig .lt-g.vw>i.buy{background:#E03131}#views-sig .lt-g.vw>i.warn{background:#B7791F}#views-sig .lt-g.vw>i.both{background:#7C3AED}
 #views-sig .lt-g.st svg{overflow:visible}#views-sig .lt-g.st line{stroke:#13151A}
+#views-sig .lt-d .nowv{font-size:16px;font-weight:800;color:#0F172A;letter-spacing:-.2px}   /* 산타랠리 줄 — 지금 지수를 크게(2026-12-24 사용자 결정) */
+#views-sig .lt-g.ln line{stroke:#D9680B;stroke-width:1.2;stroke-dasharray:3 2}#views-sig .lt-g.ln>i{background:#13151A;border:1.5px solid #fff;width:8px;height:8px;margin-top:-4px}
+#views-sig .lt-g.ln>b{position:absolute;right:0;transform:translateY(-108%);font-size:10.5px;font-weight:800;color:#C25A06}#views-sig .lt-g.ln>b.below{transform:translateY(8%)}
 #views-sig .vw-next{padding:11px 16px;border-top:1px solid var(--hair);font-size:13.5px;font-weight:700;color:#94A3B8}
 #views-sig .vw-next span{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
 

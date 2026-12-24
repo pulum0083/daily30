@@ -1,0 +1,31 @@
+{
+  "_note": "산타랠리와 7,428(2026-12-24) — 날짜·선·출처는 손으로 확인해 적는다. 지금 지수·판정·그래프는 santa_line.py가 매일 계산하고, 과거 기록은 santa_7428_backtest.json에서만 읽는다.",
+  "id": "santa-7428",
+  "symbol": "^GSPC",
+  "start": "2026-09-30",
+  "base": "2026-12-23",
+  "window": ["2026-12-24", "2027-01-05"],
+  "end": "2027-03-31",
+  "closed": ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26"],
+  "level": 7428,
+  "neck": {"d": "2026-12-02", "high": 7427.36},
+  "lows": [{"d": "2026-11-20", "close": 6910.39}, {"d": "2026-12-15", "close": 6893.46}],
+  "why": "S&P 500은 10/6 고점 7,819에서 12% 빠지며 11월 20일과 12월 중순, 거의 같은 높이에서 두 번 바닥을 찍었어요(장중 6,883 · 6,886). 그 사이 가장 높았던 곳이 12월 2일 장중 7,427.36이에요. 이 선을 넘어야 ‘쌍바닥’이 완성됐다고 봐요.",
+  "dates": [
+    {"d": "2026-12-24", "t": "12/24(목) 밤", "s": "산타 구간 첫날. 미국장 새벽 3시 조기 마감"},
+    {"d": "2027-01-05", "t": "1/6(수) 새벽", "s": "산타 구간 마지막 종가(미국 1/5). 시나리오 2·3 첫 판정"},
+    {"d": "2027-01-08", "t": "1/8(금) 밤", "s": "12월 고용보고서"},
+    {"d": "2027-01-13", "t": "1/13(수) 밤", "s": "12월 소비자물가(CPI)"},
+    {"d": "2027-01-27", "t": "1/28(목) 새벽", "s": "FOMC 금리 결정"},
+    {"d": "2027-03-17", "t": "3/18(목) 새벽", "s": "FOMC 금리 결정 + 새 금리 전망"}
+  ],
+  "sources": [
+    {"name": "Investing.com 산타랠리 76년 기록", "url": "https://www.investing.com/news/stock-market-news/santa-claus-rally-outlook-for-2026-what-76-years-of-sp-500-data-show-93CH-5081994"},
+    {"name": "산타랠리 정의(위키백과)", "url": "https://en.wikipedia.org/wiki/Santa_Claus_rally"},
+    {"name": "머니투데이 12/21", "url": "https://www.mt.co.kr/article/2026121921411247997"},
+    {"name": "The Trading Tools 쌍바닥 12/17", "url": "https://thetradingtools.substack.com/p/the-s-and-p-500-made-a-double-bottom"},
+    {"name": "랜스 로버츠 12/20", "url": "https://www.zerohedge.com/markets/double-bottom-death-cross-and-7381-line-decides-everything"},
+    {"name": "연준 회의 일정", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+    {"name": "미국 노동통계국 일정", "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"}
+  ]
+}

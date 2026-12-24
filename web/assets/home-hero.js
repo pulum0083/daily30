@@ -356,7 +356,7 @@
   }
 
   var HELP_LT = '<a class="help-q" href="/glossary/#longterm" data-tip-title="장기 신호란?" data-tip="몇 달~몇 년 단위로 움직이는 미국 지수 지표를 한 줄씩 모았어요. 줄마다 기준일(직전 미국장 종가)을 적고, 누르면 긴 그래프가 있는 상세 페이지로 가요.<br><br>평일 07:30에 직전 미국장 종가로 갱신돼요. 매매 신호가 아니라 지금 시장이 과거와 비교해 어디쯤인지 보는 참고 자료예요.">?</a>';
-  var HELP_VIEWS = '<a class="help-q" href="/glossary/#investor-views" data-tip-title="거장들의 시장 전망이란?" data-tip="유명 투자자가 시장을 두고 한 말과, 그 뒤 실제로 지수가 어떻게 움직였는지 숫자로 점검해요.<br><br>작은 그래프는 최근 2년 지수이고, 점이 그 사람이 말한 날이에요. 누르면 발언마다 그 뒤 1개월~1년 등락을 모은 페이지로 가요.<br><br>월가 목표치 줄은 점 하나가 한 곳이고, 점선이 지금 지수예요. 매매 권유가 아니에요.">?</a>';
+  var HELP_VIEWS = '<a class="help-q" href="/glossary/#investor-views" data-tip-title="시장 전망이란?" data-tip="앞으로의 시장을 두고 나온 말들을, 그 뒤 실제 지수와 나란히 놓고 숫자로 점검해요. 평일 아침 직전 미국장 종가로 갱신돼요.<br><br>산타랠리 줄은 S&P 500이 7,428(주황 점선)을 넘는지를 매일 봐요.<br><br>빌 애크먼 줄의 작은 그래프는 최근 2년 지수이고, 점이 그 사람이 말한 날이에요. 누르면 발언마다 그 뒤 1개월~1년 등락을 모은 페이지로 가요.<br><br>월가 목표치 줄은 점 하나가 한 곳이고, 점선이 지금 지수예요. 매매 권유가 아니에요.">?</a>';
   function bindHelp(el) { if (el && typeof window.__bindHelpQ === 'function') window.__bindHelpQ(el); }
 
   function structHtml(nq, nb, m5, today, mt) {
@@ -366,7 +366,7 @@
       rows + '<div class="lt-f"><span>매주 토요일 한 주 정리</span><a href="/weekly/">주간 장기 리포트 ›</a></div>' : '';
   }
 
-  // ── 거장들의 시장 전망(2026-12-21, /views/{id}/) — 실적 발표 블록 자리, 장기 신호와 같은 줄 형식(사용자 결정) ──
+  // ── 시장 전망(2026-12-21, /views/{id}/, 12-24에 ‘거장들의 시장 전망’에서 이름을 바꿨다) — 실적 발표 블록 자리, 장기 신호와 같은 줄 형식(사용자 결정) ──
   //   원천은 scripts/investor_views.py가 쓰는 /data/views-home.json(평일 아침 직전 미국장 종가). 10일 넘게 멈췄으면 뺀다(§20).
   //   큰 글씨 = 가장 최근 발언, 작은 그래프 = 최근 2년 지수 주간 종가와 그 사람이 말한 날 점.
   var VIEWS_STALE_DAYS = 10;
@@ -404,12 +404,25 @@
       (r.past > 0 ? ' · 지난 ' + r.past + (r.past_up === r.past ? '번도 모두 오른다고 했어요' : '번 중 ' + r.past_up + '번 오른다고 했어요') : '');
     return ltRow(r.url, esc(r.k), md(asof) + '(' + dowOf(asof) + ') 종가', '<span class="lt-tt">' + esc(r.title) + '</span>', desc, streetSpark(r));
   }
+  // 산타랠리와 7,428 줄(2026-12-24, santa_line.py) — 지금 지수를 크게, 작은 그래프는 9/30부터 종가와 7,428 점선. 매일 아침 이어진다.
+  function lineSpark(r) {
+    var v = r.spark, n = v.length - 1, lo = Math.min.apply(null, v.concat(r.level)), hi = Math.max.apply(null, v.concat(r.level));
+    var X = function (i) { return (i / n * 100).toFixed(2); }, Y = function (x) { return (3 + (hi - x) / (hi - lo || 1) * 28).toFixed(2); };
+    var d = v.map(function (x, i) { return (i ? 'L' : 'M') + X(i) + ',' + Y(x); }).join(' '), pc = function (y) { return (y / 34 * 100).toFixed(1); };
+    return '<span class="lt-g ln" aria-hidden="true"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path class="a" d="' + d + ' L100,34 L0,34 Z"/><line x1="0" x2="100" y1="' + Y(r.level) + '" y2="' + Y(r.level) + '"/><path class="l" d="' + d + '"/></svg>' +
+      '<b class="' + (r.now > r.level ? 'below' : '') + '" style="top:' + pc(Y(r.level)) + '%">' + r.level.toLocaleString('en-US') + '</b><i style="top:' + pc(Y(v[n])) + '%"></i></span>';
+  }
+  function lineRow(r) {
+    if (!r || !r.url || !r.title || typeof r.now !== 'number' || typeof r.level !== 'number' || !Array.isArray(r.spark) || r.spark.length < 2 || !/^\d{4}-\d{2}-\d{2}$/.test(r.asof || '')) return '';
+    return ltRow(r.url, esc(r.k), md(r.asof) + '(' + dowOf(r.asof) + ') 종가', '<span class="lt-tt">' + esc(r.title) + '</span>',
+      '지금은 <b class="nowv">' + Math.floor(r.now).toLocaleString('en-US') + '</b> · ' + esc(r.note || ''), lineSpark(r));
+  }
   function viewsHtml(data, today) {
     if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.asof || '') || daysBetween(data.asof, today) > VIEWS_STALE_DAYS) return '';
-    var rows = (data.rows || []).map(function (r) { return r && r.type === 'street' ? streetRow(r, data.asof) : viewsRow(r, data.asof); }).join('');
+    var rows = (data.rows || []).map(function (r) { return r && r.type === 'line' ? lineRow(r) : r && r.type === 'street' ? streetRow(r, data.asof) : viewsRow(r, data.asof); }).join('');
     if (!rows) return '';
-    return '<div class="block__h"><span class="block__t"><span class="ic">🎙️</span>거장들의 시장 전망' + HELP_VIEWS + '</span></div>' +
-      '<p class="sig-intro">유명 투자자와 월가가 한 말을, 실제 지수와 나란히 놓고 점검해요.</p>' + rows +
+    return '<div class="block__h"><span class="block__t"><span class="ic">🧭</span>시장 전망' + HELP_VIEWS + '</span></div>' +
+      '<p class="sig-intro">앞으로의 시장을 두고 나온 말들을, 매일 실제 지수와 나란히 놓고 점검해요.</p>' + rows +
       (data.next ? '<div class="vw-next"><span>다음 차례</span>' + esc(data.next) + '</div>' : '');
   }
   var viewsEl = document.getElementById('views-sig');
@@ -524,7 +537,7 @@
 
   window.__homeHero = { homeSlot: homeSlot, cardMorning: cardMorning, cardClose: cardClose, cardEvening: cardEvening,
                         morningChip: morningChip, nasdaqChip: nasdaqChip, dekHtml: dekHtml, dayLabel: dayLabel,
-                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, streetRow: streetRow, viewsRow: viewsRow, viewsHtml: viewsHtml };
+                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, streetRow: streetRow, lineRow: lineRow, viewsRow: viewsRow, viewsHtml: viewsHtml };
   if (!root) return;
   load();
   setInterval(load, 5 * 60 * 1000);

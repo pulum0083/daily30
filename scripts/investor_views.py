@@ -1,5 +1,5 @@
 # 유명 투자자의 시장 발언과 그 뒤 지수 움직임을 점검하는 페이지(/views/{id}/)와 홈 블록 파일을 만든다
-"""거장들의 시장 전망(2026-12-21, 시안 docs/prototypes/2026-12-21-ackman-calls.html).
+"""시장 전망(처음 이름은 거장들의 시장 전망, 2026-12-21, 시안 docs/prototypes/2026-12-21-ackman-calls.html).
 
 발언 날짜·원문·맥락은 scripts/config/investor_views.json에 손으로 적고(출처 필수), 숫자는 전부 여기서
 야후 일봉으로 계산한다(§0). 기준 = 발언 날(주말·휴장이면 직전 거래일) 종가.
@@ -215,7 +215,7 @@ def render(person, data) -> bool:
     ctx = context(person, data)
     url = f"{SITE_BASE}{ctx['url']}"
     ctx.update({"canonical_url": url, "css_path": CSS_PATH, "js_path": JS_PATH,
-                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("거장들의 시장 전망", "/stocks/"),
+                "seo_jsonld": [_jsonld(_breadcrumb([("홈", "/stocks/"), ("시장 전망", "/stocks/"),
                                                     (person["name"], ctx["url"])]))]})
     out = OUT_DIR / person["id"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -233,13 +233,16 @@ def main():
     today = date.fromisoformat(a.date) if a.date else datetime.now(KST).date()
     conf = json.loads(CONFIG.read_text(encoding="utf-8"))
     rows, ok = [], False
-    import street_targets                  # 월가 연말 목표치(2026-12-22) — 홈 블록 맨 위 줄. 실패해도 사람 줄은 그대로 쓴다
-    try:
-        ok, street = street_targets.run(today, a.render_only)
-        if street:
-            rows.append(street)
-    except Exception as e:
-        print(f"[views] 월가 목표치 실패 — 그 줄만 뺀다: {e}", file=sys.stderr)
+    import santa_line                      # 산타랠리와 7,428(2026-12-24) — 홈 블록 맨 위 줄
+    import street_targets                  # 월가 연말 목표치(2026-12-22) — 그다음 줄. 어느 쪽이 실패해도 나머지 줄은 그대로 쓴다
+    for name, mod in (("산타랠리와 7,428", santa_line), ("월가 목표치", street_targets)):
+        try:
+            done, row = mod.run(today, a.render_only)
+            ok = done or ok
+            if row:
+                rows.append(row)
+        except Exception as e:
+            print(f"[views] {name} 실패 — 그 줄만 뺀다: {e}", file=sys.stderr)
     for person in conf["people"]:
         path = OUT_DIR / person["id"] / "data.json"
         prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None

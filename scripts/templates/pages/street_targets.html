@@ -68,7 +68,7 @@
 <main class="ltp stp">
   <div class="ltp-crumb">
     <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span><a href="/stocks/">종목 홈</a> › 거장들의 시장 전망 › 월가 {{ c.year }}년 목표치</span>
+    <span><a href="/stocks/">종목 홈</a> › 시장 전망 › 월가 {{ c.year }}년 목표치</span>
   </div>
   <p class="st-eye">{{ c.index_name }} 연말 목표치 · {{ c.listed_until }}까지 발표분 · 지수는 {{ asof_label }} 종가 {{ now_full }}</p>
   <h1 class="ltp-title">{{ title1 }}<br>{{ title2 }}</h1>
