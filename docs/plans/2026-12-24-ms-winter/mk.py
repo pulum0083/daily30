@@ -29,7 +29,7 @@ for n, d, _ in CALL:
         print(n, k, R[n, k])
 md = lambda d: f"{int(d[5:7])}/{int(d[8:])}"
 # 1) 겹쳐 보기 — 경고한 날 = 0, 360거래일
-W = 360; top, bot = 150, -62
+W = 360; top, bot = 150, -74
 def ov(k):
     X = lambda i: round(i / W * 100, 2); Y = lambda v: round((top - v) / (top - bot) * 100, 2)
     g = "".join(f'<i class="g{" z" if v == 0 else ""}" style="top:{Y(v)}%"><s>{sg(v,0) if v else "0%"}</s></i>' for v in (100, 50, 0, -50)); ps = lb = dots = ""
@@ -38,8 +38,8 @@ def ov(k):
         cut = next((j for j, v in pts if v > top), None); use = pts[:cut] if cut else pts
         ps += f'<path class="q{n}" d="M' + " L".join(f"{X(j)},{Y(v)}" for j, v in use) + '"/>'
         ej, ev = use[-1]
-        if cut: lb += f'<button class="el q{n}" data-s="{n}" style="left:{X(ej)}%;top:0;transform:translate(8px,2px)"><b>{name}</b> 그래프 위로 ↗</button>'
-        elif n == "3": lb += f'<button class="el q{n}" data-s="{n}" style="left:{X(ej)}%;top:{Y(ev)}%;transform:translate(9px,-50%)"><b>{name}</b> 지금 {sg(ev,0)}</button>'
+        if cut: lb += f'<button class="el q{n}" data-s="{n}" style="left:{X(ej)}%;top:0;transform:translate(calc(-100% - 9px),-4px)"><b>{name}</b> 그래프 위로 ↗</button>'
+        elif n == "3": lb += f'<button class="el q{n}" data-s="{n}" style="left:{X(ej)}%;top:{Y(ev)}%;transform:translate(-50%,9px)"><b>{name}</b> 지금 {sg(ev,0)}</button>'
         else: lb += f'<button class="el q{n} r" data-s="{n}" style="left:100%;top:{Y(ev)}%;transform:translate(-100%,-190%)"><b>{name}</b></button>'
         dots += f'<i class="d q{n}" style="left:{X(ej)}%;top:{Y(ev) if not cut else 0}%"></i>'
         (ld, lv), lp, lj = R[n, k]["low"]
@@ -100,7 +100,7 @@ h2{font-size:15.5px;margin:0 0 8px;border-left:3px solid #006EFF;padding-left:8p
 .q1{--c:#475569}.q2{--c:#B7791F}.q3{--c:#7C3AED}.up{color:var(--up)}.dn{color:var(--dn)}
 .wr{margin:6px 6px 0 44px}.ov,.ch{position:relative;height:310px;cursor:crosshair;touch-action:pan-y}.ch{height:290px}.ov svg,.ch svg{position:absolute;inset:0;width:100%;height:100%}path{vector-effect:non-scaling-stroke}.ov path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;transition:opacity .15s}.px{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}
 .g{position:absolute;left:0;right:0;border-top:1px solid #EEF1F5}.g.z{border-color:#94A3B8}.g s{position:absolute;right:100%;top:-8px;margin-right:6px;font-size:12px;line-height:16px;color:#64748B;white-space:nowrap}
-.d{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c,#13151A);border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .15s}.d.lo{background:#fff;border-color:var(--c)}.t{position:absolute;font-size:12px;font-weight:700;color:var(--c);transform:translate(-50%,9px);white-space:nowrap;pointer-events:none;transition:opacity .15s}
+.d{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c,#13151A);border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .15s}.d.lo{background:#fff;border-color:var(--c)}.t{background:rgba(255,255,255,.85);border-radius:4px;padding:0 3px;position:absolute;font-size:12px;font-weight:700;color:var(--c);transform:translate(-50%,9px);white-space:nowrap;pointer-events:none;transition:opacity .15s}
 .el{position:absolute;border:0;background:rgba(255,255,255,.82);border-radius:4px;padding:1px 3px;font-family:inherit;font-size:12px;font-weight:600;color:var(--c);cursor:pointer;white-space:nowrap;transition:opacity .15s}.el b{font-weight:800}
 .ov[data-on="1"] :is(.q2,.q3),.ov[data-on="2"] :is(.q1,.q3),.ov[data-on="3"] :is(.q1,.q2){opacity:.15}.cx{position:absolute;top:0;bottom:0;border-left:1px solid #64748B;opacity:0;pointer-events:none}
 .ax{position:relative;height:24px}.ax em{position:absolute;font-size:12px;color:#64748B;padding-top:6px;transform:translateX(-50%);white-space:nowrap}.ax.l em:first-child{transform:none}
