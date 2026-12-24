@@ -6771,6 +6771,28 @@
         "SKHX": 2.246,
         "EWY": 2.05
       }
+    },
+    {
+      "date": "2026-12-24",
+      "type": "us",
+      "predicted_direction": "상승 우위",
+      "up_pct": 58,
+      "down_pct": 42,
+      "confidence": 0,
+      "actual_direction": null,
+      "actual_change_pct": null,
+      "is_correct": null,
+      "generated_at": "2026-12-24T21:18:21.245339+09:00",
+      "checked_at": null,
+      "prior_direction": "상승",
+      "prior_up_pct": 57,
+      "signals": {
+        "sp500_fut": 0.1781,
+        "nasdaq_fut": null,
+        "dow_fut": 0.3189,
+        "sox": 1.74,
+        "vix": -0.3189
+      }
     }
   ]
 }
