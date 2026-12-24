@@ -43,3 +43,21 @@ print("fan 65일",{p:fan[p][-1] for p in fan},"최종 7428위",sum(q[:,65]>=need
 st=D.index("2026-09-30")
 json.dump(dict(hist=[[D[k],round(float(C[k]),2),round(float(m50[k]),2),round(float(m200[k]),2)] for k in range(st,N)],rows=[[r['y'],round(float(r['santa']),5),round(float(r['after']),5)] for r in rows],fan=fan,need=need,
   brk=[[D[i],D[j],D[b],round(float((C[b+60]/C[b]-1)*100),1)] for i,j,nk,b in brs]),open(S+"/m.json","w"))
+# 세 갈래의 과거 평균 경로 — 셋 다 58거래일(올해 1/5 → 3/31). 1은 목선을 넘은 날부터, 2·3은 산타 구간 끝부터. 3은 구간 안 평균도 쓴다
+W=58
+def pth(st,n): return np.array([[(C[k+j]/C[k]-1)*100 for j in range(n+1)] for k in st])
+pos=[r for r in rows if r['santa']>0]; neg=[r for r in rows if r['santa']<=0]
+G={"1":pth([b for *_,b in brs],W),"2":pth([r['f'] for r in pos],W),"3":pth([r['f'] for r in neg],W)}
+for k,a in G.items(): print(k,a.shape,"끝 평균",round(a[:,-1].mean(),2),"오른 수",int((a[:,-1]>0).sum()))
+w3=pth([r['s'] for r in neg],7).mean(0)
+rr=(C[W:]/C[:-W]-1)*100; print("아무 58거래일",round(rr.mean(),2),round((rr>0).mean()*100,1))
+aft=[(C[r['f']+W]/C[r['f']]-1)*100 for r in rows]; print("상관",round(np.corrcoef([r['santa'] for r in rows],aft)[0,1],3))
+u=[next((k for k in range(b+1,b+W+1) if C[k]<m50[k]),None) for *_,b in brs]; u=[k for k in u if k]; print("50일선 아래",len(u),"그 뒤 58일 상승",sum(C[k+W]>C[k] for k in u))
+for dep in(.08,.1):
+  for tol in(.02,.03,.04):
+    f=[(C[b+W]/C[b]-1)*100 for *_,b,_ in pairs(dep,tol) if b is not None]; print("기준",dep,tol,len(f),round(np.mean(f),2),sum(v>0 for v in f))
+mm=json.load(open(S+"/m.json"))
+mm["g"]={k:dict(avg=[float(x) for x in a.mean(0)],q25=[float(x) for x in np.percentile(a,25,axis=0)],q75=[float(x) for x in np.percentile(a,75,axis=0)],n=len(a),up=int((a[:,-1]>0).sum())) for k,a in G.items()}
+mm["w3"]=[float(x) for x in w3]; mm["rows"]=[[r['y'],float(r['santa']),float(v)] for r,v in zip(rows,aft)]
+mm["brk"]=[[D[i],D[j],D[b],round(float((C[b+W]/C[b]-1)*100),1)] for i,j,nk,b in brs]
+json.dump(mm,open(S+"/m.json","w"))
