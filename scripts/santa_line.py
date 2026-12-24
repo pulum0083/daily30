@@ -28,6 +28,7 @@ TITLES = {None: ("산타는 1분기를 모른다", "볼 선은 7,428이다", "�
           "win": ("산타는 안 왔다", "그래도 볼 선은 7,428이다", "산타는 안 왔다, 그래도 볼 선은 7,428"),
           "ma": ("7,428을 넘었다가", "다시 내려왔다", "7,428을 넘었다가 다시 내려왔다"),
           "low": ("두 번 버틴 바닥이", "깨졌다", "두 번 버틴 바닥이 깨졌다")}
+W_DAYS = 62                        # 쌍바닥 그래프에 그리는 최대 거래일(11/2부터 1월 말까지)
 GAP = 12.5                         # 그래프 오른쪽 이름표 사이 최소 간격(%)
 
 
@@ -142,21 +143,29 @@ def chart(conf, bt, data):
             "js": json.dumps(js, separators=(",", ":"))}
 
 
-def ladder(conf, last):
-    """지금·200일·50일·목선을 한 줄에. 이름표는 위아래로 번갈아 놓고 같은 쪽끼리 겹치면 옆으로 민다."""
-    pts = sorted([(last[1], "지금", "n"), (last[3], "200일선", "g"), (last[2], "50일선", "g"), (conf["level"], "목선", "o")], key=lambda p: p[0])
-    a, b = pts[0][0], pts[-1][0]
-    pad = max((b - a) * .14, 8)
-    x = lambda v: round((v - a + pad) / (b - a + 2 * pad) * 100, 2)
-    out = []
-    for i, (v, t, c) in enumerate(pts):
-        lx = x(v) if i < 2 else max(x(v), out[i - 2]["lx"] + 17)
-        out.append({"v": n0(v), "t": t, "c": c, "x": x(v), "lx": round(lx, 2), "up": i % 2 == 1})
-    for i in (1, 0):                                      # 밀다가 오른쪽을 넘으면 거꾸로 당긴다
-        if out[i + 2]["lx"] > 96:
-            out[i + 2]["lx"] = 96
-            out[i]["lx"] = min(out[i]["lx"], 79)
-    return out
+def wshape(conf, hist):
+    """‘왜 하필 7,428일까’의 쌍바닥 그래프. 두 바닥 앞 한 달부터 지금까지 종가와, 바닥·사이 고점을 잇는 굵은 W."""
+    rows = [h for h in hist if h[0] >= conf["w_from"]][:W_DAYS]
+    ix = {h[0]: i for i, h in enumerate(rows)}
+    lv, last = conf["level"], rows[-1]
+    live = last[0] == hist[-1][0]                         # 너무 멀어지면 W가 찌그러져 거기서 멈춘다
+    T = len(rows) - 1 + (8 if live else 0)
+    lo, hi = min(6700, min(h[1] for h in rows) - 60), max(7700, max(h[1] for h in rows) + 60)
+    x = lambda i: round(i / T * 100, 2)
+    y = lambda p: round((hi - p) / (hi - lo) * 100, 2)
+    line = lambda pts: "M" + " L".join(f"{a},{c}" for a, c in pts)
+    neck = (x(ix[conf["neck"]["d"]]), y(conf["neck"]["high"]))
+    lows = [{"n": n, "x": x(ix[q["d"]]), "y": y(q["close"]), "d": md(q["d"]), "v": n0(q["close"])} for n, q in zip(("첫 바닥", "둘째 바닥"), conf["lows"])]
+    left = max(i for i, h in enumerate(rows) if h[1] > lv and h[0] < conf["lows"][0]["d"])      # 7,428 아래로 내려온 자리
+    right = next((i for i, h in enumerate(rows) if h[0] > conf["lows"][1]["d"] and h[1] > lv), None)
+    end = (x(right), y(rows[right][1])) if right is not None else (x(len(rows) - 1), y(last[1]))
+    return {"line": line([(x(i), y(h[1])) for i, h in enumerate(rows)]),
+            "w": line([(x(left), y(rows[left][1])), (lows[0]["x"], lows[0]["y"]), neck, (lows[1]["x"], lows[1]["y"]), end]),
+            "lv": y(lv), "lows": lows, "neck": {"x": neck[0], "y": neck[1], "cy": y(rows[ix[conf["neck"]["d"]]][1]), "d": md(conf["neck"]["d"]), "v": f"{conf['neck']['high']:,.2f}"},
+            "now": {"x": x(len(rows) - 1), "y": y(last[1]), "v": n0(last[1]), "over": last[1] > lv} if live else None, "done": right is not None,
+            "ticks": [{"v": n0(t), "y": y(t)} for t in range(int(-(-lo // 200) * 200), int(hi) + 1, 200)],
+            "months": [{"t": f"{int(h[0][5:7])}월", "x": x(i)} for i, h in enumerate(rows) if not i or h[0][:7] != rows[i - 1][0][:7]],
+            "js": json.dumps({"n": T, "r": [[md(h[0]), h[1]] for h in rows]}, ensure_ascii=False, separators=(",", ":"))}
 
 
 def scatter(bt):
@@ -211,8 +220,8 @@ def context(conf, bt, data, today):
     ma50, ma200 = last[2], last[3]
     near = all(0 <= pct(lv, m) <= 1.5 for m in (ma50, ma200))
     return {"c": conf, "bt": bt, "title1": title[0], "title2": title[1], "asof_label": mdw(data["asof"]), "ended": ended, "kpis": kpis,
-            "pill": pill, "st": st, "status": status, "chart": chart(conf, bt, data), "ladder": ladder(conf, last), "sp": scatter(bt), "bars": bars(bt),
-            "ma_line": "50일·200일 평균도 바로 밑에 모여 있어요." if near else f"지금 50일 평균은 {n0(ma50)}, 200일 평균은 {n0(ma200)}이에요.",
+            "pill": pill, "st": st, "status": status, "chart": chart(conf, bt, data), "w": wshape(conf, hist), "sp": scatter(bt), "bars": bars(bt),
+            "ma_line": f"50일 평균({n0(ma50)})과 200일 평균({n0(ma200)})도 바로 밑에 모여 있어요." if near else f"지금 50일 평균은 {n0(ma50)}, 200일 평균은 {n0(ma200)}이에요.",
             "avg": {k: sg(g["avg"][-1]) for k, g in bt["g"].items()}, "rate": {k: round(g["up"] / g["n"] * 100) for k, g in bt["g"].items()},
             "santa_avg": f"+{bt['santa']['avg']:.2f}%", "santa_to": n0(next(h[1] for h in hist if h[0] == conf["base"]) * (1 + bt["santa"]["avg"] / 100)),
             "win_done": sg(w["pct"]) if w["done"] else None, "base_close": f"{next(h[1] for h in hist if h[0] == conf['base']):,.2f}",

@@ -70,10 +70,9 @@ def test_화면_모든_상태가_그려진다():
         here = [k for k, v in c["pill"].items() if v == "지금 여기"]
         assert here == ([c["st"]] if c["st"] else [])
         assert bool(c["status"]) == bool(c["st"])
-        for p in c["ladder"]:
-            assert 0 <= p["lx"] <= 100
-        same = [[p["lx"] for p in c["ladder"] if p["up"] is u] for u in (True, False)]
-        assert all(b - a >= 16.9 for a, b in same)                         # 사다리 이름표가 겹치지 않는다
+        w = c["w"]                                                         # 쌍바닥(W자) 그래프
+        assert all(0 <= p["x"] <= 100 and 0 <= p["y"] <= 100 for p in w["lows"] + [w["neck"], w["now"]])
+        assert w["done"] == (max(closes, default=0) > CONF["level"]) and w["w"].count("L") == 4
         assert all(0 <= y <= 100 for y in (c["chart"]["now"]["y"], c["chart"]["lv"]))
         ly = [l["ly"] for l in c["chart"]["lines"]]
         assert min(b - a for a, b in zip(ly, ly[1:])) >= 12.4
@@ -127,3 +126,11 @@ def test_쌍바닥_판정():
     c2 = np.array(list(c[:104]) + [70.0] * 20)                             # 둘째 바닥 뒤 조금 오르다 두 바닥 아래로
     first = bk.double_bottoms(c2, c2)[0]
     assert first[1] == j and first[3] is None and first[4] is True
+
+
+def test_쌍바닥_그래프():
+    w = sl.context(CONF, BT, _data(), date(2026, 12, 24))["w"]
+    assert [(p["v"], p["d"]) for p in w["lows"]] == [("6,910", "11/20"), ("6,893", "12/15")] and w["neck"]["v"] == "7,427.36"
+    assert w["now"]["v"] == "7,378" and not w["now"]["over"] and w["lows"][1]["x"] < w["now"]["x"] < 90
+    far = sl.wshape(CONF, _data()["hist"] + [[f"2027-02-{d:02d}", 7400, 7411.0, 7388.0] for d in range(1, 29)])                       # 두 달 넘게 지나면 거기서 멈추고 지금 점을 뺀다
+    assert far["now"] is None and far["line"].count("L") == sl.W_DAYS - 1
