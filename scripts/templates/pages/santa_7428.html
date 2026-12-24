@@ -18,7 +18,7 @@
   .sl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:0 0 8px}.sl-leg span{display:inline-flex;align-items:center;gap:5px}.sl-leg i{display:inline-block;flex:none}
   .sl-leg .p{width:16px;border-top:2px solid var(--ink)}.sl-leg .o{width:16px;border-top:2px dashed #D9680B}.sl-leg .w{width:12px;height:12px;border-radius:2px;background:#2F9E6E;opacity:.25}.sl-leg .m{width:18px;border-top:2.4px dashed var(--muted)}
   .sl-leg .u,.sl-leg .d,.sl-leg .r{width:10px;height:10px;border-radius:50%}.sl-leg .u{background:#E86464}.sl-leg .d{background:#5D97F1}.sl-leg .r{border:2px solid var(--ink)}
-  .sl-wrap{margin:4px 92px 0 40px}
+  .sl-wrap{margin:4px 92px 6px 40px}.sl-ch path.ht{stroke:transparent;stroke-width:18;pointer-events:stroke;cursor:pointer}
   .sl-ch{position:relative;height:300px;cursor:crosshair;touch-action:pan-y}
   .sl-ch svg{position:absolute;inset:0;width:100%;height:100%}.sl-ch path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
   .sl-ch .px{stroke:var(--ink);stroke-width:2}.sl-ch .lv{stroke:#D9680B;stroke-width:1.6;stroke-dasharray:5 4}
@@ -76,12 +76,12 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>세 갈래, 과거엔 정말 그랬나</h2></div>
-    <p class="ltp-lead">점선 세 개가 아래 시나리오 1·2·3이에요. 같은 조건이었던 해들이 그 뒤 석 달 <b>평균적으로 걸어간 길</b>을 12/23 지수에 옮겨 그렸어요. 카드를 누르면 그 선만 또렷해지고, 그런 해의 절반이 들어간 범위가 보여요.</p>
+    <p class="ltp-lead">점선 세 개가 아래 시나리오 1·2·3이에요. 같은 조건이었던 해들이 그 뒤 석 달 <b>평균적으로 걸어간 길</b>을 12/23 지수에 옮겨 그렸어요. 그래프에서 선을 고르면 그 카드가 바로 아래로 올라오고, 그런 해의 절반이 들어간 범위가 보여요.</p>
     <div class="sl-leg"><span><i class="p"></i>S&amp;P 500 종가</span><span><i class="o"></i>7,428</span><span><i class="w"></i>산타 구간</span><span><i class="m"></i>시나리오별 과거 평균</span></div>
     <div class="sl-wrap"><div class="sl-ch" id="sl-ch">
       {% for t in chart.ticks %}<i class="sl-g" style="top:{{ t.y }}%"><s>{{ t.v }}</s></i>{% endfor %}
       <i class="sl-w" style="left:{{ chart.win.x }}%;width:{{ chart.win.w }}%"></i>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for l in chart.lines %}<path class="bd c{{ l.k }}" d="{{ l.band }}"/>{% endfor %}{% for l in chart.lines %}<path class="fl c{{ l.k }}" d="{{ l.d }}"/>{% endfor %}<path class="lv" d="M0,{{ chart.lv }} L100,{{ chart.lv }}"/><path class="px" d="{{ chart.line }}"/></svg>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for l in chart.lines %}<path class="bd c{{ l.k }}" d="{{ l.band }}"/>{% endfor %}{% for l in chart.lines %}<path class="fl c{{ l.k }}" d="{{ l.d }}"/>{% endfor %}<path class="lv" d="M0,{{ chart.lv }} L100,{{ chart.lv }}"/><path class="px" d="{{ chart.line }}"/>{% for l in chart.lines %}<path class="ht" data-s="{{ l.k }}" d="{{ l.d }}"/>{% endfor %}</svg>
       <span class="sl-l lv" style="top:{{ chart.lv }}%">7,428</span>
       {% for p in chart.lows %}<i class="sl-p" style="left:{{ p.x }}%;top:{{ p.y }}%"></i>{% endfor %}
       <span class="sl-l bt" style="left:{{ chart.low_x }}%;top:{{ chart.low_y }}%">쌍바닥 11/20 · 12/15</span>
@@ -92,7 +92,7 @@
       <i class="sl-x" id="sl-x"></i>
     </div><div class="sl-mo">{% for m in chart.months %}<em style="left:{{ m.x }}%">{{ m.t }}</em>{% endfor %}</div></div>
 
-    <div class="sl-sc c1{{ here('1') }}" data-s="1" tabindex="0" style="margin-top:16px"><h3><i>1</i>계속 상승<em></em><span class="sl-st">{{ pill['1'] }}</span></h3><dl>
+    <div class="sl-sc c1{{ here('1') }}" data-s="1" tabindex="0"><h3><i>1</i>계속 상승<em></em><span class="sl-st">{{ pill['1'] }}</span></h3><dl>
       <dt>조건</dt><dd>종가가 <b>7,428을 넘으면</b></dd>
       <dt>그래프</dt><dd>7,428에서 출발해 {{ road(1) }}</dd>
       <dt>과거엔</dt><dd>비슷한 쌍바닥 {{ bt.db.n }}번 중 선을 넘은 건 {{ bt.db.up }}번이었어요. 넘은 뒤 석 달은 <b>{{ bt.g['1'].n }}번 중 {{ bt.g['1'].up }}번 올랐어요.</b> 아무 날이나 고르면 석 달 평균 +{{ bt.any.avg }}%예요.</dd></dl></div>
@@ -195,12 +195,18 @@
     if (k) ch.dataset.on = k; else ch.removeAttribute('data-on');
     [].forEach.call(document.querySelectorAll('.sl-sc'), function (c) { c.classList.toggle('on', c.dataset.s === k); });
   }
+  var cards = [].slice.call(document.querySelectorAll('.sl-sc')), box = cards[0].parentNode, after = cards[2].nextElementSibling;
+  function lift(k) {                                       // 그래프에서 고른 카드를 맨 위로, 나머지는 번호 순
+    var c = cards.filter(function (x) { return x.dataset.s === k; });
+    c.concat(cards.filter(function (x) { return x.dataset.s !== k; })).forEach(function (x) { box.insertBefore(x, after); });
+  }
   [].forEach.call(document.querySelectorAll('.sl7 [data-s]'), function (e) {
+    var card = e.classList.contains('sl-sc');                // 카드에 올렸을 땐 순서를 바꾸지 않는다(마우스 밑에서 카드가 달아난다)
     var mouse = function (fn) { return function (v) { if (v.pointerType === 'mouse') fn(); }; };
-    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); }));
-    e.addEventListener('pointerleave', mouse(function () { on(pin); }));
+    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); if (!card) lift(e.dataset.s); }));
+    e.addEventListener('pointerleave', mouse(function () { on(pin); if (!card && pin) lift(pin); }));
     function pick() {
-      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin);
+      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin); if (!card && pin) lift(pin);
       var t = ch.getBoundingClientRect();                 // 휴대폰에선 카드가 길어 그래프가 화면 밖이다
       if (pin && (t.top < 0 || t.bottom > innerHeight)) ch.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }

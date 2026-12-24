@@ -18,7 +18,7 @@
   .mw-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.mw-hd .ltp-h{margin:0}
   .mw-tb{display:flex;background:var(--surface-soft);border-radius:8px;padding:3px}.mw-tb button{border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer}.mw-tb .on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
   .mw-wr{margin:6px 6px 0 44px}.mw-ov,.mw-ch{position:relative;height:310px;touch-action:pan-y}.mw-ov{cursor:crosshair}.mw-ch{height:290px}
-  .mw-wr svg{position:absolute;inset:0;width:100%;height:100%}.mw-wr path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}.mw-ov path{stroke:var(--c);stroke-width:2.2;transition:opacity .15s}.mw-ch path{stroke:var(--ink);stroke-width:1.7}
+  .mw-wr svg{position:absolute;inset:0;width:100%;height:100%}.mw-wr path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}.mw-ov path{stroke:var(--c);stroke-width:2.2;transition:opacity .15s}.mw-ch path{stroke:var(--ink);stroke-width:1.7}.mw-ov path.ht{stroke:transparent;stroke-width:18;pointer-events:stroke;cursor:pointer}
   .mw-g{position:absolute;left:0;right:0;border-top:1px solid var(--hairline)}.mw-g.z{border-color:var(--muted)}.mw-g s{position:absolute;right:100%;top:-8px;margin-right:6px;font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap}
   .mw-d{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink));border:2px solid var(--canvas);transform:translate(-50%,-50%);pointer-events:none;transition:opacity .15s}.mw-d.lo{background:var(--canvas);border-color:var(--c)}
   .mw-t,.mw-e{position:absolute;font-size:12px;font-weight:700;color:var(--c);white-space:nowrap;background:color-mix(in srgb,var(--canvas) 84%,transparent);border-radius:4px;padding:0 3px;transition:opacity .15s}.mw-t{transform:translate(-50%,9px);pointer-events:none}.mw-t.r{transform:translate(-78%,9px)}
@@ -59,9 +59,9 @@
 
   <section class="ltp-card">
     <div class="mw-hd"><div class="ltp-h"><h2>경고한 날을 0으로 맞추면</h2></div>{{ tabs() }}</div>
-    <p class="ltp-lead">같은 회사가 비슷한 경고를 했는데 길이 전부 달랐어요. 선 색과 번호는 아래 카드와 같고, 카드를 누르면 그 선만 또렷해져요.</p>
+    <p class="ltp-lead">같은 회사가 비슷한 경고를 했는데 길이 전부 달랐어요. 선 색과 번호는 아래 카드와 같고, 그래프에서 선을 고르면 그 카드가 바로 아래로 올라와요.</p>
     <div class="mw-wr">{% for k in ('h', 's') %}<div class="mw-ov" data-k="{{ k }}"{% if k == 's' %} hidden{% endif %}>{% for t in ov[k].ticks %}<i class="mw-g{{ ' z' if t.z }}" style="top:{{ t.y }}%"><s>{{ t.v }}</s></i>{% endfor %}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for l in ov[k].lines %}<path class="q{{ l.n }}" d="{{ l.d }}"/>{% endfor %}</svg>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for l in ov[k].lines %}<path class="q{{ l.n }}" d="{{ l.d }}"/>{% endfor %}{% for l in ov[k].lines %}<path class="ht" data-s="{{ l.n }}" d="{{ l.d }}"/>{% endfor %}</svg>
       {% for l in ov[k].lines %}<i class="mw-d q{{ l.n }}" style="left:{{ l.x }}%;top:{{ l.y }}%"></i>{% if l.low %}<i class="mw-d lo q{{ l.n }}" style="left:{{ l.low.x }}%;top:{{ l.low.y }}%"></i><span class="mw-t {{ l.low.side }} q{{ l.n }}" style="left:{{ l.low.x }}%;top:{{ l.low.y }}%">{{ l.low.t }}</span>{% endif %}<button type="button" class="mw-e {{ l.kind }} {{ l.side }} q{{ l.n }}" data-s="{{ l.n }}" style="left:{{ l.x }}%;top:{{ l.y }}%">{{ l.t }}{% if l.kind == 'cut' %} 그래프 위로 ↗{% elif l.kind == 'now' %} 지금 {{ l.v }}{% endif %}</button>{% endfor %}
       <i class="mw-x"></i></div>{% endfor %}
       <div class="mw-ax l">{% for a in xax %}<em style="left:{{ a.x }}%">{{ a.t }}</em>{% endfor %}</div></div>
@@ -123,6 +123,11 @@
     $('.mw-ov').forEach(function (o) { if (n) o.dataset.on = n; else o.removeAttribute('data-on'); });
     $('.mw-sc').forEach(function (c) { c.classList.toggle('on', c.dataset.s === n); });
   }
+  var cards = $('.mw-sc'), box = cards[0].parentNode, after = cards[2].nextElementSibling;
+  function lift(n) {                                       // 그래프에서 고른 카드를 맨 위로, 나머지는 번호 순
+    var c = cards.filter(function (x) { return x.dataset.s === n; });
+    c.concat(cards.filter(function (x) { return x.dataset.s !== n; })).forEach(function (x) { box.insertBefore(x, after); });
+  }
   $('[data-k2]').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.dataset.k2;
@@ -131,11 +136,12 @@
     });
   });
   $('[data-s]').forEach(function (e) {
+    var card = e.classList.contains('mw-sc');                // 카드에 올렸을 땐 순서를 바꾸지 않는다(마우스 밑에서 카드가 달아난다)
     var mouse = function (fn) { return function (v) { if (v.pointerType === 'mouse') fn(); }; };
-    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); }));
-    e.addEventListener('pointerleave', mouse(function () { on(pin); }));
+    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); if (!card) lift(e.dataset.s); }));
+    e.addEventListener('pointerleave', mouse(function () { on(pin); if (!card && pin) lift(pin); }));
     function pick() {
-      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin);
+      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin); if (!card && pin) lift(pin);
       var o = $('.mw-ov').filter(function (x) { return !x.hidden; })[0], t = o.getBoundingClientRect();   // 휴대폰에선 그래프가 화면 밖이다
       if (pin && (t.top < 0 || t.bottom > innerHeight)) o.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }

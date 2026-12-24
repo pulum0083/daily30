@@ -130,7 +130,7 @@
   .sl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:0 0 8px}.sl-leg span{display:inline-flex;align-items:center;gap:5px}.sl-leg i{display:inline-block;flex:none}
   .sl-leg .p{width:16px;border-top:2px solid var(--ink)}.sl-leg .o{width:16px;border-top:2px dashed #D9680B}.sl-leg .w{width:12px;height:12px;border-radius:2px;background:#2F9E6E;opacity:.25}.sl-leg .m{width:18px;border-top:2.4px dashed var(--muted)}
   .sl-leg .u,.sl-leg .d,.sl-leg .r{width:10px;height:10px;border-radius:50%}.sl-leg .u{background:#E86464}.sl-leg .d{background:#5D97F1}.sl-leg .r{border:2px solid var(--ink)}
-  .sl-wrap{margin:4px 92px 0 40px}
+  .sl-wrap{margin:4px 92px 6px 40px}.sl-ch path.ht{stroke:transparent;stroke-width:18;pointer-events:stroke;cursor:pointer}
   .sl-ch{position:relative;height:300px;cursor:crosshair;touch-action:pan-y}
   .sl-ch svg{position:absolute;inset:0;width:100%;height:100%}.sl-ch path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
   .sl-ch .px{stroke:var(--ink);stroke-width:2}.sl-ch .lv{stroke:#D9680B;stroke-width:1.6;stroke-dasharray:5 4}
@@ -193,12 +193,12 @@
 
   <section class="ltp-card">
     <div class="ltp-h"><h2>세 갈래, 과거엔 정말 그랬나</h2></div>
-    <p class="ltp-lead">점선 세 개가 아래 시나리오 1·2·3이에요. 같은 조건이었던 해들이 그 뒤 석 달 <b>평균적으로 걸어간 길</b>을 12/23 지수에 옮겨 그렸어요. 카드를 누르면 그 선만 또렷해지고, 그런 해의 절반이 들어간 범위가 보여요.</p>
+    <p class="ltp-lead">점선 세 개가 아래 시나리오 1·2·3이에요. 같은 조건이었던 해들이 그 뒤 석 달 <b>평균적으로 걸어간 길</b>을 12/23 지수에 옮겨 그렸어요. 그래프에서 선을 고르면 그 카드가 바로 아래로 올라오고, 그런 해의 절반이 들어간 범위가 보여요.</p>
     <div class="sl-leg"><span><i class="p"></i>S&amp;P 500 종가</span><span><i class="o"></i>7,428</span><span><i class="w"></i>산타 구간</span><span><i class="m"></i>시나리오별 과거 평균</span></div>
     <div class="sl-wrap"><div class="sl-ch" id="sl-ch">
       <i class="sl-g" style="top:77.78%"><s>7,000</s></i><i class="sl-g" style="top:40.74%"><s>7,500</s></i><i class="sl-g" style="top:3.7%"><s>8,000</s></i>
       <i class="sl-w" style="left:48.39%;width:4.84%"></i>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bd c1" d="M53.23,46.07 L57.26,38.76 L61.29,29.4 L65.32,28.14 L69.35,21.7 L73.39,21.09 L77.42,10.86 L81.45,10.58 L85.48,9.32 L89.52,9.7 L93.55,7.67 L97.58,3.49 L100.0,2.28 L100.0,32.98 L97.58,38.32 L93.55,37.0 L89.52,48.33 L85.48,49.32 L81.45,42.66 L77.42,40.19 L73.39,44.48 L69.35,47.61 L65.32,44.92 L61.29,48.61 L57.26,45.08 L53.23,46.07 Z"/><path class="bd c2" d="M53.23,47.91 L57.26,41.16 L61.29,35.9 L65.32,32.45 L69.35,29.26 L73.39,24.38 L77.42,19.78 L81.45,25.15 L85.48,20.55 L89.52,15.99 L93.55,15.45 L97.58,21.37 L100.0,19.94 L100.0,66.23 L97.58,65.79 L93.55,64.64 L89.52,67.27 L85.48,66.72 L81.45,70.61 L77.42,69.13 L73.39,69.02 L69.35,65.24 L65.32,62.06 L61.29,58.77 L57.26,56.85 L53.23,47.91 Z"/><path class="bd c3" d="M53.23,58.16 L57.26,49.34 L61.29,48.15 L65.32,39.17 L69.35,37.23 L73.39,29.64 L77.42,25.01 L81.45,18.99 L85.48,20.6 L89.52,34.38 L93.55,25.66 L97.58,11.56 L100.0,17.21 L100.0,86.2 L97.58,80.17 L93.55,80.87 L89.52,78.77 L85.48,66.66 L81.45,75.76 L77.42,68.76 L73.39,66.29 L69.35,66.29 L65.32,71.72 L61.29,68.23 L57.26,69.89 L53.23,58.16 Z"/><path class="fl c1" d="M47.58,49.75 L53.23,46.07 L57.26,42.55 L61.29,38.87 L65.32,36.67 L69.35,36.89 L73.39,31.88 L77.42,31.66 L81.45,31.6 L85.48,35.4 L89.52,33.91 L93.55,27.48 L97.58,20.27 L100.0,22.85"/><path class="fl c2" d="M47.58,49.75 L53.23,47.91 L57.26,48.84 L61.29,46.76 L65.32,47.91 L69.35,44.29 L73.39,45.61 L77.42,43.03 L81.45,44.89 L85.48,44.35 L89.52,41.93 L93.55,39.35 L97.58,40.89 L100.0,39.35"/><path class="fl c3" d="M47.58,49.75 L53.23,58.16 L57.26,59.56 L61.29,58.48 L65.32,55.96 L69.35,49.87 L73.39,49.23 L77.42,47.72 L81.45,49.77 L85.48,48.69 L89.52,53.43 L93.55,50.68 L97.58,46.97 L100.0,49.12"/><path class="lv" d="M0,46.07 L100,46.07"/><path class="px" d="M0.0,29.52 L0.81,28.41 L1.61,24.24 L2.42,20.45 L3.23,17.12 L4.03,18.39 L4.84,21.08 L5.65,17.66 L6.45,17.98 L7.26,18.11 L8.06,24.52 L8.87,22.66 L9.68,28.93 L10.48,26.61 L11.29,24.99 L12.1,21.69 L12.9,28.63 L13.71,31.58 L14.52,27.65 L15.32,24.25 L16.13,22.67 L16.94,24.42 L17.74,34.81 L18.55,37.67 L19.35,35.64 L20.16,26.77 L20.97,51.58 L21.77,49.86 L22.58,37.04 L23.39,39.19 L24.19,31.9 L25.0,33.9 L25.81,36.17 L26.61,46.92 L27.42,52.55 L28.23,53.81 L29.03,64.75 L29.84,84.42 L30.65,60.21 L31.45,62.88 L32.26,64.24 L33.06,55.74 L33.87,52.24 L34.68,47.84 L35.48,48.05 L36.29,47.71 L37.1,55.77 L37.9,61.29 L38.71,58.73 L39.52,58.66 L40.32,74.33 L41.13,72.88 L41.94,78.92 L42.74,85.67 L43.55,79.7 L44.35,63.21 L45.16,55.46 L45.97,51.91 L46.77,54.22 L47.58,49.75"/></svg>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bd c1" d="M53.23,46.07 L57.26,38.76 L61.29,29.4 L65.32,28.14 L69.35,21.7 L73.39,21.09 L77.42,10.86 L81.45,10.58 L85.48,9.32 L89.52,9.7 L93.55,7.67 L97.58,3.49 L100.0,2.28 L100.0,32.98 L97.58,38.32 L93.55,37.0 L89.52,48.33 L85.48,49.32 L81.45,42.66 L77.42,40.19 L73.39,44.48 L69.35,47.61 L65.32,44.92 L61.29,48.61 L57.26,45.08 L53.23,46.07 Z"/><path class="bd c2" d="M53.23,47.91 L57.26,41.16 L61.29,35.9 L65.32,32.45 L69.35,29.26 L73.39,24.38 L77.42,19.78 L81.45,25.15 L85.48,20.55 L89.52,15.99 L93.55,15.45 L97.58,21.37 L100.0,19.94 L100.0,66.23 L97.58,65.79 L93.55,64.64 L89.52,67.27 L85.48,66.72 L81.45,70.61 L77.42,69.13 L73.39,69.02 L69.35,65.24 L65.32,62.06 L61.29,58.77 L57.26,56.85 L53.23,47.91 Z"/><path class="bd c3" d="M53.23,58.16 L57.26,49.34 L61.29,48.15 L65.32,39.17 L69.35,37.23 L73.39,29.64 L77.42,25.01 L81.45,18.99 L85.48,20.6 L89.52,34.38 L93.55,25.66 L97.58,11.56 L100.0,17.21 L100.0,86.2 L97.58,80.17 L93.55,80.87 L89.52,78.77 L85.48,66.66 L81.45,75.76 L77.42,68.76 L73.39,66.29 L69.35,66.29 L65.32,71.72 L61.29,68.23 L57.26,69.89 L53.23,58.16 Z"/><path class="fl c1" d="M47.58,49.75 L53.23,46.07 L57.26,42.55 L61.29,38.87 L65.32,36.67 L69.35,36.89 L73.39,31.88 L77.42,31.66 L81.45,31.6 L85.48,35.4 L89.52,33.91 L93.55,27.48 L97.58,20.27 L100.0,22.85"/><path class="fl c2" d="M47.58,49.75 L53.23,47.91 L57.26,48.84 L61.29,46.76 L65.32,47.91 L69.35,44.29 L73.39,45.61 L77.42,43.03 L81.45,44.89 L85.48,44.35 L89.52,41.93 L93.55,39.35 L97.58,40.89 L100.0,39.35"/><path class="fl c3" d="M47.58,49.75 L53.23,58.16 L57.26,59.56 L61.29,58.48 L65.32,55.96 L69.35,49.87 L73.39,49.23 L77.42,47.72 L81.45,49.77 L85.48,48.69 L89.52,53.43 L93.55,50.68 L97.58,46.97 L100.0,49.12"/><path class="lv" d="M0,46.07 L100,46.07"/><path class="px" d="M0.0,29.52 L0.81,28.41 L1.61,24.24 L2.42,20.45 L3.23,17.12 L4.03,18.39 L4.84,21.08 L5.65,17.66 L6.45,17.98 L7.26,18.11 L8.06,24.52 L8.87,22.66 L9.68,28.93 L10.48,26.61 L11.29,24.99 L12.1,21.69 L12.9,28.63 L13.71,31.58 L14.52,27.65 L15.32,24.25 L16.13,22.67 L16.94,24.42 L17.74,34.81 L18.55,37.67 L19.35,35.64 L20.16,26.77 L20.97,51.58 L21.77,49.86 L22.58,37.04 L23.39,39.19 L24.19,31.9 L25.0,33.9 L25.81,36.17 L26.61,46.92 L27.42,52.55 L28.23,53.81 L29.03,64.75 L29.84,84.42 L30.65,60.21 L31.45,62.88 L32.26,64.24 L33.06,55.74 L33.87,52.24 L34.68,47.84 L35.48,48.05 L36.29,47.71 L37.1,55.77 L37.9,61.29 L38.71,58.73 L39.52,58.66 L40.32,74.33 L41.13,72.88 L41.94,78.92 L42.74,85.67 L43.55,79.7 L44.35,63.21 L45.16,55.46 L45.97,51.91 L46.77,54.22 L47.58,49.75"/><path class="ht" data-s="1" d="M47.58,49.75 L53.23,46.07 L57.26,42.55 L61.29,38.87 L65.32,36.67 L69.35,36.89 L73.39,31.88 L77.42,31.66 L81.45,31.6 L85.48,35.4 L89.52,33.91 L93.55,27.48 L97.58,20.27 L100.0,22.85"/><path class="ht" data-s="2" d="M47.58,49.75 L53.23,47.91 L57.26,48.84 L61.29,46.76 L65.32,47.91 L69.35,44.29 L73.39,45.61 L77.42,43.03 L81.45,44.89 L85.48,44.35 L89.52,41.93 L93.55,39.35 L97.58,40.89 L100.0,39.35"/><path class="ht" data-s="3" d="M47.58,49.75 L53.23,58.16 L57.26,59.56 L61.29,58.48 L65.32,55.96 L69.35,49.87 L73.39,49.23 L77.42,47.72 L81.45,49.77 L85.48,48.69 L89.52,53.43 L93.55,50.68 L97.58,46.97 L100.0,49.12"/></svg>
       <span class="sl-l lv" style="top:46.07%">7,428</span>
       <i class="sl-p" style="left:29.84%;top:84.42%"></i><i class="sl-p" style="left:42.74%;top:85.67%"></i>
       <span class="sl-l bt" style="left:36.29%;top:85.67%">쌍바닥 11/20 · 12/15</span>
@@ -209,7 +209,7 @@
       <i class="sl-x" id="sl-x"></i>
     </div><div class="sl-mo"><em style="left:0.81%">10월</em><em style="left:18.55%">11월</em><em style="left:34.68%">12월</em><em style="left:52.42%">1월</em><em style="left:67.74%">2월</em><em style="left:83.06%">3월</em></div></div>
 
-    <div class="sl-sc c1" data-s="1" tabindex="0" style="margin-top:16px"><h3><i>1</i>계속 상승<em></em><span class="sl-st">아직 · 0.67% 남음</span></h3><dl>
+    <div class="sl-sc c1" data-s="1" tabindex="0"><h3><i>1</i>계속 상승<em></em><span class="sl-st">아직 · 0.67% 남음</span></h3><dl>
       <dt>조건</dt><dd>종가가 <b>7,428을 넘으면</b></dd>
       <dt>그래프</dt><dd>7,428에서 출발해 3월 말 <span class="e">7,741</span> (평균 +4.2%)</dd>
       <dt>과거엔</dt><dd>비슷한 쌍바닥 31번 중 선을 넘은 건 11번이었어요. 넘은 뒤 석 달은 <b>11번 중 9번 올랐어요.</b> 아무 날이나 고르면 석 달 평균 +2.1%예요.</dd></dl></div>
@@ -312,12 +312,18 @@
     if (k) ch.dataset.on = k; else ch.removeAttribute('data-on');
     [].forEach.call(document.querySelectorAll('.sl-sc'), function (c) { c.classList.toggle('on', c.dataset.s === k); });
   }
+  var cards = [].slice.call(document.querySelectorAll('.sl-sc')), box = cards[0].parentNode, after = cards[2].nextElementSibling;
+  function lift(k) {                                       // 그래프에서 고른 카드를 맨 위로, 나머지는 번호 순
+    var c = cards.filter(function (x) { return x.dataset.s === k; });
+    c.concat(cards.filter(function (x) { return x.dataset.s !== k; })).forEach(function (x) { box.insertBefore(x, after); });
+  }
   [].forEach.call(document.querySelectorAll('.sl7 [data-s]'), function (e) {
+    var card = e.classList.contains('sl-sc');                // 카드에 올렸을 땐 순서를 바꾸지 않는다(마우스 밑에서 카드가 달아난다)
     var mouse = function (fn) { return function (v) { if (v.pointerType === 'mouse') fn(); }; };
-    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); }));
-    e.addEventListener('pointerleave', mouse(function () { on(pin); }));
+    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); if (!card) lift(e.dataset.s); }));
+    e.addEventListener('pointerleave', mouse(function () { on(pin); if (!card && pin) lift(pin); }));
     function pick() {
-      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin);
+      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin); if (!card && pin) lift(pin);
       var t = ch.getBoundingClientRect();                 // 휴대폰에선 카드가 길어 그래프가 화면 밖이다
       if (pin && (t.top < 0 || t.bottom > innerHeight)) ch.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
