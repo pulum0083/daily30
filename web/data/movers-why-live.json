@@ -1,33 +1,52 @@
 {
-  "generated_at": "2026-12-24T12:01:28.055235+09:00",
+  "generated_at": "2026-12-24T12:31:23.374903+09:00",
   "date": "2026-12-24",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.44,
-      "surge": 0.34,
-      "events": []
+      "changePct": 1.55,
+      "surge": 0.36,
+      "events": [
+        {
+          "time": "10:43",
+          "headline": "“삼성전자 35만원 간다”…IBK투자증권, 4분기 실적 전망 낮춰도 목표가 유지",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBiV3d5cjJZSmZEQkdlN3lSMjVlcC16NXhiczM3bWE3NWl0b3lRa1hwU0s4Z0tEMmg1N1M3R29WZzE4akhZbHloWkpzcmxYa200WTBUaUR5amxLY1d3RUstM3RDZ0Y?oc=5",
+          "source": "디지털데일리",
+          "why": "IBK투자증권은 4분기 실적 전망을 낮췄음에도 불구하고 삼성전자의 목표 주가를 35만원으로 유지했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "00:02",
+          "headline": "삼성전자·SK하이닉스 주가 부진의 역설…\"막대한 이익, 주주환원·투자로 풀어야\"",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kWEVBRERNZXN3Z2xIQzE3MS1HZVJDMm1XOGJobUM3cXA4WmVZTi02X3BZWHo4MG1Xa0s3dDhmUDFPbFMxRmxQUlkzSDNPbFFrcURDOEdRSDNDQQ?oc=5",
+          "source": "파이낸셜뉴스",
+          "why": "삼성전자·SK하이닉스 주가 부진의 역설…\"막대한 이익, 주주환원·투자로 풀어야\" (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 0.08,
-      "surge": 0.26,
+      "changePct": 0.21,
+      "surge": 0.29,
       "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 4.27,
-      "surge": 1.47,
+      "changePct": 3.48,
+      "surge": 1.53,
       "events": [
         {
           "time": "10:15",
           "headline": "현대차, 기관 5일 연속 순매수행진... 주가 +3.79%",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAxc1pfS0dvVmRJTVFWMmhETjNxaEdJLUxJWmZhNEpYcGR3dkRFYWdodlEzTmE5ekdVM3JLOEg1MmhOQTdwNnZHTXgxbGgxQnJCaXIwS1VneDRmMjhO?oc=5",
           "source": "뉴스핌",
-          "why": "현대차가 기관의 5일 연속 순매수에 힘입어 주가 3.79% 상승을 기록했다.",
+          "why": "현대차가 기관의 5일 연속 순매수에 힘입어 주가가 3.79% 상승했다.",
           "tier": "why",
           "sentiment": "pos"
         },
