@@ -613,6 +613,13 @@ jobs:
         timeout-minutes: 4
         run: python3 scripts/earnings_pages.py --date "$(TZ=Asia/Seoul date +%F)"
 
+      # 모건스탠리 반도체 겨울(2026-12-24) — 오늘 정규장 종가를 쌓고 글과 홈 줄을 다시 쓴다. 종가가 아직이면 직전 페이지가 남는다.
+      - name: 🧭 시장 전망 — 모건스탠리 반도체 겨울 (실패해도 발행 계속)
+        if: steps.holiday.outputs.open == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/ms_winter.py
+
       - name: 💾 HTML & 데이터 커밋 → main 푸시
         if: steps.holiday.outputs.open == 'true'
         run: |

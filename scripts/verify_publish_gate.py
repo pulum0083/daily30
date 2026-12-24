@@ -147,10 +147,10 @@ def expected_pages() -> list:
     if street.exists():
         sid = _load(street)["id"]
         pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
-    santa = CONFIG_DIR / "santa_7428.json"   # 산타랠리와 7,428(2026-12-24)
-    if santa.exists():
-        sid = _load(santa)["id"]
-        pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
+    for name in ("santa_7428.json", "ms_winter.json"):   # 산타랠리와 7,428 · 모건스탠리 반도체 겨울(2026-12-24)
+        if (CONFIG_DIR / name).exists():
+            sid = _load(CONFIG_DIR / name)["id"]
+            pages.append((WEB_DIR / "views" / sid / "index.html", f"{SITE_BASE}/views/{sid}/"))
     earn = CONFIG_DIR / "earnings_events.json"   # 실적 이벤트 페이지(2026-12-06)
     if earn.exists():
         pages.append((WEB_DIR / "earnings" / "index.html", f"{SITE_BASE}/earnings/"))   # 일정표(2026-12-22)

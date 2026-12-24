@@ -233,9 +233,10 @@ def main():
     today = date.fromisoformat(a.date) if a.date else datetime.now(KST).date()
     conf = json.loads(CONFIG.read_text(encoding="utf-8"))
     rows, ok = [], False
+    import ms_winter                       # 모건스탠리 반도체 겨울(2026-12-24) — 저장된 종가로 줄만 낸다(종가는 저녁 마감 잡이 쌓는다)
     import santa_line                      # 산타랠리와 7,428(2026-12-24) — 홈 블록 맨 위 줄
     import street_targets                  # 월가 연말 목표치(2026-12-22) — 그다음 줄. 어느 쪽이 실패해도 나머지 줄은 그대로 쓴다
-    for name, mod in (("산타랠리와 7,428", santa_line), ("월가 목표치", street_targets)):
+    for name, mod in (("산타랠리와 7,428", santa_line), ("모건스탠리 반도체 겨울", ms_winter), ("월가 목표치", street_targets)):
         try:
             done, row = mod.run(today, a.render_only)
             ok = done or ok

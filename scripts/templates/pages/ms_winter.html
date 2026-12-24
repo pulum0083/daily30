@@ -1,0 +1,162 @@
+{# 모건스탠리 반도체 겨울(/views/ms-memory-winter/, 2026-12-24 시안 docs/prototypes/2026-12-24-ms-winter.html).
+   경고 날짜·목표가는 scripts/config/ms_winter.json, 주가·등락은 ms_winter.py가 정규장 공식 종가로 매일 계산한다(§0).
+   그래프 선 색·번호는 아래 카드와 같다. #}
+{% extends "base.html" %}
+{% block title %}모건스탠리 반도체 겨울 — 경고 세 번과 SK하이닉스·삼성전자 주가 | 더블샷(Double-Shot){% endblock %}
+{% block og_title %}첫 겨울은 늦게 왔고 두 번째 겨울은 옆집에 왔다{% endblock %}
+{% block og_desc %}모건스탠리의 메모리 반도체 경고 세 번(2021년·2024년·2026년) 뒤 SK하이닉스와 삼성전자 주가가 실제로 어떻게 움직였는지 정규장 종가로 맞춰 봤어요. {{ asof_label }} 종가 기준.{% endblock %}
+{% block head_extra %}
+{% include "pages/_lt_css.html" %}
+<style>
+  .mw i,.mw em,.mw s{font-style:normal;text-decoration:none}.mw [hidden]{display:none!important}
+  .mw .ltp-title{font-size:25px;line-height:1.38;word-break:keep-all}.mw-eye{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  .mw .ltp-lead{font-size:14.5px}.mw .ltp-card .ltp-lead{font-size:13.5px;margin-bottom:12px}
+  .mw .q1{--c:#475569}.mw .q2{--c:#B7791F}.mw .q3{--c:#7C3AED}html.dark .mw .q1{--c:#A9B4C6}html.dark .mw .q2{--c:#E0A84A}html.dark .mw .q3{--c:#A78BFA}
+  .mw .up{color:#E03131}.mw .dn{color:#2775ED}
+  .mw-k{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0 18px}.mw-k>div{padding:0 14px;border-left:1px solid var(--hairline)}.mw-k>div:first-child{padding-left:0;border-left:0}.mw-k span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}.mw-k b{display:block;font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums}.mw-k em{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+  .mw-no{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);color:var(--canvas);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .mw-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.mw-hd .ltp-h{margin:0}
+  .mw-tb{display:flex;background:var(--surface-soft);border-radius:8px;padding:3px}.mw-tb button{border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer}.mw-tb .on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+  .mw-wr{margin:6px 6px 0 44px}.mw-ov,.mw-ch{position:relative;height:310px;touch-action:pan-y}.mw-ov{cursor:crosshair}.mw-ch{height:290px}
+  .mw-wr svg{position:absolute;inset:0;width:100%;height:100%}.mw-wr path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}.mw-ov path{stroke:var(--c);stroke-width:2.2;transition:opacity .15s}.mw-ch path{stroke:var(--ink);stroke-width:1.7}
+  .mw-g{position:absolute;left:0;right:0;border-top:1px solid var(--hairline)}.mw-g.z{border-color:var(--muted)}.mw-g s{position:absolute;right:100%;top:-8px;margin-right:6px;font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap}
+  .mw-d{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink));border:2px solid var(--canvas);transform:translate(-50%,-50%);pointer-events:none;transition:opacity .15s}.mw-d.lo{background:var(--canvas);border-color:var(--c)}
+  .mw-t,.mw-e{position:absolute;font-size:12px;font-weight:700;color:var(--c);white-space:nowrap;background:color-mix(in srgb,var(--canvas) 84%,transparent);border-radius:4px;padding:0 3px;transition:opacity .15s}.mw-t{transform:translate(-50%,9px);pointer-events:none}.mw-t.r{transform:translate(-78%,9px)}
+  .mw-e{border:0;font-family:inherit;cursor:pointer;padding:1px 3px}.mw-e.now{transform:translate(-50%,9px)}.mw-e.now.l{transform:translate(-14px,9px)}.mw-e.now.r{transform:translate(-88%,9px)}.mw-e.end{left:100%!important;transform:translate(-100%,-190%)}.mw-e.cut{transform:translate(calc(-100% - 9px),-4px)}
+  .mw-ov[data-on="1"] :is(.q2,.q3),.mw-ov[data-on="2"] :is(.q1,.q3),.mw-ov[data-on="3"] :is(.q1,.q2){opacity:.15}
+  .mw-x{position:absolute;top:0;bottom:0;border-left:1px solid var(--muted);opacity:0;pointer-events:none}
+  .mw-ax{position:relative;height:24px}.mw-ax em{position:absolute;font-size:12px;color:var(--muted);padding-top:6px;transform:translateX(-50%);white-space:nowrap}.mw-ax.l em:first-child{transform:none}
+  .mw-sc{border:1px solid var(--hairline);border-radius:12px;padding:15px 16px;margin-top:10px;cursor:pointer;transition:box-shadow .15s,border-color .15s}.mw-sc.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+  .mw-sc h3{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:800;color:var(--ink);margin:0}.mw-sc h3 i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--canvas);font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}
+  .mw-st{margin-left:auto;font-size:12px;font-weight:800;color:var(--canvas);background:var(--c);border-radius:999px;padding:4px 11px;white-space:nowrap}.mw-wh{font-size:12.5px;color:var(--muted);margin:4px 0 9px 30px}
+  .mw-sc dl{display:grid;grid-template-columns:46px 1fr;gap:6px 10px;margin:0;font-size:13.5px;line-height:1.6;word-break:keep-all}.mw-sc dt{font-size:12.5px;color:var(--muted);padding-top:1px}.mw-sc dd{margin:0;color:var(--ink)}
+  .mw .mw-rt{margin-top:11px;background:var(--surface-soft);border-radius:8px}.mw .mw-rt th,.mw .mw-rt td{font-size:13px;padding:6px 9px;border:0}.mw .mw-rt th{font-size:12px;font-weight:600}.mw .mw-rt td{font-weight:700;border-top:1px solid var(--hairline)}.mw .mw-rt td:first-child{font-weight:600}.mw .mw-rt td.up{color:#E03131}.mw .mw-rt td.dn{color:#2775ED}.mw-rt small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+  .mw-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:8px}.mw-lg span{display:inline-flex;align-items:center;gap:5px}.mw-lg i{display:inline-block;width:10px;height:10px;border-radius:50%}.mw-lg .p{width:16px;height:0;border-radius:0;border-top:2px solid var(--ink)}
+  .mw-sm{position:absolute;border-left:2px solid;transform:translateX(-1px);opacity:.45}.mw-sm.up{border-color:#E86464}.mw-sm.dn{border-color:#5D97F1}
+  .mw-tp{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid var(--canvas);transform:translate(-50%,-50%);cursor:pointer;outline:none}.mw-tp::after{content:"";position:absolute;inset:-9px}.mw-tp.up{background:#E86464}.mw-tp.dn{background:#5D97F1}.mw-tp.k{background:#94A3B8}.mw-tp:hover,.mw-tp:focus{box-shadow:0 0 0 3px rgba(120,130,150,.35)}
+  .mw-two{display:grid;grid-template-columns:1fr 1fr}.mw-two>div{padding:2px 20px 2px 0;font-size:13.5px;line-height:1.65;color:var(--ink);word-break:keep-all}.mw-two>div+div{padding:2px 0 2px 20px;border-left:1px solid var(--hairline)}.mw-two h4{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:14.5px}.mw-two p{margin:8px 0 0}.mw-two .big{font-size:21px;font-weight:800;margin:0}.mw-two small{font-size:12.5px;color:var(--muted)}
+  .mw-nt{font-size:12.5px;color:var(--muted);line-height:1.6;margin:12px 0 0;word-break:keep-all}.mw-qt{border-top:1px solid var(--hairline);padding-top:13px;font-size:13.5px;line-height:1.65;color:var(--ink);margin-top:15px;word-break:keep-all}
+  .mw-br{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;font-size:13.5px;color:var(--ink);margin-top:9px}.mw-br div{position:relative;height:28px;background:var(--surface-soft);border-radius:6px;overflow:hidden}.mw-br i{position:absolute;left:0;top:0;bottom:0;background:#94A3B8;opacity:.45}.mw-br span{position:absolute;top:5px;font-size:12.5px;font-weight:700;padding:0 8px;white-space:nowrap}.mw-br .t{right:0;color:var(--muted)}
+  .mw-warn{background:#FEF3C7;border-radius:10px;padding:12px 14px 12px 30px;margin:0;font-size:13px;line-height:1.7;color:#5B4A1F;word-break:keep-all}html.dark .mw-warn{background:rgba(183,121,31,.16);color:var(--ink)}
+  .mw details{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}.mw summary{font-weight:700;cursor:pointer}.mw details a{color:var(--muted)}
+  .mw-tip{position:fixed;z-index:60;background:#13151A;color:#fff;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;pointer-events:none;display:none;max-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.mw-tip b{display:block;font-weight:800}html.dark .mw-tip{background:#2a3142}
+  @media(max-width:560px){.mw .ltp-title{font-size:22px}.mw-k>div{padding:0 9px}.mw-k span{font-size:12px;gap:4px;letter-spacing:-.3px}.mw-k b{font-size:21px}.mw-k em{font-size:12px}.mw .ltp-card{padding:16px 13px}.mw-wr{margin-left:40px;margin-right:2px}.mw-ov{height:290px}.mw-two{grid-template-columns:1fr}.mw-two>div,.mw-two>div+div{padding:0;border-left:0}.mw-two>div+div{border-top:1px solid var(--hairline);margin-top:13px;padding-top:13px}.mw-sc{padding:14px 12px}.mw-sc h3{font-size:15.5px}.mw-sc dl{grid-template-columns:40px 1fr}.mw .mw-rt th,.mw .mw-rt td{padding:6px 5px;font-size:12.5px}.mw-wh{margin-left:0}.mw-ax.l em:nth-child(2){display:none}}
+</style>
+{% endblock %}
+{% macro tabs() %}<div class="mw-tb">{% for k in ('h', 's') %}<button type="button" data-k2="{{ k }}"{% if k == 'h' %} class="on"{% endif %}>{{ names[k] }}</button>{% endfor %}</div>{% endmacro %}
+{% macro card(n, when, name, pill) %}<div class="mw-sc q{{ n }}" data-s="{{ n }}" tabindex="0"><h3><i>{{ n }}</i>{{ name }}<span class="mw-st">{{ pill }}</span></h3><p class="mw-wh">{{ when }}</p><dl>{{ caller() }}</dl>
+      <table class="mw-rt"><tr><th></th>{% for h in tb[n].head %}<th>{{ h }}</th>{% endfor %}</tr>{% for r in tb[n].rows %}<tr><td>{{ r.name }}</td>{% for c in r.cells %}<td class="{{ c.c }}">{{ c.v }}</td>{% endfor %}<td><b class="dn">{{ r.low }}</b><small>{{ r.low_d }}</small></td></tr>{% endfor %}</table></div>{% endmacro %}
+{% block body %}
+<main class="ltp mw">
+  <div class="ltp-crumb">
+    <button class="ltp-back" onclick="if(history.length>1)history.back();else location.href='/stocks/'" aria-label="뒤로 가기"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span><a href="/stocks/">종목 홈</a> › 시장 전망 › 모건스탠리 반도체 겨울</span>
+  </div>
+  <p class="mw-eye">SK하이닉스 · 삼성전자 · 매일 정규장 종가로 갱신 · 지금은 {{ asof_label }} 종가</p>
+  <h1 class="ltp-title">첫 겨울은 늦게 왔고<br>두 번째 겨울은 옆집에 왔다</h1>
+  <p class="ltp-lead">모건스탠리는 ‘반도체 저승사자’로 불려요. 2021년과 2024년에 메모리의 겨울을 예고했고, 2026년 7월엔 비중을 줄이라고 했어요. 세 번의 경고 뒤 두 회사 주가가 실제로 어떻게 움직였는지 맞춰 봤어요.</p>
+  <div class="mw-k">{% for n, k, v, c, e in kpis %}<div class="q{{ n }}"><span><i class="mw-no">{{ n }}</i>{{ k }}</span><b class="{{ c }}">{{ v }}</b><em>{{ e }}</em></div>{% endfor %}</div>
+
+  <section class="ltp-card">
+    <div class="mw-hd"><div class="ltp-h"><h2>경고한 날을 0으로 맞추면</h2></div>{{ tabs() }}</div>
+    <p class="ltp-lead">같은 회사가 비슷한 경고를 했는데 길이 전부 달랐어요. 선 색과 번호는 아래 카드와 같고, 카드를 누르면 그 선만 또렷해져요.</p>
+    <div class="mw-wr">{% for k in ('h', 's') %}<div class="mw-ov" data-k="{{ k }}"{% if k == 's' %} hidden{% endif %}>{% for t in ov[k].ticks %}<i class="mw-g{{ ' z' if t.z }}" style="top:{{ t.y }}%"><s>{{ t.v }}</s></i>{% endfor %}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for l in ov[k].lines %}<path class="q{{ l.n }}" d="{{ l.d }}"/>{% endfor %}</svg>
+      {% for l in ov[k].lines %}<i class="mw-d q{{ l.n }}" style="left:{{ l.x }}%;top:{{ l.y }}%"></i>{% if l.low %}<i class="mw-d lo q{{ l.n }}" style="left:{{ l.low.x }}%;top:{{ l.low.y }}%"></i><span class="mw-t {{ l.low.side }} q{{ l.n }}" style="left:{{ l.low.x }}%;top:{{ l.low.y }}%">{{ l.low.t }}</span>{% endif %}<button type="button" class="mw-e {{ l.kind }} {{ l.side }} q{{ l.n }}" data-s="{{ l.n }}" style="left:{{ l.x }}%;top:{{ l.y }}%">{{ l.t }}{% if l.kind == 'cut' %} 그래프 위로 ↗{% elif l.kind == 'now' %} 지금 {{ l.v }}{% endif %}</button>{% endfor %}
+      <i class="mw-x"></i></div>{% endfor %}
+      <div class="mw-ax l">{% for a in xax %}<em style="left:{{ a.x }}%">{{ a.t }}</em>{% endfor %}</div></div>
+
+    {% call card('1', '2021년 8월 11일 · 숀 킴', '“메모리, 겨울이 온다”', '늦게 왔다') %}<dt>이유</dt><dd>D램 값이 꺾이고 2022년부터 공급이 남아돈다</dd><dt>목표가</dt><dd>SK하이닉스 15.6만 → <b>8만원</b>, 삼성전자 9.8만 → 8.9만원</dd><dt>그 뒤</dt><dd>SK하이닉스는 여섯 달 뒤 오히려 <b class="up">{{ m1_6 }}</b>였어요. 겨울은 2022년 여름에야 왔고, 목표가 8만원에는 <b>1년 4개월 뒤</b>(2022년 12월 7일) 닿았어요.</dd>{% endcall %}
+    {% call card('2', '2024년 9월 15일 · 숀 킴', '“겨울이 다가온다”', '옆집에 왔다') %}<dt>이유</dt><dd>재고가 쌓이고, 2025년부터 값이 내리고, HBM 성장도 둔해진다</dd><dt>목표가</dt><dd>SK하이닉스 26만 → <b>12만원</b>(비중축소), 삼성전자 10.5만 → 7.6만원</dd><dt>그 뒤</dt><dd>SK하이닉스는 12만원 근처에도 안 갔고 1년 뒤 <b class="up">{{ m2_12 }}</b>였어요. 정작 빠진 건 비중확대로 남겨 둔 삼성전자였어요. 두 달 만에 <b class="dn">{{ s2_low }}</b>.</dd>{% endcall %}
+    {% call card('3', '2026년 7월 6일 · 투자전략 보고서', '반도체 비중을 줄여라', '바로 왔다') %}<dt>이유</dt><dd>빅테크가 AI 투자를 줄이면 반도체 이익 눈높이도 내려간다</dd><dt>목표가</dt><dd>기사에는 목표가를 바꿨다는 내용도, ‘겨울’이라는 말도 없어요.</dd><dt>그 뒤</dt><dd>다음 날 SK하이닉스가 6.1% 빠졌고, 가장 낮았을 땐 <b class="dn">{{ m3_low }}</b>, 지금은 <b class="{{ m3c }}">{{ m3 }}</b>예요. 세 번 중 가장 빨리, 가장 크게 왔어요.</dd>{% endcall %}
+    <p class="mw-nt">기준은 보고서가 나온 날(쉬는 날이면 직전 거래일) 종가예요. 2021년은 보고서가 나온 당일 이미 SK하이닉스가 6.2% 빠진 뒤의 값이에요.</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>왜 한 번은 맞고 한 번은 빗나갔나</h2></div>
+    <p class="ltp-lead">2021년과 2024년 모두 ‘메모리 값이 내린다’가 근거였어요. 갈린 건 그 뒤 실적이었어요.</p>
+    <div class="mw-two"><div class="q1"><h4><i class="mw-no">1</i>2021년: 진짜 공급이 넘쳤다</h4><div class="big dn">−7조 7,303억원</div><small>SK하이닉스 2023년 영업손실</small><p>세계 D램 매출은 2021년 4분기 −5.8%로 꺾이기 시작해, 2022년 4분기엔 한 분기 만에 −32.5%가 됐어요.</p></div><div class="q2"><h4><i class="mw-no">2</i>2024년: AI가 겨울을 덮었다</h4><div class="big up">+23조 4,673억원</div><small>SK하이닉스 2024년 영업이익(당시 사상 최대)</small><p>HBM 같은 AI용 메모리가 실적을 끌어올렸어요.</p></div></div>
+    <div class="mw-qt"><b>한 달 만에 나온 반성문.</b> 2024년 10월 말 모건스탠리는 SK하이닉스 전망이 <b>“단기적으로 틀렸다”</b>고 인정했어요. 그런데 보고서 제목은 ‘겨울은 항상 마지막에 웃는다’였고, 목표가는 12만원에서 13만원으로만 올렸어요.</div>
+  </section>
+
+  <section class="ltp-card">
+    <div class="mw-hd"><div class="ltp-h"><h2>목표가는 주가를 따라갔다</h2></div>{{ tabs() }}</div>
+    <p class="ltp-lead">점은 모건스탠리가 새로 낸 목표가, 세로 막대는 바꾸기 전에서 얼마나 옮겼는지예요. 2024년에 12만원을 부른 SK하이닉스를 2년도 안 돼 <b>260만원</b>으로 불렀어요.</p>
+    <div class="mw-lg"><span><i class="p"></i>주가</span><span><i style="background:#E86464"></i>목표가 올림</span><span><i style="background:#5D97F1"></i>목표가 내림</span><span><i style="background:#94A3B8"></i>그때 목표가(바꾸기 전 값 미확인)</span></div>
+    {% for k in ('h', 's') %}{% set t = tg[k] %}<div class="mw-wr" data-k="{{ k }}"{% if k == 's' %} hidden{% endif %}><div class="mw-ch">{% for g in t.ticks %}<i class="mw-g" style="top:{{ g.y }}%"><s>{{ g.v }}</s></i>{% endfor %}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ t.line }}"/></svg>
+      {% for d in t.dots %}{% if d.h is not none %}<i class="mw-sm {{ d.c }}" style="left:{{ d.x }}%;top:{{ d.top }}%;height:{{ d.h }}%"></i>{% endif %}<i class="mw-tp {{ d.c }}" tabindex="0" style="left:{{ d.x }}%;top:{{ d.y }}%" data-tip="{{ d.tip }}"></i>{% endfor %}<i class="mw-d" style="left:{{ t.now.x }}%;top:{{ t.now.y }}%"></i></div>
+      <div class="mw-ax">{% for y in t.years %}<em style="left:{{ y.x }}%">{{ y.t }}</em>{% endfor %}</div></div>{% endfor %}
+    <p class="mw-nt">세로축은 같은 간격이 같은 비율이에요(로그). 기사로 숫자를 확인한 것만 찍었어요. 사이에 바뀐 목표가가 더 있어요.</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>지금은 어디쯤인가</h2><small>{{ asof_label }} 종가</small></div>
+    <p class="ltp-lead">{{ t_label }}, 숀 킴은 목표가를 크게 내리면서도 의견은 ‘비중확대’로 뒀어요. 2028년부터 이익이 절벽처럼 꺾일 수 있다는 이유였어요. {{ now_say | safe }}</p>
+    {% for r in now %}<div class="mw-br"><b>{{ r.name }}</b><div><i style="width:{{ r.w }}%"></i><span>{{ r.px }}원</span><span class="t">목표가 {{ r.tg }}원</span></div></div>{% endfor %}
+    <p class="mw-nt">지금 주가는 목표가보다 {% for r in now %}{{ r.name }} {{ r.gap }}% {{ '위' if r.over else '아래' }}{{ ', ' if not loop.last }}{% endfor %}예요. {% if none_over %}겨울을 외치던 곳의 목표가가 주가 위에 있는 건 바닥이라는 뜻이 아니라, 주가가 목표가보다 더 빨리 내려왔다는 뜻이에요.{% endif %}</p>
+  </section>
+
+  <section class="ltp-card">
+    <div class="ltp-h"><h2>읽을 때 주의할 점</h2></div>
+    <ul class="mw-warn"><li>경고는 세 번뿐이라 ‘몇 번 맞았다’로 실력을 말하기엔 적어요.</li><li>같은 하락에도 다른 이유가 섞여 있어요. 첫 경고 뒤 코스피도 {{ k_low }} 빠졌고, 2026년 7월 경고 뒤로는 코스피도 {{ k3 }}.</li><li>세 번째 경고는 메모리 담당 보고서가 아니라 투자전략 쪽 글로 보이고, 기사에 쓴 사람이 나오지 않아요. 8월 6일엔 반대로 ‘다시 살 만하다’고 했고, 그 뒤 SK하이닉스는 {{ re }}예요.</li><li>과거 기록이지 예측이 아니고, 매매 권유도 아니에요.</li></ul>
+    <details><summary>어떻게 계산했나요</summary>정규장 종가(원), 배당 제외. 3개월·6개월·1년은 달력으로 같은 날(쉬는 날이면 직전 거래일)이고, 바닥은 2년 안에서 가장 낮은 종가예요.</details>
+    <details><summary>출처</summary>{% for x in c.sources %}<a href="{{ x.url }}" rel="nofollow noopener" target="_blank">{{ x.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}</details>
+  </section>
+  <div class="ltp-links"><a href="/stocks/">종목 홈 ›</a><a href="/views/santa-7428/">산타랠리와 7,428 ›</a><a href="/stocks/sector/semicon/">반도체 섹터 ›</a></div>
+</main>
+<div class="mw-tip" id="mw-tip"></div>
+<script type="application/json" id="mw-data">{{ js | safe }}</script>
+<script>
+(function () {
+  var J = JSON.parse(document.getElementById('mw-data').textContent), W = J.W, tip = document.getElementById('mw-tip'), pin = '';
+  var $ = function (q) { return [].slice.call(document.querySelectorAll('.mw ' + q)); };
+  function show(rows, x, y) {
+    tip.textContent = '';
+    rows.forEach(function (t, i) { var e = document.createElement(i ? 'div' : 'b'); e.textContent = t; tip.appendChild(e); });
+    tip.style.display = 'block';
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8) + 'px';
+    tip.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + 'px';
+  }
+  function hide() { tip.style.display = 'none'; $('.mw-x').forEach(function (c) { c.style.opacity = 0; }); }
+  function on(n) {
+    $('.mw-ov').forEach(function (o) { if (n) o.dataset.on = n; else o.removeAttribute('data-on'); });
+    $('.mw-sc').forEach(function (c) { c.classList.toggle('on', c.dataset.s === n); });
+  }
+  $('[data-k2]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.k2;
+      $('[data-k2]').forEach(function (x) { x.classList.toggle('on', x.dataset.k2 === k); });
+      $('[data-k]').forEach(function (x) { x.hidden = x.dataset.k !== k; });
+    });
+  });
+  $('[data-s]').forEach(function (e) {
+    var mouse = function (fn) { return function (v) { if (v.pointerType === 'mouse') fn(); }; };
+    e.addEventListener('pointerenter', mouse(function () { on(e.dataset.s); }));
+    e.addEventListener('pointerleave', mouse(function () { on(pin); }));
+    function pick() {
+      pin = pin === e.dataset.s ? '' : e.dataset.s; on(pin);
+      var o = $('.mw-ov').filter(function (x) { return !x.hidden; })[0], t = o.getBoundingClientRect();   // 휴대폰에선 그래프가 화면 밖이다
+      if (pin && (t.top < 0 || t.bottom > innerHeight)) o.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    e.addEventListener('click', pick);
+    if (e.tagName !== 'BUTTON') e.addEventListener('keydown', function (v) { if (v.key === 'Enter') pick(); });
+  });
+  $('.mw-ov').forEach(function (o) {
+    o.addEventListener('pointermove', function (e) {
+      var r = o.getBoundingClientRect(), j = Math.max(0, Math.min(W, Math.round((e.clientX - r.left) / r.width * W))), D = J.D[o.dataset.k], rows = ['경고 뒤 ' + j + '거래일'];
+      ['1', '2', '3'].forEach(function (n, i) { var v = D[n][j]; if (v != null) rows.push(['2021년', '2024년', '2026년'][i] + ' ' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'); });
+      var c = o.querySelector('.mw-x'); c.style.left = j / W * 100 + '%'; c.style.opacity = 1;
+      show(rows, e.clientX, e.clientY);
+    });
+    o.addEventListener('pointerleave', hide);
+  });
+  $('[data-tip]').forEach(function (e) {
+    var go = function () { var r = e.getBoundingClientRect(); show(e.dataset.tip.split('|'), r.left + 6, r.top); };
+    ['pointerenter', 'focus', 'click'].forEach(function (t) { e.addEventListener(t, go); });
+    ['pointerleave', 'blur'].forEach(function (t) { e.addEventListener(t, hide); });
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+{% endblock %}

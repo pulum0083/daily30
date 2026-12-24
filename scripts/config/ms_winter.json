@@ -1,0 +1,57 @@
+{
+ "_note": "모건스탠리 반도체 경고 세 번(2026-12-24) — 경고 날짜·목표가·출처는 기사로 확인해 손으로 적는다. 주가·등락은 ms_winter.py가 정규장 공식 종가로 계산한다. 목표가가 바뀌면 targets 두 목록 맨 뒤에 한 줄씩 더한다. from이 null이면 바꾸기 전 값을 확인하지 못한 것.",
+ "id": "ms-memory-winter",
+ "codes": {
+  "h": "000660",
+  "s": "005930"
+ },
+ "names": {
+  "h": "SK하이닉스",
+  "s": "삼성전자"
+ },
+ "calls": [
+  {"n": "1", "d": "2021-08-11", "t": "2021년 8월"},
+  {"n": "2", "d": "2024-09-15", "t": "2024년 9월"},
+  {"n": "3", "d": "2026-07-06", "t": "2026년 7월"}
+ ],
+ "reentry": "2026-08-06",
+ "targets": {
+  "h": [
+   {"d": "2021-08-11", "from": 156000, "to": 80000},
+   {"d": "2024-09-15", "from": 260000, "to": 120000},
+   {"d": "2024-10-25", "from": 120000, "to": 130000, "label": "2024.10월 말"},
+   {"d": "2025-03-18", "from": 150000, "to": 230000},
+   {"d": "2025-09-21", "from": 260000, "to": 410000},
+   {"d": "2025-11-10", "from": null, "to": 730000},
+   {"d": "2026-01-30", "from": 840000, "to": 1100000},
+   {"d": "2026-08-06", "from": null, "to": 2600000},
+   {"d": "2026-11-09", "from": 2600000, "to": 1600000}
+  ],
+  "s": [
+   {"d": "2021-08-11", "from": 98000, "to": 89000},
+   {"d": "2024-09-15", "from": 105000, "to": 76000},
+   {"d": "2025-03-18", "from": 65000, "to": 70000},
+   {"d": "2025-09-21", "from": 86000, "to": 96000},
+   {"d": "2025-11-10", "from": null, "to": 144000},
+   {"d": "2026-01-30", "from": 170000, "to": 210000},
+   {"d": "2026-08-06", "from": null, "to": 375000},
+   {"d": "2026-11-09", "from": 381000, "to": 309000}
+  ]
+ },
+ "sources": [
+  {"name": "아시아경제 2021.8.12", "url": "https://www.asiae.co.kr/en/article/2021081210044459332"},
+  {"name": "테크뉴스 2021.8.13", "url": "https://finance.technews.tw/2021/08/13/analysts-worry-that-the-memory-industry-is-about-to-usher-in-winter/"},
+  {"name": "코리아중앙데일리 2024.9.19", "url": "https://v.daum.net/v/20240919120010001"},
+  {"name": "MTN 2024.9.24", "url": "https://news.mtn.co.kr/news-detail/2024092414163353183"},
+  {"name": "에너지경제 2024.10.25", "url": "https://m.ekn.kr/view.php?key=20241025029061050"},
+  {"name": "헤럴드경제 2025.9.21", "url": "https://www.heraldk.com/article/2025092117482617722"},
+  {"name": "SBS Biz 2025.11", "url": "https://biz.sbs.co.kr/amp/article/20000271500"},
+  {"name": "한국경제 2026.2.2", "url": "https://www.hankyung.com/article/2026020290081"},
+  {"name": "헤럴드경제 2026.7.7", "url": "https://www.heraldk.com/article/2026070700025408618"},
+  {"name": "BigGo 2026.8", "url": "https://finance.biggo.com/news/e44f86b7-3781-4ed6-b15b-5ab16989319d"},
+  {"name": "세계일보 2026.11.10", "url": "https://www.segye.com/newsView/20261110510154"},
+  {"name": "트렌드포스 2023.3.2", "url": "https://www.trendforce.com/presscenter/news/20230302-11588.html"},
+  {"name": "트렌드포스 2022.2.17", "url": "https://www.trendforce.com/news/2022/02/17/overall-dram-output-decreased-nearly-6-qoq-in-4q21-due-to-decline-in-shipments-and-pricing-says-trendforce/"},
+  {"name": "뉴시스 2025.1.23", "url": "https://mobile.newsis.com/view/NISX20250123_0003042976"}
+ ]
+}

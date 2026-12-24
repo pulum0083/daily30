@@ -417,9 +417,23 @@
     return ltRow(r.url, esc(r.k), md(r.asof) + '(' + dowOf(r.asof) + ') 종가', '<span class="lt-tt">' + esc(r.title) + '</span>',
       '지금은 <b class="nowv">' + Math.floor(r.now).toLocaleString('en-US') + '</b> · ' + esc(r.note || ''), lineSpark(r));
   }
+  // 모건스탠리 반도체 경고 줄(2026-12-24, ms_winter.py) — 작은 그래프는 2021년 7월부터 SK하이닉스(로그)와 경고 세 번의 자리. 저녁 마감 뒤 이어진다.
+  function callSpark(r) {
+    var v = r.spark, n = v.length - 1, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+    var X = function (i) { return (i / n * 100).toFixed(2); }, Y = function (x) { return (4 + (hi - x) / (hi - lo || 1) * 26).toFixed(2); };
+    var d = v.map(function (x, i) { return (i ? 'L' : 'M') + X(i) + ',' + Y(x); }).join(' ');
+    return '<span class="lt-g vw" aria-hidden="true"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path class="a" d="' + d + ' L100,34 L0,34 Z"/><path class="l" d="' + d + '"/></svg>' +
+      (r.marks || []).filter(function (m) { return m && v[m.i] != null && /^#[0-9A-F]{6}$/i.test(m.c || ''); }).map(function (m) {
+        return '<i style="left:' + X(m.i) + '%;top:' + (Y(v[m.i]) / 34 * 100).toFixed(1) + '%;background:' + m.c + '"></i>'; }).join('') + '</span>';
+  }
+  function callRow(r) {
+    if (!r || !r.url || !r.title || typeof r.since !== 'number' || !Array.isArray(r.spark) || r.spark.length < 2 || !/^\d{4}-\d{2}-\d{2}$/.test(r.asof || '')) return '';
+    return ltRow(r.url, esc(r.k), md(r.asof) + '(' + dowOf(r.asof) + ') 종가', '<span class="lt-tt">' + esc(r.title) + '</span>',
+      esc(r.pre || '') + ' <b class="' + (r.since > 0 ? 'up' : r.since < 0 ? 'dn' : '') + '">' + sg1(r.since) + '%</b> · ' + esc(r.note || ''), callSpark(r));
+  }
   function viewsHtml(data, today) {
     if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.asof || '') || daysBetween(data.asof, today) > VIEWS_STALE_DAYS) return '';
-    var rows = (data.rows || []).map(function (r) { return r && r.type === 'line' ? lineRow(r) : r && r.type === 'street' ? streetRow(r, data.asof) : viewsRow(r, data.asof); }).join('');
+    var rows = (data.rows || []).map(function (r) { return r && r.type === 'line' ? lineRow(r) : r && r.type === 'call' ? callRow(r) : r && r.type === 'street' ? streetRow(r, data.asof) : viewsRow(r, data.asof); }).join('');
     if (!rows) return '';
     return '<div class="block__h"><span class="block__t"><span class="ic">🧭</span>시장 전망' + HELP_VIEWS + '</span></div>' +
       '<p class="sig-intro">앞으로의 시장을 두고 나온 말들을, 매일 실제 지수와 나란히 놓고 점검해요.</p>' + rows +
@@ -537,7 +551,7 @@
 
   window.__homeHero = { homeSlot: homeSlot, cardMorning: cardMorning, cardClose: cardClose, cardEvening: cardEvening,
                         morningChip: morningChip, nasdaqChip: nasdaqChip, dekHtml: dekHtml, dayLabel: dayLabel,
-                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, streetRow: streetRow, lineRow: lineRow, viewsRow: viewsRow, viewsHtml: viewsHtml };
+                        latestReady: latestReady, nasdaqRow: nasdaqRow, pickNasdaq: pickNasdaq, ndxRow: ndxRow, cardWeekend: cardWeekend, weekSteps: weekSteps, usWeekSteps: usWeekSteps, weekStepHead: weekStepHead, ma5Row: ma5Row, midtermRow: midtermRow, structHtml: structHtml, streetRow: streetRow, lineRow: lineRow, callRow: callRow, viewsRow: viewsRow, viewsHtml: viewsHtml };
   if (!root) return;
   load();
   setInterval(load, 5 * 60 * 1000);

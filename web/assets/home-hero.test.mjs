@@ -329,3 +329,14 @@ test('산타랠리 줄 — 지금 지수·남은 폭·점선, 자기 기준일',
   const all = api.viewsHtml({ asof: '2026-12-23', rows: [LR, SR, VR] }, '2026-12-24');
   assert.ok(all.indexOf('santa-7428') < all.indexOf('wall-street-2027'));
 });
+
+test('모건스탠리 반도체 경고 줄 — 색 점 셋과 자기 기준일, 값이 없으면 뺀다', () => {
+  const r = { type: 'call', url: '/views/ms-memory-winter/', asof: '2026-12-23', k: '모건스탠리 · 반도체 경고 세 번', title: '첫 겨울은 늦게 왔고', pre: '2026년 7월 경고 뒤 SK하이닉스',
+              since: -49.8, note: '11월 목표가 160만원, 주가 117.7만원', spark: [11.5, 12, 14], marks: [{ i: 0, c: '#475569' }, { i: 2, c: '#7C3AED' }, { i: 1, c: 'red;x' }] };
+  const h = api.callRow(r);
+  assert.match(h, /12\/23\(수\) 종가/);
+  assert.match(h, /<b class="dn">−49\.8%<\/b>/);
+  assert.equal((h.match(/<i style=/g) || []).length, 2);
+  assert.equal(api.callRow({ ...r, since: null }), '');
+  assert.match(api.viewsHtml({ asof: '2026-12-23', rows: [r] }, '2026-12-24'), /첫 겨울은 늦게 왔고/);
+});
