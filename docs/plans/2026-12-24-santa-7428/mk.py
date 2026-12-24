@@ -64,7 +64,7 @@ html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="
 :root{{--or:#D9680B}}
 .hr{{display:grid;grid-template-columns:1fr 104px 14px;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--hair);color:inherit;text-decoration:none}}
 .hr .k{{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}}.hr .k em{{font-weight:500;white-space:nowrap}}
-.hr .big{{font-size:15.5px;font-weight:800;line-height:1.35;margin-top:3px}}.hr .ds{{font-size:12px;color:#334155;margin-top:2px;line-height:1.45}}.hr .go{{color:#94A3B8;font-weight:700}}.hr.old{{opacity:.5}}
+.hr .big{{font-size:15.5px;font-weight:800;line-height:1.35;margin-top:3px}}.hr .ds{{font-size:12px;color:#334155;margin-top:2px;line-height:1.45}}.hr .nowv{{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.2px}}.hr .go{{color:#94A3B8;font-weight:700}}.hr.old{{opacity:.5}}
 .hg{{position:relative;height:34px}}.hsp{{width:104px;height:34px;overflow:visible;display:block}}.hsp .ln2{{fill:none;stroke:#334155;stroke-width:1.4;stroke-linejoin:round}}.hsp .ar{{fill:#0F172A;opacity:.06}}.hsp line{{stroke:var(--or);stroke-dasharray:3 2}}.hsp circle{{fill:#13151A;stroke:#fff;stroke-width:1.5}}.hg em{{position:absolute;right:0;font-size:10.5px;font-weight:800;color:var(--or)}}
 .page h2{{margin-top:34px}}.big3{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}}.big3 div{{background:var(--soft);border-radius:10px;padding:11px 12px}}.big3 span,.big3 em{{display:block;font-size:12px;color:var(--muted);line-height:1.4}}.big3 b{{display:block;font-size:20px;font-weight:800;margin:1px 0}}
 .mc{{position:relative;height:300px;cursor:crosshair;touch-action:pan-y}}.mc svg{{position:absolute;inset:0;width:100%;height:100%}}.mc path{{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}}
@@ -92,7 +92,7 @@ details,.legend,.lgd,.warn{{font-size:12.5px}}.warn{{font-size:13px;padding-left
 <span class="lab">① 종목 홈: 이름을 ‘시장 전망’으로 바꾸고 맨 위에 새 줄</span>
 <section class="card"><div class="bh"><span class="t">🧭 시장 전망</span><span class="q-help">?</span></div>
 <p class="bsub">앞으로의 시장을 두고 나온 말들을, 매일 실제 지수와 나란히 놓고 점검해요.</p>
-<a class="hr" href="#page"><div><div class="k">산타랠리와 7,428 · 1분기 S&amp;P 500<em>12/23(수) 종가</em></div><div class="big">산타는 1분기를 모른다. <span style="white-space:nowrap">볼 선은 7,428, 지금은 7,378</span></div><div class="ds">7,428까지 <b>{need:.1f}%</b> 남음 · 산타 구간 오늘 밤 시작</div></div><div class="hg">{sv}</div><span class="go">›</span></a>
+<a class="hr" href="#page"><div><div class="k">산타랠리와 7,428 · 1분기 S&amp;P 500<em>12/23(수) 종가</em></div><div class="big">산타는 1분기를 모른다, 볼 선은 7,428</div><div class="ds">지금은 <b class="nowv">7,378</b> · 7,428까지 {need:.1f}% 남음 · 산타 구간 오늘 밤 시작</div></div><div class="hg">{sv}</div><span class="go">›</span></a>
 <div class="hr old"><div><div class="k">{st["k"].replace("&","&amp;")}<em>12/23(수) 종가</em></div><div class="big">{st["title"]}</div><div class="ds">(지금 있는 줄 그대로)</div></div><span></span><span class="go">›</span></div>
 <div class="hr old"><div><div class="k">빌 애크먼 · 12/16(수) X<em>12/23(수) 종가</em></div><div class="big">“{ak["quote"]}”</div><div class="ds">(지금 있는 줄 그대로)</div></div><span></span><span class="go">›</span></div></section>
 
@@ -142,7 +142,7 @@ details,.legend,.lgd,.warn{{font-size:12.5px}}.warn{{font-size:13px;padding-left
 </div>
 
 <span class="lab">③ 매일 이렇게 바뀌어요 (예시 문구, 실제 결과 아님)</span>
-<div class="exm"><div><b>산타 구간 중</b><br>홈 줄: “… 볼 선은 7,428, 지금은 0,000” · 7,428까지 0.0% 남음 · 산타 구간 3일째 +0.0%</div><div><b>7,428을 종가로 넘은 날</b><br>홈 줄: “7,428을 넘었다, 이제 지키는지 볼 차례” · 시나리오 1 카드가 ‘지금 여기’로 켜져요.</div><div><b>1/5 종가가 나온 날</b><br>산타 구간 결과가 굳고, 못 넘었으면 시나리오 2나 3이 켜져요. 그 뒤로도 3월 말까지 매일 다시 판정해요.</div></div>
+<div class="exm"><div><b>산타 구간 중</b><br>홈 줄: 지금은 0,000 · 7,428까지 0.0% 남음 · 산타 구간 3일째 +0.0%</div><div><b>7,428을 종가로 넘은 날</b><br>홈 줄: “7,428을 넘었다, 이제 지키는지 볼 차례” · 시나리오 1 카드가 ‘지금 여기’로 켜져요.</div><div><b>1/5 종가가 나온 날</b><br>산타 구간 결과가 굳고, 못 넘었으면 시나리오 2나 3이 켜져요. 그 뒤로도 3월 말까지 매일 다시 판정해요.</div></div>
 </div><div id="tp"></div>
 <script>var D={js},tp=document.getElementById('tp'),mc=document.getElementById('mc'),cx=document.getElementById('cxl');
 function sh(h,x,y){{tp.innerHTML=h;tp.className='on';var w=tp.offsetWidth,e=tp.offsetHeight;tp.style.left=Math.min(Math.max(8,x-w/2),innerWidth-w-8)+'px';tp.style.top=(y-e-14<8?y+18:y-e-14)+'px'}}
