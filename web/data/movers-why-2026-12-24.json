@@ -1,21 +1,28 @@
 {
-  "generated_at": "2026-12-24T12:31:23.374903+09:00",
+  "generated_at": "2026-12-24T13:01:32.006907+09:00",
   "date": "2026-12-24",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.55,
-      "surge": 0.36,
+      "changePct": 1.49,
+      "surge": 0.38,
+      "events": []
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "changePct": 0.17,
+      "surge": 0.32,
       "events": [
         {
-          "time": "10:43",
-          "headline": "“삼성전자 35만원 간다”…IBK투자증권, 4분기 실적 전망 낮춰도 목표가 유지",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBiV3d5cjJZSmZEQkdlN3lSMjVlcC16NXhiczM3bWE3NWl0b3lRa1hwU0s4Z0tEMmg1N1M3R29WZzE4akhZbHloWkpzcmxYa200WTBUaUR5amxLY1d3RUstM3RDZ0Y?oc=5",
-          "source": "디지털데일리",
-          "why": "IBK투자증권은 4분기 실적 전망을 낮췄음에도 불구하고 삼성전자의 목표 주가를 35만원으로 유지했다. (개별 인과 단정 안 함)",
+          "time": "10:14",
+          "headline": "SK하이닉스, AI·반도체에 13조 쏟는다…주가 120만원까지 치솟아",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9nNEdHTlpjbzZ5YzhGb1N0VWwyOTZWVVphaGljTFpta2w3NlkzVXlicW5aLXg4bWFBb2tvQlh0RU1wLUFHLWdrZ1E5OFRGY3BQbTE4c09R?oc=5",
+          "source": "위키트리",
+          "why": "SK하이닉스가 AI 및 반도체 분야에 13조원을 투자하며 주가가 120만원까지 상승했다는 소식은 긍정적인 전망을 제시한다. (개별 인과 단정 안 함)",
           "tier": "related",
-          "sentiment": "neu"
+          "sentiment": "pos"
         },
         {
           "time": "00:02",
@@ -29,37 +36,11 @@
       ]
     },
     {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "changePct": 0.21,
-      "surge": 0.29,
-      "events": []
-    },
-    {
       "code": "005380",
       "name": "현대차",
-      "changePct": 3.48,
-      "surge": 1.53,
-      "events": [
-        {
-          "time": "10:15",
-          "headline": "현대차, 기관 5일 연속 순매수행진... 주가 +3.79%",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAxc1pfS0dvVmRJTVFWMmhETjNxaEdJLUxJWmZhNEpYcGR3dkRFYWdodlEzTmE5ekdVM3JLOEg1MmhOQTdwNnZHTXgxbGgxQnJCaXIwS1VneDRmMjhO?oc=5",
-          "source": "뉴스핌",
-          "why": "현대차가 기관의 5일 연속 순매수에 힘입어 주가가 3.79% 상승했다.",
-          "tier": "why",
-          "sentiment": "pos"
-        },
-        {
-          "time": "07:47",
-          "headline": "현대차, 24일 무기한 선물 0.67% 상승…시초가 방향 적중률 79%",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE80R3owbEZIUVlkY3RJbkFqdmFWU1AtbVBqbDFzNFlWMkhPZUVYbzJ6alQ3SmRjY250bWN2LWFXb1NzaVhhVVVwRVIzU19JOXZkZXlQQmZiU3k?oc=5",
-          "source": "블록미디어",
-          "why": "현대차, 24일 무기한 선물 0.67% 상승…시초가 방향 적중률 79%",
-          "tier": "why",
-          "sentiment": "pos"
-        }
-      ]
+      "changePct": 3.16,
+      "surge": 1.61,
+      "events": []
     }
   ]
 }
