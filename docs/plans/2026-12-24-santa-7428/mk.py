@@ -15,23 +15,25 @@ lo,hi=6700,8050
 X=lambda i:round(i/T*100,2);Y=lambda v:round((hi-v)/(hi-lo)*100,2)
 fan=m["fan"];P=lambda p,k:now*(1+fan[p][k]/100)
 line="M"+" L".join(f"{X(i)},{Y(h[1])}" for i,h in enumerate(H))
-band="M"+" L".join(f"{X(nh-1+k)},{Y(P('75',k))}" for k in range(nf+1))+" L"+" L".join(f"{X(nh-1+k)},{Y(P('25',k))}" for k in range(nf,-1,-1))+" Z"
-med="M"+" L".join(f"{X(nh-1+k)},{Y(P('50',k))}" for k in range(nf+1))
+KS=sorted({*range(0,nf+1,5),nf})   # 선은 5거래일마다 한 점(값은 그날 실제 값), 툴팁은 매일
+band="M"+" L".join(f"{X(nh-1+k)},{Y(P('75',k))}" for k in KS)+" L"+" L".join(f"{X(nh-1+k)},{Y(P('25',k))}" for k in reversed(KS))+" Z"
+fl=lambda p:"M"+" L".join(f"{X(nh-1+k)},{Y(P(p,k))}" for k in KS)
 ix={h[0]:i for i,h in enumerate(H)}
 all_d=[h[0] for h in H]+fut
 mon=[(i,all_d[i]) for i in range(1,len(all_d)) if all_d[i][:7]!=all_d[i-1][:7]]
 s0,s1=X(nh),X(nh+6)
 g="".join(f'<i class="yg" style="top:{Y(v)}%"><s>{v:,}</s></i>' for v in(7000,7500,8000))
-main=f'''<div class="yr"><div class="mc" id="mc">{g}
+f0=lambda v:("+" if v>0 else "−")+f"{abs(v):.1f}%"
+main=f'''<div class="yr fan"><div class="mc" id="mc">{g}
 <i class="sw" style="left:{s0}%;width:{round(s1-s0,2)}%"></i>
-<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="bd" d="{band}"/><path class="md" d="{med}"/><path class="lv" d="M0,{Y(LV)} L100,{Y(LV)}"/><path class="px" d="{line}"/></svg>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="bd" d="{band}"/><path class="fu" d="{fl("75")}"/><path class="fm" d="{fl("50")}"/><path class="fd" d="{fl("25")}"/><path class="lv" d="M0,{Y(LV)} L100,{Y(LV)}"/><path class="px" d="{line}"/></svg>
 <span class="ml lv" style="left:1%;top:{Y(LV)}%">7,428</span>
 <i class="pt" style="left:{X(ix['2026-11-20'])}%;top:{Y(6910.39)}%"></i><i class="pt" style="left:{X(ix['2026-12-15'])}%;top:{Y(6893.46)}%"></i>
 <span class="ml bt" style="left:{(X(ix['2026-11-20'])+X(ix['2026-12-15']))/2}%;top:{Y(6860)}%">쌍바닥 11/20 · 12/15</span>
 <i class="pt o" style="left:{X(ix['2026-12-02'])}%;top:{Y(7427.36)}%"></i>
 <i class="pt n" style="left:{X(nh-1)}%;top:{Y(now)}%"></i>
 <span class="ml sn" style="left:{(s0+s1)/2}%;top:3%">산타 구간<br>12/24~1/5</span>
-<span class="ml en" style="top:{Y(P('75',nf))}%">{P('75',nf):,.0f}</span><span class="ml en" style="top:{Y(P('50',nf))}%"><b>{P('50',nf):,.0f}</b></span><span class="ml en" style="top:{Y(P('25',nf))}%">{P('25',nf):,.0f}</span>
+{"".join(f'<i class="pt e{c}" style="left:100%;top:{Y(P(p,nf))}%"></i><span class="ml en e{c}" style="top:{Y(P(p,nf))}%">{t}<b>{P(p,nf):,.0f}</b><em>{f0(fan[p][nf])}</em></span>' for p,c,t in(("75","u","좋았던 쪽"),("50","m","한가운데"),("25","d","나빴던 쪽")))}
 <i class="cxl" id="cxl"></i></div><div class="mo">{"".join(f'<em style="left:{X(i)}%">{int(x[5:7])}월</em>' for i,x in mon)}</div></div>'''
 # 문턱 사다리
 a,b=7365,7440; lx=lambda v:round((v-a)/(b-a)*100,2)
@@ -66,13 +68,14 @@ html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="
 .hg{{position:relative;height:34px}}.hsp{{width:104px;height:34px;overflow:visible;display:block}}.hsp .ln2{{fill:none;stroke:#334155;stroke-width:1.4;stroke-linejoin:round}}.hsp .ar{{fill:#0F172A;opacity:.06}}.hsp line{{stroke:var(--or);stroke-dasharray:3 2}}.hsp circle{{fill:#13151A;stroke:#fff;stroke-width:1.5}}.hg em{{position:absolute;right:0;font-size:10.5px;font-weight:800;color:var(--or)}}
 .page h2{{margin-top:34px}}.big3{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}}.big3 div{{background:var(--soft);border-radius:10px;padding:11px 12px}}.big3 span,.big3 em{{display:block;font-size:12px;color:var(--muted);line-height:1.4}}.big3 b{{display:block;font-size:20px;font-weight:800;margin:1px 0}}
 .mc{{position:relative;height:300px;cursor:crosshair;touch-action:pan-y}}.mc svg{{position:absolute;inset:0;width:100%;height:100%}}.mc path{{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}}
-.mc .px{{stroke:#13151A;stroke-width:2}}.mc .lv{{stroke:var(--or);stroke-width:1.6;stroke-dasharray:5 4}}.mc .bd{{fill:#94A3B8;opacity:.2}}.mc .md{{stroke:#64748B;stroke-width:1.5;stroke-dasharray:2 4}}
+.mc .px{{stroke:#13151A;stroke-width:2}}.mc .lv{{stroke:var(--or);stroke-width:1.6;stroke-dasharray:5 4}}.mc .bd{{fill:#94A3B8;opacity:.13}}
 .sw{{position:absolute;top:0;bottom:0;background:#2F9E6E;opacity:.15}}
-.ml{{position:absolute;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none}}.ml.lv{{color:var(--or);transform:translateY(3px)}}.ml.bt{{transform:translate(-50%,2px);color:#1D4FA3}}.ml.sn{{transform:translateX(-50%);color:#1E7350;text-align:center}}.ml.en{{right:2px;transform:translateY(-50%);color:#475569;font-weight:600;background:rgba(255,255,255,.75);border-radius:4px;padding:0 3px}}.ml.en b{{color:#13151A}}
-.pt{{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;background:#2775ED}}.pt.o{{background:var(--or)}}.pt.n{{background:#13151A;width:12px;height:12px}}
+.ml{{position:absolute;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none}}.ml.lv{{color:var(--or);transform:translateY(3px)}}.ml.bt{{transform:translate(-50%,2px);color:#1D4FA3}}.ml.sn{{transform:translateX(-50%);color:#1E7350;text-align:center}}.ml.en{{left:100%;margin-left:11px;transform:translateY(-50%);line-height:1.25}}.ml.en b{{display:block;font-size:15px;font-weight:800}}.ml.en em{{display:block;font-weight:600}}.yr.fan{{margin-right:76px}}
+.mc .fu,.mc .fm,.mc .fd{{stroke-width:2.4;stroke-dasharray:7 4}}.mc .fu{{stroke:#E03131}}.mc .fm{{stroke:#475569}}.mc .fd{{stroke:#2775ED}}.ml.eu{{color:#E03131}}.ml.em{{color:#475569}}.ml.ed{{color:#2775ED}}
+.pt{{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;background:#2775ED}}.pt.o{{background:var(--or)}}.pt.eu{{background:#E03131}}.pt.em{{background:#475569}}.pt.ed{{background:#2775ED}}.pt.n{{background:#13151A;width:12px;height:12px}}
 .cxl{{position:absolute;top:0;bottom:0;border-left:1px solid #64748B;opacity:0}}
 .mo em{{font-size:12px}}.yg s,.yr .yg s{{font-size:12px}}
-.lgd .o2{{width:16px;border-top:2px dashed var(--or)}}.lgd .f2{{width:14px;height:10px;background:#94A3B8;opacity:.35;border-radius:2px}}.lgd .m2{{width:16px;border-top:2px dotted #64748B}}.lgd .s2{{width:12px;height:12px;background:#2F9E6E;opacity:.25;border-radius:2px}}
+.lgd .o2{{width:16px;border-top:2px dashed var(--or)}}.lgd .f2{{width:14px;height:10px;background:#94A3B8;opacity:.35;border-radius:2px}}.lgd .m2{{width:16px;border-top:2.4px dashed #475569}}.lgd .m2.u{{border-color:#E03131}}.lgd .m2.d{{border-color:#2775ED}}.lgd .s2{{width:12px;height:12px;background:#2F9E6E;opacity:.25;border-radius:2px}}
 .lad{{position:relative;height:104px;margin:2px 26px 0 14px}}.lad:before{{content:"";position:absolute;left:0;right:0;top:50px;height:4px;background:var(--inset);border-radius:2px}}.lad i{{position:absolute;top:52px;width:13px;height:13px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);background:#94A3B8}}.lad i.n{{background:#13151A}}.lad i.o{{background:var(--or)}}
 .lad span{{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--muted);text-align:center;line-height:1.35;white-space:nowrap}}.lad span b{{display:block;font-size:15px;color:var(--ink)}}.lad .upw{{top:4px}}.lad .dnw{{top:63px}}.lad span.o b{{color:var(--or)}}
 .sc{{border:1px solid var(--hair);border-radius:12px;padding:15px 16px;margin:10px 0}}.sc h3{{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:16.5px;font-weight:800}}.sc h3 i{{width:22px;height:22px;border-radius:50%;color:#fff;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}}.sc .st{{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:3px 10px;white-space:nowrap}}
@@ -84,7 +87,7 @@ html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="
 .cal{{display:grid;grid-template-columns:118px 1fr;font-size:13.5px;line-height:1.5}}.cal>*{{padding:8px 0;border-top:1px solid var(--hair)}}.cal b{{font-size:13px}}
 .exm{{display:grid;gap:8px}}.exm div{{border:1px dashed #CBD5E1;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.6;color:#334155}}.exm b{{color:var(--ink)}}
 details,.legend,.lgd,.warn{{font-size:12.5px}}.warn{{font-size:13px;padding-left:30px;margin:0}}
-@media(max-width:560px){{.hr{{grid-template-columns:1fr 84px 12px;gap:10px}}.hr .k{{display:block}}.hr .k em{{display:block}}.hsp{{width:84px}}.big3 b{{font-size:16px}}.big3 div{{padding:9px}}.mc{{height:270px}}.cal{{grid-template-columns:98px 1fr}}.two div{{padding:10px 11px}}.sc{{padding:14px 13px}}.sp{{height:260px}}h1{{font-size:22px}}.mo em{{font-size:12px}}}}
+@media(max-width:560px){{.hr{{grid-template-columns:1fr 84px 12px;gap:10px}}.hr .k{{display:block}}.hr .k em{{display:block}}.hsp{{width:84px}}.big3 b{{font-size:16px}}.big3 div{{padding:9px}}.mc{{height:270px}}.yr.fan{{margin-right:64px}}.ml.en{{margin-left:9px}}.cal{{grid-template-columns:98px 1fr}}.two div{{padding:10px 11px}}.sc{{padding:14px 13px}}.sp{{height:260px}}h1{{font-size:22px}}.mo em{{font-size:12px}}}}
 </style></head><body><div class="wrap">
 <span class="lab">① 종목 홈: 이름을 ‘시장 전망’으로 바꾸고 맨 위에 새 줄</span>
 <section class="card"><div class="bh"><span class="t">🧭 시장 전망</span><span class="q-help">?</span></div>
@@ -101,9 +104,9 @@ details,.legend,.lgd,.warn{{font-size:12.5px}}.warn{{font-size:13px;padding-left
 <div class="big3"><div><span>지금 S&amp;P 500</span><b>7,378</b><em>12/23 <span class="up" style="display:inline">+0.8%</span></em></div><div><span>7,428까지</span><b>+{need:.2f}%</b><em>50포인트 남음</em></div><div><span>산타 구간</span><b>0 / 7일</b><em>오늘 밤 시작</em></div></div>
 
 <h2>지금 어디쯤인가</h2>
-<div class="lgd"><span><i class="l1"></i>S&amp;P 500 종가</span><span><i class="o2"></i>7,428</span><span><i class="s2"></i>산타 구간</span><span><i class="m2"></i>과거 76년 한가운데</span><span><i class="f2"></i>과거 76년 중 가운데 절반</span></div>
+<div class="lgd"><span><i class="l1"></i>S&amp;P 500 종가</span><span><i class="o2"></i>7,428</span><span><i class="s2"></i>산타 구간</span><span><i class="m2 u"></i>과거 좋았던 쪽</span><span><i class="m2"></i>과거 한가운데</span><span><i class="m2 d"></i>과거 나빴던 쪽</span></div>
 {main}
-<p class="nt">회색 부분은 예측이 아니에요. 1950년부터 해마다 같은 날 이후 움직임을 지금 지수에서 출발시킨 거예요. 3월 말엔 절반이 {P('25',nf):,.0f}~{P('75',nf):,.0f} 안에 있었어요. 새 종가가 나올 때마다 검은 선이 하루씩 이어져요.</p>
+<p class="nt">세 점선은 예측이 아니에요. 1950년부터 76번, 해마다 같은 날 이후 움직임을 지금 지수에서 출발시킨 거예요. 넷 중 한 해는 빨간 선보다 높았고, 넷 중 한 해는 파란 선보다 낮았고, 절반은 그 사이에 있었어요. 새 종가가 나올 때마다 검은 선이 하루씩 이어져요.</p>
 
 <h2>왜 하필 7,428일까</h2>
 <p class="sub2">S&amp;P 500은 10/6 고점 7,819에서 12% 빠지며 11월 20일과 12월 중순, 거의 같은 높이에서 두 번 바닥을 찍었어요(장중 6,883 · 6,886). 그 사이 가장 높았던 곳이 12월 2일 장중 7,427.36이에요. 이 선을 넘어야 ‘쌍바닥’이 완성됐다고 봐요. 마침 50일·200일 평균도 바로 밑에 모여 있어요.</p>
@@ -146,7 +149,7 @@ function sh(h,x,y){{tp.innerHTML=h;tp.className='on';var w=tp.offsetWidth,e=tp.o
 function hd(){{tp.className='';cx.style.opacity=0}}
 var f=function(v){{return Math.round(v).toLocaleString('en-US')}};
 mc.addEventListener('pointermove',function(e){{var r=mc.getBoundingClientRect(),i=Math.max(0,Math.min(D.d.length-1,Math.round((e.clientX-r.left)/r.width*(D.d.length-1)))),d=D.d[i],t=(+d.slice(5,7))+'/'+(+d.slice(8));cx.style.left=i/(D.d.length-1)*100+'%';cx.style.opacity=1;
-if(i<D.n)sh('<b>'+t+' 종가 '+f(D.c[i])+'</b><br>7,428보다 '+(D.c[i]>7428?'+':'−')+Math.abs((D.c[i]/7428-1)*100).toFixed(1)+'%',e.clientX,e.clientY);else{{var q=D.q[i-D.n+1];sh('<b>'+t+(i<D.n+7?' · 산타 구간 '+(i-D.n+1)+'일째':'')+'</b><br>과거 한가운데 '+f(q[1])+'<br>가운데 절반 '+f(q[0])+'~'+f(q[2]),e.clientX,e.clientY)}}}});
+if(i<D.n)sh('<b>'+t+' 종가 '+f(D.c[i])+'</b><br>7,428보다 '+(D.c[i]>7428?'+':'−')+Math.abs((D.c[i]/7428-1)*100).toFixed(1)+'%',e.clientX,e.clientY);else{{var q=D.q[i-D.n+1];sh('<b>'+t+(i<D.n+7?' · 산타 구간 '+(i-D.n+1)+'일째':'')+'</b><br>좋았던 쪽 '+f(q[2])+'<br>한가운데 '+f(q[1])+'<br>나빴던 쪽 '+f(q[0]),e.clientX,e.clientY)}}}});
 mc.addEventListener('pointerleave',hd);
 document.querySelectorAll('[data-t]').forEach(function(e){{var s=function(){{var r=e.getBoundingClientRect(),a=e.dataset.t.split('|');sh('<b>'+a[0]+'</b><br>'+a[1]+'<br>'+a[2],r.left+5,r.top)}};e.addEventListener('pointerenter',s);e.addEventListener('focus',s);e.addEventListener('click',s);e.addEventListener('pointerleave',hd);e.addEventListener('blur',hd)}});
 addEventListener('scroll',hd,{{passive:true}});</script></body></html>'''
