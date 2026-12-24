@@ -1,65 +1,46 @@
 {
-  "generated_at": "2026-12-24T09:31:25.717649+09:00",
+  "generated_at": "2026-12-24T10:01:32.789734+09:00",
   "date": "2026-12-24",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.71,
-      "surge": 0.12,
-      "events": [
-        {
-          "time": "06:31",
-          "headline": "28일까지 사야 받는다…삼성전자 결산배당 ’주당 6270원’ 전망, 지금 주가는 적정할까",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBBNXNWR2tKN2o1MTIzdkdXeEpVRXlqQnV3SS1hX2VLWm5kZDBwemlqRkN2TWVzTWYtVzhJeTRhclBMTzZPcDZhR3BKWVJuUThlS0c5ZGR4dGZrc3FmUU9Uc1NmcUFfQWxsbW4wZEd3SFQ?oc=5",
-          "source": "Investing.com 한국어",
-          "why": "삼성전자의 주당 6270원 결산배당 전망과 현재 주가의 적정성에 대한 분석 기사입니다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        },
-        {
-          "time": "00:02",
-          "headline": "삼성전자·SK하이닉스 주가 부진의 역설…\"막대한 이익, 주주환원·투자로 풀어야\"",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kWEVBRERNZXN3Z2xIQzE3MS1HZVJDMm1XOGJobUM3cXA4WmVZTi02X3BZWHo4MG1Xa0s3dDhmUDFPbFMxRmxQUlkzSDNPbFFrcURDOEdRSDNDQQ?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "삼성전자·SK하이닉스 주가 부진의 역설…\"막대한 이익, 주주환원·투자로 풀어야\" (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "changePct": 0.5,
+      "surge": 0.18,
+      "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 1.87,
-      "surge": 0.07,
-      "events": [
-        {
-          "time": "09:02",
-          "headline": "SK하이닉스, AI·반도체 펀드에 13조4000억원 출자",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB4TWsyLUszUTFaN3ozY2lTOG9URDVWVVNlaDRkdGFGNGJkMXpTQXFzcHNUczZCRC1EUW5RaU0tVzNTVDFRZFZhZkV4Y3BoZ0htVk9WMHhIdDRMc3N6?oc=5",
-          "source": "뉴스핌",
-          "why": "SK하이닉스가 AI 및 반도체 펀드에 13조 4000억원을 출자한다는 소식입니다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        },
-        {
-          "time": "00:02",
-          "headline": "삼성전자·SK하이닉스 주가 부진의 역설…\"막대한 이익, 주주환원·투자로 풀어야\"",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kWEVBRERNZXN3Z2xIQzE3MS1HZVJDMm1XOGJobUM3cXA4WmVZTi02X3BZWHo4MG1Xa0s3dDhmUDFPbFMxRmxQUlkzSDNPbFFrcURDOEdRSDNDQQ?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "삼성전자·SK하이닉스 주가 부진의 역설…\"막대한 이익, 주주환원·투자로 풀어야\" (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "changePct": -0.17,
+      "surge": 0.12,
+      "events": []
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 6.32,
-      "surge": 0.6,
-      "events": []
+      "changePct": 2.84,
+      "surge": 0.94,
+      "events": [
+        {
+          "time": "07:47",
+          "headline": "현대차, 24일 무기한 선물 0.67% 상승…시초가 방향 적중률 79%",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE80R3owbEZIUVlkY3RJbkFqdmFWU1AtbVBqbDFzNFlWMkhPZUVYbzJ6alQ3SmRjY250bWN2LWFXb1NzaVhhVVVwRVIzU19JOXZkZXlQQmZiU3k?oc=5",
+          "source": "블록미디어",
+          "why": "현대차, 24일 무기한 선물 0.67% 상승…시초가 방향 적중률 79%",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:32",
+          "headline": "“78만원 찍고 31만원까지 밀렸다”…현대차, 로봇 사업 새 성장동력 될까",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1pbnhZOUMwYkVDMjlMZnVpeW1TVGhzdWFNekRQUl83RG8xczdYbkE0V0lxNERSRWRMWG43LUJCaTRRcDFrTVR5b2owX052ZnI3YkE?oc=5",
+          "source": "매일경제",
+          "why": "현대차가 로봇 사업을 새로운 성장 동력으로 삼아 주가 하락세를 반전시킬 수 있을지 주목받고 있습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
