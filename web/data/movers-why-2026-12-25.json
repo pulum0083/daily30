@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:01:26.239788+09:00",
+  "generated_at": "2026-12-25T13:31:33.937572+09:00",
   "date": "2026-12-25",
   "stocks": [
     {
@@ -33,14 +33,43 @@
       "name": "SK하이닉스",
       "changePct": -0.17,
       "surge": 0.59,
-      "events": []
+      "events": [
+        {
+          "time": "08:39",
+          "headline": "SK하이닉스 미국 ADR 124.43달러 마감…HBM 호황에도 나스닥서 2.40% 하락",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1OM2JReF9sMGk3cXY4WGJDOHRkMUF5bW82Tzk5N0pXM3pLb2tjcUtJQmdjUmF2VWY3MTZtYnhMRE8tMU5YYkRYdWhoUGhfeGl3SUpYZlJVbnBZbE5pcEdvVG1jak91dHc?oc=5",
+          "source": "제민일보",
+          "why": "SK하이닉스 미국 ADR이 HBM 호황에도 불구하고 나스닥에서 2.40% 하락한 124.43달러로 마감했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:00",
+          "headline": "“산타는 언제쯤 올까”…고점 대비 반토막 난 삼성전자·SK하이닉스",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1BdFRCOHRZN0ZWdlVWNzVPcG81c04yX1kzWFJ0Zmd4WlRMb2JuZUtad1cxdGhhOTNEbDlHNFhUT085ZzFJV2Q1NjliRGZRT0NIcnR0UmxFbnMtVEUzZnBNOVRic2o?oc=5",
+          "source": "디지털데일리",
+          "why": "“산타는 언제쯤 올까”…고점 대비 반토막 난 삼성전자·SK하이닉스 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
       "changePct": 3.0,
       "surge": 1.91,
-      "events": []
+      "events": [
+        {
+          "time": "13:26",
+          "headline": "로봇산업 기대감에…현대차 주가 20% ‘껑충’",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15ZUdpXzNHRUEwdmhrX29hczh2XzJMV3FzakdYZkpqQVRVSUQ5djFSeUFwQU44SDgxR19tbEE1eFR0bnNWWGJUZGNjSFk2T3pxbVE?oc=5",
+          "source": "매일경제 마켓",
+          "why": "로봇 산업에 대한 기대감으로 현대차 주가가 20% 상승했다.",
+          "tier": "why",
+          "sentiment": "pos"
+        }
+      ]
     }
   ]
 }
