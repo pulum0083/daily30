@@ -6794,6 +6794,45 @@
         "sox": 1.74,
         "vix": -0.3189
       }
+    },
+    {
+      "date": "2026-12-28",
+      "type": "kospi",
+      "predicted_direction": "중립",
+      "up_pct": 48,
+      "down_pct": 52,
+      "confidence": 46,
+      "basis": "open",
+      "actual_direction": null,
+      "actual_change_pct": null,
+      "is_correct": null,
+      "generated_at": "2026-12-28T07:29:47.299944+09:00",
+      "checked_at": null,
+      "prior_direction": "중립",
+      "prior_score": 0.02,
+      "prior_strength": "weak",
+      "prior_up_pct": 48,
+      "prior_source": "night",
+      "prior_base_up_pct": 61,
+      "signals": {
+        "sox": -0.9,
+        "nasdaq": 0.63,
+        "nq": 0.37,
+        "es": 0.6551,
+        "ym": 0.7388,
+        "ewy": -0.5104,
+        "ewy_resid": -0.5104,
+        "kospi": 0.44,
+        "usdkrw": 0.13,
+        "vix": -5.4847,
+        "ai_ah": 0.0
+      },
+      "hl": {
+        "KR200": 0.303,
+        "SMSN": -0.213,
+        "SKHX": -0.103,
+        "EWY": 0.284
+      }
     }
   ]
 }

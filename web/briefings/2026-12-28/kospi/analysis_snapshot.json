@@ -1,0 +1,328 @@
+{
+  "prediction": {
+    "direction": "중립",
+    "up_pct": 48,
+    "down_pct": 52,
+    "confidence": 46,
+    "basis": "open"
+  },
+  "reason_title": "오를까 내릴까? 뉴욕 훈풍과 반도체 한기",
+  "todays_view": {
+    "view_title": "뉴욕엔 산타가 왔는데, 반도체 양말은 비었다",
+    "dek": "지난 목요일 S&P500은 <b>+0.71%</b> 올랐지만 반도체 지수는 <b>-0.90%</b> 내렸어요. 지난 목요일 거래된 한국 주식 선물도 평균 <b>+0.07%</b>라, 시초가는 어느 한쪽으로 크게 기울기 어려워 보여요.",
+    "recap": [
+      {
+        "text": "지난 목요일 국내에서는 기관이 <b>1조 5,427억원</b>을 순매수했고, 외국인은 <b>4,071억원</b>을 순매도했어요.",
+        "codes": []
+      },
+      {
+        "text": "자동차주가 힘을 냈어요. <b>현대차</b>가 <b>+3.16%</b>, <b>현대모비스</b>가 <b>+3.60%</b> 올랐어요.",
+        "codes": [
+          "005380",
+          "012330"
+        ]
+      },
+      {
+        "text": "지난 목요일 미국에서는 소프트웨어가 <b>+1.25%</b>, 오라클이 <b>+1.88%</b> 오른 반면 마이크론은 <b>-1.41%</b>, AMD는 <b>-1.34%</b> 내렸어요.",
+        "codes": []
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "watch",
+        "text": "개장 후에는 외국인이 반도체 섹터에서 매도를 이어가는지부터 확인하세요.",
+        "source": null
+      },
+      {
+        "tag": "event",
+        "text": "12/31(목) 새벽 4시에 FOMC 의사록이 공개돼요. 금리에 대한 연준의 시각을 확인할 자리예요.",
+        "source": "calendar"
+      },
+      {
+        "tag": "watch",
+        "text": "연말 배당락을 앞뒤로 배당 관련주와 기관 수급이 흔들릴 수 있어요.",
+        "source": null
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>반도체에는 기대와 부담이 함께 놓여 있어요.</b> 앤트로픽의 초대형 상장 이슈는 AI 메모리(HBM) 수요 기대를 키우지만, 미중 반도체 갈등과 규제 부담이 상단을 누를 수 있어요.",
+      "codes": []
+    },
+    {
+      "text": "<b>지난 목요일 한국 주식 선물은 거의 제자리였어요.</b> 네 개 평균이 <b>+0.07%</b>에 그쳤고, 지난 목요일 반도체 지수도 <b>-0.90%</b>라 뉴욕 지수의 상승을 그대로 따라가긴 어려워 보여요.",
+      "codes": []
+    },
+    {
+      "text": "<b>아시아 분위기도 한 방향이 아니에요.</b> 지난 목요일 대만은 <b>+2.06%</b> 반등했지만, 금요일에 열린 일본은 <b>-0.61%</b>, 중국 상해는 <b>-0.73%</b> 내렸어요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-28T07:29:42.673097+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-28T07:27:16.254895+09:00",
+    "briefing_date": "2026-12-28",
+    "us_session_date": "2026-12-24",
+    "session_label": "지난 목요일",
+    "cards": [
+      {
+        "title": "AI 거품론에도 데이터센터로 몰리는 돈",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 인프라",
+            "marks": [
+              {
+                "ticker": "AVGO",
+                "name": "AVGO",
+                "pct": -0.32
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 인프라는 <b>내렸어요</b>"
+      },
+      {
+        "title": "오픈AI·앤트로픽, 투자사에 최신 모델 먼저 여는 방안 논의",
+        "sides": [
+          {
+            "side": "up",
+            "label": "AI 투자 빅테크",
+            "marks": [
+              {
+                "ticker": "MSFT",
+                "name": "MSFT",
+                "pct": 1.4
+              },
+              {
+                "ticker": "AMZN",
+                "name": "AMZN",
+                "pct": 0.35
+              },
+              {
+                "ticker": "GOOGL",
+                "name": "GOOGL",
+                "pct": 1.21
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "AI 투자 빅테크는 <b>나란히 올랐어요</b>"
+      },
+      {
+        "title": "반도체 반등 뒤에도 쌀쌀한 메모리",
+        "sides": [
+          {
+            "side": "down",
+            "label": "메모리",
+            "marks": [
+              {
+                "ticker": "MU",
+                "name": "MU",
+                "pct": -1.41
+              },
+              {
+                "ticker": "SNDK",
+                "name": "SNDK",
+                "pct": 0.17
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "메모리는 <b>엇갈렸어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-28",
+    "generated_at": "2026-12-28T07:27:18.184557+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": [],
+    "repeat_hidden": [
+      "메리츠금융지주"
+    ]
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-24",
+    "direction": "상승 우위",
+    "ok": true,
+    "open_pct": 1.34
+  },
+  "prior_signals": {
+    "night_KR200": 0.303,
+    "night_SMSN": -0.213,
+    "night_SKHX": -0.103,
+    "night_EWY": 0.284
+  },
+  "prev_supply": {
+    "date": "20261224",
+    "individual": -11805,
+    "institution": 15427,
+    "foreign": -4071
+  },
+  "us_session_map": {
+    "session": "2026-12-24",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": 0.71
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": 0.63
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": 0.86
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": -0.9
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": 0.72
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": -1.34
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": -0.32
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": -1.41
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": -0.5
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": 1.88
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": 0.95
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": 1.4
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": 0.35
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": 0.91
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": 1.21
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": -0.13
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "VGT",
+        "name": "기술",
+        "pct": 0.5
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": 1.21
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": 0.52
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": 0.72
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 0.88
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": 1.04
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": 0.96
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 0.65
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": 0.85
+      },
+      {
+        "ticker": "VNQ",
+        "name": "부동산",
+        "pct": 1.15
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": 0.78
+      },
+      {
+        "ticker": "BUG",
+        "name": "보안",
+        "pct": 1.19
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": 1.25
+      }
+    ]
+  }
+}
