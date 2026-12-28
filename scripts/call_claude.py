@@ -32,7 +32,7 @@ from claude_prompts import (  # noqa: F401
     HEADLINE_CRAFT, KOSPI_SYSTEM_PROMPT, US_SYSTEM_PROMPT, KOSPI_CLOSE_SYSTEM_PROMPT,
 )
 from prompt_directives import (  # noqa: F401
-    _investor_to_eok, _us_news_session_directive, _session_label_directive, _index_position_directive, _officeholder_directive, _us_session_log_directive,
+    _investor_to_eok, _us_news_session_directive, _session_label_directive, _index_position_directive, _officeholder_directive, _title_variety_directive, warn_semi_title, _us_session_log_directive,
     _calendar_tense_directive, _event_when_directive, _after_hours_directive,
 )
 from analysis_history import (  # noqa: F401
@@ -228,6 +228,7 @@ def call_claude(briefing_type: str, date_str: str, force_direction: str | None =
     user_content += _event_when_directive(date_str, analysis_data)
     user_content += _index_position_directive(analysis_data)
     user_content += _officeholder_directive()
+    user_content += _title_variety_directive(date_str, briefing_type)
     try:   # 실제 기준금리·마지막 결정 방향 — 'FOMC 금리 인하 폭' 같은 지어낸 방향을 막는다(2026-12-09 점검)
         import gate_fed
         user_content += gate_fed.fed_directive(gate_fed.fed_state())
@@ -294,6 +295,7 @@ def call_claude(briefing_type: str, date_str: str, force_direction: str | None =
     print(f"[call_claude] User message: ~{len(user_content)//4} tokens estimated")
 
     analysis = ask_claude(system_prompt, user_content)
+    warn_semi_title(date_str, briefing_type, analysis)
 
     # 상승 모멘텀 종목(LLM 픽)은 코스피 2026-10-25·미국 2026-10-26에 뺐다 — 그 자리는 월봉 5개월선 안착 종목(결정론).
     # 프롬프트에서 지웠어도 모델이 습관처럼 내보내면 검증·렌더 어디에도 실리지 않게 여기서 버린다.
@@ -513,6 +515,7 @@ def call_claude_closing(date_str: str) -> dict:
         )
 
     user_content = f"오늘 날짜: {date_str}\n\n"
+    user_content += _title_variety_directive(date_str, "kospi-close")
     user_content += f"마감 데이터:\n{compact_json(claude_data)}\n"
 
     news_summary = load_news_summary("kospi-close")
@@ -526,6 +529,7 @@ def call_claude_closing(date_str: str) -> dict:
     print(f"[call_claude] User message: ~{len(user_content)//4} tokens estimated")
 
     analysis = ask_claude(KOSPI_CLOSE_SYSTEM_PROMPT, user_content)
+    warn_semi_title(date_str, "kospi-close", analysis)
     analysis["analysis_format"] = chosen_format
     return analysis
 

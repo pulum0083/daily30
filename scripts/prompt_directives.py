@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import json
+import re
 from datetime import datetime
 import sys
 from pathlib import Path
@@ -50,6 +51,77 @@ def _us_news_session_directive(date_str: str, news_summary: dict | None) -> str:
         f"- 개별 종목의 지금 등락은 `us_candidates`의 `change_pct`(발행 시점 프리마켓 체결가)다. 어제 밀린 종목이 지금"
         f" 오르고 있으면 \"눌리고 있어요\"라고 쓰지 않는다 — 발행 전 검증이 그 문장을 실측으로 바꾼다.\n\n"
     )
+
+
+# 반도체 계열 타이틀 판정 — 섹터 이름·지수·대표 종목. 새 이름이 자주 나오면 여기에 더한다.
+_SEMI_TITLE_RE = re.compile(
+    r"반도체|메모리|HBM|D램|DRAM|낸드|파운드리|SOX|SK하이닉스|하이닉스|삼성전자|삼성·|엔비디아|마이크론|브로드컴|AMD|TSMC|ASML|인텔|샌디스크",
+    re.I)
+TITLE_LOOKBACK = 6      # 최근 타이틀 몇 개를 보나(세 브리핑 합쳐 이틀치)
+TITLE_SEMI_MAX = 2      # 그중 반도체 타이틀이 이 수에 닿으면 이번엔 다른 주인공을 고른다
+
+
+def is_semi_title(title: str) -> bool:
+    return bool(_SEMI_TITLE_RE.search(title or ""))
+
+
+def recent_titles(date_str: str, briefing_type: str, n: int = TITLE_LOOKBACK) -> list:
+    """이번 브리핑보다 먼저 발행된 타이틀 [(날짜, 종류, 제목)] — 최신 먼저. 원본은 디스크의 발행본이다(§4)."""
+    from site_index import _archive_headline
+    from html_common import BRIEFINGS_DIR
+    order = ["us", "close", "kospi"]                       # 하루 안에서 늦게 나온 것부터
+    me = "close" if briefing_type == "kospi-close" else briefing_type
+    out = []
+    days = sorted((p.name for p in BRIEFINGS_DIR.glob("20??-??-??") if p.name <= date_str), reverse=True)
+    for d in days:
+        for t in (order[order.index(me) + 1:] if d == date_str else order):
+            title = _archive_headline(d, t)
+            if title:
+                out.append((d, t, title))
+            if len(out) >= n:
+                return out
+    return out
+
+
+def _title_variety_directive(date_str: str, briefing_type: str) -> str:
+    """타이틀이 반도체로 쏠리지 않게 최근 타이틀을 보여준다(2026-12-28 사용자 요청 — 12월 타이틀 57개 중 39개가 반도체).
+    타이틀의 주인공만 정한다. 예측·이슈·본문에서 반도체를 다루는 양은 바꾸지 않는다."""
+    try:
+        rows = recent_titles(date_str, briefing_type)
+    except Exception as e:
+        print(f"[call_claude] 최근 타이틀 지시 생략: {e}", file=sys.stderr)
+        return ""
+    if not rows:
+        return ""
+    semi = sum(is_semi_title(t) for _, _, t in rows)
+    print(f"[call_claude] 최근 타이틀 {len(rows)}개 중 반도체 {semi}개")
+    field = "market_title" if briefing_type == "kospi-close" else "todays_view.view_title"
+    ko = {"kospi": "코스피 아침", "close": "코스피 마감", "us": "미국"}
+    s = (f"## 최근 타이틀 — {field}은 이것들과 겹치지 않게 쓴다\n"
+         + "".join(f"- {d[5:]} {ko[t]}: {title}\n" for d, t, title in rows)
+         + "위 목록은 피하라고 주는 것이다. 문장을 베끼지 말고, 여기 나온 비유(예: 잔치·숙취·몸살·산타)와 문장 틀을 다시 쓰지 않는다.\n")
+    if semi >= TITLE_SEMI_MAX:
+        s += (f"**최근 {len(rows)}개 중 {semi}개가 반도체 이야기다. 이번 {field}에는 반도체·메모리·SOX와 반도체 기업 이름"
+              "(삼성전자·SK하이닉스·엔비디아·마이크론·브로드컴·AMD·TSMC 등)을 넣지 않는다.** 오늘 데이터에서 반도체를 뺀 가장 새로운 사실"
+              "(수급 주체·다른 섹터·금리·환율·지표·정책·다른 기업·시장 폭)로 쓴다.\n"
+              "예외는 하나다 — 지수가 하루 3% 이상 움직였고 그 원인이 반도체인 날. 반도체 주가가 크게 움직였다는 것만으로는 예외가 아니다.\n"
+              "이 규칙은 타이틀에만 적용한다. 보조 문장·본문·이슈·예측에서는 반도체를 평소대로 다루고, 타이틀 때문에 사실을 바꾸지 않는다.\n")
+    return s + "\n"
+
+
+def warn_semi_title(date_str: str, briefing_type: str, analysis: dict) -> bool:
+    """반도체를 빼라고 한 날 타이틀에 그대로 들어왔으면 로그를 남긴다. 지수 급변일 예외가 있어 고치지는 않는다."""
+    title = (analysis.get("todays_view") or {}).get("view_title") or analysis.get("market_title") or ""
+    if not is_semi_title(title):
+        return False
+    try:
+        semi = sum(is_semi_title(t) for _, _, t in recent_titles(date_str, briefing_type))
+    except Exception:
+        return False
+    if semi >= TITLE_SEMI_MAX:
+        print(f"[call_claude] ⚠️ 최근 반도체 타이틀 {semi}개인데 또 반도체 타이틀: {title}", file=sys.stderr)
+        return True
+    return False
 
 
 def _session_label_directive(date_str: str, briefing_type: str,
