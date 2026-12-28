@@ -46,7 +46,7 @@ jobs:
       - name: 📦 Python 패키지 설치
         run: |
           pip install -r requirements.txt
-          pip install pytest
+          pip install pytest httpx   # httpx: test_call_claude_truncation이 API 오류를 흉내 낼 때 쓴다
 
       - name: 🧪 Python 회귀 테스트
         # 2026-07-21에 걸어둔 --deselect(test_block_close_scalar_prose)는 2026-07-25에
