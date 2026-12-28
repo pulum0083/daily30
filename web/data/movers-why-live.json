@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-12-28T12:31:27.790782+09:00",
+  "generated_at": "2026-12-28T13:01:32.961977+09:00",
   "date": "2026-12-28",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -1.33,
-      "surge": 0.41,
-      "events": []
+      "changePct": -1.14,
+      "surge": 0.46,
+      "events": [
+        {
+          "time": "08:37",
+          "headline": "증권가, 반도체·원전 종목 눈높이 낮춰…삼성전자·한전기술 목표주가 하향",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxUzVjbnNfRmRYQkI2bkJRTlRjWlQxcXdTMnhWbHY1Q0gyVEhVWmZ6RGtNRkEwS2VORDZpWjliZElENWVhSmRHdHBpWkFHbGZvTTQyUmlnenlwZw?oc=5",
+          "source": "한국경제",
+          "why": "증권가에서 반도체 및 원전 종목의 눈높이를 낮추면서 삼성전자와 한전기술의 목표주가가 하향 조정되었습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "09:16",
+          "headline": "iM증권 “삼성전자 2028년 이익 전망, 목표주가 하향….저평가는 여전”",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kd0xtbUZheDZmdVJmZ29qdF83b1RPcy1UdzhSSFdXdHFvT0V4WWFvQVNOSnBqZTU4dldvVU5EMF9KRTBXMnF5dmNIcVdoY1pWdWQtQWJrNWJCNnc?oc=5",
+          "source": "에너지경제신문",
+          "why": "iM증권 “삼성전자 2028년 이익 전망, 목표주가 하향….저평가는 여전” (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -2.55,
-      "surge": 0.29,
+      "changePct": -2.46,
+      "surge": 0.32,
       "events": [
         {
           "time": "10:39",
           "headline": "SK하이닉스 주가 장중 2%대 내려, 미국 '대중 반도체 수출통제법' 발효 임박에 반도체주 약세",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5sdnV0SXY3RjVkSjBmbUh5R2QzbzdLbmtPUENBemh6THNoOVVlcXdWZVQ3MGlXZDZNZGkycHk4OWpEejk1QXVkOHExZkxaNjJINWZxeXBDR3JBWlJBaWlIM2RuaXJ5VzlWcG1kUVZYdFQyUk0?oc=5",
           "source": "비즈니스포스트",
-          "why": "미국 대중 반도체 수출통제법 발효 임박 소식에 SK하이닉스 주가가 장중 2%대 하락하며 반도체주 전반의 약세를 이끌었다.",
+          "why": "미국의 대중 반도체 수출 통제법 발효 임박 소식에 SK하이닉스 주가가 장중 2%대 하락하며 반도체주 전반의 약세를 이끌었다.",
           "tier": "why",
           "sentiment": "neg"
         },
@@ -38,15 +57,15 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": -3.83,
-      "surge": 0.92,
+      "changePct": -3.98,
+      "surge": 0.97,
       "events": [
         {
           "time": "10:02",
           "headline": "현대차 주가 6%대↓... 4분기 실적 부진 전망에 약세",
           "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFTWEtRm9LRC1CMVZqUmVYRXYxTGZyMEgzc2NKU3pzTl9oOWVycmZxTlNibl9yOXFzTk9Fak5kczJibWVfMzdOWGI4cDFNeUFRNEhDRFlqWHlfZm5jMVRqTFQ5MF9wc3lVaWc?oc=5",
           "source": "금강일보",
-          "why": "현대차 주가가 4분기 실적 부진 전망으로 인해 6% 이상 하락하며 약세를 보였다.",
+          "why": "현대차 주가가 4분기 실적 부진 전망으로 인해 6% 이상 하락했다.",
           "tier": "why",
           "sentiment": "neg"
         },
