@@ -1,65 +1,46 @@
 {
-  "generated_at": "2026-12-28T11:01:22.223701+09:00",
+  "generated_at": "2026-12-28T11:31:25.234637+09:00",
   "date": "2026-12-28",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": -1.69,
-      "surge": 0.3,
-      "events": [
-        {
-          "time": "08:36",
-          "headline": "삼성전자 목표가 8만원 낮췄는데…\"현 주가엔 비관론 과도\"",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QTC1oMExNeTlVcXl5ak1MLWp0OF83Tklpb2o0cTVuZDJzenVBTmEzT2pkWGxLMVRGWjA5bFp3ejhTX2tFNjcxQlNLVmFaUUVuSm9jc24tUHd0dw?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "증권사에서 삼성전자의 목표가를 8만원 낮췄음에도 불구하고 현재 주가에 대한 비관론은 과도하다는 분석이 나왔습니다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        },
-        {
-          "time": "09:54",
-          "headline": "삼성전자, 배당락 전 마지막 매수날 ‘트럼프 입’ 복병",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE45aGJXM25jaXNqT0luNmxNMGt5XzdDUXRBUXdkQ3FxWWdTMjRhNzVlUXlaQjgwOUxDOGh1UUlIRUpmSXdaZFhRaUxnZ0dsTlByY0d1UTJadE42Z2VMZElUclVfMDNuRmZSYXY5WnhKeWJMUU3SAXdBVV95cUxQMi12OG0wcjN2SHdsWVJFVjJEeXZOQlJ5ZHhXTmc5OVFvVTVHamdYcXQ0YkpuWUF6VXFTUWhvX25CdTUwZ3l6TWp5UTBoTlYybTJyNENWTWkzbVB5R0lPaXc1RDJ2NExpRFhONEtDdVBfaHlnOFg0UQ?oc=5",
-          "source": "스트레이트뉴스",
-          "why": "삼성전자, 배당락 전 마지막 매수날 ‘트럼프 입’ 복병 (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "changePct": -1.63,
+      "surge": 0.34,
+      "events": []
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": -2.59,
-      "surge": 0.2,
-      "events": []
-    },
-    {
-      "code": "005380",
-      "name": "현대차",
-      "changePct": -4.29,
-      "surge": 0.73,
+      "changePct": -2.46,
+      "surge": 0.23,
       "events": [
         {
-          "time": "10:02",
-          "headline": "현대차 주가 6%대↓... 4분기 실적 부진 전망에 약세",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFTWEtRm9LRC1CMVZqUmVYRXYxTGZyMEgzc2NKU3pzTl9oOWVycmZxTlNibl9yOXFzTk9Fak5kczJibWVfMzdOWGI4cDFNeUFRNEhDRFlqWHlfZm5jMVRqTFQ5MF9wc3lVaWc?oc=5",
-          "source": "금강일보",
-          "why": "현대차 주가가 4분기 실적 부진 전망으로 인해 6% 이상 하락하며 약세를 보였다.",
+          "time": "10:39",
+          "headline": "SK하이닉스 주가 장중 2%대 내려, 미국 '대중 반도체 수출통제법' 발효 임박에 반도체주 약세",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5sdnV0SXY3RjVkSjBmbUh5R2QzbzdLbmtPUENBemh6THNoOVVlcXdWZVQ3MGlXZDZNZGkycHk4OWpEejk1QXVkOHExZkxaNjJINWZxeXBDR3JBWlJBaWlIM2RuaXJ5VzlWcG1kUVZYdFQyUk0?oc=5",
+          "source": "비즈니스포스트",
+          "why": "미국의 대중 반도체 수출 통제법 발효 임박 소식에 SK하이닉스 주가가 장중 2%대 하락하며 반도체주 전반의 약세를 이끌고 있습니다.",
           "tier": "why",
           "sentiment": "neg"
         },
         {
-          "time": "09:31",
-          "headline": "연일 오르던 현대차그룹주, 실적우려속 동반 약세",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9TWWpnQVgyMDVIYlpKUjVUQ2lXX1JHN0tiVkswY0R2WmtrTE1ROS01VThzUHhQSUQwS1ZJRTR4OVkxbFF0TF9SQkRIX0J1aDEzMThXWlFMT1VpSlnSAWBBVV95cUxObXZsQnBXcFhiMHVIc3dLNnJxcGdRT1k3ckJoOTRQVVV2UkxTS1ZQeklrckNlVGtUV0lrRVlKd0tXbzFfbHNrQVNOamFOaXFmUXJJOFh4REMzTmtOVXJLcUY?oc=5",
-          "source": "연합뉴스",
-          "why": "연일 오르던 현대차그룹주, 실적우려속 동반 약세",
+          "time": "08:40",
+          "headline": "\"SK하이닉스, 메모리값 내려도 낙폭 제한적'",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5wakZVbkZqMGRDTmNaOWs0bzY1ZXRFMVNvU0xyd2R4cThkcjhiMTU3ZXpKbGJMTXRuYV9xYmg4VU9PeHJPM3F1d1VlaDFIZ2lpZmJoM29vY1BJWFdm?oc=5",
+          "source": "뉴스핌",
+          "why": "\"SK하이닉스, 메모리값 내려도 낙폭 제한적'",
           "tier": "why",
           "sentiment": "neg"
         }
       ]
+    },
+    {
+      "code": "005380",
+      "name": "현대차",
+      "changePct": -4.44,
+      "surge": 0.82,
+      "events": []
     }
   ]
 }
