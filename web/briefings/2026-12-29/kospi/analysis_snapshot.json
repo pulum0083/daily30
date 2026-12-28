@@ -1,0 +1,290 @@
+{
+  "prediction": {
+    "direction": "상승 우위",
+    "up_pct": 60,
+    "down_pct": 40,
+    "confidence": 56,
+    "basis": "open"
+  },
+  "reason_title": "왜 오를까? — 밤사이 선물 +0.76%, 배당락은 부담",
+  "todays_view": {
+    "view_title": "배당 빠지는 날인데, 한국 선물은 +0.76% 고개 들었어요",
+    "dek": "오늘은 배당받을 권리가 사라져 주가가 그만큼 낮게 출발하기 쉬운 <b>배당락일</b>이에요. 그래도 밤사이 거래된 <b>한국 주식 선물</b>이 평균 <b>+0.76%</b> 올라 시초가는 위쪽에 조금 더 무게가 실려요.",
+    "recap": [
+      {
+        "text": "코스피는 <b>-2.05%</b> 밀렸어요. 기관이 <b>1조7013억원</b>, 외국인이 <b>5503억원</b>을 순매수했고 개인은 <b>2조1693억원</b>을 순매도했어요.",
+        "codes": []
+      },
+      {
+        "text": "자동차는 무거웠어요. <b>현대차</b>가 <b>-4.75%</b>, <b>기아</b>가 <b>-2.33%</b> 내렸어요.",
+        "codes": [
+          "005380",
+          "000270"
+        ]
+      },
+      {
+        "text": "바이오는 반대로 움직였어요. <b>셀트리온</b>이 <b>+4.72%</b>, <b>삼성바이오로직스</b>가 <b>+2.66%</b> 올랐어요.",
+        "codes": [
+          "068270",
+          "207940"
+        ]
+      }
+    ],
+    "outlook": [
+      {
+        "tag": "watch",
+        "text": "개장 직후엔 배당락으로 낮아지는 몫을 감안하고도 지수가 전일 종가 위를 지키는지부터 확인하세요.",
+        "source": null
+      },
+      {
+        "tag": "watch",
+        "text": "어제 함께 순매수한 외국인과 기관이 배당 기준일이 지난 뒤에도 계속 사는지 보세요.",
+        "source": null
+      },
+      {
+        "tag": "event",
+        "text": "FOMC 의사록이 모레 새벽 4시에 공개돼요. 미국 10년물 금리가 <b>5.036%</b>인 만큼 금리에 대한 연준의 시각이 중요해요.",
+        "source": "calendar"
+      }
+    ]
+  },
+  "key_drivers": [
+    {
+      "text": "<b>규제 악재 뒤에도 밤사이 가격은 위를 가리켜요.</b> 대중 반도체 수출 통제 법안과 쿠바 공습 보도에 나스닥은 <b>-0.38%</b> 내렸지만, 밤사이 거래된 한국 주식 선물은 평균 <b>+0.76%</b> 올랐어요.",
+      "codes": []
+    },
+    {
+      "text": "<b>배당락은 시초가의 상승 폭을 깎을 수 있어요.</b> 배당 기준일을 지난 종목은 배당 몫만큼 낮게 출발하기 쉬워서, 선물이 오른 만큼 지수가 따라 오르지 않을 수 있어요.",
+      "codes": []
+    },
+    {
+      "text": "<b>미국 안에서는 반도체가 지수보다 잘 버텼어요.</b> S&P500이 <b>-0.16%</b>인 동안 반도체 지수는 <b>+0.84%</b> 올랐어요. 다만 브로드컴은 <b>+1.44%</b>, 마이크론은 <b>-1.83%</b>로 갈려 온기가 고르지는 않아요.",
+      "codes": []
+    }
+  ],
+  "analysis_format": "split",
+  "generated_at": "2026-12-29T07:29:15.453972+09:00",
+  "us_issue_results": {
+    "generated_at": "2026-12-29T07:26:49.209558+09:00",
+    "briefing_date": "2026-12-29",
+    "us_session_date": "2026-12-28",
+    "session_label": "간밤",
+    "cards": [
+      {
+        "title": "메모리·AI 반도체가 더 깊게 밀렸어요",
+        "sides": [
+          {
+            "side": "down",
+            "label": "메모리·AI 반도체",
+            "marks": [
+              {
+                "ticker": "MU",
+                "name": "MU",
+                "pct": -1.83
+              },
+              {
+                "ticker": "SNDK",
+                "name": "SNDK",
+                "pct": 0.27
+              },
+              {
+                "ticker": "AMD",
+                "name": "AMD",
+                "pct": 0.63
+              }
+            ],
+            "proxy": null
+          }
+        ],
+        "check_line": "메모리·AI 반도체는 <b>엇갈렸어요</b>"
+      }
+    ]
+  },
+  "monthly_ma5": {
+    "date": "2026-12-29",
+    "generated_at": "2026-12-29T07:26:50.376325+09:00",
+    "universe": 46,
+    "screened": 45,
+    "failed": [
+      "207940"
+    ],
+    "items": [],
+    "repeat_hidden": [
+      "메리츠금융지주"
+    ]
+  },
+  "prev_prediction_result": {
+    "date": "2026-12-28",
+    "direction": "중립",
+    "ok": false,
+    "open_pct": -1.4
+  },
+  "prior_signals": {
+    "night_KR200": 0.901,
+    "night_SMSN": 0.748,
+    "night_SKHX": 0.686,
+    "night_EWY": 0.702
+  },
+  "prev_supply": {
+    "date": "20261228",
+    "individual": -21693,
+    "institution": 17013,
+    "foreign": 5503
+  },
+  "us_session_map": {
+    "session": "2026-12-28",
+    "indices": [
+      {
+        "ticker": "^GSPC",
+        "name": "S&P500",
+        "pct": -0.16
+      },
+      {
+        "ticker": "^IXIC",
+        "name": "나스닥",
+        "pct": -0.38
+      },
+      {
+        "ticker": "^DJI",
+        "name": "다우",
+        "pct": -0.11
+      },
+      {
+        "ticker": "^SOX",
+        "name": "반도체",
+        "pct": 0.84
+      }
+    ],
+    "ai": [
+      {
+        "ticker": "NVDA",
+        "name": "엔비디아",
+        "pct": 0.01
+      },
+      {
+        "ticker": "AMD",
+        "name": "AMD",
+        "pct": 0.63
+      },
+      {
+        "ticker": "AVGO",
+        "name": "브로드컴",
+        "pct": 1.44
+      },
+      {
+        "ticker": "MU",
+        "name": "마이크론",
+        "pct": -1.83
+      },
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "pct": -0.02
+      },
+      {
+        "ticker": "ORCL",
+        "name": "오라클",
+        "pct": -1.94
+      }
+    ],
+    "bigtech": [
+      {
+        "ticker": "AAPL",
+        "name": "애플",
+        "pct": -0.55
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MS",
+        "pct": -0.62
+      },
+      {
+        "ticker": "AMZN",
+        "name": "아마존",
+        "pct": -0.06
+      },
+      {
+        "ticker": "META",
+        "name": "메타",
+        "pct": -1.06
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "알파벳",
+        "pct": -0.94
+      },
+      {
+        "ticker": "TSLA",
+        "name": "테슬라",
+        "pct": -1.95
+      }
+    ],
+    "sectors": [
+      {
+        "ticker": "VGT",
+        "name": "기술",
+        "pct": -0.17
+      },
+      {
+        "ticker": "XLC",
+        "name": "커뮤니케이션",
+        "pct": -0.87
+      },
+      {
+        "ticker": "XLY",
+        "name": "경기소비재",
+        "pct": -0.42
+      },
+      {
+        "ticker": "XLP",
+        "name": "필수소비재",
+        "pct": 0.31
+      },
+      {
+        "ticker": "XLE",
+        "name": "에너지",
+        "pct": 0.35
+      },
+      {
+        "ticker": "XLF",
+        "name": "금융",
+        "pct": -0.21
+      },
+      {
+        "ticker": "XLV",
+        "name": "헬스케어",
+        "pct": -0.07
+      },
+      {
+        "ticker": "XLI",
+        "name": "산업재",
+        "pct": 0.0
+      },
+      {
+        "ticker": "XLB",
+        "name": "소재",
+        "pct": 0.28
+      },
+      {
+        "ticker": "VNQ",
+        "name": "부동산",
+        "pct": 0.04
+      },
+      {
+        "ticker": "XLU",
+        "name": "유틸리티",
+        "pct": -0.14
+      },
+      {
+        "ticker": "BUG",
+        "name": "보안",
+        "pct": 0.28
+      },
+      {
+        "ticker": "IGV",
+        "name": "소프트웨어",
+        "pct": -0.63
+      }
+    ]
+  }
+}

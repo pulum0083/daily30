@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-29": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-29/kospi/",
+        "headline": "배당 빠지는 날인데, 한국 선물은 +0.76% 고개 들었어요",
+        "pill_cls": "up",
+        "pill_text": "▲",
+        "title": "상승 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-28": {
       "kospi": {
         "state": "ready",
@@ -877,8 +896,7 @@
         "headline": "AI 반도체 규제 폭탄, 코스피를 4968까지 끌어내렸다",
         "title": "4,968.48",
         "price": "4,968.48",
-        "time": "16:28",
-        "chg": -2.59
+        "time": "16:28"
       },
       "us": {
         "state": "ready",
@@ -888,36 +906,6 @@
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-16": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-16/kospi/",
-        "headline": "수출은 역대 최대인데, 엔비디아가 발목을 잡았다",
-        "hit": false,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-16/close/",
-        "headline": "SK하이닉스 -7.89%, 반도체 혼자 코스피 5100까지 끌어내렸다",
-        "title": "5,100.50",
-        "price": "5,100.50",
-        "time": "16:29"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-16/us/",
-        "headline": "젠슨 없는 엔비디아의 첫 성적표, AI 빅위크의 시작",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
         "time": "21:17"
       }
     }

@@ -1,68 +1,78 @@
 {
-  "key_indicators": [],
+  "key_indicators": [
+    "2026년 12월 28일 미국 증시는 대중국 반도체 수출 통제 강화 법안의 영향으로 주요 3대 지수(다우존스 산업평균지수, S&P 500, 나스닥 종합지수)가 일제히 하락했습니다. 나스닥 종합지수는 0.38% 하락한 25,090.63포인트로 마감했습니다.",
+    "미국 대통령이 중국에 대한 첨단 AI 반도체 수출 통제 강화 법안의 입법을 허용함에 따라 엔비디아(-0.1%), AMD(-2.1%), 마이크론(-1.41%) 등 주요 반도체주가 하락세를 보였습니다.",
+    "12월 28일 원/달러 환율은 1,335.80원으로 마감했습니다.",
+    "12월 1일부터 20일까지 한국의 반도체 수출액은 392억 7,900만 달러로 전년 동기 대비 237.3% 증가했으며, 전체 수출에서 반도체가 차지하는 비중은 49.8%에 달했습니다.",
+    "12월 29일 한국은행은 11월 금융기관 가중평균금리를 발표할 예정이며, 은행권 주택담보대출 평균금리가 연 5%대에 진입할지 주목됩니다."
+  ],
   "catalysts": [
-    "앤트로픽의 기록적인 1.5조 달러 IPO → AI 투자 심리 및 HBM 수요 기대감 증폭",
-    "AMD Stock $481: Even the Lowest Analyst Target Is Higher → AMD 주가 상승 및 관련 반도체 기업 투자 심리 영향",
-    "Micron Is Down More Than 30% From Its Peak. Is It Time to Buy the Stock? → Micron 주가 변동 및 메모리 반도체 시장 투자 심리 영향",
-    "백악관 '대만 공격 불가피' 경고에 5,200선 시험대 → 지정학적 리스크 확대 및 증시 전반 하락 압력",
-    "미중 반도체 갈등·배당락 '주목' → 국내 증시 반도체 섹터 및 배당 관련주 변동성 확대",
-    "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수 → 반도체 규제 및 연말 수급 불확실성으로 인한 코스피 상승 제한"
+    "미군 쿠바 공습에 나스닥 하락…반도체지수 올라 → 미국 증시 하락 및 반도체 섹터 상대적 강세로 국내 증시 영향",
+    "中 반도체 규제·쿠바 공습에 뉴욕증시 ↓…AI 투자 불안 확산 → 미국 증시 하락 및 AI 투자 심리 위축으로 국내 증시 영향",
+    "트럼프 대중 반도체 규제에 기술주 약세…나스닥 0.38%↓ → 미국 증시 기술주 약세 및 반도체 관련 규제 우려로 국내 증시 영향",
+    "OpenAI’s Codex can now preview iPhone apps in a browser, no Xcode needed → OpenAI의 기술 발전은 AI 산업 투자 심리 및 관련 기업 주가에 긍정적 영향",
+    "Anthropic stock has been soaring, while OpenAI has a $20 billion problem → 앤트로픽의 주가 상승과 OpenAI의 재정적 문제는 AI 기업들의 투자 매력도에 영향",
+    "미국 대통령의 대중국 반도체 수출 통제 강화 법안 입법 허용 → 엔비디아, AMD 등 주요 반도체주 하락.",
+    "삼성전자, SK하이닉스 등 국내 주요 기업의 주가 약세 마감 → 코스피 하락 압력으로 작용.",
+    "한국은행의 11월 금융기관 가중평균금리 발표 → 은행권 주택담보대출 금리 변동성 및 시장 금리 영향.",
+    "삼성전자 등 12월 말 결산배당 기준일 적용 종목의 배당락일 → 배당 관련 수급 변화 및 시장 변동성 요인."
   ],
-  "headlines": [],
-  "market_sentiment": "neutral",
-  "grounding_failure": [
-    "no_grounding_sources"
+  "headlines": [
+    "미국, 대중 반도체 수출 통제 강화 법안 입법 허용… 증시 영향 주목",
+    "삼성전자·SK하이닉스 약세 마감… 코스피 하락 압력",
+    "오늘(29일) 배당락일… 시장 수급 변화 주목"
   ],
-  "grounding_sources": [],
+  "market_sentiment": "bearish",
+  "grounding_sources": [
+    "techflowpost.com",
+    "kvue.com",
+    "newspim.com",
+    "aimatters.co.kr",
+    "snmnews.com",
+    "vlsi.kr",
+    "ytn.co.kr"
+  ],
   "catalyst_sources": [
     {
-      "date": "2026-12-28",
-      "text": "앤트로픽의 기록적인 1.5조 달러 IPO → AI 투자 심리 및 HBM 수요 기대감 증폭",
+      "date": "2026-12-29",
+      "text": "미군 쿠바 공습에 나스닥 하락…반도체지수 올라 → 미국 증시 하락 및 반도체 섹터 상대적 강세로 국내 증시 영향",
+      "ticker": "",
+      "url": "https://www.jabon.co.kr/news/articleView.html?idxno=10667",
+      "source": "자본시장뉴스",
+      "published_at": "2026-12-29T07:10:00+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "中 반도체 규제·쿠바 공습에 뉴욕증시 ↓…AI 투자 불안 확산 → 미국 증시 하락 및 AI 투자 심리 위축으로 국내 증시 영향",
+      "ticker": "",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=02184486645683440&mediaCodeNo=257",
+      "source": "이데일리",
+      "published_at": "2026-12-29T06:51:33+08:00"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "트럼프 대중 반도체 규제에 기술주 약세…나스닥 0.38%↓ → 미국 증시 기술주 약세 및 반도체 관련 규제 우려로 국내 증시 영향",
+      "ticker": "",
+      "url": "https://www.blockmedia.co.kr/archives/1184423",
+      "source": "블록미디어",
+      "published_at": "2026-12-28T21:13:19+00:00"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "OpenAI’s Codex can now preview iPhone apps in a browser, no Xcode needed → OpenAI의 기술 발전은 AI 산업 투자 심리 및 관련 기업 주가에 긍정적 영향",
+      "ticker": "OPENAI",
+      "url": "https://thenextweb.com/news/openai-codex-cloud-iphone-apps-without-xcode",
+      "source": "The Next Web",
+      "published_at": "2026-12-28T20:59:13+00:00"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "Anthropic stock has been soaring, while OpenAI has a $20 billion problem → 앤트로픽의 주가 상승과 OpenAI의 재정적 문제는 AI 기업들의 투자 매력도에 영향",
       "ticker": "ANTHROPIC",
-      "url": "https://www.hindustantimes.com/world-news/us-news/anthropics-record-breaking-1-5-trillion-ipo-puts-ceo-dario-amodeis-warning-on-ai-risks-in-spotlight-101798392076686.html",
-      "source": "Hindustan Times",
-      "published_at": "2026-12-27T23:14:41+05:30"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "AMD Stock $481: Even the Lowest Analyst Target Is Higher → AMD 주가 상승 및 관련 반도체 기업 투자 심리 영향",
-      "ticker": "AMD",
-      "url": "https://financefeeds.com/amd-stock-481-sunday-lowest-analyst-target-above-price-bull-513-bear-463/",
-      "source": "FinanceFeeds",
-      "published_at": "2026-12-27T16:28:05+03:00"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "Micron Is Down More Than 30% From Its Peak. Is It Time to Buy the Stock? → Micron 주가 변동 및 메모리 반도체 시장 투자 심리 영향",
-      "ticker": "MU",
-      "url": "https://www.fool.com/investing/2026/12/27/micron-is-down-more-than-30-from-its-peak-is-it-time-to-buy-the-stock/",
-      "source": "The Motley Fool",
-      "published_at": "2026-12-27T16:05:01+00:00"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "백악관 '대만 공격 불가피' 경고에 5,200선 시험대 → 지정학적 리스크 확대 및 증시 전반 하락 압력",
-      "ticker": "",
-      "url": "https://www.seoultopnews.kr/news/articleView.html?idxno=101065",
-      "source": "톱뉴스",
-      "published_at": "2026-12-28T06:58:18+09:00"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "미중 반도체 갈등·배당락 '주목' → 국내 증시 반도체 섹터 및 배당 관련주 변동성 확대",
-      "ticker": "",
-      "url": "https://www.newsian.co.kr/news/articleView.html?idxno=103911",
-      "source": "뉴시안",
-      "published_at": "2026-12-27T15:51:31+09:00"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수 → 반도체 규제 및 연말 수급 불확실성으로 인한 코스피 상승 제한",
-      "ticker": "",
-      "url": "https://www.sankyungtoday.com/news/articleView.html?idxno=65083",
-      "source": "산경투데이",
-      "published_at": "2026-12-27T12:41:34+09:00"
+      "url": "https://finance.yahoo.com/technology/article/anthropic-stock-has-been-soaring-while-openai-has-a-20-billion-problem-154436873.html",
+      "source": "Yahoo Finance",
+      "published_at": "2026-12-28T15:44:36+00:00"
     }
   ],
-  "generated_at": "2026-12-28T07:28:41.533207+09:00"
+  "generated_at": "2026-12-29T07:28:13.734584+09:00"
 }
