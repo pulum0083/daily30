@@ -1,5 +1,84 @@
 {
-  "generated_at": "2026-12-25T23:31:07.290721+09:00",
-  "date": "2026-12-25",
-  "stocks": []
+  "generated_at": "2026-12-28T09:01:28.932018+09:00",
+  "date": "2026-12-28",
+  "stocks": [
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "changePct": -1.91,
+      "surge": 0.03,
+      "events": [
+        {
+          "time": "08:37",
+          "headline": "증권가, 반도체·원전 종목 눈높이 낮춰…삼성전자·한전기술 목표주가 하향",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxUzVjbnNfRmRYQkI2bkJRTlRjWlQxcXdTMnhWbHY1Q0gyVEhVWmZ6RGtNRkEwS2VORDZpWjliZElENWVhSmRHdHBpWkFHbGZvTTQyUmlnenlwZw?oc=5",
+          "source": "한국경제",
+          "why": "증권가에서 반도체 및 원전 종목의 눈높이를 낮추며 삼성전자와 한전기술의 목표주가를 하향 조정했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "08:36",
+          "headline": "삼성전자 목표가 8만원 낮췄는데…\"현 주가엔 비관론 과도\"",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QTC1oMExNeTlVcXl5ak1MLWp0OF83Tklpb2o0cTVuZDJzenVBTmEzT2pkWGxLMVRGWjA5bFp3ejhTX2tFNjcxQlNLVmFaUUVuSm9jc24tUHd0dw?oc=5",
+          "source": "파이낸셜뉴스",
+          "why": "삼성전자 목표가 8만원 낮췄는데…\"현 주가엔 비관론 과도\" (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "changePct": -2.72,
+      "surge": 0.01,
+      "events": [
+        {
+          "time": "08:40",
+          "headline": "\"SK하이닉스, 메모리값 내려도 낙폭 제한적'",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5wakZVbkZqMGRDTmNaOWs0bzY1ZXRFMVNvU0xyd2R4cThkcjhiMTU3ZXpKbGJMTXRuYV9xYmg4VU9PeHJPM3F1d1VlaDFIZ2lpZmJoM29vY1BJWFdm?oc=5",
+          "source": "뉴스핌",
+          "why": "\"SK하이닉스, 메모리값 내려도 낙폭 제한적'",
+          "tier": "why",
+          "sentiment": "neg"
+        },
+        {
+          "time": "07:35",
+          "headline": "하나증권 “SK하닉, 주주환원 기대감 유효…280만원 간다”",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1MYzdKTHRRbVB3Z3E0S0VpVGVOYzN6eFJzeHZSRm9WTjlLV3E5WktQUnZTbFc2OXRveFpYaE9QQ2NFRDVsQ0pnTTY4NTl2MTgzX3c?oc=5",
+          "source": "매일경제",
+          "why": "하나증권은 SK하이닉스의 주주환원 기대감이 유효하며 목표 주가를 280만원으로 제시했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        }
+      ]
+    },
+    {
+      "code": "005380",
+      "name": "현대차",
+      "changePct": -1.84,
+      "surge": 0.03,
+      "events": [
+        {
+          "time": "08:35",
+          "headline": "현대차, '실적보단 밸류에이션 매력도 부각이 중요할 '27년' 목표가 490,000원 - 한화투자증권",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8yOWpUcHF6VGhpZHJsa1YzZFY2UHZRaU9GYzYxRzNabVNENWEwaFlabGtsV0ZtazE3VmRnZngxcndsbGlud3NrdWstUU9zcnFVVUZENm9HY19CMzRv?oc=5",
+          "source": "뉴스핌",
+          "why": "한화투자증권은 현대차의 2027년 목표 주가를 490,000원으로 제시하며 실적보다는 밸류에이션 매력도 부각이 중요할 것이라고 분석했습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "08:38",
+          "headline": "현대차, 내년 SDV·로봇 상용화가 주가 변수-한화證",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlSmxCdE9MNUFHTjhWQ0JxZE5fTHpOajlUQm9IV0k0X0wzQm5USU1oWU9iSWJhMWlrQkNvbGRTQ25PU1JKMmRjTVhaZS03ekZ5Z2p4QjdEQ3d1Q0xEdDJ3MC1SZlI2QQ?oc=5",
+          "source": "PRESS9",
+          "why": "현대차, 내년 SDV·로봇 상용화가 주가 변수-한화證 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
+    }
+  ]
 }
