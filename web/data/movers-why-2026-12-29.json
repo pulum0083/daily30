@@ -1,26 +1,45 @@
 {
-  "generated_at": "2026-12-29T11:01:25.381882+09:00",
+  "generated_at": "2026-12-29T11:31:35.562242+09:00",
   "date": "2026-12-29",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 1.06,
-      "surge": 0.41,
-      "events": []
+      "changePct": 1.04,
+      "surge": 0.43,
+      "events": [
+        {
+          "time": "04:32",
+          "headline": "반토막 난 삼성전자, 배당락 후 반등할까…목표가 최고 53만원",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5rNmZTUjFtbXd3TWRYdkFpU09YZFNNLVJvZzQwR3hDLVNJbTFLVjFUaFU0R1ZLcEtGSXpkYXdvR0ttNWxtWDB5NkJ5YkRNbzNlSllQclA3WjQyMC1vdlE?oc=5",
+          "source": "뉴스투데이",
+          "why": "삼성전자가 배당락 이후 반등할지 여부에 관심이 쏠리는 가운데, 목표가는 최고 53만원으로 제시되었다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "07:09",
+          "headline": "삼성전자·SK하이닉스 주가 전망…코스피 배당락에 미국 쿠바 공습·반도체 규제 변수",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1JMUJOSTlPek01VzRBMVlELXdJY2UyeVpSX2R1SjJqVkhUaXVoX0RIYUUxTExNbE1uQzduYVZpWEdDUVFvb1ZMUGNZSjRpR3drT2o3b1RKMnNtLVNGZlV0RnBiakxKT1pFeklOUXFfQ1BwQQ?oc=5",
+          "source": "톱스타뉴스",
+          "why": "삼성전자·SK하이닉스 주가 전망…코스피 배당락에 미국 쿠바 공습·반도체 규제 변수 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 2.82,
-      "surge": 0.33,
+      "changePct": 3.09,
+      "surge": 0.35,
       "events": [
         {
           "time": "08:47",
           "headline": "NH證, SK스퀘어 목표가 228만→130만원 “하이닉스 주가 하락 영향”",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zR2J0SVl0Sjg0V3g4c2FfbWJ3c29vOU50S2NTZWVZX0pWNkFRRENBYTdwUjJTcG5HNTVwZ3dzUm53cVYzUXlnc1gxMlRjQXM2VDZwMkZkdnd4Nmc?oc=5",
           "source": "에너지경제신문",
-          "why": "NH증권이 SK하이닉스 주가 하락의 영향으로 SK스퀘어의 목표가를 228만원에서 130만원으로 하향 조정했다. (개별 인과 단정 안 함)",
+          "why": "NH증권이 SK하이닉스 주가 하락을 이유로 SK스퀘어의 목표가를 228만원에서 130만원으로 하향 조정했다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neg"
         },
@@ -38,15 +57,15 @@
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 2.09,
-      "surge": 0.43,
+      "changePct": 2.41,
+      "surge": 0.49,
       "events": [
         {
           "time": "10:16",
           "headline": "현대차, 기관 7일 연속 순매수행진... 주가 +2.73%",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5rS1YzbGJNX0ZIRjZidURQV1JNUXJzcFIwc0RyNXZScGdncHkxLXR6TEU0QTlFeXFzLVUzZ1RKb0UxUWRrYUJHMVZqQ0tqVDhnRi1xeTU4TTRvWXEw?oc=5",
           "source": "뉴스핌",
-          "why": "현대차가 기관의 7일 연속 순매수세에 힘입어 주가가 2.73% 상승했다.",
+          "why": "현대차가 기관의 7일 연속 순매수에 힘입어 주가가 2.73% 상승했다.",
           "tier": "why",
           "sentiment": "pos"
         },
