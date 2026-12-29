@@ -11,8 +11,13 @@
         "time": "07:29"
       },
       "close": {
-        "state": "pending",
-        "scheduled_time": "16:30"
+        "state": "ready",
+        "url": "/briefings/2026-12-29/close/",
+        "headline": "배당락이 뭐예요? 2차전지는 +7.8% 급속충전",
+        "title": "5,238.44",
+        "price": "5,238.44",
+        "time": "16:29",
+        "chg": 1.93
       },
       "us": {
         "state": "pending",
@@ -24,6 +29,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-28/kospi/",
         "headline": "뉴욕엔 산타가 왔는데, 반도체 양말은 비었다",
+        "hit": false,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "중립",
@@ -42,6 +48,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-28/us/",
         "headline": "산타 썰매에서 마이크론이 먼저 뛰어내렸어요",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
