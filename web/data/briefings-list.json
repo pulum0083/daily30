@@ -1,5 +1,24 @@
 {
   "slots": {
+    "2026-12-30": {
+      "kospi": {
+        "state": "ready",
+        "url": "/briefings/2026-12-30/kospi/",
+        "headline": "올해 마지막 장, 한국 선물은 -2.91% 먼저 넘어졌어요",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "07:29"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "pending",
+        "scheduled_time": "21:20"
+      }
+    },
     "2026-12-29": {
       "kospi": {
         "state": "ready",
@@ -877,43 +896,12 @@
         "headline": "하루 만에 도로 5000, 엔비디아가 코스피 심폐소생했다",
         "title": "5,067.44",
         "price": "5,067.44",
-        "time": "16:29",
-        "chg": 1.99
+        "time": "16:29"
       },
       "us": {
         "state": "ready",
         "url": "/briefings/2026-11-18/us/",
         "headline": "CEO는 못 돌아와도 실적은 돌아왔다",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-17": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-17/kospi/",
-        "headline": "지수선물까지 약세를 재확인시켜줘요.",
-        "hit": true,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-17/close/",
-        "headline": "AI 반도체 규제 폭탄, 코스피를 4968까지 끌어내렸다",
-        "title": "4,968.48",
-        "price": "4,968.48",
-        "time": "16:28"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-17/us/",
-        "headline": "대중국 AI칩 수출 전면 차단, 반도체가 바닥을 찾고 있어요",
         "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",

@@ -1,78 +1,41 @@
 {
-  "key_indicators": [
-    "2026년 12월 28일 미국 증시는 대중국 반도체 수출 통제 강화 법안의 영향으로 주요 3대 지수(다우존스 산업평균지수, S&P 500, 나스닥 종합지수)가 일제히 하락했습니다. 나스닥 종합지수는 0.38% 하락한 25,090.63포인트로 마감했습니다.",
-    "미국 대통령이 중국에 대한 첨단 AI 반도체 수출 통제 강화 법안의 입법을 허용함에 따라 엔비디아(-0.1%), AMD(-2.1%), 마이크론(-1.41%) 등 주요 반도체주가 하락세를 보였습니다.",
-    "12월 28일 원/달러 환율은 1,335.80원으로 마감했습니다.",
-    "12월 1일부터 20일까지 한국의 반도체 수출액은 392억 7,900만 달러로 전년 동기 대비 237.3% 증가했으며, 전체 수출에서 반도체가 차지하는 비중은 49.8%에 달했습니다.",
-    "12월 29일 한국은행은 11월 금융기관 가중평균금리를 발표할 예정이며, 은행권 주택담보대출 평균금리가 연 5%대에 진입할지 주목됩니다."
-  ],
+  "key_indicators": [],
   "catalysts": [
-    "미군 쿠바 공습에 나스닥 하락…반도체지수 올라 → 미국 증시 하락 및 반도체 섹터 상대적 강세로 국내 증시 영향",
-    "中 반도체 규제·쿠바 공습에 뉴욕증시 ↓…AI 투자 불안 확산 → 미국 증시 하락 및 AI 투자 심리 위축으로 국내 증시 영향",
-    "트럼프 대중 반도체 규제에 기술주 약세…나스닥 0.38%↓ → 미국 증시 기술주 약세 및 반도체 관련 규제 우려로 국내 증시 영향",
-    "OpenAI’s Codex can now preview iPhone apps in a browser, no Xcode needed → OpenAI의 기술 발전은 AI 산업 투자 심리 및 관련 기업 주가에 긍정적 영향",
-    "Anthropic stock has been soaring, while OpenAI has a $20 billion problem → 앤트로픽의 주가 상승과 OpenAI의 재정적 문제는 AI 기업들의 투자 매력도에 영향",
-    "미국 대통령의 대중국 반도체 수출 통제 강화 법안 입법 허용 → 엔비디아, AMD 등 주요 반도체주 하락.",
-    "삼성전자, SK하이닉스 등 국내 주요 기업의 주가 약세 마감 → 코스피 하락 압력으로 작용.",
-    "한국은행의 11월 금융기관 가중평균금리 발표 → 은행권 주택담보대출 금리 변동성 및 시장 금리 영향.",
-    "삼성전자 등 12월 말 결산배당 기준일 적용 종목의 배당락일 → 배당 관련 수급 변화 및 시장 변동성 요인."
+    "반도체 약세 속 이틀째 하락…마이크론, 4.5% 급락 → 마이크론의 주가 급락은 반도체 섹터 전반의 약세를 시사하며, 이는 삼성전자와 SK하이닉스에 부정적인 영향을 줄 수 있다.",
+    "Equities end lower as AI worries, rising yields stir caution → AI 관련 우려와 금리 상승이 투자 심리를 위축시키며 미국 증시가 하락 마감했다는 소식은 국내 증시에도 영향을 미칠 수 있다.",
+    "OpenAI May Soon Compete With Nvidia as It Wants to Sell Its Jalapeno Chip → 오픈AI가 자체 칩 개발 및 판매를 통해 엔비디아와 경쟁하려 한다는 소식은 AI 반도체 시장의 경쟁 구도 변화를 예고한다."
   ],
-  "headlines": [
-    "미국, 대중 반도체 수출 통제 강화 법안 입법 허용… 증시 영향 주목",
-    "삼성전자·SK하이닉스 약세 마감… 코스피 하락 압력",
-    "오늘(29일) 배당락일… 시장 수급 변화 주목"
+  "headlines": [],
+  "market_sentiment": "neutral",
+  "grounding_failure": [
+    "no_grounding_sources"
   ],
-  "market_sentiment": "bearish",
-  "grounding_sources": [
-    "techflowpost.com",
-    "kvue.com",
-    "newspim.com",
-    "aimatters.co.kr",
-    "snmnews.com",
-    "vlsi.kr",
-    "ytn.co.kr"
-  ],
+  "grounding_sources": [],
   "catalyst_sources": [
     {
-      "date": "2026-12-29",
-      "text": "미군 쿠바 공습에 나스닥 하락…반도체지수 올라 → 미국 증시 하락 및 반도체 섹터 상대적 강세로 국내 증시 영향",
+      "date": "2026-12-30",
+      "text": "반도체 약세 속 이틀째 하락…마이크론, 4.5% 급락 → 마이크론의 주가 급락은 반도체 섹터 전반의 약세를 시사하며, 이는 삼성전자와 SK하이닉스에 부정적인 영향을 줄 수 있다.",
+      "ticker": "MU",
+      "url": "https://www.fnnews.com/news/202612300622137973",
+      "source": "파이낸셜뉴스",
+      "published_at": "2026-12-30T06:27:27+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "Equities end lower as AI worries, rising yields stir caution → AI 관련 우려와 금리 상승이 투자 심리를 위축시키며 미국 증시가 하락 마감했다는 소식은 국내 증시에도 영향을 미칠 수 있다.",
       "ticker": "",
-      "url": "https://www.jabon.co.kr/news/articleView.html?idxno=10667",
-      "source": "자본시장뉴스",
-      "published_at": "2026-12-29T07:10:00+09:00"
+      "url": "https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/",
+      "source": "Reuters",
+      "published_at": "2026-12-29T12:00:00+00:00"
     },
     {
-      "date": "2026-12-29",
-      "text": "中 반도체 규제·쿠바 공습에 뉴욕증시 ↓…AI 투자 불안 확산 → 미국 증시 하락 및 AI 투자 심리 위축으로 국내 증시 영향",
-      "ticker": "",
-      "url": "https://www.edaily.co.kr/News/Read?newsId=02184486645683440&mediaCodeNo=257",
-      "source": "이데일리",
-      "published_at": "2026-12-29T06:51:33+08:00"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "트럼프 대중 반도체 규제에 기술주 약세…나스닥 0.38%↓ → 미국 증시 기술주 약세 및 반도체 관련 규제 우려로 국내 증시 영향",
-      "ticker": "",
-      "url": "https://www.blockmedia.co.kr/archives/1184423",
-      "source": "블록미디어",
-      "published_at": "2026-12-28T21:13:19+00:00"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "OpenAI’s Codex can now preview iPhone apps in a browser, no Xcode needed → OpenAI의 기술 발전은 AI 산업 투자 심리 및 관련 기업 주가에 긍정적 영향",
-      "ticker": "OPENAI",
-      "url": "https://thenextweb.com/news/openai-codex-cloud-iphone-apps-without-xcode",
-      "source": "The Next Web",
-      "published_at": "2026-12-28T20:59:13+00:00"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "Anthropic stock has been soaring, while OpenAI has a $20 billion problem → 앤트로픽의 주가 상승과 OpenAI의 재정적 문제는 AI 기업들의 투자 매력도에 영향",
-      "ticker": "ANTHROPIC",
-      "url": "https://finance.yahoo.com/technology/article/anthropic-stock-has-been-soaring-while-openai-has-a-20-billion-problem-154436873.html",
-      "source": "Yahoo Finance",
-      "published_at": "2026-12-28T15:44:36+00:00"
+      "date": "2026-12-30",
+      "text": "OpenAI May Soon Compete With Nvidia as It Wants to Sell Its Jalapeno Chip → 오픈AI가 자체 칩 개발 및 판매를 통해 엔비디아와 경쟁하려 한다는 소식은 AI 반도체 시장의 경쟁 구도 변화를 예고한다.",
+      "ticker": "NVDA",
+      "url": "https://247wallst.com/investing/2026/12/29/openai-may-soon-compete-with-nvidia-as-it-wants-to-sell-its-jalapeno-chip/",
+      "source": "24/7 Wall St.",
+      "published_at": "2026-12-29T15:08:34+00:00"
     }
   ],
-  "generated_at": "2026-12-29T07:28:13.734584+09:00"
+  "generated_at": "2026-12-30T07:28:17.780479+09:00"
 }
