@@ -1,35 +1,54 @@
 {
-  "generated_at": "2026-12-29T14:01:44.508159+09:00",
+  "generated_at": "2026-12-29T14:31:32.919620+09:00",
   "date": "2026-12-29",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 0.78,
-      "surge": 0.6,
-      "events": []
+      "changePct": 1.23,
+      "surge": 0.65,
+      "events": [
+        {
+          "time": "14:01",
+          "headline": "\"삼전 27만원·닉스 105만원\" 찬물 리포트…4분기 실적 꺾인다?",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZbXMybTBDX3hiajMtS2hVV0lGVVRINU5pTHpSSThITk1SZjl5SHhVbndsR0JZVmRVY1ROQmwtcEF1dGNxWTVoX1drOFgzY0FST29aUWtZdmdsekl5dl9tNw?oc=5",
+          "source": "아시아경제",
+          "why": "4분기 실적 둔화 전망에 삼성전자와 SK하이닉스에 대한 목표주가가 하향 조정되었다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        },
+        {
+          "time": "11:07",
+          "headline": "신한투자 \"삼성E&A 목표주가 상향, 삼성전자 반도체 투자 확대에 주주환원 기대 커져\"",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE85S2dVUFRrNV90UlZHY1d4WjV4NkJndTEtaGdhYkVuWVJ2WV9sUmd1aDh4NE1QRVQ5OUZXdUVYQzIyWTFpN2dYTUo0T0dIcG9Ma2pMZXJjbUwzSjQtdFRtcW5PLXBtNWtTMnIzRU5Oblc2LUU?oc=5",
+          "source": "비즈니스포스트",
+          "why": "신한투자 \"삼성E&A 목표주가 상향, 삼성전자 반도체 투자 확대에 주주환원 기대 커져\" (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 1.81,
-      "surge": 0.5,
+      "changePct": 2.47,
+      "surge": 0.55,
       "events": [
         {
-          "time": "11:16",
-          "headline": "\"SK하닉 280만원 다시 간다\"...저가 매집하라는 증권가, 믿을 건 실적?",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5LYVh1ejZfODRTSnFvSC1Cb3hWTGtGTTVjVjBqRnBFTVlUbVFvREFtclctN19lUHpoM1c0aml0UDItbGloMFBJY3NLVUFLNG1McWpuWjRPVlJuQQ?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "증권가에서는 SK하이닉스가 280만원까지 다시 상승할 수 있다는 전망과 함께 저가 매수를 권유하고 있으며, 이는 실적 개선에 대한 기대를 바탕으로 한다. (개별 인과 단정 안 함)",
-          "tier": "related",
+          "time": "08:30",
+          "headline": "\"SK스퀘어, 반도체 업황 회복 땐 반등 기대\"",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE03ZlI2Q0l0WEFiekMtbGtTX214NmpzQi02Z1pQcDdEUlAwcEszcmlXeklGNEZEeHdiblhPNnBHYXQwTW9aam9YVnEycU9kdENlQ0ZvRmFWd01WM1ct?oc=5",
+          "source": "뉴스핌",
+          "why": "\"SK스퀘어, 반도체 업황 회복 땐 반등 기대\"",
+          "tier": "why",
           "sentiment": "pos"
         },
         {
-          "time": "08:02",
-          "headline": "\"SK스퀘어, SK하이닉스 주가 하락에 목표가↓…주주환원 매력은 여전\"",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1YTVB6YkRJdFoxNDlJMnlvdWlkcm9ZUEdINWdSVXl4WHNUVnRTVEc4enBDZFNZTW1yT1dGdXNUckZHS0x5RU9Jd2pQblVuVnUwRjZFM3pyMmJzUQ?oc=5",
-          "source": "파이낸셜뉴스",
-          "why": "\"SK스퀘어, SK하이닉스 주가 하락에 목표가↓…주주환원 매력은 여전\" (개별 인과 단정 안 함)",
+          "time": "08:47",
+          "headline": "NH證, SK스퀘어 목표가 228만→130만원 “하이닉스 주가 하락 영향”",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zR2J0SVl0Sjg0V3g4c2FfbWJ3c29vOU50S2NTZWVZX0pWNkFRRENBYTdwUjJTcG5HNTVwZ3dzUm53cVYzUXlnc1gxMlRjQXM2VDZwMkZkdnd4Nmc?oc=5",
+          "source": "에너지경제신문",
+          "why": "NH증권이 SK하이닉스 주가 하락을 이유로 SK스퀘어의 목표가를 228만원에서 130만원으로 하향 조정했습니다. (개별 인과 단정 안 함)",
           "tier": "related",
           "sentiment": "neg"
         }
@@ -39,14 +58,14 @@
       "code": "005380",
       "name": "현대차",
       "changePct": 2.09,
-      "surge": 0.64,
+      "surge": 0.69,
       "events": [
         {
           "time": "10:16",
           "headline": "현대차, 기관 7일 연속 순매수행진... 주가 +2.73%",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5rS1YzbGJNX0ZIRjZidURQV1JNUXJzcFIwc0RyNXZScGdncHkxLXR6TEU0QTlFeXFzLVUzZ1RKb0UxUWRrYUJHMVZqQ0tqVDhnRi1xeTU4TTRvWXEw?oc=5",
           "source": "뉴스핌",
-          "why": "현대차가 기관의 7일 연속 순매수에 힘입어 주가가 2.73% 상승했다.",
+          "why": "현대차가 기관의 7일 연속 순매수세에 힘입어 주가가 2.73% 상승했다.",
           "tier": "why",
           "sentiment": "pos"
         },
