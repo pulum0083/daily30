@@ -1,26 +1,64 @@
 {
-  "generated_at": "2026-12-29T10:02:03.072022+09:00",
+  "generated_at": "2026-12-29T10:31:23.740882+09:00",
   "date": "2026-12-29",
   "stocks": [
     {
       "code": "005930",
       "name": "삼성전자",
-      "changePct": 0.78,
-      "surge": 0.32,
-      "events": []
+      "changePct": 1.09,
+      "surge": 0.38,
+      "events": [
+        {
+          "time": "08:54",
+          "headline": "삼성전자, '4Q26 Preview: 눈높이를 낮춰도 역대 최대 실적' 목표가 500,000원 - 교보증권",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9HRFo1MENETjNYYi0wOUJ5SE1iY1ZzYW01UHk3d3o1RmFTM1BmMjJ3UmxIQW51UHlVQ0JhVTFJYmlEeC1EcUJvamQ1cVJZS2xNLTY2MU5sRGs5b2Zt?oc=5",
+          "source": "뉴스핌",
+          "why": "교보증권은 삼성전자의 2026년 4분기 실적이 눈높이를 낮춰도 역대 최대를 기록할 것으로 전망하며 목표주가를 500,000원으로 제시했다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:32",
+          "headline": "\"27만원 vs. 69만원\" 삼전 목표가 2.5배 찢어졌다…개미들 혼란",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZbXMybTBDX3hiajMtS2hVV0lGVVRINU5pTHpSSThITk1SZjl5SHhVbndsR0JZVmRVY1ROQmwtcEF1dGNxWTVoX1drOFgzY0FST29aUWtZdmdsekl5dl9tNw?oc=5",
+          "source": "아시아경제",
+          "why": "\"27만원 vs. 69만원\" 삼전 목표가 2.5배 찢어졌다…개미들 혼란 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
-      "changePct": 2.6,
-      "surge": 0.23,
-      "events": []
+      "changePct": 3.17,
+      "surge": 0.29,
+      "events": [
+        {
+          "time": "08:02",
+          "headline": "NH證 “SK스퀘어, 하이닉스 반등·주주환원에 주목…목표가 130만원”",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBtUnVvMGktVzY1RXpYTnFGVTN3LUxHdmJIZ3lUV1A1MF9qai1Ud1kwaVNrTUNxeXlucnhwanAtc3ZDZGptY3hSbkZVOFBtRERlbEU0dnJUdWNGcERJcW5JSk9ld2xwNnFoY2NUdA?oc=5",
+          "source": "뉴시안",
+          "why": "NH證 “SK스퀘어, 하이닉스 반등·주주환원에 주목…목표가 130만원”",
+          "tier": "why",
+          "sentiment": "pos"
+        },
+        {
+          "time": "08:47",
+          "headline": "NH證, SK스퀘어 목표가 228만→130만원 “하이닉스 주가 하락 영향”",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zR2J0SVl0Sjg0V3g4c2FfbWJ3c29vOU50S2NTZWVZX0pWNkFRRENBYTdwUjJTcG5HNTVwZ3dzUm53cVYzUXlnc1gxMlRjQXM2VDZwMkZkdnd4Nmc?oc=5",
+          "source": "에너지경제신문",
+          "why": "NH증권은 SK하이닉스 주가 하락의 영향으로 SK스퀘어의 목표가를 228만원에서 130만원으로 하향 조정했습니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neg"
+        }
+      ]
     },
     {
       "code": "005380",
       "name": "현대차",
-      "changePct": 1.45,
-      "surge": 0.35,
+      "changePct": 1.77,
+      "surge": 0.4,
       "events": []
     }
   ]
