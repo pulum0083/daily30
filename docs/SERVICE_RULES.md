@@ -3455,3 +3455,12 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - 어겨도 고쳐 쓰지 않고 로그만 남긴다(`warn_semi_title`) — 예외인 날이 있어서다. 되풀이되면 그때 게이트를 검토한다.
 - 12/28 자료로 새 지시문을 돌린 결과(발행 안 함) 16개 모두 반도체가 아니었다.
 - 테스트 `scripts/test_title_variety.py`.
+
+
+### 108. 휴장일 목록은 해마다 네 파일에 넣는다 (2026-12-30)
+
+목록이 2026-12-31에서 끝나 있어 2027-01-01에 코스피·미국 브리핑이 나갈 뻔했다(사용자가 휴장을 물어 발견).
+
+- 네 곳 — `scripts/holiday_check.py`(한국·미국·미국 조기 마감), `api/_market-calendar.mjs`(한국), `api/_us-market-calendar.mjs`(미국), `web/assets/stocks-home.js` 맨 위 `H`(한국). 서로 다르면 `scripts/test_holiday_lists.py`가 실패한다(새해를 넣을 때 `YEARS`와 개수도 고친다).
+- 한국은 정부 월력요항의 평일 공휴일·대체공휴일 + 12월 31일, 미국은 nyse.com/markets/hours-calendars. 노동절·제헌절도 2026년부터 대체공휴일이 붙는다. 임시공휴일(선거일 등)은 정해지는 날 더한다.
+- 다음 해가 비어 있으면 `usage-snapshot.yml`이 12월 월요일마다 관리자 텔레그램으로 알린다.

@@ -70,6 +70,13 @@ jobs:
               problems.append("200이 아닌 API: " + ", ".join(s["failed"]))
           if team.get("soft_block") or team.get("blocked"):
               problems.append(f"Vercel 팀 차단 상태: softBlock={team.get('soft_block')} blocked={team.get('blocked')}")
+          # 휴장일 목록은 해마다 손으로 넣는다 — 12월 월요일마다 다음 해가 비었는지 본다(없으면 1월 1일에도 브리핑이 나간다).
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone(timedelta(hours=9)))
+          if now.month == 12 and now.weekday() == 0:
+              for path in ("api/_market-calendar.mjs", "api/_us-market-calendar.mjs"):
+                  if f"'{now.year + 1}-" not in open(path, encoding="utf-8").read():
+                      send_admin_alert(f"[휴장일 목록] {path}에 {now.year + 1}년이 없어요. 1월 1일 전에 scripts/holiday_check.py 등 네 파일에 넣어야 해요(SERVICE_RULES §108).")
           if problems:
               send_admin_alert("[Vercel 사용량 감시 " + row["date"] + "]\n" + "\n".join(problems)
                                + "\n\n2026-08-16처럼 사이트 전체가 막힐 수 있어요. api/_cache-headers.test.mjs와 대시보드 Usage를 확인하세요.")

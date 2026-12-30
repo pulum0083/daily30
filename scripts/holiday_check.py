@@ -80,7 +80,26 @@ def check_kospi_open(check_date: date) -> bool:
         date(2026, 12, 25), # 성탄절
         date(2026, 12, 31), # KRX 연말 휴장
     }
-    all_holidays = korean_holidays_2025 | korean_holidays_2026
+    # 2027 월력요항(우주항공청)의 평일 공휴일·대체공휴일 + 연말 휴장
+    korean_holidays_2027 = {
+        date(2027, 1, 1),  # 신정
+        date(2027, 2, 8),  # 설날 연휴
+        date(2027, 2, 9),  # 대체공휴일 (설날 2/7 일요일)
+        date(2027, 3, 1),  # 삼일절
+        date(2027, 5, 3),  # 대체공휴일 (노동절 5/1 토요일)
+        date(2027, 5, 5),  # 어린이날
+        date(2027, 5, 13),  # 부처님오신날
+        date(2027, 7, 19),  # 대체공휴일 (제헌절 7/17 토요일)
+        date(2027, 8, 16),  # 대체공휴일 (광복절 8/15 일요일)
+        date(2027, 9, 14),  # 추석 연휴
+        date(2027, 9, 15),  # 추석
+        date(2027, 9, 16),  # 추석 연휴
+        date(2027, 10, 4),  # 대체공휴일 (개천절 10/3 일요일)
+        date(2027, 10, 11),  # 대체공휴일 (한글날 10/9 토요일)
+        date(2027, 12, 27),  # 대체공휴일 (성탄절 12/25 토요일)
+        date(2027, 12, 31),  # KRX 연말 휴장
+    }
+    all_holidays = korean_holidays_2025 | korean_holidays_2026 | korean_holidays_2027
     if check_date in all_holidays:
         return False
 
@@ -125,7 +144,20 @@ def check_us_open(check_date: date) -> bool:
         date(2026, 11, 26), # Thanksgiving
         date(2026, 12, 25), # Christmas
     }
-    all_holidays = us_holidays_2025 | us_holidays_2026
+    # NYSE 공지(nyse.com/markets/hours-calendars)
+    us_holidays_2027 = {
+        date(2027, 1, 1),  # New Year's Day
+        date(2027, 1, 18),  # MLK Day
+        date(2027, 2, 15),  # Presidents Day
+        date(2027, 3, 26),  # Good Friday
+        date(2027, 5, 31),  # Memorial Day
+        date(2027, 6, 18),  # Juneteenth (observed)
+        date(2027, 7, 5),  # Independence Day (observed)
+        date(2027, 9, 6),  # Labor Day
+        date(2027, 11, 25),  # Thanksgiving
+        date(2027, 12, 24),  # Christmas (observed)
+    }
+    all_holidays = us_holidays_2025 | us_holidays_2026 | us_holidays_2027
     return check_date not in all_holidays
 
 
@@ -134,6 +166,7 @@ def check_us_open(check_date: date) -> bool:
 US_EARLY_CLOSE = {
     date(2026, 11, 27): (13, 0),
     date(2026, 12, 24): (13, 0),
+    date(2027, 11, 26): (13, 0),
 }
 
 

@@ -12,6 +12,17 @@ const HOLIDAYS = new Set([
   '2026-09-07', // Labor Day
   '2026-11-26', // Thanksgiving Day
   '2026-12-25', // Christmas Day
+  // 2027 (NYSE 휴장 — 대체휴일 포함)
+  '2027-01-01', // New Year's Day
+  '2027-01-18', // MLK Day
+  '2027-02-15', // Presidents Day
+  '2027-03-26', // Good Friday
+  '2027-05-31', // Memorial Day
+  '2027-06-18', // Juneteenth (observed)
+  '2027-07-05', // Independence Day (observed)
+  '2027-09-06', // Labor Day
+  '2027-11-25', // Thanksgiving
+  '2027-12-24', // Christmas (observed)
   // 2025 말 (이전 거래일 판정 보조)
   '2025-12-25',
 ]);
