@@ -1,10 +1,30 @@
 {
   "slots": {
+    "2026-12-31": {
+      "kospi": {
+        "state": "pending",
+        "scheduled_time": "07:30"
+      },
+      "close": {
+        "state": "pending",
+        "scheduled_time": "16:30"
+      },
+      "us": {
+        "state": "ready",
+        "url": "/briefings/2026-12-31/us/",
+        "headline": "엑손은 가속 페달, 빅테크는 올해 마지막 날 후진 기어",
+        "pill_cls": "dn",
+        "pill_text": "▼",
+        "title": "하락 우위",
+        "time": "21:18"
+      }
+    },
     "2026-12-30": {
       "kospi": {
         "state": "ready",
         "url": "/briefings/2026-12-30/kospi/",
         "headline": "올해 마지막 장, 한국 선물은 -2.91% 먼저 넘어졌어요",
+        "hit": true,
         "pill_cls": "dn",
         "pill_text": "▼",
         "title": "하락 우위",
@@ -23,6 +43,7 @@
         "state": "ready",
         "url": "/briefings/2026-12-30/us/",
         "headline": "브로드컴, 오픈AI에 칩도 팔고 지갑도 열었다",
+        "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
         "title": "상승 우위",
@@ -877,43 +898,12 @@
         "headline": "전력기기 +6.56%, 코스피 5137 뚫고 올라갔다",
         "title": "5,137.89",
         "price": "5,137.89",
-        "time": "17:29",
-        "chg": 1.39
+        "time": "17:29"
       },
       "us": {
         "state": "ready",
         "url": "/briefings/2026-11-19/us/",
         "headline": "3거래일 연속 급락 끝에 숨 고르기, 선물은 반등을 가리킨다",
-        "hit": false,
-        "pill_cls": "up",
-        "pill_text": "▲",
-        "title": "상승 우위",
-        "time": "21:17"
-      }
-    },
-    "2026-11-18": {
-      "kospi": {
-        "state": "ready",
-        "url": "/briefings/2026-11-18/kospi/",
-        "headline": "엔비디아 전 CEO 사임, 반도체 불안을 다시 깨웠다",
-        "hit": false,
-        "pill_cls": "dn",
-        "pill_text": "▼",
-        "title": "하락 우위",
-        "time": "07:28"
-      },
-      "close": {
-        "state": "ready",
-        "url": "/briefings/2026-11-18/close/",
-        "headline": "하루 만에 도로 5000, 엔비디아가 코스피 심폐소생했다",
-        "title": "5,067.44",
-        "price": "5,067.44",
-        "time": "16:29"
-      },
-      "us": {
-        "state": "ready",
-        "url": "/briefings/2026-11-18/us/",
-        "headline": "CEO는 못 돌아와도 실적은 돌아왔다",
         "hit": false,
         "pill_cls": "up",
         "pill_text": "▲",
