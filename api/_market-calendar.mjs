@@ -26,12 +26,22 @@ export function isKospiHoliday(d) {
   return day === 0 || day === 6 || HOLIDAYS.has(ymd(d));
 }
 
-// 지금 정규장이 열려 있는가 (평일·비휴일 09:00~15:30 KST)
+// 장 시간이 바뀐 날 [개장, 마감(종가 봉 시작), 종가 봉 마지막] — scripts/kr_official_closes.py SHIFTED_SESSIONS,
+// web/assets/stocks-home.js KR_LATE_OPEN과 같은 표다(§91·§109). 마감이 늦어지는 날은 workers/cron CLOSE_AT도 함께 고친다.
+export const SHIFTED_SESSIONS = {
+  '20261119': ['1000', '1630', '1639'],   // 수능일
+  '20270104': ['1000', '1530', '1539'],   // 2027년 첫 거래일
+};
+export const sessionHours = (ymd) => SHIFTED_SESSIONS[String(ymd || '')] || ['0900', '1530', '1539'];
+const hoursMin = (k) => sessionHours(k.toISOString().slice(0, 10).replace(/-/g, '')).map((t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(2)));
+
+// 지금 정규장이 열려 있는가 (평일·비휴일 09:00~15:30 KST, 장 시간이 바뀐 날은 그날 시간)
 export function krMarketOpen() {
   const k = kstNow();
   if (isKospiHoliday(k)) return false;
   const m = k.getUTCHours() * 60 + k.getUTCMinutes();
-  return m >= 9 * 60 && m <= 15 * 60 + 30;
+  const [open, close] = hoursMin(k);
+  return m >= open && m <= close;
 }
 
 // 한국 장이 조용한 시간 — 휴장일, 또는 08:50 전·15:45 뒤. 개장 10분 전부터는 조용하지 않은 것으로 봐
@@ -56,17 +66,18 @@ const SESSION_CLOSE = 15 * 60 + 30; // 15:30
 
 // KST 자정 기준 분(min)을 받아 정규장 경과 비율 0~1을 반환한다(순수 함수, 테스트용).
 // 장중 누적 거래량을 '종일 평균 거래량'과 비교할 때 분모를 이 비율로 축소해 축을 맞춘다.
-export function sessionProgressAt(min) {
-  if (min <= SESSION_OPEN) return 0;
-  if (min >= SESSION_CLOSE) return 1;
-  return (min - SESSION_OPEN) / (SESSION_CLOSE - SESSION_OPEN);
+export function sessionProgressAt(min, open = SESSION_OPEN, close = SESSION_CLOSE) {
+  if (min <= open) return 0;
+  if (min >= close) return 1;
+  return (min - open) / (close - open);
 }
 
 // 지금 시점의 정규장 경과 비율. 휴장일·장 마감 후는 1(종일 기준).
 export function krSessionProgress() {
   const k = kstNow();
   if (isKospiHoliday(k)) return 1;
-  return sessionProgressAt(k.getUTCHours() * 60 + k.getUTCMinutes());
+  const [open, close] = hoursMin(k);
+  return sessionProgressAt(k.getUTCHours() * 60 + k.getUTCMinutes(), open, close);
 }
 
 // 'YYYY-MM-DD' → 그 날짜를 포함해 거슬러 올라간 마지막 거래일 'YYYY-MM-DD'.

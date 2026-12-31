@@ -18,6 +18,12 @@
         var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])), wd=d.getUTCDay();
         return wd===0||wd===6||H.has(ymd);
       };
+      // 개장이 늦은 날의 개장 시각(자정부터 분) — api/_market-calendar.mjs SHIFTED_SESSIONS와 같은 날짜다(§109). 평소 540(09:00).
+      var KR_LATE_OPEN={'2027-01-04':600};
+      window.krOpenMinOn=function(ymd){ return KR_LATE_OPEN[ymd]||540; };
+      window.krOpenMin=function(){ return window.krOpenMinOn(new Date(Date.now()+9*3600*1000).toISOString().slice(0,10)); };
+      var hrs=typeof document!=='undefined'&&document.querySelector&&document.querySelector('.ix-hours');
+      if(hrs&&window.krOpenMin()!==540) hrs.textContent=String(Math.floor(window.krOpenMin()/60)).padStart(2,'0')+':'+String(window.krOpenMin()%60).padStart(2,'0')+' – 15:30';
     })();
 
 /* ── 블록 2 — 코스피 주도주 (2026-11-04 B안, SERVICE_RULES §79 · 2026-12-02 D안) ──
@@ -45,7 +51,7 @@
     var k=kst(ms), m=k.getUTCHours()*60+k.getUTCMinutes();
     var off=window.krIsKospiHolidayOn?window.krIsKospiHolidayOn(k.toISOString().slice(0,10)):(k.getUTCDay()===0||k.getUTCDay()===6);
     if(off) return 'night';
-    if(m>=540&&m<=930) return 'open';
+    if(m>=(window.krOpenMinOn?window.krOpenMinOn(k.toISOString().slice(0,10)):540)&&m<=930) return 'open';
     if(m<1200&&m>930) return 'after';
     return 'night';
   }
@@ -469,7 +475,7 @@
   // 박스를 맨 위로 올리는 순서(ue-on)는 17:00부터 — 평일 09:00~17:00엔 코스피 화면이 먼저다(§68 ⑦). 평일 공휴일은 종일 위.
   function isUeTop(d){
     var wd=d.getUTCDay(), hm=d.getUTCHours()*60+d.getUTCMinutes();
-    if(wd>=1&&wd<=5&&hm>=540&&hm<1020&&todayKospiReady!==false) return false;
+    if(wd>=1&&wd<=5&&hm>=(window.krOpenMinOn?window.krOpenMinOn(d.toISOString().slice(0,10)):540)&&hm<1020&&todayKospiReady!==false) return false;
     return true;
   }
   // 개발용 ?slot=(home-hero.js와 같은 값) — 시간대별 화면을 지금 시각과 상관없이 보려고 노출만 따라간다(§68).
@@ -565,7 +571,7 @@
 /* ── 블록 5 (원본 index.html) ── */
 /* 날짜 규칙(허브 전역) — 장중=오늘, 마감/주말/휴일=M/D(요일). 기준일은 스냅샷 generated_at. */
 var _asOfYmd=null; // 마지막 거래일(스냅샷 날짜). SNAP 로드 시 주입.
-function hubMarketOpen(){if(window.krIsKospiHoliday&&window.krIsKospiHoliday())return false;var d=new Date(Date.now()+9*3600*1000);var m=d.getUTCHours()*60+d.getUTCMinutes();return m>=540&&m<=930;}
+function hubMarketOpen(){if(window.krIsKospiHoliday&&window.krIsKospiHoliday())return false;var d=new Date(Date.now()+9*3600*1000);var m=d.getUTCHours()*60+d.getUTCMinutes();return m>=(window.krOpenMin?window.krOpenMin():540)&&m<=930;}
 function fmtKoDate(ymd){if(!ymd)return '';var p=ymd.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);return (+p[1])+'/'+(+p[2])+'('+'일월화수목금토'[dt.getDay()]+')';}
 function lastTradingDay(ymd){
   if(!ymd)return ymd;
@@ -956,7 +962,7 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
   function krMarketOpen(){
     if(window.krIsKospiHoliday&&window.krIsKospiHoliday()) return false; // 주말·공휴일
     var m=((new Date().getUTCHours()*60+new Date().getUTCMinutes())+9*60)%(24*60);
-    return m>=540&&m<=930;
+    return m>=(window.krOpenMin?window.krOpenMin():540)&&m<=930;
   }
   /* ── 섹터 한눈에 막대 — /api/signals 섹터 평균, 없으면 stocks-snapshot.json ──
      '섹터별 대표 종목 펼치기'(섹터 탭·종목 카드·한 줄 요약)와 그 영역 전용 조회(/api/stocks-live·/api/intraday)는

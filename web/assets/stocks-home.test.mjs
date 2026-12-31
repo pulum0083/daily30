@@ -667,3 +667,10 @@ test('home 계측: GA 클릭 이름은 바뀌는 숫자 없이 무엇을 눌렀�
   assert.equal(sectionOf(fakeEl(['#us-sector-map', '#us-evening'])), 'us_sector_map');
   assert.equal(sectionOf(fakeEl(['#us-evening'])), 'us_now');
 });
+
+test('개장이 늦은 날(1/4 10:00) — 주도주가 9시대를 장중으로 보지 않는다', () => {
+  const { phase } = loadWindow({ now: Date.parse('2027-01-04T00:30:00Z') }).__leaders;
+  assert.equal(phase(Date.parse('2027-01-04T00:59:00Z')), 'night');
+  assert.equal(phase(Date.parse('2027-01-04T01:00:00Z')), 'open');
+  assert.equal(phase(Date.parse('2027-01-05T00:00:00Z')), 'open');
+});

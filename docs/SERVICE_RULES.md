@@ -3464,3 +3464,15 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 - 네 곳 — `scripts/holiday_check.py`(한국·미국·미국 조기 마감), `api/_market-calendar.mjs`(한국), `api/_us-market-calendar.mjs`(미국), `web/assets/stocks-home.js` 맨 위 `H`(한국). 서로 다르면 `scripts/test_holiday_lists.py`가 실패한다(새해를 넣을 때 `YEARS`와 개수도 고친다).
 - 한국은 정부 월력요항의 평일 공휴일·대체공휴일 + 12월 31일, 미국은 nyse.com/markets/hours-calendars. 노동절·제헌절도 2026년부터 대체공휴일이 붙는다. 임시공휴일(선거일 등)은 정해지는 날 더한다.
 - 다음 해가 비어 있으면 `usage-snapshot.yml`이 12월 월요일마다 관리자 텔레그램으로 알린다.
+
+
+### 109. 새해 첫 거래일은 10시에 연다 (2026-12-31)
+
+2027-01-04(월)은 개장식 때문에 10:00에 열고 마감은 평소와 같은 15:30이다. 수능일(§91)은 개장과 마감이 함께 밀리지만 이날은 개장만 늦다.
+
+- **날짜를 넣는 곳 셋** — `api/_market-calendar.mjs SHIFTED_SESSIONS`(서버의 장중 판정·종가 봉·비교가 모두 읽는다), `scripts/kr_official_closes.py SHIFTED_SESSIONS`, `web/assets/stocks-home.js KR_LATE_OPEN`(개장이 늦은 분). 서로 다르면 `scripts/test_shifted_session.py`가 실패한다. 마감이 그대로면 워커 `CLOSE_AT`은 고치지 않는다. 해마다 12월에 거래소 공지를 보고 더한다.
+- **맞대는 법은 `pairSessions()` 하나가 정한다.** 개장·마감이 함께 밀리면 개장 뒤 같은 시각끼리(수능일), 개장만 늦으면 같은 시계 시각끼리. 개장만 늦은 날에 한 시간을 옮기면 어제 쪽이 15:30을 넘는다.
+- 거래한 시간이 한 시간 다르므로 1/4·1/5 장중엔 거래량과 진폭을 어제와 비교하지 않고 오늘 값만 둔다.
+- 1/5 09:00~09:59엔 어제 값이 없다. 칸을 비우고 '어제 장은 10:00에 열렸어요'라고 적는다.
+- 1/4 09:00~10:00엔 종목 홈이 아침 카드와 추정가를 그대로 둔다. 섹터 페이지·브리핑 사이드바의 시각 판정은 고치지 않았다 — 가격은 서버가 직전 종가로 주고, 섹터 페이지 배지는 서버 답을 받으면 '장마감'으로 돌아온다.
+- 테스트 `api/_shifted-session.test.mjs`, `web/assets/*.test.mjs`, `scripts/test_shifted_session.py`.

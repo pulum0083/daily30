@@ -81,3 +81,22 @@ def test_intraday_axis_follows_session():
     import sections_close as sc
     assert sc.intraday_axis("2026-11-18") == ["09:00", "10:30", "12:00", "13:30", "15:20"]
     assert sc.intraday_axis("2026-11-19") == ["10:00", "11:30", "13:00", "14:30", "16:20"]
+
+
+def test_tables_match_in_server_and_home():
+    """장 시간 표 세 벌(파이썬·서버·종목 홈)이 같은 날짜를 담는다(§109)."""
+    import re
+    root = Path(__file__).resolve().parent.parent
+    js = (root / "api/_market-calendar.mjs").read_text(encoding="utf-8")
+    rows = dict((d, (a, b, c)) for d, a, b, c in re.findall(r"'(\d{8})': \['(\d{4})', '(\d{4})', '(\d{4})'\]", js))
+    assert rows == ko.SHIFTED_SESSIONS
+    home = (root / "web/assets/stocks-home.js").read_text(encoding="utf-8")
+    late = {d.replace("-", ""): int(m) for d, m in re.findall(r"'(\d{4}-\d{2}-\d{2})':(\d+)", re.search(r"KR_LATE_OPEN=\{(.*?)\}", home)[1])}
+    want = {d: int(o[:2]) * 60 + int(o[2:]) for d, (o, c, _) in ko.SHIFTED_SESSIONS.items() if d >= "20270101" and o != "0900"}
+    assert late == want
+
+
+def test_new_year_open_label_and_axis():
+    from sections_close import intraday_axis
+    axis = intraday_axis("2027-01-04")
+    assert (axis[0], axis[-1]) == ("10:00", "15:20")

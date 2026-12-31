@@ -340,3 +340,10 @@ test('모건스탠리 반도체 경고 줄 — 색 점 셋과 자기 기준일, 
   assert.equal(api.callRow({ ...r, since: null }), '');
   assert.match(api.viewsHtml({ asof: '2026-12-23', rows: [r] }, '2026-12-24'), /첫 겨울은 늦게 왔고/);
 });
+
+test('개장이 늦은 날(1/4 10:00) — 9시대는 아침 카드', () => {
+  const o = { openMin: (d) => (d === '2027-01-04' ? 600 : 540) };
+  assert.equal(slot('2027-01-04T09:59:00', o), 'morning 2027-01-04');
+  assert.equal(slot('2027-01-04T10:00:00', o), 'intraday 2027-01-04');
+  assert.equal(slot('2027-01-05T09:00:00', o), 'intraday 2027-01-05');
+});

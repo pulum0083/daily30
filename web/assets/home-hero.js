@@ -31,7 +31,7 @@
     }
     if (k.dow === 0 || k.dow === 6) return { slot: 'weekend', date: k.ymd };
     if (hol(k.ymd)) return usReady(k.ymd) ? { slot: 'evening', date: k.ymd } : { slot: 'weekend', date: k.ymd };
-    if (k.m < 540) return { slot: 'morning', date: k.ymd };
+    if (k.m < (opts.openMin ? opts.openMin(k.ymd) : 540)) return { slot: 'morning', date: k.ymd };
     if (k.m <= 930) return { slot: 'intraday', date: k.ymd };   // 15:30까지 장중(대결판 slotOf와 같은 경계)
     return usReady(k.ymd) ? { slot: 'evening', date: k.ymd } : { slot: 'close', date: k.ymd };
   }
@@ -516,6 +516,7 @@
       var info = devOverride() || homeSlot(new Date(), {
         krHoliday: function (ymd) { return !!(window.krIsKospiHolidayOn && window.krIsKospiHolidayOn(ymd)); },
         usReady: function (ymd) { return ready(ymd, 'us'); },
+        openMin: window.krOpenMinOn,   // 개장이 늦은 날(새해 첫 거래일 10:00)엔 그때까지 아침 카드
       });
       window.__homeSlot = info.slot;
       if (devOverride()) devBar(info.slot, slots, today);

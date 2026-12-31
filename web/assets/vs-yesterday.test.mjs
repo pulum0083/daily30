@@ -708,3 +708,19 @@ test('usPublished — 다른 날짜의 발행은 오늘 발행으로 보지 않�
   assert.equal(api.usPublished(LIST('ready'), '2026-09-23'), false);
   assert.equal(api.usPublished(null, '2026-09-22'), false);
 });
+
+test('개장이 늦은 날(1/4 10:00) — 10시 전엔 부르지 않고, 1/5 9시대는 까닭을 적는다(§109)', () => {
+  const at = (s) => new Date(kst(s));
+  const { api, root, sb } = load(kst('2027-01-04T09:30:00'));
+  sb.krOpenMinOn = (d) => (d === '2027-01-04' ? 600 : 540);
+  assert.equal(api.slotOf(at('2027-01-04T09:30:00')), 'pre');
+  assert.equal(api.slotOf(at('2027-01-04T10:00:00')), 'open');
+  assert.equal(api.slotOf(at('2027-01-05T09:00:00')), 'open');
+  assert.equal(api.shouldPoll(), false);
+  api.render({ ...PAYLOAD, time: '09:30', verdict: null, flow: null, leaders: [],
+    prev: { date: '2027-01-04', label: '1/4(월)', rel: '어제', openAt: '10:00' },
+    kospi: { t: 0.5, y: null, diff: null, judge: null, curveT: [[0, 0.2], [30, 0.5]], curveY: [] } }, 'open');
+  assert.equal(root.hidden, false);
+  assert.ok(root.innerHTML.includes('어제 장은 10:00에 열렸어요'));
+  assert.ok(!/NaN|undefined|null/.test(root.innerHTML));
+});

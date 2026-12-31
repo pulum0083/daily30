@@ -150,7 +150,7 @@
     var dTxt = k.diff == null ? '' : k.diff > 0 ? '오늘이 더 높아요' : k.diff < 0 ? '오늘이 더 낮아요' : '같아요';
     return '<div class="vs-kpis">' +
       '<div class="vs-kpi"><span class="l">오늘 ' + esc(d.time) + '</span><b class="' + cls(k.t) + '">' + f2(k.t) + '%</b><span class="s">' + (slot === 'open' ? '지금 값은 맨 위에' : '정규장 종가') + '</span></div>' +
-      '<div class="vs-kpi"><span class="l">' + rel + ' 같은 시각</span><b class="y">' + (k.y != null ? f2(k.y) + '%' : '—') + '</b><span class="s">' + esc(d.prev.label || '') + '</span></div>' +
+      '<div class="vs-kpi"><span class="l">' + rel + ' 같은 시각</span><b class="y">' + (k.y != null ? f2(k.y) + '%' : '—') + '</b><span class="s">' + esc(d.prev.openAt ? d.prev.openAt + '에 열렸어요' : d.prev.label || '') + '</span></div>' +
       '<div class="vs-kpi"><span class="l">차이</span><b>' + (k.diff != null ? f2(k.diff) + '%p' : '—') + '</b><span class="s">' + dTxt + '</span></div></div>';
   }
 
@@ -393,12 +393,16 @@
   }
 
   // 시간대별 카드 규칙(설계 §3.2) — pre·weekend는 카드 없음, close는 메인 곡선만, night도 카드 없음(2026-09-17 — 밤사이 미국 반도체 섹션만 남긴다).
+  // 그날 개장 시각(자정부터 분) — 새해 첫 거래일은 10:00(stocks-home.js krOpenMinOn, §109).
+  function openMin(k) { return typeof window !== 'undefined' && window.krOpenMinOn ? window.krOpenMinOn(k.toISOString().slice(0, 10)) : 540; }
+
   function slotOf(d) {
     var k = new Date(d.getTime() + 9 * 3600 * 1000);
     var day = k.getUTCDay(), hm = k.getUTCHours() * 100 + k.getUTCMinutes();
     if (day === 0 || day === 6) return 'weekend';
-    if (hm >= 730 && hm < 900) return 'pre';
-    if (hm >= 900 && hm <= 1530) return 'open';
+    var open = Math.floor(openMin(k) / 60) * 100 + openMin(k) % 60;
+    if (hm >= 730 && hm < open) return 'pre';
+    if (hm >= open && hm <= 1530) return 'open';
     // 마감 곡선은 오늘 미국 브리핑이 발행될 때까지 둔다(2026-09-22 사용자 결정) — 발행 여부는 load()가 목록으로 판정한다.
     // 미국 휴장일처럼 발행이 없으면 자정까지 남는다(자정이 지나면 vs=close가 새 날짜로 closed를 준다).
     if (hm > 1530) return 'close';   // 15:31~15:39는 close지만 API가 early를 줘 카드가 안 그려진다
@@ -429,7 +433,11 @@
       // 제목은 곡선 카드 안 맨 위에 둔다(2026-12-22 A안) — 결론 문장(verdict.sub)은 바로 아래 세 칸과 같은 숫자라 화면에서 뺐다.
       var head = d.verdict ? '<div class="vs-head"><p class="vs-eyebrow">🕘 ' + rel + ' ' + d.time + ' vs 오늘 ' + d.time +
         '<button type="button" class="help-q vs-help" aria-label="어제랑 비교해서 설명 보기">?</button></p>' +
-        '<h2 class="' + (d.verdict.tone != null ? d.verdict.tone : d.verdict.judge === 'strong' ? 'up' : d.verdict.judge === 'weak' ? 'dn' : '') + '">' + esc(d.verdict.title) + '</h2></div>' : '';
+        '<h2 class="' + (d.verdict.tone != null ? d.verdict.tone : d.verdict.judge === 'strong' ? 'up' : d.verdict.judge === 'weak' ? 'dn' : '') + '">' + esc(d.verdict.title) + '</h2></div>'
+        // 어제 개장이 늦어 맞댈 값이 아직 없는 시간(1/5 09:00~09:59) — 제목이 통째로 빠지지 않게 까닭을 적는다(§109).
+        : d.prev.openAt ? '<div class="vs-head"><p class="vs-eyebrow">🕘 오늘 ' + esc(d.time) +
+          '<button type="button" class="help-q vs-help" aria-label="어제랑 비교해서 설명 보기">?</button></p>' +
+          '<h2>' + rel + ' 장은 ' + esc(d.prev.openAt) + '에 열렸어요. 그때부터 비교해요</h2></div>' : '';
       // 맨 위 세 칸(오늘·어제 같은 시각·차이)은 시안 B(2026-10-28)대로 코스피만 — 옛 3칸(외국인 누적·주도주 평균)은 F2로 뺀 그대로다.
       // 근거 4줄(heroWhy)은 마감 후에만 붙인다 — 장중엔 아래 강도·주도권·수급 카드가 같은 내용을 보여준다.
       var ov = chartOverlay(d.kospi.curveY, d.kospi.curveT, rel), lt = last(d.kospi.curveT);
@@ -490,7 +498,7 @@
 
   function shouldPoll() {
     var k = new Date(Date.now() + 9 * 3600 * 1000), dow = k.getUTCDay(), m = k.getUTCHours() * 60 + k.getUTCMinutes();
-    return dow >= 1 && dow <= 5 && m >= 540 && m <= 931;
+    return dow >= 1 && dow <= 5 && m >= openMin(k) && m <= 931;
   }
 
   // 첫 응답 전 자리 — 결론+곡선 카드(장중 모양: 세 칸·범례·곡선·차이 막대·시각축)와 같은 높이를 먼저 잡아, 데이터가 도착할 때 아래 내용이 밀려 내려가지 않게 한다.

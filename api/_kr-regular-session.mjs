@@ -1,6 +1,6 @@
 // 한국 종목 정규장(09:00~15:30) 시·고·저·종·거래량 — 장이 닫힌 뒤 애프터장이 섞이지 않은 값의 단일 소스(§48·§30)
 // stocks-live(주도주 타일)·hl-night(야간 추정가 앵커)·signals(장 마감 특이 신호)가 함께 쓴다. '_' 접두라 라우트로 배포되지 않는다.
-import { isKospiHoliday, lastTradingDay } from './_market-calendar.mjs';
+import { isKospiHoliday, lastTradingDay, sessionHours } from './_market-calendar.mjs';
 import { toNum } from './_naver-quote.mjs';
 
 const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
@@ -15,16 +15,22 @@ const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/'
 // 종가 단일가가 연장되면 종가 봉이 15:30이 아니라 15:31~15:39에 찍힌다(2026-11-12 엘앤에프·한미약품·HD현대중공업 —
 // 15:30 봉 없이 15:32 봉 하나, 값은 야후 공식 종가와 같다). 15:40부터는 장후 시간외 종가매매라,
 // 그날 15:30~15:39 사이 첫 봉을 종가 봉으로 본다. 파이썬 kr_official_closes.closing_bar와 같은 규칙이다(§30).
-export const CLOSE_BAR_FROM = '1530';
-export const CLOSE_BAR_TO = '1539';
-// 장 시간이 바뀐 날(2026-11-19 수능일 10:00~16:30) — scripts/kr_official_closes.py SHIFTED_SESSIONS와 같은 표다(§91·§30).
-// 날짜를 더할 땐 두 곳과 workers/cron CLOSE_AT을 함께 고친다. [개장, 마감(종가 봉 시작), 종가 봉 마지막]
-export const SHIFTED_SESSIONS = { '20261119': ['1000', '1630', '1639'] };
-export const sessionHours = (ymd) => SHIFTED_SESSIONS[String(ymd || '')] || ['0900', CLOSE_BAR_FROM, CLOSE_BAR_TO];
+// 장 시간 표와 sessionHours는 _market-calendar.mjs에 있다(장중 판정도 같은 표를 쓴다).
+export { sessionHours, SHIFTED_SESSIONS } from './_market-calendar.mjs';
 export const hhmmAdd = (hhmm, m) => {
   const t = Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(2, 4)) + m;
   return String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
 };
+const minOf = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(2, 4));
+// 오늘(T)과 어제(Y)를 맞대는 법. 개장·마감이 함께 밀렸으면(수능일) 개장 뒤 같은 시각끼리 — shift분만큼 어제 시각을 옮긴다.
+// 개장만 늦었으면(새해 첫 거래일 10:00~15:30) 같은 시계 시각끼리 — 옮기면 어제 쪽이 15:30을 넘어 버린다.
+// 이때 곡선은 둘 다 09:00을 0분으로 그리고, 거래한 시간이 달라 누적값(거래량·진폭)은 장중에 비교하지 않는다(lateOnly).
+export function pairSessions(T, Y) {
+  const [oT, cT] = sessionHours(T), [oY, cY] = sessionHours(Y);
+  const dOpen = minOf(oY) - minOf(oT), dClose = minOf(cY) - minOf(cT);
+  const shift = dOpen === dClose ? dOpen : 0;
+  return { shift, originT: shift ? oT : '0900', originY: shift ? oY : '0900', lateOnly: dOpen !== dClose };
+}
 // ymd를 주면 그날 장 시간으로 판정한다 — 수능일의 15:30 봉은 장중 가격이다(종가 봉은 16:30~16:39).
 export const isCloseWindow = (hm, ymd) => { const [, c, e] = sessionHours(ymd); return hm >= c && hm <= e; };
 

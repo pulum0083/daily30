@@ -58,3 +58,14 @@ test('경과비율: 13:50(오늘 진단 시점) ≈ 0.744', () => {
   const p = sessionProgressAt(13 * 60 + 50);
   assert.ok(Math.abs(p - 290 / 390) < 1e-9, `got ${p}`);
 });
+
+test('개장이 늦은 날(1/4 10:00) — 9시대는 장중이 아니고 경과 비율은 10시부터', async (t) => {
+  const { krMarketOpen, krSessionProgress } = await import('./_market-calendar.mjs');
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-04T00:30:00Z') });
+  assert.equal(krMarketOpen(), false);
+  assert.equal(krSessionProgress(), 0);
+  t.mock.timers.setTime(Date.parse('2027-01-04T01:00:00Z'));
+  assert.equal(krMarketOpen(), true);
+  t.mock.timers.setTime(Date.parse('2027-01-04T03:45:00Z'));   // 12:45 — 10:00~15:30의 절반
+  assert.equal(krSessionProgress(), 0.5);
+});

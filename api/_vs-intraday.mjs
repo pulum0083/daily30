@@ -7,7 +7,7 @@ import { SECTOR_REPS, sectorRows } from './_vs-sectors.mjs';
 // _vs-issues.mjs(issuesUntil·keywordDiff)는 지금 쓰지 않는다 — 아래 issues:null 주석 참고(C2). 계산 코드·사전은
 // 남겨둔다(설계 남기기 — 불변 장중 기록이 생기면 다시 켠다).
 import { isKospiHoliday, labelFromYmd } from './_market-calendar.mjs';
-import { sessionHours, hhmmAdd } from './_kr-regular-session.mjs';
+import { sessionHours, hhmmAdd, pairSessions } from './_kr-regular-session.mjs';
 
 export const LEADERS = [['005930', '삼성전자'], ['000660', 'SK하이닉스'], ['005380', '현대차']];
 const HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
@@ -66,8 +66,9 @@ export async function buildIntradayVs({ now = Date.now(), fetchJson }) {
   const Y = yDash.replace(/-/g, '');
   // 어제 장 시간이 달랐으면(2026-11-19 수능일 10:00 개장) 시계 시각이 아니라 '개장 뒤 같은 시각'끼리 맞댄다 —
   // 그날은 09:00~09:59 봉이 없어 어제 칸이 통째로 비었다(2026-11-20). 평일끼리는 shift가 0이라 예전과 같다.
+  // 개장만 늦었던 날(2027-01-04 10:00~15:30)은 같은 시계 시각끼리 맞댄다(pairSessions, §109).
   const openY = sessionHours(Y)[0];
-  const shift = toMin(openY) - toMin(openT);
+  const { shift, originT, originY, lateOnly } = pairSessions(T, Y);
   const toY = (h) => (shift ? hhmmAdd(h, shift) : h);
   const rel = relLabel(yDash, dash);
   const memoJ = memoFor(fetchJson, T);
@@ -120,8 +121,8 @@ export async function buildIntradayVs({ now = Date.now(), fetchJson }) {
   const kospi = { t: kb ? pct(kb.v, baseT) : null, y: kyAt ? pct(kyAt.v, baseY) : null };
   kospi.diff = kospi.t != null && kospi.y != null ? round2(kospi.t - kospi.y) : null;
   kospi.judge = judge(kospi.diff, TH.pctPoint);
-  kospi.curveT = curve(kT, baseT, at, openT);
-  kospi.curveY = curve(kY, baseY, toY(at), openY);
+  kospi.curveT = curve(kT, baseT, at, originT);
+  kospi.curveY = curve(kY, baseY, toY(at), originY);
 
   const leaders = leadersRaw.map((l) => {
     // 늦은 종목은 비교하지 않는다(t·y·diff 모두 null). 오늘 봉을 고른 뒤 어제는 그 봉의 시각으로 고른다(I3).
@@ -174,7 +175,8 @@ export async function buildIntradayVs({ now = Date.now(), fetchJson }) {
   ]);
 
   const axes = {
-    heat: heatAxis(kT, kY, baseT, baseY, at, toY(at)),
+    // 개장 시각이 다르면 거래한 시간이 한 시간 차이 난다 — 거래량·진폭은 어제와 비교하지 않고 오늘 값만 둔다.
+    heat: heatAxis(kT, lateOnly ? [] : kY, baseT, baseY, at, toY(at)),
     market: { kosdaq, kospi200 },
     sectors: sectorRows(Object.fromEntries(sectorPairs)),
     flow: flow ? flowAxis(flow.t, flow.y) : null,
@@ -185,7 +187,9 @@ export async function buildIntradayVs({ now = Date.now(), fetchJson }) {
     time: hm(at),
     today: { date: dash, label: labelFromYmd(dash) },
     // 장 시간이 달랐던 어제도 같은 시각에 시작한 것처럼 맞댄 값이라, 화면엔 오늘과 같은 시각으로 보인다(2026-11-20 사용자 결정).
-    prev: { date: yDash, label: labelFromYmd(yDash), rel },
+    prev: { date: yDash, label: labelFromYmd(yDash), rel,
+      // 어제가 이 시각에 아직 안 열렸으면(1/5 09:00~09:59) 어제 칸이 비는 까닭을 화면이 적는다.
+      ...(lateOnly && at < openY ? { openAt: hm(openY) } : {}) },
     verdict: verdict({ yLabel: rel, kospiDiff: kospi.diff, foreignDiff: flow ? flow.foreignDiff : null, kospiT: kospi.t, kospiY: kospi.y, time: hm(at) }),
     kospi, flow, leaders, avg, issues, axes,
   };

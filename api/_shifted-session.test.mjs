@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { buildIntradayVs } from './_vs-intraday.mjs';
 import { buildCloseVs } from './_vs-close.mjs';
 import { prevClose, curve } from './_vs-prices.mjs';
-import { regularSessionFromBars, sessionHours, isCloseWindow } from './_kr-regular-session.mjs';
+import { regularSessionFromBars, sessionHours, isCloseWindow, pairSessions } from './_kr-regular-session.mjs';
 
 const kst = (s) => Date.parse(s + 'Z') - 9 * 3600 * 1000;
 const bar = (ymd, hm, v) => ({ localDateTime: `${ymd}${hm}00`, currentPrice: v, highPrice: v + 1, lowPrice: v - 1, accumulatedTradingVolume: 100 });
@@ -78,4 +78,61 @@ test('마감 세션 — 수능일의 종가·전일 종가를 1분봉에서 바�
 test('곡선 x는 그날 개장 뒤 분', () => {
   assert.deepEqual(curve([{ t: '1035', v: 101 }], 100, '1035', '1000'), [[35, 1]]);
   assert.deepEqual(curve([{ t: '0935', v: 101 }], 100, '0935'), [[35, 1]]);
+});
+
+// ── 개장만 늦은 날(2027-01-04 10:00~15:30, §109) ──
+const LATE = {
+  20261229: [['1530', 1000]],
+  20261230: [['0930', 1005], ['1030', 1010], ['1500', 1015], ['1530', 1020]],
+  20270104: [['1030', 1030], ['1500', 1040], ['1530', 1050]],
+  20270105: [['0930', 1060], ['1030', 1070], ['1500', 1080]],
+};
+const DAYCLOSE = { 20261230: 1000, 20270104: 1020, 20270105: 1050 };
+function lateJson(url) {
+  let m;
+  if ((m = url.match(/\/minute\?startDateTime=(\d{12})&endDateTime=(\d{12})/))) {
+    return Object.entries(LATE).flatMap(([d, rows]) => rows.filter(([h]) => d + h >= m[1] && d + h <= m[2]).map(([h, v]) => bar(d, h, v)));
+  }
+  if ((m = url.match(/\/index\/[A-Za-z0-9]+\/day\?.*endDateTime=(\d{8})0000/))) {
+    const prev = { 20270105: '20270104', 20270104: '20261230', 20261230: '20261229' }[m[1]];
+    return [{ localDate: prev, closePrice: DAYCLOSE[m[1]] }];
+  }
+  return {};
+}
+const late = (s) => buildIntradayVs({ now: kst(s), fetchJson: async (u) => lateJson(u) });
+
+test('두 날의 장 시간 맞대기 — 평일·수능일·개장만 늦은 날', () => {
+  assert.deepEqual(pairSessions('20261230', '20261229'), { shift: 0, originT: '0900', originY: '0900', lateOnly: false });
+  assert.deepEqual(pairSessions('20261120', '20261119'), { shift: 60, originT: '0900', originY: '1000', lateOnly: false });
+  assert.deepEqual(pairSessions('20270104', '20261230'), { shift: 0, originT: '0900', originY: '0900', lateOnly: true });
+  assert.deepEqual(pairSessions('20270105', '20270104'), { shift: 0, originT: '0900', originY: '0900', lateOnly: true });
+});
+
+test('1/4 — 10시 전엔 닫혀 있고, 열린 뒤엔 어제 같은 시계 시각과 맞댄다', async () => {
+  assert.equal((await late('2027-01-04T09:40:00')).status, 'closed');
+  const d = await late('2027-01-04T10:32:30');
+  assert.equal(d.time, '10:30');
+  assert.equal(d.kospi.t, 0.98);     // 1,030 ÷ 1,020
+  assert.equal(d.kospi.y, 1);        // 12/30 10:30 = 1,010 ÷ 1,000 (09:30이 아니다)
+  assert.deepEqual(d.kospi.curveT[0], [90, 0.98]);   // 화면 시각축은 09:00부터
+  assert.equal(d.axes.heat.vol.diff, null);          // 거래한 시간이 달라 거래량은 비교하지 않는다
+  assert.ok(d.axes.heat.vol.t > 0);
+});
+
+test('1/5 — 9시대는 어제 칸을 비우고 까닭을 준다, 15:00은 어제 15:00과 맞댄다', async () => {
+  const a = await late('2027-01-05T09:32:30');
+  assert.equal(a.status, 'ok');
+  assert.equal(a.kospi.y, null);
+  assert.equal(a.prev.openAt, '10:00');
+  const b = await late('2027-01-05T15:02:30');
+  assert.equal(b.prev.openAt, undefined);
+  assert.equal(b.kospi.y, 1.96);     // 1,040 ÷ 1,020
+  assert.deepEqual(b.kospi.curveY[0], [90, 0.98]);
+});
+
+test('1/4 마감 뒤 — 종가끼리 맞대고 곡선 시각은 그대로', async () => {
+  const c = await buildCloseVs({ now: kst('2027-01-04T15:45:00'), fetchJson: async (u) => lateJson(u) });
+  assert.equal(c.kospi.t, 2.94);
+  assert.equal(c.kospi.y, 2);
+  assert.deepEqual(c.kospi.curveT.at(-1), [390, 2.94]);
 });

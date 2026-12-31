@@ -4,6 +4,7 @@
 // 발견 — 오라클/유동성 특성으로 추정, 저희 환산식 문제 아님), 네이버 실시간가와 비교해 괴리가 크면 보정한다.
 import { reconcileWithReal, anchorEstimate, pickAnchorCandle, lastKrxCloseTs, pickKrxClose, prevNightTarget, prevNightPct } from './_hl-night-core.mjs';
 import { fetchClosedSession } from './_kr-regular-session.mjs';
+import { krMarketOpen } from './_market-calendar.mjs';
 
 const HL = 'https://api.hyperliquid.xyz/info';
 const NAVER_HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver.com/' };
@@ -12,12 +13,6 @@ const NAVER_HDR = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.naver
 const SYM2CODE = { SKHX: '000660', SMSN: '005930', HYUNDAI: '005380' };
 // 코드 없는 지수·ETF (이름만) — 실제가 비교 대상 아님(6자리 코드 없음)
 const EXTRA = { KR200: '코스피200', EWY: '한국 ETF(EWY)' };
-
-function krMarketOpen() {
-  const now = new Date();
-  const m = ((now.getUTCHours() * 60 + now.getUTCMinutes()) + 9 * 60) % (24 * 60);
-  return m >= 9 * 60 && m <= 15 * 60 + 30; // 09:00–15:30 KST
-}
 
 // stocks-live.mjs와 동일한 네이버 실시간 시세 조회 (6자리 코드 전용)
 async function fetchRealKr(code) {

@@ -4,7 +4,7 @@ import { isKospiHoliday, labelFromYmd } from './_market-calendar.mjs';
 import { prevTradingDay, relLabel, atOrBefore, pct, round2, judge, TH, verdict } from './_vs-core.mjs';
 import { minuteBars, prevClose, curve } from './_vs-prices.mjs';
 import { liveFlowAt, storedFlowAt } from './_vs-flow.mjs';
-import { isCloseWindow, sessionHours, hhmmAdd } from './_kr-regular-session.mjs';
+import { isCloseWindow, sessionHours, hhmmAdd, pairSessions } from './_kr-regular-session.mjs';
 import { heatAxis, flowAxis } from './_vs-axes.mjs';
 import { SECTOR_REPS, sectorRows } from './_vs-sectors.mjs';
 
@@ -78,14 +78,15 @@ export async function buildCloseVs({ now = Date.now(), fetchJson }) {
   const hhmm = k.toISOString().slice(11, 16).replace(':', '');
   if (isKospiHoliday(k)) return { status: 'closed' };
   const T = dash.replace(/-/g, '');
-  const [openT, at] = sessionHours(T);   // 오늘 마감 — 평일 15:30
+  const [, at] = sessionHours(T);   // 오늘 마감 — 평일 15:30
   if (hhmm < at) return { status: 'closed' };   // 장중은 vs=intraday가 담당
   if (hhmm < hhmmAdd(at, 10)) return { status: 'early' };    // 확정 수급 행이 아직 없다
 
   const yDash = prevTradingDay(dash);
   const Y = yDash.replace(/-/g, '');
   // 어제 장 시간이 달랐으면(2026-11-19 수능일 10:00~16:30) 어제 값은 어제 마감 봉으로 고른다 — 15:30은 그날 장중이었다.
-  const [openY, atY] = sessionHours(Y);
+  const [, atY] = sessionHours(Y);
+  const { originT, originY } = pairSessions(T, Y);
 
   // 한 종목/지수의 오늘·어제 정규장 봉과 기준가. 기준가는 직전 거래일 15:30 1분봉이다(§48).
   // 지수는 15:30 봉 뒤에 최종 종가가 찍히는 날이 있다(2026-11-09 코스피 15:30 봉 5,019.78 → 15:32 봉 5,018.85 = 공식 종가).
@@ -118,8 +119,8 @@ export async function buildCloseVs({ now = Date.now(), fetchJson }) {
   const fY = fT ? await settle(regularFlowOf(Y, fetchJson, true), null) : null;
 
   const kospi = rate(ks);
-  kospi.curveT = curve(ks.bT, ks.pT, at, openT);
-  kospi.curveY = curve(ks.bY, ks.pY, atY, openY);
+  kospi.curveT = curve(ks.bT, ks.pT, at, originT);
+  kospi.curveY = curve(ks.bY, ks.pY, atY, originY);
 
   const byCode = Object.fromEntries(sectorLoaded.map(([c, r]) => [c, { t: r.t, y: r.y }]));
   const foreignDiff = fT && fY ? fT.외국인 - fY.외국인 : null;
