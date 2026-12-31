@@ -218,3 +218,13 @@ test('stale 경계: 95h는 표시 대상, 97h는 숨김 대상', () => {
   assert.ok(t.trustRelTime(ago(95 * 3600 * 1000)).hours < t.TRUST_STALE_HOURS);
   assert.ok(t.trustRelTime(ago(97 * 3600 * 1000)).hours > t.TRUST_STALE_HOURS);
 });
+
+test('개장이 늦은 날(1/4 10:00) — 주도주 칸은 9시대를 장중으로 보지 않는다(§109)', () => {
+  const { krLeadersOpen } = loadMainJs();
+  const at = (s) => new Date(s + 'Z');   // kstNow()처럼 UTC 자리에 KST 시각을 담는다
+  assert.equal(krLeadersOpen(at('2027-01-04T09:59:00')), false);
+  assert.equal(krLeadersOpen(at('2027-01-04T10:00:00')), true);
+  assert.equal(krLeadersOpen(at('2027-01-05T09:00:00')), true);
+  assert.equal(krLeadersOpen(at('2027-01-05T15:31:00')), false);
+  assert.equal(krLeadersOpen(at('2027-01-09T11:00:00')), false);   // 토요일
+});

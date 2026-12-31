@@ -94,6 +94,10 @@ def test_tables_match_in_server_and_home():
     late = {d.replace("-", ""): int(m) for d, m in re.findall(r"'(\d{4}-\d{2}-\d{2})':(\d+)", re.search(r"KR_LATE_OPEN=\{(.*?)\}", home)[1])}
     want = {d: int(o[:2]) * 60 + int(o[2:]) for d, (o, c, _) in ko.SHIFTED_SESSIONS.items() if d >= "20270101" and o != "0900"}
     assert late == want
+    main = (root / "web/assets/main.js").read_text(encoding="utf-8")
+    assert re.search(r"KR_LATE_OPEN=(\{.*?\})", main)[1] == re.search(r"KR_LATE_OPEN=(\{.*?\})", home)[1]
+    from sector_pages import late_open_table
+    assert late_open_table() == {"2027-01-04": 600}
 
 
 def test_new_year_open_label_and_axis():

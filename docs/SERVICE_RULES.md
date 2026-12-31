@@ -3470,9 +3470,9 @@ doubleshot.space/ 가 넘어오는 사이트 현관. 모바일 5,091px로 길고
 
 2027-01-04(월)은 개장식 때문에 10:00에 열고 마감은 평소와 같은 15:30이다. 수능일(§91)은 개장과 마감이 함께 밀리지만 이날은 개장만 늦다.
 
-- **날짜를 넣는 곳 셋** — `api/_market-calendar.mjs SHIFTED_SESSIONS`(서버의 장중 판정·종가 봉·비교가 모두 읽는다), `scripts/kr_official_closes.py SHIFTED_SESSIONS`, `web/assets/stocks-home.js KR_LATE_OPEN`(개장이 늦은 분). 서로 다르면 `scripts/test_shifted_session.py`가 실패한다. 마감이 그대로면 워커 `CLOSE_AT`은 고치지 않는다. 해마다 12월에 거래소 공지를 보고 더한다.
+- **날짜를 넣는 곳 넷** — `api/_market-calendar.mjs SHIFTED_SESSIONS`(서버의 장중 판정·종가 봉·비교가 모두 읽는다), `scripts/kr_official_closes.py SHIFTED_SESSIONS`, `web/assets/stocks-home.js`와 `web/assets/main.js`(브리핑 옆 주도주 칸)의 `KR_LATE_OPEN`(개장이 늦은 분). 섹터 페이지는 만들 때 파이썬 표를 읽어 따로 넣지 않는다 — 날짜를 더하면 다음 마감 작업부터 반영된다. 서로 다르면 `scripts/test_shifted_session.py`가 실패한다. 마감이 그대로면 워커 `CLOSE_AT`은 고치지 않는다. 해마다 12월에 거래소 공지를 보고 더한다.
 - **맞대는 법은 `pairSessions()` 하나가 정한다.** 개장·마감이 함께 밀리면 개장 뒤 같은 시각끼리(수능일), 개장만 늦으면 같은 시계 시각끼리. 개장만 늦은 날에 한 시간을 옮기면 어제 쪽이 15:30을 넘는다.
 - 거래한 시간이 한 시간 다르므로 1/4·1/5 장중엔 거래량과 진폭을 어제와 비교하지 않고 오늘 값만 둔다.
 - 1/5 09:00~09:59엔 어제 값이 없다. 칸을 비우고 '어제 장은 10:00에 열렸어요'라고 적는다.
-- 1/4 09:00~10:00엔 종목 홈이 아침 카드와 추정가를 그대로 둔다. 섹터 페이지·브리핑 사이드바의 시각 판정은 고치지 않았다 — 가격은 서버가 직전 종가로 주고, 섹터 페이지 배지는 서버 답을 받으면 '장마감'으로 돌아온다.
+- 1/4 09:00~10:00엔 종목 홈이 아침 카드와 추정가를 그대로 둔다. 섹터 페이지와 브리핑 옆 주도주 칸도 10시부터 장중으로 본다.
 - 테스트 `api/_shifted-session.test.mjs`, `web/assets/*.test.mjs`, `scripts/test_shifted_session.py`.

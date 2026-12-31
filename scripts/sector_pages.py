@@ -9,7 +9,14 @@ try:
     from scripts.verify_publish_gate import gate_write
 except ImportError:
     from verify_publish_gate import gate_write
+from kr_official_closes import SHIFTED_SESSIONS
 from html_common import CONFIG_DIR, CSS_PATH, GATE_BLOCKED, JS_PATH, SITE_BASE, WEB_DIR, _breadcrumb, _jsonld, load_json, make_env
+
+
+def late_open_table() -> dict:
+    """개장이 늦고 마감은 15:30인 날 {YYYY-MM-DD: 개장 분} — 페이지의 장중 판정이 쓴다(§109)."""
+    return {f"{d[:4]}-{d[4:6]}-{d[6:]}": int(o[:2]) * 60 + int(o[2:])
+            for d, (o, c, _) in SHIFTED_SESSIONS.items() if o != "0900" and c == "1530"}
 
 
 def _fmt_krw(v: float) -> str:
@@ -120,6 +127,7 @@ def build_sector_pages():
             ]))],
             sector_emoji=_SECTOR_EMOJI.get(key, ""),
             sector_copy=_sector_copy(key),
+            late_open=late_open_table(),
             stocks=stocks,
             avg_pct=avg_pct,
             avg_pct_fmt=_fmt_pct(avg_pct),

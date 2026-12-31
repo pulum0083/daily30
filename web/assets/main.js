@@ -50,6 +50,14 @@
       String(k.getUTCMonth() + 1).padStart(2, '0') + '-' +
       String(k.getUTCDate()).padStart(2, '0');
   }
+  /** 그날 개장 시각(자정부터 분). 개장이 늦은 날만 표에 적는다 — stocks-home.js KR_LATE_OPEN과 같다(§109). */
+  var KR_LATE_OPEN={'2027-01-04':600};
+  function krOpenMin(d) { return KR_LATE_OPEN[kstDateStr(d)] || 540; }
+  /** 코스피 주도주 칸의 장중 판정(평일 개장~15:30). d는 kstNow()와 같은 KST 시각. */
+  function krLeadersOpen(d) {
+    var k = d || kstNow(), day = k.getUTCDay(), m = kstMinsOfDay(k);
+    return day !== 0 && day !== 6 && m >= krOpenMin(k) && m <= 930;
+  }
   /** 자정부터 흐른 분 (09:00 → 540). 장중 판정용. */
   function kstMinsOfDay(d) {
     var k = d || kstNow();
@@ -695,12 +703,7 @@
     }
 
     // KR 정규장(평일 09:00~15:30 KST) 여부 — 마감 후엔 HL 24h 환산가로 전환
-    function krOpen() {
-      var m = ((new Date().getUTCHours() * 60 + new Date().getUTCMinutes()) + 9 * 60) % (24 * 60);
-      var kd = new Date(Date.now() + 9 * 3600 * 1000).getUTCDay();
-      if (kd === 0 || kd === 6) return false;
-      return m >= 540 && m <= 930;
-    }
+    function krOpen() { return krLeadersOpen(); }
     function paintTile(code, price, chg) {
       var t = w.querySelector('.leaders-widget__tile[data-code="' + code + '"]');
       if (!t || price == null) return;
@@ -1415,6 +1418,7 @@
     kstNow: kstNow,
     kstDateStr: kstDateStr,
     kstMinsOfDay: kstMinsOfDay,
+    krLeadersOpen: krLeadersOpen,
     trustRelTime: trustRelTime,
     TRUST_STALE_HOURS: TRUST_STALE_HOURS,
   };
