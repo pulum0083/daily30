@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:01:21.638846+09:00",
+  "generated_at": "2027-01-01T10:31:22.104916+09:00",
   "date": "2027-01-01",
   "stocks": [
     {
@@ -7,24 +7,24 @@
       "name": "삼성전자",
       "changePct": -2.54,
       "surge": 0.69,
-      "events": []
+      "events": [
+        {
+          "time": "10:00",
+          "headline": "삼성전자 주가 '53만 VS 27만'…과연 어떻게 될까",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42MlM0RDY5enhIVWZydDcyVnV2bmh6bWNMbmxkUFg1QjlqR3F6cUJOVk1nckRvcTJ1dnowdzRFb3FFanZCQVpIMW1tY2UzTFA0SXlKRllSdWpMQQ?oc=5",
+          "source": "한국경제",
+          "why": "삼성전자 주가가 53만 원과 27만 원 사이에서 어떻게 움직일지 예측하는 기사입니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
       "changePct": -2.42,
       "surge": 0.57,
-      "events": [
-        {
-          "time": "08:30",
-          "headline": "SK하이닉스, 정규장 종가보다 3.22% 할인",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5NcTByUjVnTUtmVnduckZSVUNPZkM5ZEhEM1luUXZ5aDlxY3R1ejh0a2N6RTNzWlBjeGotck5MWDFVZzlJSU1KcWk1c2FneXFqUFpVRnZQZ3fSAV5BVV95cUxPb1ZLQ0tTVUxrRjdNTU8zaXRzMFE4ZnJqM0EwS2Q3Qnd3LTYwT3VKenhPTUdFSHpabzV3RExPSFFRRVJWODJJYjA2cEo1RjNGZkR6RjhMM01TdWtEN0hR?oc=5",
-          "source": "토큰포스트",
-          "why": "SK하이닉스가 정규장 종가 대비 3.22% 할인된 가격으로 거래되었다. (개별 인과 단정 안 함)",
-          "tier": "related",
-          "sentiment": "neu"
-        }
-      ]
+      "events": []
     },
     {
       "code": "005380",
