@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:01:20.400701+09:00",
+  "generated_at": "2027-01-01T14:31:41.130813+09:00",
   "date": "2027-01-01",
   "stocks": [
     {
@@ -7,7 +7,26 @@
       "name": "삼성전자",
       "changePct": -2.54,
       "surge": 0.69,
-      "events": []
+      "events": [
+        {
+          "time": "10:00",
+          "headline": "삼성전자 주가 '53만 VS 27만'…과연 어떻게 될까",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42MlM0RDY5enhIVWZydDcyVnV2bmh6bWNMbmxkUFg1QjlqR3F6cUJOVk1nckRvcTJ1dnowdzRFb3FFanZCQVpIMW1tY2UzTFA0SXlKRllSdWpMQQ?oc=5",
+          "source": "한국경제",
+          "why": "삼성전자 주가가 53만 원과 27만 원 사이에서 어떻게 움직일지 예측하는 기사입니다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        },
+        {
+          "time": "10:39",
+          "headline": "삼전닉스에 대차게 물려있는데…1월은 반등할까",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1rNTRIUHhtSVBVT2NrMUxuUFh5ZVd3T3d0NjItLXEtVHAxdE5mdUE3TXZFaVF6TWVBMHhST2d3R2FyRk9LckpEUWw1QnFIM1REYVIxdHhreDhYcE1aQkVuR2d3?oc=5",
+          "source": "아시아경제",
+          "why": "삼전닉스에 대차게 물려있는데…1월은 반등할까 (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "pos"
+        }
+      ]
     },
     {
       "code": "000660",
@@ -40,7 +59,17 @@
       "name": "현대차",
       "changePct": 0.16,
       "surge": 0.72,
-      "events": []
+      "events": [
+        {
+          "time": "12:53",
+          "headline": "현대차, 1월 1일 증시 휴장으로 주가 거래 없어",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE10RDFVUUtUbzZnU0NvdmV2TDhNRm94Wk0wZHp4UTRnRDZfSVJhUjVGWUdPSkhCeW9uTmxiMEQxZ1JHMnRNclRNTDItMA?oc=5",
+          "source": "재경일보",
+          "why": "1월 1일은 증시 휴장으로 현대차 주식 거래가 없었다. (개별 인과 단정 안 함)",
+          "tier": "related",
+          "sentiment": "neu"
+        }
+      ]
     }
   ]
 }
